@@ -190,11 +190,11 @@ export default function IntegratedExecutiveAdvisory() {
                   size="lg"
                   className="bg-primary text-black hover:bg-primary/90 font-bold text-lg px-8 py-6 h-auto rounded-full btn-glow"
                 >
-                  Book a YMBS Discovery Call
+                  Get Clarity
                 </Button>
               </Link>
               <Link
-                to="/contact"
+                to="/scale/assessment"
                 onClick={() =>
                   track.integratedAdvisoryInterest("hero_secondary")
                 }
@@ -204,7 +204,7 @@ export default function IntegratedExecutiveAdvisory() {
                   variant="outline"
                   className="bg-white/5 border-white/15 text-white hover:bg-white/10 font-bold text-lg px-8 py-6 h-auto rounded-full transition-all backdrop-blur-md"
                 >
-                  Explore Integrated Executive Advisory
+                  Take the SCALE™ Assessment
                 </Button>
               </Link>
             </div>
@@ -581,10 +581,15 @@ export default function IntegratedExecutiveAdvisory() {
             </Link>
             <Link
               to="/scale/assessment"
-              className="mt-6 inline-block text-sm font-medium text-primary/70 hover:text-primary transition-colors"
-              onClick={() => track.discoveryCallClick("integrated_scale_cta", "Integrated")}
+              onClick={() => track.assessmentStarted("integrated_scale_cta")}
             >
-              Take the SCALE™ Assessment →
+              <Button
+                size="lg"
+                variant="outline"
+                className="bg-white/5 border-white/15 text-white hover:bg-white/10 font-bold px-10 h-14 text-base rounded-full transition-all backdrop-blur-md"
+              >
+                Take the SCALE™ Assessment
+              </Button>
             </Link>
             <div className="mt-10">
               <TrustSignals variant="dark" compact />

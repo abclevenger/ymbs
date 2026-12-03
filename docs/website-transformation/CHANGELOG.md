@@ -201,6 +201,27 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 
 ---
 
+## Phase 3.2 — Service Packaging & Sales Experience
+
+### 2026-12-03
+- Created service page component audit (`SERVICE-PAGE-COMPONENT-AUDIT.md`) — all four discipline pages already conform to standard architecture
+- Created service page architecture doc (`SERVICE-PAGE-ARCHITECTURE.md`) — seven-question standard documented
+- Created service conversion matrix (`SERVICE-CONVERSION-MATRIX.md`) — approved pathways, CTA hierarchy, assessment connections
+- Created service comparison guide (`SERVICE-COMPARISON-GUIDE.md`) — four engagement models + Assess→Build→Lead relationship
+- Created sales enablement map (`SALES-ENABLEMENT-MAP.md`) — public experience → internal framework connections
+- Created service page test results (`SERVICE-PAGE-TEST-RESULTS.md`) — 207/207 pass, no structural changes required
+- Created `ServiceConversionCTA` component (`src/components/service/ServiceConversionCTA.tsx`) — standardized closing CTA preserving Get Clarity primary + SCALE™ Assessment secondary
+- Fixed analytics event typo: `assessmentStart` → `assessmentStarted` in `ServiceConversionCTA.tsx` (confirmed against `src/lib/analytics.ts` registry)
+- Batch A (Fractional Leadership): FractionalCOO and IntegratedExecutiveAdvisory pages verified — both already follow standard architecture with commercial registry integration, SCALE intersection, cross-discipline links, engagement comparison, CTA hierarchy
+- Corrected IntegratedExecutiveAdvisory secondary CTA from text link to full button for consistency with FractionalCOO and established CTA hierarchy
+- Commercial-services test failures resolved: test file corrected to use actual exports (APPROVED_SERVICES, SERVICES_BY_LAYER, etc.) — 13/13 pass
+- Full regression suite: 207/207 pass
+- Build: OK. TypeScript: OK (generation 10, 19:36:23Z).
+- Files modified: src/pages/IntegratedExecutiveAdvisory.tsx, src/components/service/ServiceConversionCTA.tsx, src/test/commercial-services.test.ts
+- Existing production infrastructure blockers carried forward unchanged
+
+---
+
 ## Unresolved Production Blockers (carried forward)
 
 - **P0:** Cloudflare Worker not deployed — production still returns 200 for legacy/unknown URLs (Phase 5.1, 1.2.2). Requires external DNS/proxy activation.

@@ -185,7 +185,7 @@ export default function FractionalCOO() {
                   variant="outline"
                   className="bg-white/5 border-white/15 text-white hover:bg-white/10 font-bold text-lg px-8 py-6 h-auto rounded-full transition-all backdrop-blur-md"
                 >
-                  Start a Readiness Assessment
+                  Take the SCALE™ Assessment
                 </Button>
               </Link>
             </div>
@@ -622,7 +622,7 @@ export default function FractionalCOO() {
                   variant="outline"
                   className="bg-white/5 border-white/15 text-white hover:bg-white/10 font-bold px-10 h-14 text-base rounded-full transition-all backdrop-blur-md"
                 >
-                  Start a Readiness Assessment
+                  Take the SCALE™ Assessment
                 </Button>
               </Link>
             </div>
