@@ -26,6 +26,13 @@ const implementationPages = [
   "src/pages/services/MobilityWorkforce.tsx",
 ];
 
+const communicationsLeadershipPages = [
+  "src/pages/services/CommunityEngagement.tsx",
+  "src/pages/services/ExecutiveCommunications.tsx",
+  "src/pages/services/Governance.tsx",
+  "src/pages/services/ReputationManagement.tsx",
+];
+
 describe("Implementation service deliverables", () => {
   it("SubServicePage type supports optional deliverables", () => {
     const cmp = source("src/components/SubServicePage.tsx");
@@ -35,7 +42,7 @@ describe("Implementation service deliverables", () => {
   it("SubServicePage renders the deliverables section when provided", () => {
     const cmp = source("src/components/SubServicePage.tsx");
     expect(cmp).toContain("props.deliverables");
-    expect(cmp).toContain("What you may receive");
+    expect(cmp).toContain("What You'll Receive");
   });
 
   for (const page of implementationPages) {
@@ -58,6 +65,34 @@ describe("Implementation service deliverables", () => {
     }
   });
 
+  for (const page of communicationsLeadershipPages) {
+    it(`${page} passes deliverables`, () => {
+      const src = source(page);
+      expect(src).toContain("deliverables={[");
+      expect(src).toContain("]}");
+    });
+  }
+
+  it("every communications/leadership page passes at least 4 deliverables", () => {
+    for (const page of communicationsLeadershipPages) {
+      const src = source(page);
+      const block = src.match(/deliverables=\{\[([\s\S]*?)\]\}/);
+      expect(block, `${page} has no deliverables block`).toBeTruthy();
+      const count = block![1].split("\n").filter((l) =>
+        l.trim().startsWith('"')
+      ).length;
+      expect(count, `${page} should have ≥4 deliverables`).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it("all 13 SubServicePage routes carry deliverables (100% coverage)", () => {
+    const allPages = [...implementationPages, ...communicationsLeadershipPages];
+    expect(allPages).toHaveLength(13);
+    for (const page of allPages) {
+      expect(source(page)).toContain("deliverables={[");
+    }
+  });
+
   it("main implementation pages link to ongoing advisory pathways", () => {
     const advisoryPages = [
       "src/pages/services/CrmWorkflow.tsx",
@@ -76,7 +111,8 @@ describe("Implementation service deliverables", () => {
   });
 
   it("no internal pricing or delivery costs are exposed in public service pages", () => {
-    for (const page of implementationPages) {
+    const allPages = [...implementationPages, ...communicationsLeadershipPages];
+    for (const page of allPages) {
       const src = source(page);
       expect(src).not.toContain("Pricing-");
       expect(src).not.toContain("deliveryCost");

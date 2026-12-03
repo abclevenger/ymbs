@@ -97,12 +97,12 @@
 - Outstanding: Lighthouse measurement (no tooling), WebP/AVIF pipeline (needs dependency approval), WCAG screen-reader pass (manual), hero WebP variant (needs new brand asset from business owner).
 
 ### Phase 3 — Service Productization
-**Status: 3.1 COMPLETE (repo) — 3.2 IN PROGRESS**
+**Status: 3.1 COMPLETE (repo) — 3.2 Batch A+B COMPLETE (repo)**
 
 | ID | Task | Priority | Status | Dependencies |
 |----|------|----------|--------|--------------|
 | 3.1 | Commercial service architecture, registry & productization | P1 | DONE (repo) | 1.2 |
-| 3.2 | Service packaging & sales experience (page refinement, comparison components, qualification pathways) | P1 | IN PROGRESS | 3.1 |
+| 3.2 | Service packaging & sales experience (Batch A: fractional leadership; Batch B: implementation deliverables + advisory pathways) | P1 | Batch A+B DONE (repo) | 3.1 |
 | 3.3 | Living Technology Record productization | P1 | — | 3.1 |
 | 3.4 | SCALE™ assessment productization | P2 | — | 3.1 |
 
@@ -124,6 +124,25 @@
 | Build and TypeScript results verified | DONE — build OK, TypeScript OK |
 | No unapproved services exposed publicly | DONE — proposed services excluded from public components |
 | No pricing/delivery costs in public bundle | DONE — internal-only docs, not imported by any public component |
+
+#### Phase 3.2 Batch B Acceptance Criteria Reconciliation
+
+| Criterion | Status |
+|-----------|--------|
+| Reusable deliverables component | DONE — SubServicePage `deliverables?: string[]` |
+| All implementation pages populated | DONE — 13/13 pages (100%) with ≥4 deliverables each |
+| Empty-state hidden | DONE — section renders only when non-empty |
+| Fractional leadership differentiation | DONE — FractionalCOO/CIO/CCO use recurring-advisory framing, not fixed deliverables grid |
+| AI governance principles documented | DONE — AI-AUTOMATION-GOVERNANCE-GUIDE.md |
+| Vendor-neutral advisory positioning | DONE — TECHNOLOGY-ADVISORY-PATHWAYS.md; disclosure flag for business owner |
+| Implementation-to-advisory pathways | DONE — 6 pages link to /strategic-planning; verified by tests |
+| Assessment links preserved | DONE — Technology, Cyber, SEO, SCALE assessment links intact |
+| Get Clarity primary CTA preserved | DONE — all 13 pages |
+| Commercial registry consistency | DONE — no competing registry; no internal pricing in public assets |
+| Regression tests passing | DONE — 227/227 pass (20 new) |
+| Build/TypeScript verified | DONE — build OK, TypeScript OK |
+
+Remaining Phase 3.2 work: Batch C — Assessment Conversion Pathways; related service recommendations; final acceptance testing.
 
 ### Phase 4 — CRM and Revenue Automation
 **Status: NOT STARTED**

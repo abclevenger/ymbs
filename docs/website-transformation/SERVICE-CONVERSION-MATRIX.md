@@ -30,3 +30,15 @@
 ## No unapproved services exposed
 
 All proposed offers (Business Clarity Review, Technology Optimization Review, Fractional Executive Readiness Review, Communications Readiness Assessment) have `approvalStatus: "proposed"` and are excluded from all public-facing components.
+
+---
+
+## Batch B — Implementation-to-Advisory Pathways
+
+Implementation service pages connect to ongoing advisory through contextual links (verified by regression tests):
+
+- CRM & Workflow, AI & Automation, Cybersecurity, Website & SEO, Connectivity, Software Solutions each link to Strategic Planning & Advisory (/strategic-planning)
+- Assessment links preserved: Technology Assessment, Cyber Readiness, SEO Assessment, SCALE Assessment
+- Get Clarity remains the primary CTA on every implementation page
+- Recurring revenue pathway: assessment → implementation → advisory (see RECURRING-SERVICE-ARCHITECTURE.md)
+

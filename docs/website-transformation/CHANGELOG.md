@@ -223,6 +223,18 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 - Full regression suite: 207/207 pass. Build: OK. TypeScript: OK.
 - Existing production infrastructure blockers carried forward unchanged
 
+### 2026-12-03 (Phase 3.2 — Batch B: Implementation Service Deliverables)
+- Extended `SubServicePage` with optional typed `deliverables?: string[]` prop rendering a "What You'll Receive" section (hidden when empty)
+- Populated representative deliverables across all 13 `src/pages/services/` pages (100% coverage):
+  - CRM & Workflow, AI & Automation, Cybersecurity, Website & SEO, Connectivity, Software Solutions, IoT & Physical Security, Digital Signage, Mobility & Workforce
+  - Communications: Community Engagement, Executive Communications, Reputation Management
+  - Leadership: Governance
+- Implementation-to-advisory pathways: 6 main implementation pages link to `/strategic-planning` (Strategic Advisory)
+- Created IMPLEMENTATION-SERVICE-DELIVERABLES.md, AI-AUTOMATION-GOVERNANCE-GUIDE.md, TECHNOLOGY-ADVISORY-PATHWAYS.md
+- Updated SERVICE-PAGE-ARCHITECTURE.md, SERVICE-CONVERSION-MATRIX.md, SERVICE-PAGE-TEST-RESULTS.md
+- Extended `src/test/implementation-deliverables.test.ts` to 20 tests covering all 13 pages, ≥4 deliverables each, advisory-link pathways, and no internal pricing exposure
+- Full regression suite: 227/227 pass (207 existing + 20 new)
+
 ---
 
 ## Unresolved Production Blockers (carried forward)

@@ -90,6 +90,7 @@ export default function ExecutiveCommunicationsPage() {
           path: "/executive-readiness-intensive",
         },
         { label: "Michelle Griffith", path: "/michelle-griffith" },
+        { label: "Strategic Planning & Advisory", path: "/strategic-planning" },
       ]}
       expert={{
         name: "Michelle Griffith",

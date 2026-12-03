@@ -5,8 +5,8 @@
 | Metric | Value |
 |--------|-------|
 | Existing tests | 207 |
-| New tests | 0 (verification pass — CTA standardization applied to 5 pages) |
-| Total | 207/207 passing |
+| New tests | 20 (implementation-deliverables.test.ts — Batch B) |
+| Total | 227/227 passing |
 | Build | OK |
 | TypeScript | OK |
 
@@ -40,6 +40,15 @@ All four discipline pages verified as conforming to the standard architecture:
 
 - Pages use existing responsive design system tokens
 - No new responsive defects introduced
+
+### Batch B - Implementation Service Deliverables
+
+- All 13 src/pages/services/ pages pass typed deliverables data (100% coverage)
+- SubServicePage renders What You will Receive section when deliverables present; hidden when empty
+- 6 main implementation pages link to ongoing advisory (/strategic-planning)
+- No internal pricing or delivery costs exposed in public service pages
+- 20 regression tests in src/test/implementation-deliverables.test.ts
+- Full suite: 227/227 pass
 
 ## Conclusion
 

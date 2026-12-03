@@ -21,6 +21,10 @@ Every YMBS service page answers seven questions:
 - `ProofCard` — credibility surface
 - `TrustSignals` — veteran-owned, senior-level expertise
 
+### Batch B — Implementation Service Deliverables (COMPLETE)
+
+All 13 src/pages/services/ pages carry deliverables through the reusable SubServicePage component (`deliverables?: string[]`), rendered as the What You will Receive section with scope-dependent language. Fractional leadership pages (FractionalCOO, IntegratedExecutiveAdvisory) use the standard seven-question architecture with recurring advisory framing rather than a fixed deliverables grid. See IMPLEMENTATION-SERVICE-DELIVERABLES.md for the full coverage table and AI-AUTOMATION-GOVERNANCE-GUIDE.md / TECHNOLOGY-ADVISORY-PATHWAYS.md for discipline-level differentiation.
+
 ### Proposed components (Batch B/C refinement — not yet required)
 
 The existing pages already implement these patterns inline. Extracting shared components would reduce duplication but risks changing approved layouts. Defer extraction until a page count increase justifies it.

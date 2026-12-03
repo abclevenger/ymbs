@@ -90,6 +90,7 @@ export default function ReputationManagementPage() {
           path: "/services/technology/website-seo",
         },
         { label: "Michelle Griffith", path: "/michelle-griffith" },
+        { label: "Strategic Planning & Advisory", path: "/strategic-planning" },
       ]}
       expert={{
         name: "Michelle Griffith",
