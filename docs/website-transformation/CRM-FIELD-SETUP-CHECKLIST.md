@@ -1,13 +1,15 @@
 # CRM Field Setup Checklist — Business Owner Action Required
 
+> **Reconciled 2026-12-03.** Prior checklist undercounted support fields (12 vs 18) and misclassified `systemHealthScore` as confirmed. This is the authoritative list.
+
 ## Prerequisites
 
 - Access to the CRM location **Qox9LgP4rnP1Zvis428l**
 - Permission to create custom fields on Contact objects
 
-## Step 1: Verify Existing Confirmed Fields (10)
+## Step 1: Verify Existing Confirmed Fields (9)
 
-These 10 fields are already registered with real CRM field IDs and should be populating. Verify they exist:
+These 9 fields are already registered with real CRM field IDs and should be populating. Verify they exist:
 
 | Field ID | Label |
 |----------|-------|
@@ -20,11 +22,10 @@ These 10 fields are already registered with real CRM field IDs and should be pop
 | `A4xFZ7sRUJwl8ygRCSB5` | SCALE Answers |
 | `Vvt1cTv7xKfUFjPOHY5r` | Assessment Type |
 | `syvXHNJXoO5iQRzrnW2k` | Assessment Result |
-| `contact.system_health_score` | System Health Score |
 
-## Step 2: Create Unconfirmed Custom Fields (31)
+## Step 2: Create Unconfirmed Custom Fields (42)
 
-For each field below, create it in the CRM location as a **Contact custom field** using the exact name in the "Proposed CRM Field Name" column. Once created, provide the returned field ID to update `src/lib/crm.ts`.
+For each field below, create it in the CRM location as a **Contact custom field** using the exact name in the "Proposed CRM Field Name" column. Once created, provide the returned field ID to update `src/lib/crm.ts` and `src/lib/attribution.ts`.
 
 ### Assessment Scores (6)
 - `contact.cyber_score` — NUMBER
@@ -33,6 +34,9 @@ For each field below, create it in the CRM location as a **Contact custom field*
 - `contact.seo_answers` — TEXT (large)
 - `contact.technology_score` — NUMBER
 - `contact.technology_answers` — TEXT (large)
+
+### System Health (1)
+- `contact.system_health_score` — NUMBER
 
 ### Contact Form (2)
 - `contact.inquiry_message` — TEXT (large)
@@ -43,7 +47,7 @@ For each field below, create it in the CRM location as a **Contact custom field*
 - `contact.executive_readiness_scenario` — TEXT
 - `contact.executive_readiness_target_date` — TEXT
 
-### Support (12)
+### Support (18)
 - `contact.support_service` — TEXT
 - `contact.support_priority` — TEXT
 - `contact.support_issue_type` — TEXT
@@ -81,8 +85,9 @@ For each field below, create it in the CRM location as a **Contact custom field*
 
 1. Provide the returned field IDs to the development team.
 2. Update `src/lib/crm.ts` `CRM_FIELDS` with the real IDs, removing `REQUIRES_CRM_FIELD_CONFIRMATION` markers.
-3. Submit one test lead per form and verify all values populate on the Contact record.
-4. Delete test contacts after verification.
+3. Update `src/lib/attribution.ts` with the real attribution field IDs.
+4. Submit one test lead per form and verify all values populate on the Contact record.
+5. Delete test contacts after verification.
 
 ## Step 4: Configure Storage for Support File Uploads (Optional)
 

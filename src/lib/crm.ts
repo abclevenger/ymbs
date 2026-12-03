@@ -33,13 +33,13 @@ export const CRM_FIELDS = {
   organization: "organization",
 
   // Contact form
-  inquiryMessage: "contact.inquiry_message",
-  selectedNeeds: "contact.selected_needs",
+  inquiryMessage: "contact.inquiry_message", // REQUIRES_CRM_FIELD_CONFIRMATION
+  selectedNeeds: "contact.selected_needs", // REQUIRES_CRM_FIELD_CONFIRMATION
 
   // Executive Readiness
-  executiveReadinessType: "contact.executive_readiness_type",
-  executiveReadinessScenario: "contact.executive_readiness_scenario",
-  executiveReadinessDate: "contact.executive_readiness_target_date",
+  executiveReadinessType: "contact.executive_readiness_type", // REQUIRES_CRM_FIELD_CONFIRMATION
+  executiveReadinessScenario: "contact.executive_readiness_scenario", // REQUIRES_CRM_FIELD_CONFIRMATION
+  executiveReadinessDate: "contact.executive_readiness_target_date", // REQUIRES_CRM_FIELD_CONFIRMATION
 
   // SCALE assessment — registered custom fields (IDs from CRM location Qox9LgP4rnP1Zvis428l)
   scaleScore: "NwWqffKEn8vxG07oj8T2",
@@ -57,15 +57,15 @@ export const CRM_FIELDS = {
   seoAnswers: "contact.seo_answers", // REQUIRES_CRM_FIELD_CONFIRMATION
   technologyScore: "contact.technology_score", // REQUIRES_CRM_FIELD_CONFIRMATION
   technologyAnswers: "contact.technology_answers", // REQUIRES_CRM_FIELD_CONFIRMATION
-  systemHealthScore: "contact.system_health_score",
+  systemHealthScore: "contact.system_health_score", // REQUIRES_CRM_FIELD_CONFIRMATION
   assessmentType: "Vvt1cTv7xKfUFjPOHY5r",
   assessmentResult: "syvXHNJXoO5iQRzrnW2k",
 
   // Support portal
-  supportService: "contact.support_service",
-  supportPriority: "contact.support_priority",
-  supportIssueType: "contact.support_issue_type",
-  supportDescription: "contact.support_description",
+  supportService: "contact.support_service", // REQUIRES_CRM_FIELD_CONFIRMATION
+  supportPriority: "contact.support_priority", // REQUIRES_CRM_FIELD_CONFIRMATION
+  supportIssueType: "contact.support_issue_type", // REQUIRES_CRM_FIELD_CONFIRMATION
+  supportDescription: "contact.support_description", // REQUIRES_CRM_FIELD_CONFIRMATION
   supportPlatform: "contact.support_platform", // REQUIRES_CRM_FIELD_CONFIRMATION
   supportWorkflowName: "contact.support_workflow_name", // REQUIRES_CRM_FIELD_CONFIRMATION
   supportLoginIssue: "contact.support_login_issue", // REQUIRES_CRM_FIELD_CONFIRMATION
@@ -101,6 +101,24 @@ export interface SubmitLeadInput {
   includeAttribution?: boolean;
   /** Extra metadata merged into the top-level tracking payload. */
   metadata?: Record<string, unknown>;
+  /** Honeypot field value — if non-empty, the submission is silently dropped (bot trap). */
+  honeypot?: string;
+}
+
+/**
+ * Lightweight client-side submission throttle to deter rapid duplicate/bot
+ * submissions. This is a UX safeguard only — enforceable rate limiting must
+ * live at the edge layer (Cloudflare Worker). See SECURITY-HARDENING-PLAN.md.
+ */
+const MIN_SUBMIT_INTERVAL_MS = 4000;
+let lastSubmitTimestamp = 0;
+
+/** Returns true if a submission is allowed; false if it came too soon. */
+function submissionThrottleAllows(): boolean {
+  const now = Date.now();
+  if (now - lastSubmitTimestamp < MIN_SUBMIT_INTERVAL_MS) return false;
+  lastSubmitTimestamp = now;
+  return true;
 }
 
 export interface CrmSuccess {
@@ -163,7 +181,22 @@ export async function submitLead(input: SubmitLeadInput): Promise<CrmResult> {
     fieldLabels = {},
     includeAttribution = false,
     metadata = {},
+    honeypot = "",
   } = input;
+
+  // Honeypot: a hidden field that real users never fill. If populated, drop
+  // the submission silently (return a fake success so bots don't retry).
+  if (honeypot.trim() !== "") {
+    return { ok: true, contactId: "honeypot-blocked" };
+  }
+
+  // Client-side throttle to deter rapid duplicate/bot submissions.
+  if (!submissionThrottleAllows()) {
+    return {
+      ok: false,
+      error: "Please wait a few seconds before submitting again.",
+    };
+  }
 
   const formData: Record<string, string> = {
     first_name: firstName,

@@ -1,6 +1,19 @@
-# CRM Field Registry — Phase 4.1
+# CRM Field Registry — Phase 1.2 (Reconciled)
 
-## Confirmed Fields (Registered with Real CRM IDs)
+> **Reconciliation note:** The prior Phase 4.1 registry reported "19 unique + 12 attribution = 31" unconfirmed fields and listed "Support (12)". Both counts were incorrect. This document reflects the **actual** field definitions in `src/lib/crm.ts` and `src/lib/attribution.ts` as of 2026-12-03.
+
+## Reconciliation Findings
+
+| Discrepancy | Prior | Actual |
+|-------------|-------|--------|
+| Confirmed fields (real CRM IDs) | 10 | **9** — `systemHealthScore` uses `contact.system_health_score` (the `contact.*` convention), NOT a real CRM field ID. It was incorrectly listed as confirmed. |
+| Unconfirmed unique fields in `crm.ts` | 19 | **30** — 6 assessment + 18 support + 5 contact/executive + 1 system-health |
+| Unconfirmed attribution fields | 12 | 12 (unchanged) |
+| Total unconfirmed | 31 | **42** |
+| Checklist "Support" header | "(12)" | **18** actual fields listed |
+| Missing REQUIRES markers | — | 6 fields (`inquiryMessage`, `selectedNeeds`, `executiveReadinessType`, `executiveReadinessScenario`, `executiveReadinessDate`, `systemHealthScore`) lacked the `REQUIRES_CRM_FIELD_CONFIRMATION` comment despite using the unconfirmed `contact.*` convention. **Fixed in `crm.ts`.** |
+
+## Confirmed Fields (9) — Registered with Real CRM Field IDs
 
 | App Key | CRM Field ID | Label | Type | Source Form | Status |
 |---------|-------------|-------|------|------------|--------|
@@ -13,11 +26,10 @@
 | `scaleAnswers` | `A4xFZ7sRUJwl8ygRCSB5` | SCALE Answers | TEXT (JSON) | SCALE Assessment | ✅ Confirmed |
 | `assessmentType` | `Vvt1cTv7xKfUFjPOHY5r` | Assessment Type | TEXT | All assessments | ✅ Confirmed |
 | `assessmentResult` | `syvXHNJXoO5iQRzrnW2k` | Assessment Result | TEXT | All assessments | ✅ Confirmed |
-| `systemHealthScore` | `contact.system_health_score` | System Health Score | NUMBER | System Health Assessment | ✅ Confirmed |
 
-## Unconfirmed Fields — REQUIRES_CRM_FIELD_CONFIRMATION (19)
+## Unconfirmed Fields (42) — REQUIRES_CRM_FIELD_CONFIRMATION
 
-These fields are coded in `crm.ts` using the `contact.*` naming convention but the actual CRM custom-field IDs have not been verified. Values are submitted but may not populate on the Contact record until the fields are created/confirmed in the CRM location.
+All fields below use the `contact.*` naming convention. Values are submitted to the LeadConnector endpoint but **will not populate on the Contact record** until the corresponding custom field is created in CRM location `Qox9LgP4rnP1Zvis428l` and the real field ID replaces the `contact.*` key in `crm.ts`.
 
 ### Assessment Scores (6)
 
@@ -29,6 +41,12 @@ These fields are coded in `crm.ts` using the `contact.*` naming convention but t
 | `seoAnswers` | `contact.seo_answers` | SEO Answers | TEXT (JSON) | SEO Assessment |
 | `technologyScore` | `contact.technology_score` | Technology Score | NUMBER | Technology Assessment |
 | `technologyAnswers` | `contact.technology_answers` | Technology Answers | TEXT (JSON) | Technology Assessment |
+
+### System Health (1) — previously misclassified as confirmed
+
+| App Key | Proposed CRM Field Name | Label | Type | Source Form |
+|---------|------------------------|-------|------|------------|
+| `systemHealthScore` | `contact.system_health_score` | System Health Score | NUMBER | System Health Assessment |
 
 ### Contact Form (2)
 
@@ -45,7 +63,7 @@ These fields are coded in `crm.ts` using the `contact.*` naming convention but t
 | `executiveReadinessScenario` | `contact.executive_readiness_scenario` | Executive Readiness Scenario | TEXT | Executive Readiness Booking |
 | `executiveReadinessDate` | `contact.executive_readiness_target_date` | Target Date | TEXT/DATE | Executive Readiness Booking |
 
-### Support (12)
+### Support (18)
 
 | App Key | Proposed CRM Field Name | Label | Type | Source Form |
 |---------|------------------------|-------|------|------------|
@@ -68,7 +86,7 @@ These fields are coded in `crm.ts` using the `contact.*` naming convention but t
 | `supportRevenueImpact` | `contact.support_revenue_impact` | Revenue Impact | TEXT | Support |
 | `supportAttachments` | `contact.support_attachments` | Attachments | TEXT (JSON) | Support |
 
-### Attribution (12)
+### Attribution (12) — applied via `buildAttributionPayload()` in `src/lib/attribution.ts`
 
 | App Key | Proposed CRM Field Name | Label | Type |
 |---------|------------------------|-------|------|
@@ -89,6 +107,15 @@ These fields are coded in `crm.ts` using the `contact.*` naming convention but t
 
 | Category | Count | Status |
 |----------|-------|--------|
-| Confirmed (registered IDs) | 10 | ✅ Populating |
-| Unconfirmed (need CRM creation) | 19 unique + 12 attribution = 31 | ⚠️ REQUIRES_CRM_FIELD_CONFIRMATION |
-| **Total custom fields** | **41** | |
+| Confirmed (registered real IDs) | 9 | ✅ Populating |
+| Unconfirmed in `crm.ts` | 30 | ⚠️ REQUIRES_CRM_FIELD_CONFIRMATION |
+| Unconfirmed attribution | 12 | ⚠️ REQUIRES_CRM_FIELD_CONFIRMATION |
+| **Total unconfirmed** | **42** | |
+| **Total custom fields** | **51** | |
+
+## Verification Status
+
+- **Repository-level:** All 42 unconfirmed fields are coded and submitted to the endpoint. ✅
+- **Endpoint acceptance:** The LeadConnector endpoint returns HTTP 200 for all submissions. ✅
+- **CRM persistence:** **UNVERIFIED.** Fields using the `contact.*` convention will NOT populate on the Contact record until the custom field is created in the CRM location and the real field ID replaces the `contact.*` key. ⚠️
+- **Production verification:** Requires a controlled test submission + inspection of the actual Contact record. **BLOCKED on business-owner CRM field creation.**
