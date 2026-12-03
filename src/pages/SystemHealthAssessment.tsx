@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { submitLead, splitFullName, CRM_FIELDS } from "@/lib/crm";
+import AssessmentResultsCTA from "@/components/assessments/AssessmentResultsCTA";
+import { assessmentRecommendations } from "@/lib/assessmentRecommendations";
 
 const questions = [
   {
@@ -446,16 +448,17 @@ export default function SystemHealthAssessment() {
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-                    <Button className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold px-8 py-6 h-auto text-lg">
-                      GET CLARITY
-                    </Button>
-                    <Button
-                      variant="outline"
-                      className="font-bold px-8 py-6 h-auto text-lg"
-                      onClick={() => window.location.reload()}
-                    >
-                      RETAKE ASSESSMENT
-                    </Button>
+                    <AssessmentResultsCTA
+                      sourcePage="system_health_assessment"
+                      recommendedServices={assessmentRecommendations("system_health")}
+                      onRetake={() => {
+                        setIsComplete(false);
+                        setIsLeadCaptured(false);
+                        setCurrentStep(0);
+                        setAnswers({});
+                      }}
+                      retakeLabel="Retake Assessment"
+                    />
                   </div>
 
                   <div className="border-t border-border pt-8">

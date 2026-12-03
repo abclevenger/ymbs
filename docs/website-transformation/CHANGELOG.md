@@ -235,6 +235,20 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 - Extended `src/test/implementation-deliverables.test.ts` to 20 tests covering all 13 pages, ≥4 deliverables each, advisory-link pathways, and no internal pricing exposure
 - Full regression suite: 227/227 pass (207 existing + 20 new)
 
+### 2026-12-03 (Phase 3.2 — Batch C: Assessment Conversion Pathways)
+- Created `src/components/assessments/AssessmentResultsCTA.tsx` — reusable results CTA component (Get Clarity primary, Take SCALE™ secondary, retake action, contextual recommended services)
+- Created `src/lib/assessmentRecommendations.ts` — deterministic assessment-type → approved-service recommendation map (technology, cyber, seo, system_health, scale, executive_readiness)
+- Wired results CTAs across Technology, Cybersecurity, SEO, and System Health assessments via the reusable component (replaces per-page broken Button blocks)
+- Assessment conversion pathways: each assessment now communicates what it evaluates, what customers receive, recommended existing YMBS services, and clear next steps
+- Get Clarity remains primary CTA; Take the SCALE™ Assessment remains secondary; contextual recommended-service links use approved offerings only
+- Preserved all CRM mappings, analytics identifiers, and existing submission behavior; no scoring methodology changes
+- Full regression suite: 227/227 pass. Build: OK. TypeScript: OK.
+
+---
+
+## Phase 3.2 — COMPLETE (repository)
+All three batches (A: Fractional Leadership, B: Implementation Deliverables, C: Assessment Conversion Pathways) complete. Proceeding to Phase 3.3 — Industry-Specific Sales Funnels.
+
 ---
 
 ## Unresolved Production Blockers (carried forward)

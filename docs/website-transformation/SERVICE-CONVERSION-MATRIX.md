@@ -42,3 +42,20 @@ Implementation service pages connect to ongoing advisory through contextual link
 - Get Clarity remains the primary CTA on every implementation page
 - Recurring revenue pathway: assessment → implementation → advisory (see RECURRING-SERVICE-ARCHITECTURE.md)
 
+## Batch C — Assessment Conversion Pathways
+
+Assessment results pages now use `AssessmentResultsCTA` (reusable) with deterministic `assessmentRecommendations`:
+
+| Assessment | Source Page | Recommended Services |
+|-----------|-----------|---------------------|
+| Technology | technology_assessment | Technology Modernization, CRM & Workflow, AI & Automation |
+| Cybersecurity | cyber_assessment | Cybersecurity, Technology Advisory, Connectivity |
+| SEO | seo_assessment | Website & SEO, Technology Modernization |
+| System Health | system_health_assessment | Technology Modernization, Connectivity, Software Solutions |
+| SCALE™ | scale_assessment | All four disciplines (via SCALE™ flow) |
+| Executive Readiness | executive_readiness | Communications Advisory, Strategic Planning |
+
+- Get Clarity remains primary; Take the SCALE™ Assessment remains secondary
+- Only approved commercial services are recommended — no proposed/unapproved offerings exposed
+- No scoring methodologies changed; all CRM mappings and analytics identifiers preserved
+

@@ -97,13 +97,13 @@
 - Outstanding: Lighthouse measurement (no tooling), WebP/AVIF pipeline (needs dependency approval), WCAG screen-reader pass (manual), hero WebP variant (needs new brand asset from business owner).
 
 ### Phase 3 — Service Productization
-**Status: 3.1 COMPLETE (repo) — 3.2 Batch A+B COMPLETE (repo)**
+**Status: 3.1 COMPLETE (repo) — 3.2 COMPLETE (repo) — 3.3 NEXT**
 
 | ID | Task | Priority | Status | Dependencies |
 |----|------|----------|--------|--------------|
 | 3.1 | Commercial service architecture, registry & productization | P1 | DONE (repo) | 1.2 |
-| 3.2 | Service packaging & sales experience (Batch A: fractional leadership; Batch B: implementation deliverables + advisory pathways) | P1 | Batch A+B DONE (repo) | 3.1 |
-| 3.3 | Living Technology Record productization | P1 | — | 3.1 |
+| 3.2 | Service packaging & sales experience (Batch A: fractional leadership; Batch B: implementation deliverables + advisory pathways; Batch C: assessment conversion pathways) | P1 | DONE (repo) | 3.1 |
+| 3.3 | Industry-Specific Sales Funnels & Customer Acquisition | P1 | NEXT | 3.1 |
 | 3.4 | SCALE™ assessment productization | P2 | — | 3.1 |
 
 #### Phase 3.1 Acceptance Criteria Reconciliation

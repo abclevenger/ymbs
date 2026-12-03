@@ -18,6 +18,8 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import SEOHead from "@/components/SEOHead";
 import { submitLead, CRM_FIELDS } from "@/lib/crm";
+import AssessmentResultsCTA from "@/components/assessments/AssessmentResultsCTA";
+import { assessmentRecommendations } from "@/lib/assessmentRecommendations";
 
 const questions = [
   {
@@ -361,21 +363,17 @@ export default function SeoAssessment() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 w-full justify-center mb-12">
-                <Button size="lg" className="font-bold px-8">
-                  Get Clarity
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  onClick={() => {
+                <AssessmentResultsCTA
+                  sourcePage="seo_assessment"
+                  recommendedServices={assessmentRecommendations("seo")}
+                  onRetake={() => {
                     setIsComplete(false);
                     setIsLeadCaptured(false);
                     setCurrentStep(0);
                     setAnswers({});
                   }}
-                >
-                  RETAKE ASSESSMENT
-                </Button>
+                  retakeLabel="Retake Assessment"
+                />
               </div>
 
               <div className="w-full border-t border-border pt-8 mt-4">

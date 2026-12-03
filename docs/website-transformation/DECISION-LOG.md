@@ -67,3 +67,9 @@
 **Decision:** All Phase 1 work on branch `audit/ymbs-website-transformation`. No merge without approval.
 **Rationale:** Keep changes reviewable and reversible.
 **Status:** Active
+
+### D-011: Assessment results CTA consolidation
+**Date:** 2026-12-03
+**Decision:** Assessment results pages use a single reusable `AssessmentResultsCTA` component with deterministic `assessmentRecommendations` mapping, replacing per-page broken Button blocks.
+**Rationale:** Eliminates broken CTAs across Technology/Cyber/SEO/System Health assessments; ensures consistent CTA hierarchy (Get Clarity primary, SCALE™ secondary) and contextual recommended services from the approved commercial registry only.
+**Status:** Approved

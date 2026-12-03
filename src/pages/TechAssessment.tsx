@@ -23,6 +23,8 @@ import { track, initScrollDepthTracking } from "@/lib/analytics";
 import SEOHead from "@/components/SEOHead";
 import { captureAttribution } from "@/lib/attribution";
 import { submitLead, CRM_FIELDS } from "@/lib/crm";
+import AssessmentResultsCTA from "@/components/assessments/AssessmentResultsCTA";
+import { assessmentRecommendations } from "@/lib/assessmentRecommendations";
 
 const questions = [
   {
@@ -438,21 +440,17 @@ export default function TechAssessment() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 w-full justify-center mb-8">
-                <Button size="lg" className="font-bold px-8">
-                  Get Clarity
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  onClick={() => {
+                <AssessmentResultsCTA
+                  sourcePage="technology_assessment"
+                  recommendedServices={assessmentRecommendations("technology")}
+                  onRetake={() => {
                     setIsComplete(false);
                     setIsLeadCaptured(false);
                     setCurrentStep(0);
                     setAnswers({});
                   }}
-                >
-                  RETAKE ASSESSMENT
-                </Button>
+                  retakeLabel="Retake Assessment"
+                />
               </div>
 
               <div className="border-t border-border pt-8 w-full mt-4">
