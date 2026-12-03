@@ -97,14 +97,33 @@
 - Outstanding: Lighthouse measurement (no tooling), WebP/AVIF pipeline (needs dependency approval), WCAG screen-reader pass (manual), hero WebP variant (needs new brand asset from business owner).
 
 ### Phase 3 — Service Productization
-**Status: NOT STARTED**
+**Status: 3.1 COMPLETE (repo) — 3.2 IN PROGRESS**
 
 | ID | Task | Priority | Status | Dependencies |
 |----|------|----------|--------|--------------|
-| 3.1 | Standardize service page structure | P1 | — | 1.2 |
-| 3.2 | Productize engagement models (Project/Fractional/Advisory/Implementation) | P1 | — | 3.1 |
+| 3.1 | Commercial service architecture, registry & productization | P1 | DONE (repo) | 1.2 |
+| 3.2 | Service packaging & sales experience (page refinement, comparison components, qualification pathways) | P1 | IN PROGRESS | 3.1 |
 | 3.3 | Living Technology Record productization | P1 | — | 3.1 |
 | 3.4 | SCALE™ assessment productization | P2 | — | 3.1 |
+
+#### Phase 3.1 Acceptance Criteria Reconciliation
+
+| Criterion | Status |
+|-----------|--------|
+| Commercial service architecture established | DONE — three-layer Assess/Build/Lead in commercialServices.ts |
+| Existing and proposed services clearly distinguished | DONE — `approvalStatus` field: approved / proposed / requires-approval / r&d / not-available |
+| Standardized service definitions completed | DONE — SERVICE-DEFINITION-REGISTRY.md (16 approved + 4 proposed) |
+| Initial launch offers recommended | DONE — SCALE™ Assessment, Business Clarity Review, Technology Optimization Review |
+| Internal pricing framework prepared | DONE (internal only) — PRICING-STRATEGY-INTERNAL.md; all costs PROVISIONAL HYPOTHESIS |
+| Recurring revenue pathways documented | DONE — RECURRING-SERVICE-ARCHITECTURE.md |
+| Centralized service registry established | DONE — src/lib/commercialServices.ts (typed, single source of truth) |
+| Sales qualification framework prepared | DONE — SALES-QUALIFICATION-FRAMEWORK.md |
+| Proposal and onboarding framework prepared | DONE — PROPOSAL-AND-ONBOARDING-FRAMEWORK.md |
+| Business-owner approval requirements consolidated | DONE — COMMERCIAL-APPROVAL-CHECKLIST.md |
+| Regression tests passing | DONE — 207/207 pass (13 new commercial-services tests) |
+| Build and TypeScript results verified | DONE — build OK, TypeScript OK |
+| No unapproved services exposed publicly | DONE — proposed services excluded from public components |
+| No pricing/delivery costs in public bundle | DONE — internal-only docs, not imported by any public component |
 
 ### Phase 4 — CRM and Revenue Automation
 **Status: NOT STARTED**

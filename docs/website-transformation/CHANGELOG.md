@@ -178,6 +178,29 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 
 ---
 
+## Phase 3.1 — Commercial Service Packages, Productization & Revenue Strategy
+
+### 2026-12-03
+- Established three-layer commercial architecture (Assess / Build / Lead) mapping directly to the existing engagement model
+- Created centralized, typed commercial service registry (`src/lib/commercialServices.ts`, `commercialServicesData.ts`, `commercialServicesTypes.ts`) — single source of truth for all commercial offerings with approval-status gating
+- Inventoried 16 approved services (6 Assess, 6 Build, 4 Lead) traceable to existing routes and team pages — no capabilities invented
+- Distinguished 4 proposed offers (Business Clarity Review, Technology Optimization Review, Fractional Executive Readiness Review, Communications Readiness Assessment) with explicit `PROPOSED` status — excluded from public-facing components
+- Recommended three initial launch offers: SCALE™ Assessment (live), Business Clarity Review (proposed), Technology Optimization Review (proposed) — complementary, not competing, covering Assess → Build → Lead arc
+- Documented internal pricing framework (`PRICING-STRATEGY-INTERNAL.md`) — all costs/margins labeled PROVISIONAL HYPOTHESIS; no pricing published
+- Documented recurring revenue pathways (`RECURRING-SERVICE-ARCHITECTURE.md`) connecting each Assess offer to Build and Lead follow-on engagements
+- Created sales qualification framework (`SALES-QUALIFICATION-FRAMEWORK.md`) and proposal/onboarding templates (`PROPOSAL-AND-ONBOARDING-FRAMEWORK.md`)
+- Created commercial prioritization matrix (`COMMERCIAL-PRIORITIZATION-MATRIX.md`) with transparent 12-criterion scoring; margin scores labeled provisional
+- Validated registry: no unapproved services exposed publicly, no pricing/delivery costs in public bundle, all IDs unique, all CTA destinations valid routes
+- Files created: COMMERCIAL-SERVICE-CATALOG.md, SERVICE-DEFINITION-REGISTRY.md, INITIAL-OFFER-STRATEGY.md, PRICING-STRATEGY-INTERNAL.md, COMMERCIAL-PRIORITIZATION-MATRIX.md, SALES-QUALIFICATION-FRAMEWORK.md, RECURRING-SERVICE-ARCHITECTURE.md, PROPOSAL-AND-ONBOARDING-FRAMEWORK.md, COMMERCIAL-APPROVAL-CHECKLIST.md
+- Files modified: src/lib/commercialServices.ts, src/lib/commercialServicesData.ts, src/lib/commercialServicesTypes.ts, src/test/commercial-services.test.ts
+- 13 new regression tests covering: registry integrity, approval filtering, unique IDs, valid CTA destinations, Assess/Build/Lead classification, no public exposure of proposed services
+- Full regression suite: 207/207 pass (194 existing + 13 new)
+- Build: OK. TypeScript: OK.
+- Outstanding business-owner approvals: scope + fee for 4 proposed offers, gross margin target, specialist compensation, free vs paid assessment policy, retainer tier structure, nonprofit discount policy
+- Existing production infrastructure blockers carried forward unchanged (Cloudflare Worker, CRM fields, TrailGuide, blog subdomain, Support uploads, Compass 16)
+
+---
+
 ## Unresolved Production Blockers (carried forward)
 
 - **P0:** Cloudflare Worker not deployed — production still returns 200 for legacy/unknown URLs (Phase 5.1, 1.2.2). Requires external DNS/proxy activation.
