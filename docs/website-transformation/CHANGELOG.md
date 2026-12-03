@@ -137,6 +137,36 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 
 ---
 
+## Phase 2.4 — Credibility, Client Experience, Portfolio & Deliverables
+
+### 2026-12-03
+- Created `CredibilitySection.tsx` (`src/components/home/`) — "Experience that translates into execution." homepage section with five verified strengths (senior-level strategic expertise, cross-disciplinary experience, practical implementation, technology/operational alignment, long-term improvement) and a verified-credentials panel (veteran-owned, APR, SCALE™/V.I.T.A.L.™, Living Technology Record). Links to /client-results with analytics tracking (`credibility_section_link`).
+- Created `DeliverablesLibrary.tsx` (`src/components/home/`) — "Practical outputs. Not just recommendations." grid rendering `DELIVERABLES_LIBRARY` from `verifiedProof.ts`: 6 discipline groups (Operations, Technology, Communications, Leadership, Assessment, Engagement), 26 items, all labeled illustrative with scope disclaimer.
+- Extended `src/lib/verifiedProof.ts` with `DeliverableGroup` interface, `DELIVERABLES_LIBRARY` array, `EvidenceEntry` interface, and `EVIDENCE_REGISTRY` (10 entries: EVD-001–EVD-010) carrying verification status, publication permission, and confidentiality classification per asset.
+- Credibility assets inventoried and classified in `CREDIBILITY-ASSET-REGISTRY.md`: verified (APR credential, SCALE™, V.I.T.A.L.™, Living Technology Record, veteran-owned, client logos) vs pending (Compass 16, case-study metrics, role-attributed testimonials) vs unsuitable for publication (fabricated social proof, invented client counts).
+- Case study architecture documented in `CASE-STUDY-FRAMEWORK.md` — existing `CaseStudyTemplate.tsx` `evidenceLevel` (1–4) gates metrics at level ≥3 and quotes at level ≥4; all five current case studies operate at Level 1 (representative experience).
+- Client experience audited in `CLIENT-EXPERIENCE-AUDIT.md` — verified-content gating on /client-results confirmed intact; testimonials/outcomes/transformations remain gated behind `verified: true`.
+- Candidate portfolio projects (RangeLocal, Mission Impact Legal Advisors, Learning Gate, El Mesón de Pepe, Elevation) documented as **not approved** in `PORTFOLIO-PUBLICATION-CHECKLIST.md` and `CREDIBILITY-ASSET-REGISTRY.md`; Elevation flagged as internal product, not a client endorsement.
+- Trust-signal audit recorded in `TRUST-SIGNAL-AUDIT.md` — TrailGuide social-proof injection remains an external provider configuration blocker, not repo-controllable.
+- Deliverable-to-engagement-model and Assess → Build → Lead mappings documented in `DELIVERABLES-LIBRARY.md`.
+- Files created: CREDIBILITY-ASSET-REGISTRY.md, CLIENT-EXPERIENCE-AUDIT.md, CASE-STUDY-FRAMEWORK.md, PORTFOLIO-PUBLICATION-CHECKLIST.md, DELIVERABLES-LIBRARY.md, TRUST-SIGNAL-AUDIT.md, CREDIBILITY-TEST-RESULTS.md
+- Files modified: src/components/home/CredibilitySection.tsx, src/components/home/DeliverablesLibrary.tsx, src/lib/verifiedProof.ts, src/pages/Index.tsx (section mounts)
+- Test suite: 194/194 pass (no test regression). Build validation is harness-owned and pending.
+- Outstanding client permissions: case-study metrics for 5 case studies, 1–2 authorized testimonials, portfolio project publication approval (5 candidates), Compass 16 copy.
+
+---
+
+
+## Phase 2.5 — Performance, Accessibility & UX Optimization (IN PROGRESS)
+
+### 2026-12-03
+- Font loading optimized: replaced render-blocking CSS `@import` in `src/index.css` with `<link rel="preconnect">` (fonts.googleapis.com, fonts.gstatic.com crossorigin) + non-discovery `<link rel="stylesheet">` in `index.html` — fonts now discovered at HTML parse time instead of blocking on CSS download
+- Hero background image (`HeroSection.tsx`): added `fetchPriority="high"` and explicit `width`/`height` dimensions to prevent layout shift on the primary LCP candidate
+- Audit identified App.tsx uses synchronous imports for all routes (no code splitting) — converting to `React.lazy` is a larger refactor, documented as outstanding rather than rushed
+- Full regression suite: 194/194 pass after font/image changes
+
+---
+
 ## Unresolved Production Blockers (carried forward)
 
 - **P0:** Cloudflare Worker not deployed — production still returns 200 for legacy/unknown URLs (Phase 5.1, 1.2.2). Requires external DNS/proxy activation.

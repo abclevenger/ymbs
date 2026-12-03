@@ -208,7 +208,13 @@ export const VERIFIED_PROOF_STRIP = [
 /* ----------------------------------------------------------------------- */
 
 export interface DeliverableGroup {
-  discipline: "Operations" | "Technology" | "Communications" | "Leadership" | "Assessment" | "Engagement";
+  discipline:
+    | "Operations"
+    | "Technology"
+    | "Communications"
+    | "Leadership"
+    | "Assessment"
+    | "Engagement";
   items: string[];
 }
 
@@ -285,7 +291,13 @@ export const DELIVERABLES_LIBRARY: DeliverableGroup[] = [
 export interface EvidenceEntry {
   id: string;
   project: string;
-  evidenceType: "testimonial" | "metric" | "credential" | "framework" | "industry-experience" | "deliverable";
+  evidenceType:
+    | "testimonial"
+    | "metric"
+    | "credential"
+    | "framework"
+    | "industry-experience"
+    | "deliverable";
   source: string;
   verificationStatus: "verified" | "pending" | "unverified";
   publicationPermission: "granted" | "pending" | "not-sought";
@@ -318,7 +330,12 @@ export const EVIDENCE_REGISTRY: EvidenceEntry[] = [
     verificationStatus: "verified",
     publicationPermission: "granted",
     confidentialityClassification: "public",
-    relatedCapabilities: ["Operations", "Technology", "Communications", "Leadership"],
+    relatedCapabilities: [
+      "Operations",
+      "Technology",
+      "Communications",
+      "Leadership",
+    ],
     approvedClaims: ["SCALE™ operating framework with five dimensions"],
     lastVerificationDate: "2026-12-03",
     responsibleTeamMember: "YMBS",
@@ -332,7 +349,9 @@ export const EVIDENCE_REGISTRY: EvidenceEntry[] = [
     publicationPermission: "granted",
     confidentialityClassification: "public",
     relatedCapabilities: ["Communications"],
-    approvedClaims: ["V.I.T.A.L.™ campaign methodology (Visibility → Interest → Trial → Acceptance → Loyalty)"],
+    approvedClaims: [
+      "V.I.T.A.L.™ campaign methodology (Visibility → Interest → Trial → Acceptance → Loyalty)",
+    ],
     lastVerificationDate: "2026-12-03",
     responsibleTeamMember: "Michelle Griffith",
   },
@@ -345,7 +364,9 @@ export const EVIDENCE_REGISTRY: EvidenceEntry[] = [
     publicationPermission: "granted",
     confidentialityClassification: "public",
     relatedCapabilities: ["Technology"],
-    approvedClaims: ["Living Technology Record — ongoing technology intelligence and management"],
+    approvedClaims: [
+      "Living Technology Record — ongoing technology intelligence and management",
+    ],
     lastVerificationDate: "2026-12-03",
     responsibleTeamMember: "Ashley Clevenger",
   },
@@ -409,7 +430,12 @@ export const EVIDENCE_REGISTRY: EvidenceEntry[] = [
     verificationStatus: "unverified",
     publicationPermission: "not-sought",
     confidentialityClassification: "confidential",
-    relatedCapabilities: ["Operations", "Technology", "Communications", "Leadership"],
+    relatedCapabilities: [
+      "Operations",
+      "Technology",
+      "Communications",
+      "Leadership",
+    ],
     approvedClaims: [],
     lastVerificationDate: "2026-12-03",
     responsibleTeamMember: "YMBS",
@@ -422,8 +448,15 @@ export const EVIDENCE_REGISTRY: EvidenceEntry[] = [
     verificationStatus: "verified",
     publicationPermission: "granted",
     confidentialityClassification: "public",
-    relatedCapabilities: ["Technology", "Operations", "Communications", "Leadership"],
-    approvedClaims: ["Logos displayed with organization permission or public visibility"],
+    relatedCapabilities: [
+      "Technology",
+      "Operations",
+      "Communications",
+      "Leadership",
+    ],
+    approvedClaims: [
+      "Logos displayed with organization permission or public visibility",
+    ],
     lastVerificationDate: "2026-12-03",
     responsibleTeamMember: "YMBS",
   },

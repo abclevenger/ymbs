@@ -55,6 +55,9 @@ export default function HeroSection() {
           alt=""
           className="w-full h-full object-cover opacity-35 md:opacity-55 contrast-[1.12] saturate-[0.82] brightness-[0.92]"
           loading="eager"
+          fetchPriority="high"
+          width="1920"
+          height="1080"
         />
         {/* Horizontal: darkest on the left for headline readability, opening
             toward the right so mountain ridgelines become visible */}

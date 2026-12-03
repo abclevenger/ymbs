@@ -40,15 +40,52 @@
 | 1.8 | Master plan and documentation | P1 | DONE | 1.1–1.7 | All docs created |
 
 ### Phase 2 — Homepage and Conversion Redesign
-**Status: COMPLETE (2.1, 2.2, 2.3) — IN PROGRESS (2.4–2.5)**
+**Status: COMPLETE (2.1–2.4) — IN PROGRESS (2.5)**
 
 | ID | Task | Priority | Status | Dependencies |
 |----|------|----------|--------|--------------|
 | 2.1 | Hero messaging, CTA hierarchy, homepage redesign | P1 | DONE | 1.3, 1.4 |
 | 2.2 | Navigation, IA & customer journey | P1 | DONE | 2.1 |
 | 2.3 | Flexible engagement model section & service productization | P1 | DONE | 2.1 |
-| 2.4 | Credibility and deliverables section | P2 | — | 2.1 |
-| 2.5 | Homepage performance optimization | P2 | — | 2.1–2.4 |
+| 2.4 | Credibility and deliverables section | P2 | DONE (repo) | 2.1 |
+| 2.5 | Homepage performance optimization | P2 | NEXT — in progress | 2.1–2.4 |
+
+#### Phase 2.4 Acceptance Criteria Reconciliation
+
+| Criterion | Status |
+|-----------|--------|
+| Credibility assets inventoried and classified | DONE — CREDIBILITY-ASSET-REGISTRY.md |
+| Homepage credibility section improved | DONE — CredibilitySection.tsx on homepage |
+| Client experience architecture established | DONE — CLIENT-EXPERIENCE-AUDIT.md; verified gating intact |
+| Reusable case study framework implemented | DONE — CaseStudyTemplate evidenceLevel 1–4 (all studies Level 1) |
+| Representative deliverables organized | DONE — DELIVERABLES_LIBRARY (6 groups, 26 items) + DeliverablesLibrary.tsx |
+| Executive credibility strengthened where evidence permits | DONE — verified credentials panel; no fabricated bios |
+| Portfolio publication requirements documented | DONE — PORTFOLIO-PUBLICATION-CHECKLIST.md; 5 candidates unapproved |
+| Internal evidence registry created | DONE — EVIDENCE_REGISTRY in verifiedProof.ts (EVD-001–010) |
+| Unsupported claims identified | DONE — fabricated social proof, invented metrics, unapproved portfolios flagged |
+| Conversion pathways verified | DONE — credibility/deliverables link to /client-results; Get Clarity preserved |
+| Regression suite passing | DONE — 194/194 pass |
+| Build status verified | PENDING — harness-owned validation |
+| External dependencies documented | DONE — client permissions + TrailGuide config blockers listed |
+
+**Phase 2.4 — Next Workstream: Phase 2.5 — Performance, Accessibility & User Experience Optimization**
+
+Phase 2.5 priorities:
+1. Homepage performance and Core Web Vitals (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 targets).
+2. Image optimization and lazy loading.
+3. JavaScript bundle analysis and code splitting.
+4. Font loading and render-blocking resources.
+5. Mobile responsiveness across all public pages.
+6. WCAG 2.2 AA accessibility audit.
+7. Layout stability and visual consistency.
+8. Lighthouse testing (distinguish lab vs field data).
+9. Full regression testing and build validation.
+10. Before-and-after performance measurements.
+
+**Phase 2.5 progress (repository):**
+- Font loading: CSS `@import` replaced with `<link rel="preconnect">` + non-discovery stylesheet in `index.html` (removes render-blocking sequential font discovery).
+- Hero LCP image: `fetchPriority="high"` + explicit dimensions added (`HeroSection.tsx`) to reduce CLS.
+- Outstanding: code splitting (App.tsx uses synchronous route imports), full Lighthouse measurement on representative devices, WCAG 2.2 AA sitewide audit.
 
 ### Phase 3 — Service Productization
 **Status: NOT STARTED**

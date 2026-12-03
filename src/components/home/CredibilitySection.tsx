@@ -78,7 +78,9 @@ export default function CredibilitySection() {
           <motion.div variants={fadeUp} className="space-y-6">
             {strengths.map((s) => (
               <div key={s.title} className="border-l-2 border-primary/30 pl-5">
-                <h3 className="text-base font-bold text-foreground">{s.title}</h3>
+                <h3 className="text-base font-bold text-foreground">
+                  {s.title}
+                </h3>
                 <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">
                   {s.desc}
                 </p>
@@ -104,7 +106,9 @@ export default function CredibilitySection() {
             </ul>
             <Link
               to="/client-results"
-              onClick={() => track.discoveryCallClick("credibility_section_link")}
+              onClick={() =>
+                track.discoveryCallClick("credibility_section_link")
+              }
               className="mt-7 inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-primary/80"
             >
               Explore our experience &amp; deliverables

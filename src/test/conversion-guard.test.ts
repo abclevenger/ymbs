@@ -16,7 +16,9 @@ describe("YMBS homepage conversion guardrails", () => {
       "WhoWeServe",
       "ProblemDiscovery",
       "HowWeWork",
-      "Deliverables",
+      // Renamed to DeliverablesLibrary in Phase 2.4 — renders the full
+      // deliverables library (superset of the former Deliverables section).
+      "DeliverablesLibrary",
       "ScaleSection",
       "TeamSection",
       "FinalCta",
