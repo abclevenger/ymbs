@@ -1,0 +1,145 @@
+# YMBS Website Transformation — Master Plan
+
+## Strategic Objectives
+
+1. Increase qualified lead generation.
+2. Improve customer experience and conversion rates.
+3. Strengthen organic search visibility and AI search discoverability.
+4. Establish clear differentiation from traditional consulting and technology companies.
+5. Increase recurring revenue opportunities.
+6. Connect YMBS services, SCALE™, V.I.T.A.L.™, Elevation, and the Living Technology Record into a cohesive ecosystem.
+7. Maintain enterprise-level professionalism, security, and accessibility.
+
+## Brand Architecture (Official Definitions)
+
+| Asset | Definition | Status |
+|-------|-----------|--------|
+| **YMBS** | Business transformation and fractional executive advisory | Active |
+| **SCALE™** | Organizational assessment and readiness methodology (S-C-A-L-E) | Active |
+| **V.I.T.A.L.™** | Communications methodology (Visibility → Interest → Trial → Acceptance → Loyalty) | Active |
+| **Elevation** | Customer management and service delivery platform | Active |
+| **Living Technology Record** | Ongoing technology intelligence and management | Active |
+| **Assess → Build → Lead** | Customer engagement model | Active |
+| **Mission Foundation™** | Six connected frameworks for strengthening operating foundation | Active |
+| **Compass 16** | Leadership methodology (Nestor Ortiz) | Partial — description incomplete, copy pending Michelle/Nestor |
+
+## Phase Roadmap
+
+### Phase 1 — Technical Foundation
+**Status: IN PROGRESS**
+
+| ID | Task | Priority | Status | Dependencies | Acceptance Criteria |
+|----|------|----------|--------|--------------|---------------------|
+| 1.1 | Repository and architecture audit | P1 | DONE | — | BASELINE-AUDIT.md complete |
+| 1.2 | Website route inventory | P1 | DONE | 1.1 | ROUTE-INVENTORY.md complete |
+| 1.3 | Technical SEO audit | P1 | DONE | 1.2 | SEO-AUDIT.md complete |
+| 1.4 | Conversion rate optimization audit | P1 | DONE | 1.2 | CONVERSION-AUDIT.md complete |
+| 1.5 | Security and privacy review | P0 | DONE | 1.1 | SECURITY-AUDIT.md complete |
+| 1.6 | Brand and content consistency audit | P2 | DONE | 1.1–1.4 | Findings in BASELINE-AUDIT.md |
+| 1.7 | Analytics and BI review | P2 | DONE | 1.1 | Findings in CONVERSION-AUDIT.md |
+| 1.8 | Master plan and documentation | P1 | DONE | 1.1–1.7 | All docs created |
+
+### Phase 2 — Homepage and Conversion Redesign
+**Status: NOT STARTED**
+
+| ID | Task | Priority | Status | Dependencies |
+|----|------|----------|--------|--------------|
+| 2.1 | Hero messaging and CTA hierarchy optimization | P1 | — | 1.3, 1.4 |
+| 2.2 | Problem-based discovery section | P1 | — | 2.1 |
+| 2.3 | Flexible engagement model section | P1 | — | 2.1 |
+| 2.4 | Credibility and deliverables section | P2 | — | 2.1 |
+| 2.5 | Homepage performance optimization | P2 | — | 2.1–2.4 |
+
+### Phase 3 — Service Productization
+**Status: NOT STARTED**
+
+| ID | Task | Priority | Status | Dependencies |
+|----|------|----------|--------|--------------|
+| 3.1 | Standardize service page structure | P1 | — | 1.2 |
+| 3.2 | Productize engagement models (Project/Fractional/Advisory/Implementation) | P1 | — | 3.1 |
+| 3.3 | Living Technology Record productization | P1 | — | 3.1 |
+| 3.4 | SCALE™ assessment productization | P2 | — | 3.1 |
+
+### Phase 4 — CRM and Revenue Automation
+**Status: NOT STARTED**
+
+| ID | Task | Priority | Status | Dependencies |
+|----|------|----------|--------|--------------|
+| 4.1 | Confirm all CRM custom fields | P0 | — | 1.4 |
+| 4.2 | Lead scoring and routing automation | P1 | — | 4.1 |
+| 4.3 | Assessment → consultation nurture sequence | P1 | — | 4.1 |
+| 4.4 | Recurring revenue opportunity tagging | P2 | — | 4.1 |
+
+### Phase 5 — SEO, AEO, and GEO
+**Status: NOT STARTED**
+
+| ID | Task | Priority | Status | Dependencies |
+|----|------|----------|--------|--------------|
+| 5.1 | Resolve HTTP routing (301/404 at edge) | P0 | — | 1.3 |
+| 5.2 | blog.ymbs.pro consolidation | P1 | — | 1.3 |
+| 5.3 | AI search / LLM discoverability (llms.txt, entity optimization) | P1 | — | 1.3 |
+| 5.4 | Internal linking authority clusters | P2 | — | 1.2, 1.3 |
+
+### Phase 6 — Client Proof and Case Studies
+**Status: NOT STARTED**
+
+| ID | Task | Priority | Status | Dependencies |
+|----|------|----------|--------|--------------|
+| 6.1 | Verified case study content collection | P1 | — | 1.4 |
+| 6.2 | Case study template deployment | P2 | — | 6.1 |
+| 6.3 | Testimonial collection (verified only) | P2 | — | 6.1 |
+
+### Phase 7 — SCALE™ Business Intelligence
+**Status: NOT STARTED**
+
+| ID | Task | Priority | Status | Dependencies |
+|----|------|----------|--------|--------------|
+| 7.1 | SCALE™ assessment dashboard enhancement | P2 | — | 1.4 |
+| 7.2 | Assessment result → recommendation engine | P2 | — | 7.1 |
+| 7.3 | Pillar-level gap analysis reporting | P3 | — | 7.1 |
+
+### Phase 8 — Living Technology Record
+**Status: NOT STARTED**
+
+| ID | Task | Priority | Status | Dependencies |
+|----|------|----------|--------|--------------|
+| 8.1 | LTR data model and UI design | P1 | — | 1.1 |
+| 8.2 | LTR client portal integration | P2 | — | 8.1, 9.x |
+| 8.3 | LTR renewal/alert automation | P3 | — | 8.1 |
+
+### Phase 9 — Elevation Integration
+**Status: NOT STARTED**
+
+| ID | Task | Priority | Status | Dependencies |
+|----|------|----------|--------|--------------|
+| 9.1 | Elevation portal UX audit | P2 | — | 1.1 |
+| 9.2 | Elevation → CRM data sync | P2 | — | 4.1 |
+| 9.3 | Elevation client onboarding flow | P3 | — | 9.1 |
+
+### Phase 10 — Growth, Analytics, and Continuous Optimization
+**Status: NOT STARTED**
+
+| ID | Task | Priority | Status | Dependencies |
+|----|------|----------|--------|--------------|
+| 10.1 | Conversion funnel instrumentation | P1 | — | 1.7 |
+| 10.2 | A/B testing framework | P2 | — | 10.1 |
+| 10.3 | Revenue attribution reporting | P2 | — | 4.1, 10.1 |
+| 10.4 | Continuous optimization cadence | P3 | — | 10.1–10.3 |
+
+## Top Priority Findings (from Phase 1)
+
+### P0 — Critical
+1. **HTTP routing not enforced at edge** — legacy URLs return 200 (SPA fallback) instead of 301; unknown URLs return 200 instead of 404. See ROUTE-INVENTORY.md.
+2. **CRM custom fields unconfirmed** — 19 custom fields marked `REQUIRES_CRM_FIELD_CONFIRMATION`. Assessment scores (Cyber, SEO, Technology) and support metadata may silently fail to persist. See CONVERSION-AUDIT.md.
+3. **No security headers** — CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy absent. See SECURITY-AUDIT.md.
+
+### P1 — High
+4. **blog.ymbs.pro not consolidated** — separate legacy platform, no canonical consolidation to ymbs.pro.
+5. **Compass 16 copy incomplete** — Leadership methodology lacks substantiated description; suppressed pending Michelle/Nestor approval.
+6. **Support file uploads disabled** — no storage provider configured; attachment metadata captured but files not transmitted.
+7. **TrailGuide social-proof injection** — fabricated activity notifications injected by external script; cannot be controlled from this repository.
+
+### P2 — Important
+8. **Sitemap lastmod dates stale** — all set to 2026-08-27/31, not reflecting actual content changes.
+9. **No llms.txt** — AI search discoverability not optimized beyond standard schema.
+10. **Analytics dev/preview filtering** — GA4 events correctly gated to production, but no real-user performance monitoring (RUM) in place.
