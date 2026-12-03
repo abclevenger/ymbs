@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 import { Link } from "react-router-dom";
 import { TrustSignals } from "@/components/TrustSignals";
+import ServiceRelatedLinks from "@/components/service/ServiceRelatedLinks";
+import ServiceEngagementComparison from "@/components/service/ServiceEngagementComparison";
 import {
   ArrowRight,
   Users,
@@ -540,6 +542,15 @@ export default function IntegratedExecutiveAdvisory() {
           theme="light"
         />
 
+        {/* SERVICE RELATED LINKS — driven by commercial registry */}
+        <ServiceRelatedLinks
+          serviceId="integrated-executive-advisory"
+          heading="Where integrated advisory fits"
+        />
+
+        {/* ENGAGEMENT COMPARISON */}
+        <ServiceEngagementComparison />
+
         {/* CTA */}
         <section className="py-32 bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.18),transparent)]"></div>
@@ -565,8 +576,15 @@ export default function IntegratedExecutiveAdvisory() {
                 size="lg"
                 className="bg-primary text-black hover:bg-primary/90 font-bold px-10 h-14 text-base rounded-full btn-glow transition-all hover:-translate-y-1"
               >
-                Book a YMBS Discovery Call
+                Get Clarity
               </Button>
+            </Link>
+            <Link
+              to="/scale/assessment"
+              className="mt-6 inline-block text-sm font-medium text-primary/70 hover:text-primary transition-colors"
+              onClick={() => track.discoveryCallClick("integrated_scale_cta", "Integrated")}
+            >
+              Take the SCALE™ Assessment →
             </Link>
             <div className="mt-10">
               <TrustSignals variant="dark" compact />

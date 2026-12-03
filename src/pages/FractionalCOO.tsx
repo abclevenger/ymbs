@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 import { Link } from "react-router-dom";
 import { TrustSignals } from "@/components/TrustSignals";
+import ServiceRelatedLinks from "@/components/service/ServiceRelatedLinks";
+import ServiceEngagementComparison from "@/components/service/ServiceEngagementComparison";
 import ScaleIntersection from "@/components/ScaleIntersection";
 import {
   CheckCircle2,
@@ -581,6 +583,15 @@ export default function FractionalCOO() {
           context="A fractional COO operationalizes SCALE—building the Structure and governance readiness the assessment identifies, then sustaining Execution through an ongoing operating cadence."
           theme="light"
         />
+
+        {/* SERVICE RELATED LINKS — driven by commercial registry */}
+        <ServiceRelatedLinks
+          serviceId="fractional-coo"
+          heading="Where fractional operations fits"
+        />
+
+        {/* ENGAGEMENT COMPARISON */}
+        <ServiceEngagementComparison />
 
         {/* FINAL CTA */}
         <section className="py-32 bg-dark-section relative overflow-hidden">

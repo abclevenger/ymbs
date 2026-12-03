@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import {
@@ -12,6 +13,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
+import ServiceRelatedLinks from "@/components/service/ServiceRelatedLinks";
+import ServiceEngagementComparison from "@/components/service/ServiceEngagementComparison";
 
 export default function StrategicPlanning() {
   const problems = [
@@ -235,6 +238,15 @@ export default function StrategicPlanning() {
           </div>
         </section>
 
+        {/* SERVICE RELATED LINKS — driven by commercial registry */}
+        <ServiceRelatedLinks
+          serviceId="leadership-advisory"
+          heading="Where strategic planning fits"
+        />
+
+        {/* ENGAGEMENT COMPARISON */}
+        <ServiceEngagementComparison />
+
         {/* CTA */}
         <section className="py-32 bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
@@ -254,8 +266,15 @@ export default function StrategicPlanning() {
                 size="lg"
                 className="bg-primary text-black hover:bg-primary/90 font-bold px-10 h-14 text-base rounded-full btn-glow transition-all hover:-translate-y-1"
               >
-                Book a Strategy Call
+                Get Clarity
               </Button>
+            </Link>
+            <Link
+              to="/scale/assessment"
+              className="mt-6 inline-block text-sm font-medium text-zinc-400 hover:text-white transition-colors"
+              onClick={() => track.discoveryCallClick("sp_scale_cta", "StrategicPlanning")}
+            >
+              Take the SCALE™ Assessment →
             </Link>
             <p className="mt-6 text-sm text-zinc-500">
               No obligation. No hard pitch. Just clarity.
