@@ -209,6 +209,42 @@ function isStaticAsset(pathname) {
   return staticAssetExtensions.some((ext) => pathname.endsWith(ext));
 }
 
+// ─── Security headers ───
+// Applied to every response that passes through the Worker.
+// CSP uses report-only semantics initially so we can validate the allow-list
+// without breaking legitimate integrations. Move to "Content-Security-Policy"
+// (enforce) after confirming zero violation reports in production.
+const securityHeaders = {
+  "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy":
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  // Report-only CSP — allows inline styles (Tailwind / framer-motion) and the
+  // LeadConnector chat widget while flagging unexpected third-party scripts.
+  "Content-Security-Policy-Report-Only":
+    [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' https://widgets.leadconnectorhq.com https://backend.leadconnectorhq.com https://seo.ymbs.pro https://www.googletagmanager.com https://www.google-analytics.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com data:",
+      "img-src 'self' data: https: blob:",
+      "connect-src 'self' https://backend.leadconnectorhq.com https://widgets.leadconnectorhq.com https://www.google-analytics.com https://region1.google-analytics.com",
+      "frame-src 'self' https://widgets.leadconnectorhq.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+    ].join("; "),
+};
+
+function withSecurityHeaders(response) {
+  const newResponse = new Response(response.body, response);
+  for (const [key, value] of Object.entries(securityHeaders)) {
+    newResponse.headers.set(key, value);
+  }
+  return newResponse;
+}
+
 // ─── Worker ───
 export default {
   async fetch(request, env) {
@@ -225,7 +261,7 @@ export default {
       runtimePathPrefixes.some((prefix) => pathname.startsWith(prefix)) ||
       isStaticAsset(pathname)
     ) {
-      return fetch(request);
+      return withSecurityHeaders(await fetch(request));
     }
 
     // 2. Check for redirects FIRST (before any SPA fallback)
@@ -237,7 +273,7 @@ export default {
 
     // 3. Valid application route → pass through to origin (SPA)
     if (isValidRoute(pathname)) {
-      return fetch(request);
+      return withSecurityHeaders(await fetch(request));
     }
 
     // 4. Unknown URL → real HTTP 404 (not 200 + SPA shell)
@@ -273,6 +309,7 @@ export default {
         headers: {
           "Content-Type": "text/html; charset=utf-8",
           "X-Robots-Tag": "noindex, follow",
+          ...securityHeaders,
         },
       },
     );
