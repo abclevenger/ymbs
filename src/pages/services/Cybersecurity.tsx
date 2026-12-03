@@ -50,6 +50,13 @@ export default function CybersecurityPage() {
         { metric: "Documented", label: "Security posture & policies" },
         { metric: "Prepared", label: "Incident response plan" },
       ]}
+      deliverables={[
+        "Security readiness findings",
+        "Risk prioritization matrix",
+        "Recommended remediation roadmap",
+        "Security policy recommendations",
+        "Implementation guidance",
+      ]}
       faqs={[
         {
           q: "Are we too small to be a target?",
@@ -86,6 +93,7 @@ export default function CybersecurityPage() {
           label: "Cyber Readiness Assessment",
           path: "/assessments/cyber-readiness",
         },
+        { label: "Strategic Planning & Advisory", path: "/strategic-planning" },
       ]}
       expert={{
         name: "Ashley Clevenger",

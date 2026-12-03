@@ -50,6 +50,13 @@ export default function CommunityEngagementPage() {
         { metric: "Aligned", label: "One voice across leaders" },
         { metric: "Trusted", label: "Community engagement" },
       ]}
+      deliverables={[
+        "Stakeholder mapping and analysis",
+        "Community engagement strategy",
+        "Leadership messaging framework",
+        "Engagement timeline and action plan",
+        "Response procedures for community concerns",
+      ]}
       faqs={[
         {
           q: "When should we start planning community engagement?",

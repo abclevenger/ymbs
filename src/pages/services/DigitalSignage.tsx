@@ -50,6 +50,13 @@ export default function DigitalSignagePage() {
         { metric: "Right-sized", label: "No overbuying on hardware" },
         { metric: "Managed", label: "By your own team" },
       ]}
+      deliverables={[
+        "Needs assessment and use-case documentation",
+        "Vendor evaluation matrix",
+        "Centralized management configuration",
+        "Content strategy and scheduling plan",
+        "Deployment and integration documentation",
+      ]}
       faqs={[
         {
           q: "Do we really need digital signage?",

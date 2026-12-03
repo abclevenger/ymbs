@@ -50,6 +50,13 @@ export default function MobilityWorkforcePage() {
         { metric: "Consistent", label: "Experience across devices" },
         { metric: "Supported", label: "Remote + field staff" },
       ]}
+      deliverables={[
+        "Workforce needs assessment",
+        "Device strategy and policy documentation",
+        "Secure remote access configuration",
+        "Mobile application strategy",
+        "Support model documentation",
+      ]}
       faqs={[
         {
           q: "Should we provide devices or let staff use their own?",

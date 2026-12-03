@@ -50,6 +50,14 @@ export default function ConnectivityPage() {
         { metric: "Unified", label: "Communications platform" },
         { metric: "Documented", label: "Vendor contracts & costs" },
       ]}
+      deliverables={[
+        "Infrastructure inventory",
+        "Systems architecture documentation",
+        "Modernization roadmap",
+        "Integration configurations",
+        "Security recommendations",
+        "Operational handover documentation",
+      ]}
       faqs={[
         {
           q: "Do you sell phone or internet service?",
@@ -80,6 +88,7 @@ export default function ConnectivityPage() {
           path: "/services/technology/iot-physical-security",
         },
         { label: "Technology Assessment", path: "/assessments/technology" },
+        { label: "Strategic Planning & Advisory", path: "/strategic-planning" },
       ]}
       expert={{
         name: "Ashley Clevenger",

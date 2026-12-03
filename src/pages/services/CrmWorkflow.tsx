@@ -50,6 +50,14 @@ export default function CrmWorkflowPage() {
         { metric: "One view", label: "Of pipeline & operations" },
         { metric: "Adopted", label: "By the people who use it" },
       ]}
+      deliverables={[
+        "CRM architecture and configuration",
+        "Sales pipeline design",
+        "Workflow automation maps",
+        "Integration documentation",
+        "Reporting configurations",
+        "Staff training and handover materials",
+      ]}
       faqs={[
         {
           q: "Do you recommend a specific CRM?",
@@ -83,6 +91,7 @@ export default function CrmWorkflowPage() {
           path: "/services/technology/website-seo",
         },
         { label: "Technology Assessment", path: "/assessments/technology" },
+        { label: "Strategic Planning & Advisory", path: "/strategic-planning" },
       ]}
       expert={{
         name: "Ashley Clevenger",

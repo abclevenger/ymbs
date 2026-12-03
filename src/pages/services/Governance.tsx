@@ -50,6 +50,13 @@ export default function GovernancePage() {
         { metric: "Decisive", label: "Board meetings" },
         { metric: "Audit-ready", label: "Governance records" },
       ]}
+      deliverables={[
+        "Governance structure assessment",
+        "Decision-rights documentation",
+        "Board accountability framework",
+        "Core process documentation",
+        "Meeting and reporting procedures",
+      ]}
       faqs={[
         {
           q: "Is this only for nonprofits?",

@@ -50,6 +50,14 @@ export default function SoftwareSolutionsPage() {
         { metric: "Adopted", label: "By the people who use it" },
         { metric: "No lock-in", label: "You own the choice" },
       ]}
+      deliverables={[
+        "Requirements and workflow documentation",
+        "Vendor evaluation matrix",
+        "Total cost analysis",
+        "Implementation plan",
+        "Data migration documentation",
+        "Adoption and training materials",
+      ]}
       faqs={[
         {
           q: "Do you resell software or earn commissions?",
@@ -83,6 +91,7 @@ export default function SoftwareSolutionsPage() {
           path: "/services/technology/ai-automation",
         },
         { label: "Technology Assessment", path: "/assessments/technology" },
+        { label: "Strategic Planning & Advisory", path: "/strategic-planning" },
       ]}
       expert={{
         name: "Ashley Clevenger",

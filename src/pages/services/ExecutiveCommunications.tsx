@@ -50,6 +50,13 @@ export default function ExecutiveCommunicationsPage() {
         { metric: "Prepared", label: "For the hardest questions" },
         { metric: "Trusted", label: "In high-stakes moments" },
       ]}
+      deliverables={[
+        "Executive communication assessment",
+        "Message architecture and talking points",
+        "Stakeholder mapping and sequencing plan",
+        "Preparation materials for high-stakes moments",
+        "Q&A and response framework",
+      ]}
       faqs={[
         {
           q: "What kinds of moments do you prepare leaders for?",

@@ -49,6 +49,14 @@ export default function AiAutomationPage() {
         { metric: "3–7x", label: "Typical ROI" },
         { metric: "60 days", label: "To first measurable win" },
       ]}
+      deliverables={[
+        "Automation opportunity assessment",
+        "Prioritized implementation roadmap",
+        "Workflow configurations",
+        "Human oversight procedures",
+        "AI governance recommendations",
+        "Testing and validation documentation",
+      ]}
       faqs={[
         {
           q: "Do we need to be a large organization to benefit from AI?",
@@ -82,6 +90,7 @@ export default function AiAutomationPage() {
           path: "/services/technology/cybersecurity",
         },
         { label: "Technology Assessment", path: "/assessments/technology" },
+        { label: "Strategic Planning & Advisory", path: "/strategic-planning" },
       ]}
       expert={{
         name: "Ashley Clevenger",

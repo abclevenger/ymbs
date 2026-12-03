@@ -50,6 +50,14 @@ export default function WebsiteSeoPage() {
         { metric: "Measurable", label: "Lead attribution" },
         { metric: "Mobile-first", label: "Fast & accessible" },
       ]}
+      deliverables={[
+        "Website architecture",
+        "Technical SEO findings",
+        "Content and visibility roadmap",
+        "Analytics configuration",
+        "Performance recommendations",
+        "Implementation documentation",
+      ]}
       faqs={[
         {
           q: "Do you build on a specific platform?",
@@ -80,6 +88,7 @@ export default function WebsiteSeoPage() {
           path: "/services/communications/reputation-management",
         },
         { label: "SEO Assessment", path: "/assessments/seo" },
+        { label: "Strategic Planning & Advisory", path: "/strategic-planning" },
       ]}
       expert={{
         name: "Ashley Clevenger",

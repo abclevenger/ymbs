@@ -50,6 +50,13 @@ export default function IotPhysicalSecurityPage() {
         { metric: "Integrated", label: "Physical + digital security" },
         { metric: "Prepared", label: "Incident response plan" },
       ]}
+      deliverables={[
+        "Physical security assessment findings",
+        "Network segmentation plan",
+        "Vendor evaluation matrix",
+        "Access management documentation",
+        "Incident response plan",
+      ]}
       faqs={[
         {
           q: "Do you install cameras and access control hardware?",

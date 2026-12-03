@@ -50,6 +50,13 @@ export default function ReputationManagementPage() {
         { metric: "Ready", label: "Executive media preparation" },
         { metric: "Trusted", label: "Stakeholder communication" },
       ]}
+      deliverables={[
+        "Reputation assessment findings",
+        "Stakeholder communication plan",
+        "Crisis response framework",
+        "Executive messaging guidance",
+        "Monitoring and response procedures",
+      ]}
       faqs={[
         {
           q: "Is this the same as SEO?",
