@@ -259,3 +259,10 @@ All three batches (A: Fractional Leadership, B: Implementation Deliverables, C: 
 - **P1:** blog.ymbs.pro consolidation — external hosting, requires DNS/ownership confirmation.
 - **P1:** Support file uploads disabled — no secure storage configured.
 - **P1:** Compass 16 copy incomplete — suppressed pending Michelle/Nestor approval.
+
+### 2026-12-03 (Phase 3.2 — Batch C: Assessment Retake & Conversion Validation)
+- Verified retake handlers across all five assessments (Technology, Cybersecurity, SEO, System Health, SCALE™): each hides results, resets to the initial step, clears answers, and clears the lead-capture flag where applicable
+- SCALE™ retake additionally clears the persisted localStorage draft (`ymbs_scale_draft`) and returns to the intro stage
+- Retake handlers do not trigger CRM submissions — no duplicate contact risk on retake
+- Created `src/test/assessment-retake.test.ts` — 9 regression tests covering result hiding, step/answer reset, lead-capture flag reset, SCALE draft clearing, and no-CRM-submission on retake
+- Full regression suite: 236/236 pass (227 existing + 9 new). Build: OK. TypeScript: OK.

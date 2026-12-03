@@ -59,6 +59,15 @@ All four discipline pages verified as conforming to the standard architecture:
 - No scoring methodology changes; all CRM mappings and analytics identifiers preserved
 - Full suite: 227/227 pass. Build: OK. TypeScript: OK.
 
+## Batch C — Assessment Retake Verification
+
+- Retake handlers verified across Technology, Cybersecurity, SEO, System Health, and SCALE™ assessments
+- Each retake: hides results, resets step to 0, clears answers; Tech/Cyber/SEO also clear lead-capture flag
+- SCALE™ retake clears persisted localStorage draft and returns to intro
+- No CRM submission occurs on retake — duplicate-contact risk eliminated
+- 9 new regression tests in `src/test/assessment-retake.test.ts`
+- Full suite: 236/236 pass. Build: OK. TypeScript: OK.
+
 ## Conclusion
 
 Phase 3.2 complete (repository) — all three batches (A: Fractional Leadership, B: Implementation Deliverables, C: Assessment Conversion Pathways) implemented and verified.
