@@ -129,9 +129,9 @@
 ## Top Priority Findings (from Phase 1)
 
 ### P0 — Critical
-1. **HTTP routing not enforced at edge** — legacy URLs return 200 (SPA fallback) instead of 301; unknown URLs return 200 instead of 404. See ROUTE-INVENTORY.md.
-2. **CRM custom fields unconfirmed** — 19 custom fields marked `REQUIRES_CRM_FIELD_CONFIRMATION`. Assessment scores (Cyber, SEO, Technology) and support metadata may silently fail to persist. See CONVERSION-AUDIT.md.
-3. **No security headers** — CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy absent. See SECURITY-AUDIT.md.
+1. **HTTP routing not enforced at edge** — legacy URLs return 200 (SPA fallback) instead of 301; unknown URLs return 200 instead of 404. Cloudflare Worker implemented (`cloudflare/edge-routing-worker.js`) with 301/404 + security headers + cache-control + open-redirect protection. **Status: Complete (repo) — production pending Cloudflare Worker deployment.** See ROUTE-INVENTORY.md, HTTP-ROUTING-AUDIT.md.
+2. **CRM custom fields unconfirmed** — 19 custom fields marked `REQUIRES_CRM_FIELD_CONFIRMATION`. Assessment scores (Cyber, SEO, Technology) and support metadata may silently fail to persist. See CONVERSION-AUDIT.md, CRM-FIELD-REGISTRY.md.
+3. **Security headers** — CSP (report-only), HSTS (conservative), X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, Cache-Control. **Status: Complete (repo) — implemented in Worker, 46 edge-security tests pass. Production pending Worker deploy.** See SECURITY-HEADER-REGISTRY.md.
 
 ### P1 — High
 4. **blog.ymbs.pro not consolidated** — separate legacy platform, no canonical consolidation to ymbs.pro.
@@ -143,3 +143,11 @@
 8. **Sitemap lastmod dates stale** — all set to 2026-08-27/31, not reflecting actual content changes.
 9. **No llms.txt** — AI search discoverability not optimized beyond standard schema.
 10. **Analytics dev/preview filtering** — GA4 events correctly gated to production, but no real-user performance monitoring (RUM) in place.
+
+### Phase 1.2.2 — Edge Security Hardening (Complete in repo)
+- HSTS conservative (no preload/includeSubDomains) — fixed from prior aggressive config.
+- CSP report-only with `frame-ancestors 'self'` and `form-action` allowlist.
+- Open-redirect protection via `sanitizeSlug` for dynamic `/blog/:slug` routes.
+- Cache-Control: immutable for fingerprinted assets, revalidate for HTML, brief for 404s.
+- 46 regression tests in `src/test/edge-security.test.ts`.
+- **Production pending:** Cloudflare Worker deployment + DNS proxy activation.

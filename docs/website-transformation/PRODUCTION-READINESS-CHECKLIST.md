@@ -11,8 +11,10 @@
 |---|------|--------|--------------|
 | 1 | Genuine HTTP 301 redirects for legacy URLs | ⏳ | Cloudflare Worker ready; deploy + verify `curl -I` returns 301 |
 | 2 | Genuine HTTP 404 for unknown URLs | ⏳ | Worker ready; verify `curl -I /fake-url` returns 404 |
-| 3 | Security headers (CSP, HSTS, X-Frame, etc.) | ⏳ | Header registry prepared; deploy Worker with headers |
+| 3 | Security headers (CSP, HSTS, X-Frame, etc.) | ✅ (repo) | Implemented in Worker; 46 edge-security tests pass. Production pending Worker deploy |
 | 4 | CRM custom fields created (31 unconfirmed) | ⏳ | Checklist prepared; business owner creates fields in CRM |
+| 5 | Open-redirect protection (blog slug sanitization) | ✅ (repo) | `sanitizeSlug` rejects traversal/protocol-relative; tested |
+| 6 | Cache-Control rules (assets/HTML/404) | ✅ (repo) | `getCacheControl` implemented; tested |
 
 ## P1 — High
 
@@ -39,14 +41,16 @@
 
 | Suite | Count | Status |
 |-------|-------|--------|
-| HTTP routing | 40+ | ✅ Pass |
-| Route sync | 20+ | ✅ Pass |
-| CRM submission | 27 | ✅ Pass |
+| HTTP routing | 73 | ✅ Pass |
+| Edge security (HSTS/CSP/cache/open-redirect) | 46 | ✅ Pass |
+| Route sync | 22 | ✅ Pass |
+| CRM submission | 35 | ✅ Pass |
 | Conversion guard | 5 | ✅ Pass |
 | Flexible expertise copy | 3 | ✅ Pass |
-| Global chrome | 2 | ✅ Pass |
-| Scale draft resume | 3 | ✅ Pass |
-| **Total** | **140+** | ✅ All pass |
+| Global chrome | 4 | ✅ Pass |
+| Scale draft resume | 5 | ✅ Pass |
+| Example | 1 | ✅ Pass |
+| **Total** | **194** | ✅ All pass |
 
 ## Deployment & Rollback
 

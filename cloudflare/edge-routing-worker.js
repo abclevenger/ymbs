@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker — Edge routing for ymbs.pro
+ * Cloudflare Worker — Edge routing + security for ymbs.pro
  *
  * Deploy this as a Cloudflare Worker on the ymbs.pro zone (route: *ymbs.pro/*)
  * via the Cloudflare dashboard or wrangler. It runs BEFORE the origin and
@@ -7,6 +7,8 @@
  *   - Legacy URL 301 redirects (real HTTP 301, not client-side)
  *   - Homepage alias 301 redirects
  *   - True 404 for unknown URLs (not 200 + SPA shell)
+ *   - Security headers (CSP report-only, HSTS, X-Frame, etc.)
+ *   - Cache-Control for public pages, static assets, and 404s
  *   - Valid route + static asset passthrough to origin
  *
  * This mirrors src/lib/routes.ts (the single source of truth). When routes
@@ -174,21 +176,41 @@ const staticAssetExtensions = [
 // Keep these requests routed to the origin without modification.
 const runtimePathPrefixes = ["/__vibe/", "/cdn-cgi/", "/.well-known/"];
 
-// ─── Helpers ───
-function normalize(pathname) {
+// ─── Helpers (exported for regression testing) ───
+
+export function normalize(pathname) {
   return pathname.replace(/\/+$/, "") || "/";
 }
 
-function resolveRedirect(pathname) {
+/**
+ * Sanitize a dynamic slug extracted from a user-controlled path segment.
+ * Returns the cleaned slug, or null if it could be used for an open redirect
+ * or path traversal (protocol-relative URLs, "..", leading slashes, etc.).
+ */
+export function sanitizeSlug(slug) {
+  if (!slug || typeof slug !== "string") return null;
+  if (slug.length === 0 || slug.length > 200) return null;
+  if (slug.includes("//")) return null;
+  if (slug.includes("..")) return null;
+  if (slug.startsWith("/")) return null;
+  if (slug.includes("\0")) return null;
+  // Only allow URL-safe path characters typical of blog slugs.
+  if (!/^[a-z0-9_-]+$/i.test(slug)) return null;
+  return slug;
+}
+
+export function resolveRedirect(pathname) {
   const normalized = normalize(pathname);
   const lower = normalized.toLowerCase();
 
   if (legacyRedirects[lower]) return legacyRedirects[lower];
 
-  // /blog/:slug → /insights/:slug
+  // /blog/:slug → /insights/:slug (with open-redirect protection)
   if (lower === "/blog") return "/insights";
   if (lower.startsWith("/blog/")) {
-    const slug = normalized.replace("/blog/", "");
+    const rawSlug = normalized.replace("/blog/", "");
+    const slug = sanitizeSlug(rawSlug);
+    if (!slug) return null; // dangerous slug → treat as unknown (404)
     return `/insights/${slug}`;
   }
 
@@ -198,14 +220,14 @@ function resolveRedirect(pathname) {
   return null;
 }
 
-function isValidRoute(pathname) {
+export function isValidRoute(pathname) {
   const normalized = normalize(pathname);
   if (validPageRoutes.includes(normalized)) return true;
   if (noIndexRoutes.includes(normalized)) return true;
   return dynamicRoutePrefixes.some((p) => normalized.startsWith(p));
 }
 
-function isStaticAsset(pathname) {
+export function isStaticAsset(pathname) {
   return staticAssetExtensions.some((ext) => pathname.endsWith(ext));
 }
 
@@ -214,8 +236,11 @@ function isStaticAsset(pathname) {
 // CSP uses report-only semantics initially so we can validate the allow-list
 // without breaking legitimate integrations. Move to "Content-Security-Policy"
 // (enforce) after confirming zero violation reports in production.
-const securityHeaders = {
-  "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+//
+// HSTS is intentionally conservative: NO includeSubDomains and NO preload
+// until blog.ymbs.pro and all other subdomains are verified compatible.
+export const securityHeaders = {
+  "Strict-Transport-Security": "max-age=31536000",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "SAMEORIGIN",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -223,24 +248,44 @@ const securityHeaders = {
     "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   // Report-only CSP — allows inline styles (Tailwind / framer-motion) and the
   // LeadConnector chat widget while flagging unexpected third-party scripts.
-  "Content-Security-Policy-Report-Only":
-    [
-      "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://widgets.leadconnectorhq.com https://backend.leadconnectorhq.com https://seo.ymbs.pro https://www.googletagmanager.com https://www.google-analytics.com",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: https: blob:",
-      "connect-src 'self' https://backend.leadconnectorhq.com https://widgets.leadconnectorhq.com https://www.google-analytics.com https://region1.google-analytics.com",
-      "frame-src 'self' https://widgets.leadconnectorhq.com",
-      "object-src 'none'",
-      "base-uri 'self'",
-    ].join("; "),
+  "Content-Security-Policy-Report-Only": [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://widgets.leadconnectorhq.com https://backend.leadconnectorhq.com https://seo.ymbs.pro https://www.googletagmanager.com https://www.google-analytics.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com data:",
+    "img-src 'self' data: https: blob:",
+    "connect-src 'self' https://backend.leadconnectorhq.com https://widgets.leadconnectorhq.com https://www.google-analytics.com https://region1.google-analytics.com",
+    "frame-src 'self' https://widgets.leadconnectorhq.com",
+    "frame-ancestors 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self' https://backend.leadconnectorhq.com",
+  ].join("; "),
 };
 
-function withSecurityHeaders(response) {
+// ─── Cache-Control rules ───
+// Static assets are fingerprinted by Vite (content hash in filename) so they
+// are safe to cache aggressively. HTML / SPA shells should revalidate at the
+// browser but may be cached briefly at the CDN edge. 404s are cached briefly
+// so corrected pages get re-crawled without hammering the origin.
+export function getCacheControl(pathname, status) {
+  if (status === 301) return null; // 301s are cached by the browser natively
+  if (status === 404) return "public, max-age=300";
+  if (isStaticAsset(pathname)) {
+    return "public, max-age=31536000, immutable";
+  }
+  // HTML / SPA shell
+  return "public, max-age=0, s-maxage=600, must-revalidate";
+}
+
+function withSecurityAndCacheHeaders(response, pathname, status) {
   const newResponse = new Response(response.body, response);
   for (const [key, value] of Object.entries(securityHeaders)) {
     newResponse.headers.set(key, value);
+  }
+  const cacheControl = getCacheControl(pathname, status);
+  if (cacheControl) {
+    newResponse.headers.set("Cache-Control", cacheControl);
   }
   return newResponse;
 }
@@ -261,19 +306,25 @@ export default {
       runtimePathPrefixes.some((prefix) => pathname.startsWith(prefix)) ||
       isStaticAsset(pathname)
     ) {
-      return withSecurityHeaders(await fetch(request));
+      return withSecurityAndCacheHeaders(await fetch(request), pathname, 200);
     }
 
     // 2. Check for redirects FIRST (before any SPA fallback)
     const redirectDest = resolveRedirect(pathname);
     if (redirectDest) {
+      // Open-redirect guard: only allow same-origin, path-only destinations.
       const dest = new URL(redirectDest, url.origin).toString();
+      const destUrl = new URL(dest);
+      if (destUrl.origin !== url.origin) {
+        // Should never happen with our hardcoded map, but defense in depth.
+        return new Response("Forbidden", { status: 403 });
+      }
       return Response.redirect(dest, 301);
     }
 
     // 3. Valid application route → pass through to origin (SPA)
     if (isValidRoute(pathname)) {
-      return withSecurityHeaders(await fetch(request));
+      return withSecurityAndCacheHeaders(await fetch(request), pathname, 200);
     }
 
     // 4. Unknown URL → real HTTP 404 (not 200 + SPA shell)
@@ -310,6 +361,7 @@ export default {
           "Content-Type": "text/html; charset=utf-8",
           "X-Robots-Tag": "noindex, follow",
           ...securityHeaders,
+          "Cache-Control": getCacheControl(pathname, 404),
         },
       },
     );

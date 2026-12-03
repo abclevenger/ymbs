@@ -13,6 +13,7 @@ Strict-Transport-Security: max-age=31536000
 ```
 - **NOT** using `includeSubDomains` until `blog.ymbs.pro` is verified.
 - **NOT** using `preload` until all subdomains confirmed compatible.
+- **IMPLEMENTED** in `cloudflare/edge-routing-worker.js` (conservative, verified by `src/test/edge-security.test.ts`).
 
 ### Content-Security-Policy (report-only initially)
 ```
@@ -44,6 +45,9 @@ Content-Security-Policy-Report-Only:
 - Start in **report-only** mode to catch violations without breaking functionality.
 - Remove `'unsafe-inline'` from `script-src` once inline scripts are eliminated
   (TrailGuide, analytics). This is a P2 follow-up.
+- **IMPLEMENTED** in `cloudflare/edge-routing-worker.js` with `frame-ancestors 'self'`
+  and `form-action 'self' https://backend.leadconnectorhq.com`. Verified by
+  `src/test/edge-security.test.ts`.
 
 ### X-Content-Type-Options
 ```

@@ -50,3 +50,18 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 - Created `HTTP-ROUTING-AUDIT.md` and `HTTP-ROUTING-TEST-RESULTS.md`
 - Ran full test suite: 140/140 pass
 - Production HTTP 301/404 enforcement remains blocked until Cloudflare proxying is enabled on the domain (documented as external action)
+
+## Phase 1.2.2 — Edge Security & Production Readiness
+
+### 2026-12-03
+- Hardened `cloudflare/edge-routing-worker.js`:
+  - Fixed HSTS from aggressive (`includeSubDomains; preload`) to conservative (`max-age=31536000` only)
+  - Added `frame-ancestors 'self'` and `form-action 'self' https://backend.leadconnectorhq.com` to CSP
+  - Added open-redirect protection: `sanitizeSlug()` rejects protocol-relative, path-traversal, null-byte, and oversized slugs for dynamic `/blog/:slug` routes
+  - Added same-origin guard on all redirect destinations (defense in depth)
+  - Added `getCacheControl()`: immutable for fingerprinted static assets, `must-revalidate` + CDN `s-maxage` for HTML, brief `max-age=300` for 404s, null for 301s
+  - Exported pure helper functions for regression testing
+- Created `src/test/edge-security.test.ts` — 46 tests covering HSTS, CSP, frame protection, open-redirect protection, slug sanitization, and cache-control rules
+- Updated `SECURITY-HEADER-REGISTRY.md`, `PRODUCTION-READINESS-CHECKLIST.md`, `MASTER-PLAN.md`
+- Full test suite: 194/194 pass (148 existing + 46 new edge-security)
+- Production pending: Cloudflare Worker deployment + DNS proxy activation
