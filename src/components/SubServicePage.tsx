@@ -59,6 +59,7 @@ export interface SubServiceProps {
   problems: string[];
   solutions: { title: string; desc: string }[];
   outcomes: { metric: string; label: string }[];
+  deliverables?: string[];
   faqs: { q: string; a: string }[];
   relatedServices: { label: string; path: string }[];
   relatedArticleSlugs?: string[];
@@ -316,6 +317,45 @@ export default function SubServicePage(props: SubServiceProps) {
           </div>
         </motion.div>
       </section>
+
+      {props.deliverables && props.deliverables.length > 0 && (
+        <section className="py-24 md:py-32 bg-white">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+            className="max-w-5xl mx-auto px-6"
+          >
+            <motion.div variants={fadeUp} className="text-center mb-16">
+              <h2
+                className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              >
+                What you may receive
+              </h2>
+              <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
+                Representative deliverables from this type of engagement.
+                Your scope and outputs are tailored to your organization.
+              </p>
+            </motion.div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {props.deliverables.map((d, i) => (
+                <motion.div
+                  variants={fadeUp}
+                  key={i}
+                  className="bg-zinc-50 border border-zinc-200 rounded-xl p-5 flex items-start gap-3 shadow-sm"
+                >
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                  <p className="text-sm text-zinc-700 leading-relaxed font-medium">
+                    {d}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </section>
+      )}
 
       <section className="py-24 md:py-32 bg-[#F8F8F6]">
         <motion.div
