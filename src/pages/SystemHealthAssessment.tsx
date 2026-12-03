@@ -450,10 +450,11 @@ export default function SystemHealthAssessment() {
                   <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
                     <AssessmentResultsCTA
                       sourcePage="system_health_assessment"
-                      recommendedServices={assessmentRecommendations("system_health")}
+                      recommendedServices={assessmentRecommendations(
+                        "system_health",
+                      )}
                       onRetake={() => {
-                        setIsComplete(false);
-                        setIsLeadCaptured(false);
+                        setShowResults(false);
                         setCurrentStep(0);
                         setAnswers({});
                       }}

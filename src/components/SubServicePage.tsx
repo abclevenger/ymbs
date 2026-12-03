@@ -335,9 +335,9 @@ export default function SubServicePage(props: SubServiceProps) {
                 What You'll Receive
               </h2>
               <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
-                Representative deliverables from this type of engagement.
-                Final outputs depend on the agreed scope of work and are
-                tailored to your organization's needs.
+                Representative deliverables from this type of engagement. Final
+                outputs depend on the agreed scope of work and are tailored to
+                your organization's needs.
               </p>
             </motion.div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

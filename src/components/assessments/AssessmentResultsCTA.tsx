@@ -73,11 +73,7 @@ export default function AssessmentResultsCTA({
                     isDark ? "text-primary" : "text-primary"
                   }`}
                 />
-                <span
-                  className={
-                    isDark ? "text-white/85" : "text-zinc-700"
-                  }
-                >
+                <span className={isDark ? "text-white/85" : "text-zinc-700"}>
                   <Link
                     to={s.ctaDestination}
                     onClick={() =>
@@ -97,7 +93,9 @@ export default function AssessmentResultsCTA({
       <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
         <Link
           to="/contact"
-          onClick={() => track.discoveryCallClick(`${sourcePage}_results_cta`, sourcePage)}
+          onClick={() =>
+            track.discoveryCallClick(`${sourcePage}_results_cta`, sourcePage)
+          }
           className="flex-1 sm:flex-none"
         >
           <Button

@@ -8,7 +8,10 @@
  *
  * No fabricated outcomes, pricing, or contractual commitments.
  */
-import { APPROVED_SERVICES, type CommercialService } from "@/lib/commercialServices";
+import {
+  APPROVED_SERVICES,
+  type CommercialService,
+} from "@/lib/commercialServices";
 import type { RecommendedServiceLink } from "@/components/assessments/AssessmentResultsCTA";
 
 /** Approved services keyed by id for O(1) lookup. */
@@ -41,8 +44,12 @@ const SCALE_PILLAR_SERVICES: Record<string, string[]> = {
  * Map a SCALE weakest-pillar letter to recommended approved services.
  * Falls back to the integrated executive advisory when the pillar is unknown.
  */
-export function scalePillarRecommendations(weakestLetter: string): RecommendedServiceLink[] {
-  const ids = SCALE_PILLAR_SERVICES[weakestLetter] ?? ["integrated-executive-advisory"];
+export function scalePillarRecommendations(
+  weakestLetter: string,
+): RecommendedServiceLink[] {
+  const ids = SCALE_PILLAR_SERVICES[weakestLetter] ?? [
+    "integrated-executive-advisory",
+  ];
   return resolve(ids);
 }
 
@@ -55,7 +62,9 @@ const ASSESSMENT_SERVICES: Record<string, string[]> = {
   "executive-readiness": ["leadership-advisory", "communications-advisory"],
 };
 
-export function assessmentRecommendations(assessmentType: string): RecommendedServiceLink[] {
+export function assessmentRecommendations(
+  assessmentType: string,
+): RecommendedServiceLink[] {
   const ids = ASSESSMENT_SERVICES[assessmentType] ?? [];
   return resolve(ids);
 }

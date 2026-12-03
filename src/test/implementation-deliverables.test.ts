@@ -58,10 +58,13 @@ describe("Implementation service deliverables", () => {
       const src = source(page);
       const block = src.match(/deliverables=\{\[([\s\S]*?)\]\}/);
       expect(block, `${page} has no deliverables block`).toBeTruthy();
-      const count = block![1].split("\n").filter((l) =>
-        l.trim().startsWith('"')
-      ).length;
-      expect(count, `${page} should have ≥4 deliverables`).toBeGreaterThanOrEqual(4);
+      const count = block![1]
+        .split("\n")
+        .filter((l) => l.trim().startsWith('"')).length;
+      expect(
+        count,
+        `${page} should have ≥4 deliverables`,
+      ).toBeGreaterThanOrEqual(4);
     }
   });
 
@@ -78,10 +81,13 @@ describe("Implementation service deliverables", () => {
       const src = source(page);
       const block = src.match(/deliverables=\{\[([\s\S]*?)\]\}/);
       expect(block, `${page} has no deliverables block`).toBeTruthy();
-      const count = block![1].split("\n").filter((l) =>
-        l.trim().startsWith('"')
-      ).length;
-      expect(count, `${page} should have ≥4 deliverables`).toBeGreaterThanOrEqual(4);
+      const count = block![1]
+        .split("\n")
+        .filter((l) => l.trim().startsWith('"')).length;
+      expect(
+        count,
+        `${page} should have ≥4 deliverables`,
+      ).toBeGreaterThanOrEqual(4);
     }
   });
 
@@ -105,7 +111,7 @@ describe("Implementation service deliverables", () => {
     for (const page of advisoryPages) {
       const src = source(page);
       expect(src, `${page} should link to strategic-planning`).toContain(
-        "/strategic-planning"
+        "/strategic-planning",
       );
     }
   });
