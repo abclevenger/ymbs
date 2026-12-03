@@ -187,7 +187,7 @@ export async function submitLead(input: SubmitLeadInput): Promise<CrmResult> {
   // Honeypot: a hidden field that real users never fill. If populated, drop
   // the submission silently (return a fake success so bots don't retry).
   if (honeypot.trim() !== "") {
-    return { ok: true, contactId: "honeypot-blocked" };
+    return { ok: true };
   }
 
   // Client-side throttle to deter rapid duplicate/bot submissions.
