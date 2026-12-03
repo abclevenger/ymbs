@@ -25,6 +25,21 @@
 ### No Production Changes
 Phase 1 is documentation-only. No code, routes, redirects, metadata, or configuration were modified.
 
+## Phase 4.1 — CRM Data Integrity & Lead Capture Reliability
+
+### 2026-12-03
+- Audited all 9 website forms against centralized CRM utility (`src/lib/crm.ts`)
+- Confirmed all forms route through `submitLead` — no silent failures, no false success
+- Built complete CRM field registry: 10 confirmed (registered IDs), 31 unconfirmed (`REQUIRES_CRM_FIELD_CONFIRMATION`)
+- Verified SCALE assessment submits 7 registered custom fields (overall + 5 pillars + answers)
+- Verified Cyber/SEO/Technology score fields are coded but require CRM field creation
+- Verified Executive Readiness booking wired to CRM (fixed in prior phase)
+- Verified Support file uploads capture metadata (binary upload blocked until storage configured)
+- Verified Support dynamic fields use discrete custom fields (not flattened)
+- Verified lead attribution utility captures first/latest touch UTMs
+- Created CRM-INTEGRATION-AUDIT.md, CRM-FIELD-REGISTRY.md, CRM-FIELD-SETUP-CHECKLIST.md, FORM-INTEGRITY-TEST-RESULTS.md, LEAD-ATTRIBUTION-PLAN.md
+- Test suite: 140/140 pass (27 CRM tests)
+
 ## Phase 5.1 — HTTP Routing and Indexability
 
 ### 2026-12-03
