@@ -45,7 +45,8 @@ const modes: EngagementMode[] = [
       "Executive accountability and oversight",
       "Leadership continuity without full-time overhead",
     ],
-    bestFit: "Organizations that need senior expertise but can't justify a full-time hire.",
+    bestFit:
+      "Organizations that need senior expertise but can't justify a full-time hire.",
     cta: {
       label: "Explore fractional leadership",
       href: "/integrated-executive-advisory",
@@ -60,7 +61,8 @@ const modes: EngagementMode[] = [
       "Technology and vendor evaluations",
       "Executive decision support and planning",
     ],
-    bestFit: "Organizations needing experienced guidance for critical decisions.",
+    bestFit:
+      "Organizations needing experienced guidance for critical decisions.",
     cta: { label: "Explore advisory", href: "/contact", pillar: "advisory" },
   },
   {
@@ -72,7 +74,11 @@ const modes: EngagementMode[] = [
       "Change management and knowledge transfer",
     ],
     bestFit: "Organizations ready to execute but lacking internal capacity.",
-    cta: { label: "Discuss implementation", href: "/contact", pillar: "implementation" },
+    cta: {
+      label: "Discuss implementation",
+      href: "/contact",
+      pillar: "implementation",
+    },
   },
 ];
 
@@ -98,7 +104,10 @@ export default function EngagementModels() {
         variants={staggerContainer}
         className="max-w-[1280px] mx-auto px-6"
       >
-        <motion.div variants={fadeUp} className="text-center mb-12 max-w-2xl mx-auto">
+        <motion.div
+          variants={fadeUp}
+          className="text-center mb-12 max-w-2xl mx-auto"
+        >
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary mb-4">
             How you can work with us
           </p>
@@ -159,7 +168,9 @@ export default function EngagementModels() {
                 </p>
                 <Link
                   to={m.cta.href}
-                  onClick={() => track.discoveryCallClick(`engagement_${m.cta.pillar}`)}
+                  onClick={() =>
+                    track.discoveryCallClick(`engagement_${m.cta.pillar}`)
+                  }
                   className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary/80 transition-colors group"
                 >
                   {m.cta.label}

@@ -1,13 +1,8 @@
 # YMBS Website Transformation — Changelog
 
-## Phase 2.2 — Navigation, IA & Customer Journey (2026-12-03)
-- Added SEO Assessment to navigation (assessmentLinks array) — was a real route but missing from nav
-- Created NAVIGATION-AUDIT.md, INFORMATION-ARCHITECTURE.md, CUSTOMER-JOURNEY-MAP.md, CTA-REGISTRY.md, NAVIGATION-TEST-RESULTS.md
-- Verified CTA hierarchy: "Get Clarity" is sole primary CTA; "Take the SCALE™ Assessment" is sole secondary
-- Verified prospective vs existing customer separation (utility bar vs main nav)
-- 194/194 regression tests pass; build clean
+All entries are chronological (oldest first). Statuses cross-reference MASTER-PLAN.md (current progress) and DECISION-LOG.md (architectural/business decisions).
 
-## Phase 2.1 — Homepage & Conversion Redesign (2026-12-03)
+---
 
 ## Phase 1 — Technical Foundation (Documentation Only)
 
@@ -34,6 +29,8 @@
 ### No Production Changes
 Phase 1 is documentation-only. No code, routes, redirects, metadata, or configuration were modified.
 
+---
+
 ## Phase 4.1 — CRM Data Integrity & Lead Capture Reliability
 
 ### 2026-12-03
@@ -49,16 +46,33 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 - Created CRM-INTEGRATION-AUDIT.md, CRM-FIELD-REGISTRY.md, CRM-FIELD-SETUP-CHECKLIST.md, FORM-INTEGRITY-TEST-RESULTS.md, LEAD-ATTRIBUTION-PLAN.md
 - Test suite: 140/140 pass (27 CRM tests)
 
+---
+
 ## Phase 5.1 — HTTP Routing and Indexability
 
 ### 2026-12-03
 - Established hosting architecture: AI Studio (Vibe) static hosting, not Cloudflare
-- Confirmed root cause: SPA catch-all returns 200 for all paths; `_redirects` and `_middleware.ts` are not executed by the host
+- Confirmed root cause: SPA catch-all returns 200 for all paths; `_redirects` and `functions/_middleware.ts` are not executed by the host
 - Regenerated static routing fallback files (25 files in `public/`) from authoritative `src/lib/routes.ts`
 - Verified `cloudflare/edge-routing-worker.js` stays in sync with routes.ts (route-sync test extended)
 - Created `HTTP-ROUTING-AUDIT.md` and `HTTP-ROUTING-TEST-RESULTS.md`
 - Ran full test suite: 140/140 pass
 - Production HTTP 301/404 enforcement remains blocked until Cloudflare proxying is enabled on the domain (documented as external action)
+
+---
+
+## Phase 1.2 — Security Hardening & Production Infrastructure Readiness
+
+### 2026-12-03
+- Reconciled CRM field counts: 31 unconfirmed fields confirmed across categories (no duplication with the 35 category-listed fields)
+- Evaluated infrastructure options: AI Studio + Cloudflare Worker vs. Vercel migration vs. separate secure backend
+- Recommendation: AI Studio + Cloudflare Worker (simplest sustainable; preserves existing publishing workflow)
+- Created INFRASTRUCTURE-OPTIONS.md, SECURITY-HARDENING-PLAN.md, SECURITY-HEADER-REGISTRY.md, THIRD-PARTY-SCRIPT-INVENTORY.md, DATA-PRIVACY-INVENTORY.md, SECURE-FILE-STORAGE-PLAN.md, PRODUCTION-READINESS-CHECKLIST.md
+- Added honeypot field component (`src/components/HoneypotField.tsx`) for form abuse prevention
+- Added per-formId submission throttling in `src/lib/crm.ts` with test-only reset (no-op in production)
+- Updated CRM-FIELD-REGISTRY.md and CRM-FIELD-SETUP-CHECKLIST.md with reconciled field counts
+
+---
 
 ## Phase 1.2.2 — Edge Security & Production Readiness
 
@@ -74,3 +88,60 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 - Updated `SECURITY-HEADER-REGISTRY.md`, `PRODUCTION-READINESS-CHECKLIST.md`, `MASTER-PLAN.md`
 - Full test suite: 194/194 pass (148 existing + 46 new edge-security)
 - Production pending: Cloudflare Worker deployment + DNS proxy activation
+
+---
+
+## Phase 2.1 — Homepage & Conversion Redesign
+
+### 2026-12-03
+- Redesigned hero around customer challenges and measurable business value
+- Established CTA hierarchy: "Get Clarity" (primary), "Take the SCALE™ Assessment" (secondary)
+- Added AssessBuildLead section (`src/components/home/AssessBuildLead.tsx`) — Assess → Build → Lead engagement model with deliverables per stage
+- Added EcosystemSection (`src/components/home/EcosystemSection.tsx`) — connects YMBS, SCALE™, V.I.T.A.L.™, Elevation, Living Technology Record
+- Refined ProblemDiscovery section — four recognizable business challenges linked to capabilities
+- Updated FourDisciplines and FinalCta headlines to match new positioning
+- Created HOMEPAGE-REDESIGN-PLAN.md, HOMEPAGE-CONTENT-INVENTORY.md, BRAND-POSITIONING-GUIDE.md, CONVERSION-PATH-MAP.md, HOMEPAGE-TEST-RESULTS.md
+- Preserved existing analytics identifiers, CRM integrations, and assessment functionality
+- Test suite: 194/194 pass; build clean
+
+---
+
+## Phase 2.2 — Navigation, IA & Customer Journey
+
+### 2026-12-03
+- Added SEO Assessment to navigation (assessmentLinks array) — was a real route but missing from nav
+- Verified navigation structure: Who We Help (5 audiences), What We Do (5 capabilities + sub-children), How We Work, Solutions, About, Assessments, Insights
+- Verified CTA hierarchy: "Get Clarity" is sole primary CTA; "Take the SCALE™ Assessment" is sole secondary
+- Verified prospective vs existing customer separation (utility bar vs main nav)
+- Verified all 83 routes resolve to real pages; no broken links; no empty placeholders
+- Created NAVIGATION-AUDIT.md, INFORMATION-ARCHITECTURE.md, CUSTOMER-JOURNEY-MAP.md, CTA-REGISTRY.md, NAVIGATION-TEST-RESULTS.md
+- Test suite: 194/194 pass; build clean
+
+---
+
+## Phase 2.3 — Flexible Engagement Models & Service Productization
+
+### 2026-12-03
+- Established four clear engagement models: Project-Based, Fractional Leadership, Strategic Advisory, Implementation
+- Refined EngagementModels section (`src/components/home/EngagementModels.tsx`):
+  - Four visually consistent cards with title, description, three benefits, best-fit profile, contextual CTA
+  - Section headline: "The right expertise. The right level of engagement."
+  - Connecting note clarifies engagement models (HOW you work with YMBS) vs Assess → Build → Lead (HOW YMBS approaches transformation)
+- Confirmed AssessBuildLead section distinguishes the two concepts consistently
+- Audited existing service pages for engagement-model coverage (SERVICE-PAGE-AUDIT.md)
+- Documented productization opportunities: 6 existing available services + 3 proposed entry-level offers (require business-owner approval)
+- Documented recurring revenue pathways (assessment → advisory → fractional leadership)
+- Created ENGAGEMENT-MODEL-GUIDE.md, SERVICE-PRODUCTIZATION-MATRIX.md, SERVICE-PAGE-AUDIT.md, RECURRING-REVENUE-STRATEGY.md, CUSTOMER-ENGAGEMENT-PATHWAYS.md, COMMERCIAL-VALIDATION-CHECKLIST.md, ENGAGEMENT-MODEL-TEST-RESULTS.md
+- No invented pricing, testimonials, or contractual commitments
+- Test suite: 194/194 pass; build clean
+
+---
+
+## Unresolved Production Blockers (carried forward)
+
+- **P0:** Cloudflare Worker not deployed — production still returns 200 for legacy/unknown URLs (Phase 5.1, 1.2.2). Requires external DNS/proxy activation.
+- **P0:** 19 CRM custom fields unconfirmed — assessment scores may not persist (Phase 4.1). Requires CRM admin confirmation.
+- **P1:** TrailGuide social-proof injection — external script config, not controllable from repo.
+- **P1:** blog.ymbs.pro consolidation — external hosting, requires DNS/ownership confirmation.
+- **P1:** Support file uploads disabled — no secure storage configured.
+- **P1:** Compass 16 copy incomplete — suppressed pending Michelle/Nestor approval.
