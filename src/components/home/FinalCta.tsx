@@ -34,7 +34,8 @@ export default function FinalCta() {
           className="text-3xl md:text-[2.75rem] font-bold mb-5 text-white tracking-tight leading-[1.1] text-balance"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
-          Your next breakthrough may start with one conversation.
+          You don't need another vendor. You need a partner who understands the
+          whole business.
         </h2>
         <div className="flex flex-col sm:flex-row justify-center gap-4 mb-6">
           <Button

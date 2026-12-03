@@ -87,7 +87,7 @@ export default function ProblemDiscovery() {
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             id="problem-discovery-heading"
           >
-            What's holding your business back?
+            What's holding your organization back?
           </h2>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
             You don't have to know which discipline you need. Pick the problem

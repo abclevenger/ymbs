@@ -95,7 +95,7 @@ export default function FourDisciplines() {
             className="text-3xl md:text-[2.5rem] font-bold text-[#1A2433] tracking-tight leading-[1.12]"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
-            Four disciplines. One coordinated advisory team.
+            One strategic partner. Four integrated disciplines.
           </h2>
         </motion.div>
 

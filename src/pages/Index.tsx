@@ -5,10 +5,12 @@ import HeroSection from "@/components/home/HeroSection";
 import FractionalModel from "@/components/home/FractionalModel";
 import BusinessTransformationStory from "@/components/home/BusinessTransformationStory";
 import FourDisciplines from "@/components/home/FourDisciplines";
+import AssessBuildLead from "@/components/home/AssessBuildLead";
 import { HomepageProofStrip } from "@/components/proof/HomepageProof";
 import ClientsBar from "@/components/home/ClientsBar";
 import WhoWeServe from "@/components/home/WhoWeServe";
 import ProblemDiscovery from "@/components/home/ProblemDiscovery";
+import EcosystemSection from "@/components/home/EcosystemSection";
 import HowWeWork from "@/components/home/HowWeWork";
 import Deliverables from "@/components/home/Deliverables";
 import ScaleSection from "@/components/home/ScaleSection";
@@ -38,10 +40,12 @@ export default function Index() {
       <FractionalModel />
       <BusinessTransformationStory />
       <FourDisciplines />
+      <AssessBuildLead />
       <HomepageProofStrip variant="light" />
       <ClientsBar />
       <WhoWeServe />
       <ProblemDiscovery />
+      <EcosystemSection />
       <MountainDivider orientation="light-to-dark" />
       <HowWeWork />
       <MountainDivider orientation="dark-to-light" />
