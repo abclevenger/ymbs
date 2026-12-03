@@ -25,7 +25,8 @@ describe("YMBS homepage conversion guardrails", () => {
     }
     expect(home).not.toContain("<SelfIdentification");
     expect(home).not.toContain("<CoreStatement");
-    expect(home).not.toContain("<EngagementModels");
+    // EngagementModels is intentionally on the homepage per Phase 2.3
+    // (flexible engagement model section).
   });
 
   it("uses all five canonical audiences with actionable destination links", () => {

@@ -74,7 +74,7 @@ export default function AssessBuildLead() {
           className="text-center mb-12 max-w-2xl mx-auto"
         >
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary mb-4">
-            How you can engage
+            Our transformation approach
           </p>
           <h2
             id="assess-build-lead-heading"
@@ -86,6 +86,10 @@ export default function AssessBuildLead() {
           <p className="text-base md:text-lg text-zinc-600 leading-relaxed mt-4">
             A clear path from understanding what's holding you back to
             implementing solutions and sustaining the gains.
+          </p>
+          <p className="text-sm text-zinc-500 mt-3 max-w-xl mx-auto">
+            The engagement models define how you work with us. Assess → Build →
+            Lead defines how we approach your transformation.
           </p>
         </motion.div>
 
@@ -143,6 +147,15 @@ export default function AssessBuildLead() {
             </motion.div>
           ))}
         </div>
+
+        {/* Connecting note: engagement models vs Assess → Build → Lead */}
+        <p className="text-center text-sm text-zinc-500 mt-10 max-w-2xl mx-auto">
+          The engagement models define how you work with us.{" "}
+          <span className="text-[#1A2433] font-semibold">
+            Assess → Build → Lead
+          </span>{" "}
+          defines how YMBS approaches your transformation.
+        </p>
       </motion.div>
     </section>
   );

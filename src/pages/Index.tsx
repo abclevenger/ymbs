@@ -4,6 +4,7 @@ import SEOHead from "@/components/SEOHead";
 import HeroSection from "@/components/home/HeroSection";
 import FractionalModel from "@/components/home/FractionalModel";
 import BusinessTransformationStory from "@/components/home/BusinessTransformationStory";
+import EngagementModels from "@/components/home/EngagementModels";
 import FourDisciplines from "@/components/home/FourDisciplines";
 import AssessBuildLead from "@/components/home/AssessBuildLead";
 import { HomepageProofStrip } from "@/components/proof/HomepageProof";
@@ -40,6 +41,7 @@ export default function Index() {
       <FractionalModel />
       <BusinessTransformationStory />
       <FourDisciplines />
+      <EngagementModels />
       <AssessBuildLead />
       <HomepageProofStrip variant="light" />
       <ClientsBar />

@@ -40,13 +40,13 @@
 | 1.8 | Master plan and documentation | P1 | DONE | 1.1–1.7 | All docs created |
 
 ### Phase 2 — Homepage and Conversion Redesign
-**Status: COMPLETE (2.1, 2.2) — IN PROGRESS (2.3–2.5)**
+**Status: COMPLETE (2.1, 2.2, 2.3) — IN PROGRESS (2.4–2.5)**
 
 | ID | Task | Priority | Status | Dependencies |
 |----|------|----------|--------|--------------|
 | 2.1 | Hero messaging, CTA hierarchy, homepage redesign | P1 | DONE | 1.3, 1.4 |
 | 2.2 | Navigation, IA & customer journey | P1 | DONE | 2.1 |
-| 2.3 | Flexible engagement model section | P1 | — | 2.1 |
+| 2.3 | Flexible engagement model section & service productization | P1 | DONE | 2.1 |
 | 2.4 | Credibility and deliverables section | P2 | — | 2.1 |
 | 2.5 | Homepage performance optimization | P2 | — | 2.1–2.4 |
 
