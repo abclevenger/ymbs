@@ -196,23 +196,23 @@ export default function Technology() {
               <Button
                 size="lg"
                 onClick={() => {
-                  track.assessmentStarted("Technology");
-                  navigate("/assessments/technology");
+                  track.discoveryCallClick("technology_hero");
+                  navigate("/contact");
                 }}
                 className="w-full sm:w-auto bg-primary text-black hover:bg-primary/90 font-bold text-lg px-8 py-6 h-auto rounded-full btn-glow transition-all duration-300"
               >
-                Start a Free Assessment
+                Get Clarity
               </Button>
               <Button
                 size="lg"
                 onClick={() => {
-                  track.discoveryCallClick("technology_hero");
-                  navigate("/contact");
+                  track.assessmentStarted("Technology");
+                  navigate("/assessments/technology");
                 }}
                 variant="outline"
                 className="w-full sm:w-auto bg-white/5 border-white/10 text-white hover:bg-white/10 hover:text-white font-bold text-lg px-8 py-6 h-auto rounded-full transition-all duration-300"
               >
-                Get Clarity
+                Start a Free Assessment
               </Button>
             </div>
           </div>

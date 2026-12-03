@@ -8,7 +8,10 @@
 
 import { Link } from "react-router-dom";
 import { ArrowRight, ClipboardList, Layers } from "lucide-react";
-import { APPROVED_SERVICES, type CommercialService } from "@/lib/commercialServices";
+import {
+  APPROVED_SERVICES,
+  type CommercialService,
+} from "@/lib/commercialServices";
 import { track } from "@/lib/analytics";
 
 interface ServiceRelatedLinksProps {

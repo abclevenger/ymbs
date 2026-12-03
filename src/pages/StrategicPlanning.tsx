@@ -117,7 +117,7 @@ export default function StrategicPlanning() {
                 size="lg"
                 className="bg-primary text-black hover:bg-primary/90 font-bold text-lg px-8 py-6 h-auto rounded-full btn-glow"
               >
-                Book a Strategy Call
+                Get Clarity
               </Button>
             </Link>
           </div>
@@ -272,7 +272,9 @@ export default function StrategicPlanning() {
             <Link
               to="/scale/assessment"
               className="mt-6 inline-block text-sm font-medium text-zinc-400 hover:text-white transition-colors"
-              onClick={() => track.discoveryCallClick("sp_scale_cta", "StrategicPlanning")}
+              onClick={() =>
+                track.discoveryCallClick("sp_scale_cta", "StrategicPlanning")
+              }
             >
               Take the SCALE™ Assessment →
             </Link>

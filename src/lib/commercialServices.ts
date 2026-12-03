@@ -23,10 +23,7 @@ export type ApprovalStatus =
   | "unavailable"; // not currently offered
 
 export type EngagementModel =
-  | "project"
-  | "fractional"
-  | "advisory"
-  | "implementation";
+  "project" | "fractional" | "advisory" | "implementation";
 
 export interface CommercialService {
   id: string;
@@ -92,7 +89,10 @@ const ASSESS_SERVICES: CommercialService[] = [
       "Integration opportunities",
       "Technology improvement roadmap",
     ],
-    relatedAssessments: ["technology-stack-assessment", "system-health-assessment"],
+    relatedAssessments: [
+      "technology-stack-assessment",
+      "system-health-assessment",
+    ],
     relatedServices: ["technology-advisory", "crm-workflow"],
     ctaDestination: "/assessments/technology",
     approvalStatus: "approved",
@@ -129,8 +129,7 @@ const ASSESS_SERVICES: CommercialService[] = [
     category: "Technology",
     industries: ["SMB", "Professional Services"],
     engagementModel: "project",
-    customerProblem:
-      "We're not showing up where our customers are looking.",
+    customerProblem: "We're not showing up where our customers are looking.",
     description:
       "A business-outcome-focused review of digital visibility, search performance, and discoverability — with practical improvement recommendations.",
     deliverables: [
@@ -175,8 +174,7 @@ const ASSESS_SERVICES: CommercialService[] = [
     category: "Communications",
     industries: ["Law Firm", "Nonprofit", "Professional Services"],
     engagementModel: "advisory",
-    customerProblem:
-      "Our leaders aren't ready for high-stakes public moments.",
+    customerProblem: "Our leaders aren't ready for high-stakes public moments.",
     description:
       "A readiness review preparing leaders for high-stakes communications and public-facing moments.",
     deliverables: [
@@ -239,7 +237,10 @@ const ASSESS_SERVICES: CommercialService[] = [
       "Risk identification",
       "Technology improvement roadmap",
     ],
-    relatedAssessments: ["technology-stack-assessment", "system-health-assessment"],
+    relatedAssessments: [
+      "technology-stack-assessment",
+      "system-health-assessment",
+    ],
     relatedServices: ["technology-advisory", "crm-workflow"],
     ctaDestination: "/assessments/technology",
     approvalStatus: "proposed",
@@ -341,7 +342,10 @@ const BUILD_SERVICES: CommercialService[] = [
       "Automation workflows",
       "Living Technology Record",
     ],
-    relatedAssessments: ["technology-stack-assessment", "cyber-readiness-assessment"],
+    relatedAssessments: [
+      "technology-stack-assessment",
+      "cyber-readiness-assessment",
+    ],
     relatedServices: ["crm-workflow", "website-seo"],
     ctaDestination: "/services/technology",
     approvalStatus: "approved",

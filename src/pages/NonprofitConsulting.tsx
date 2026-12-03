@@ -179,7 +179,7 @@ export default function NonprofitConsulting() {
                   size="lg"
                   className="bg-primary text-black hover:bg-primary/90 font-bold text-lg px-8 py-6 h-auto rounded-full btn-glow"
                 >
-                  Book a Nonprofit Strategy Call
+                  Get Clarity
                 </Button>
               </Link>
               <Link to="/scale/assessment">
@@ -188,7 +188,7 @@ export default function NonprofitConsulting() {
                   variant="outline"
                   className="bg-white/5 border-white/15 text-white hover:bg-white/10 font-bold text-lg px-8 py-6 h-auto rounded-full transition-all backdrop-blur-md"
                 >
-                  Start a Free Assessment
+                  Take the SCALE™ Assessment
                 </Button>
               </Link>
             </div>
@@ -509,7 +509,7 @@ export default function NonprofitConsulting() {
                   size="lg"
                   className="bg-primary text-black hover:bg-primary/90 font-bold px-10 h-14 text-base rounded-full btn-glow transition-all hover:-translate-y-1"
                 >
-                  Book a Nonprofit Strategy Call
+                  Get Clarity
                 </Button>
               </Link>
               <Link to="/scale/assessment">
@@ -518,7 +518,7 @@ export default function NonprofitConsulting() {
                   variant="outline"
                   className="bg-white/5 border-white/15 text-white hover:bg-white/10 font-bold px-10 h-14 text-base rounded-full transition-all backdrop-blur-md"
                 >
-                  Start a Free Assessment
+                  Take the SCALE™ Assessment
                 </Button>
               </Link>
             </div>

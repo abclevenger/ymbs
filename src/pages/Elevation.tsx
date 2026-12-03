@@ -855,7 +855,7 @@ export default function Elevation() {
                   </div>
                   <Link to="/contact">
                     <Button className="w-full bg-primary text-[#050505] hover:bg-primary hover:scale-[1.03] font-bold h-[60px] small-enterprise rounded-full shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
-                      Book a Strategy Call
+                      Get Clarity
                     </Button>
                   </Link>
                 </div>

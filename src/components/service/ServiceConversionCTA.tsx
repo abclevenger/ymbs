@@ -39,7 +39,9 @@ export default function ServiceConversionCTA({
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             to="/contact"
-            onClick={() => track.discoveryCallClick(`${sourcePage}_cta`, sourcePage)}
+            onClick={() =>
+              track.discoveryCallClick(`${sourcePage}_cta`, sourcePage)
+            }
           >
             <Button
               size="lg"

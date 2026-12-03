@@ -96,7 +96,7 @@ export default function MissionFoundation() {
                 size="lg"
                 className="bg-primary text-black hover:bg-primary/90 font-bold text-lg px-8 py-6 h-auto rounded-full btn-glow"
               >
-                Book a YMBS Discovery Call
+                Get Clarity
               </Button>
             </Link>
           </div>

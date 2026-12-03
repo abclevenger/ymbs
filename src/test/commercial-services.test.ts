@@ -49,8 +49,12 @@ describe("Commercial Service Registry", () => {
   });
 
   it("services are grouped correctly by layer", () => {
-    expect(SERVICES_BY_LAYER.assess.every((s) => s.layer === "assess")).toBe(true);
-    expect(SERVICES_BY_LAYER.build.every((s) => s.layer === "build")).toBe(true);
+    expect(SERVICES_BY_LAYER.assess.every((s) => s.layer === "assess")).toBe(
+      true,
+    );
+    expect(SERVICES_BY_LAYER.build.every((s) => s.layer === "build")).toBe(
+      true,
+    );
     expect(SERVICES_BY_LAYER.lead.every((s) => s.layer === "lead")).toBe(true);
   });
 

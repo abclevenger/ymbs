@@ -218,6 +218,9 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 - Full regression suite: 207/207 pass
 - Build: OK. TypeScript: OK (generation 10, 19:36:23Z).
 - Files modified: src/pages/IntegratedExecutiveAdvisory.tsx, src/components/service/ServiceConversionCTA.tsx, src/test/commercial-services.test.ts
+- CTA standardization sweep: replaced off-hierarchy primary CTAs with "Get Clarity" (Elevation, MissionFoundation, NonprofitConsulting ×2, StrategicPlanning) and off-hierarchy secondary CTAs with "Take the SCALE™ Assessment" (NonprofitConsulting ×2, both linking to /scale/assessment); corrected Technology hero inverted hierarchy (Get Clarity now gold primary, Technology Assessment contextual CTA now outline secondary). Context-specific assessment CTAs (ScaleFinalCta, ScalePreviewModal, ScaleAssessment, LawFirmTechnology card link) intentionally preserved per CTA-REGISTRY.md.
+- Files modified: src/pages/Elevation.tsx, src/pages/MissionFoundation.tsx, src/pages/NonprofitConsulting.tsx, src/pages/StrategicPlanning.tsx, src/pages/Technology.tsx
+- Full regression suite: 207/207 pass. Build: OK. TypeScript: OK.
 - Existing production infrastructure blockers carried forward unchanged
 
 ---
