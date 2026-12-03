@@ -165,6 +165,19 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 - Audit identified App.tsx uses synchronous imports for all routes (no code splitting) — converting to `React.lazy` is a larger refactor, documented as outstanding rather than rushed
 - Full regression suite: 194/194 pass after font/image changes
 
+### 2026-12-03 (continued)
+- Image optimization audit (`IMAGE-OPTIMIZATION-AUDIT.md`): 48 `<img>` occurrences audited across 22 files. Corrected 7 below-the-fold images with `loading="lazy" decoding="async"` + explicit `width`/`height`: `ScaleSection.tsx` (Michelle headshot), `TeamSection.tsx` (4 team headshots), `WhoWeServe.tsx` (4 audience images), `FractionalCOO.tsx` (Thania headshot). Verified hero LCP image correctly NOT lazy-loaded (`loading="eager"` + `fetchPriority="high"`); ClientsBar, blog, and team profile pages already had correct lazy loading. Pending: `Technology.tsx` and `Elevation.tsx` headshots — files exceed in-place edit limits and require a refactor-first approach; flagged rather than forced.
+- Bundle analysis (`BUNDLE-ANALYSIS.md`): confirmed `App.tsx` synchronously imports ~70 routes (no code splitting) — documented as the dominant optimization opportunity, deliberately deferred to a dedicated reviewed change because it interacts with `route-sync.test.ts` and the edge route registry (Phase 5.1 safeguards must not be weakened). No duplicate dependencies found; all third-party scripts (GTM, TrailGuide, chat widget) async; Google Fonts stylesheet remains the only render-blocking external CSS (self-hosting deferred pending licensing/privacy decision).
+- Performance budget established (`PERFORMANCE-BUDGET.md`): budgets for initial JS, total JS, critical CSS, image payload, fonts, third-party requests, and route chunks recorded as thresholds to validate once measurement tooling is available. **No performance numbers invented** — no Lighthouse/field tooling available in this environment; documented as a limitation rather than estimated.
+- Full regression suite: 194/194 pass after image changes.
+
+### 2026-12-03 (Phase 2.5 audits)
+- Accessibility audit (`ACCESSIBILITY-AUDIT.md`): automated static pass over all `src/**/*.tsx` — 0 images missing `alt`, 0 unlabeled form inputs (4 regex hits confirmed false positives: honeypot trap, ui primitives, file input with visible text), skip-link + `<main>` landmark verified, reduced-motion fallbacks verified, heading hierarchy verified on homepage. Full WCAG 2.2 AA conformance **not claimed** — screen-reader and contrast-ratio verification remain manual.
+- Responsive audit (`RESPONSIVE-DESIGN-AUDIT.md`): no horizontal-overflow defects found; shared `max-w-[1280px]` container grid verified; all card sections use responsive grid ladders; marquee reduced-motion fallback verified. Visual screenshot pass at 8 viewport widths remains manual (tooling unavailable).
+- Performance baseline (`PERFORMANCE-BASELINE.md`): established code-level baseline (font loading, LCP image, lazy images, async third-party scripts, single-bundle limitation). **No numeric performance scores invented** — Lighthouse/CrUX measurement deferred with documented procedure.
+- Lighthouse results (`LIGHTHOUSE-TEST-RESULTS.md`): recorded as NOT MEASURED with measurement procedure and known score-cap factors (single bundle, Google Fonts CSS, third-party scripts, static-host TTFB).
+- Full regression suite: 194/194 pass.
+
 ---
 
 ## Unresolved Production Blockers (carried forward)

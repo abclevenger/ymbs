@@ -160,6 +160,10 @@ export default function Technology() {
                 src="https://ymbs.pro/assets/mr_ashley_clevenger_new.jpg"
                 alt="Ashley Clevenger, Business Technology, Growth & Sales Operations Strategist at Yellow Mountain Business Solutions"
                 className="w-24 h-24 md:w-28 md:h-28 rounded-full border-2 border-white/10 object-cover mx-auto relative z-10"
+                loading="lazy"
+                decoding="async"
+                width="112"
+                height="112"
               />
               <a
                 href="https://www.linkedin.com/in/abclevenger/"

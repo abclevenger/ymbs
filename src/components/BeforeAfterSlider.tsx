@@ -63,6 +63,8 @@ export function BeforeAfterSlider({
       <img
         src={afterImage}
         alt="After"
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none"
       />
 
@@ -70,6 +72,8 @@ export function BeforeAfterSlider({
       <img
         src={beforeImage}
         alt="Before"
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none"
         style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
       />

@@ -400,6 +400,8 @@ export default function CompanyProfile() {
               <img
                 src="https://vibe.filesafe.space/1776094666446468637/attachments/82593cbf-0d03-4aeb-9662-05cf227aaceb.png"
                 alt="Veteran Owned Business"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto max-h-full object-contain"
               />
             </div>

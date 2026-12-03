@@ -136,6 +136,10 @@ export default function FractionalCOO() {
                 src="https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904440722007d7ffee3e5b.png"
                 alt="Thania Clevenger — Fractional COO at YMBS"
                 className="w-24 h-24 md:w-28 md:h-28 rounded-full border-2 border-white/10 object-cover mx-auto relative z-10"
+                loading="lazy"
+                decoding="async"
+                width="112"
+                height="112"
               />
               <a
                 href="https://www.linkedin.com/in/thania-clevenger/"

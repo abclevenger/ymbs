@@ -161,6 +161,8 @@ export default function Team() {
                     <img
                       src={member.image}
                       alt={`${member.name} at Yellow Mountain Business Solutions`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent sm:hidden"></div>
@@ -304,6 +306,8 @@ export default function Team() {
                 <img
                   src="https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904440722007d7ffee3e5b.png"
                   alt="Thania Clevenger, Fractional COO at YMBS"
+                  loading="lazy"
+                  decoding="async"
                   className="w-16 h-16 rounded-2xl object-cover"
                 />
                 <div>
@@ -327,6 +331,8 @@ export default function Team() {
                 <img
                   src="https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a90453a9a0fb7c669893ce7.png"
                   alt="Michelle Griffith, Strategic Communications, Operations & Growth Advisor at YMBS"
+                  loading="lazy"
+                  decoding="async"
                   className="w-16 h-16 rounded-2xl object-cover"
                 />
                 <div>
@@ -422,6 +428,8 @@ export default function Team() {
               <img
                 src="https://vibe.filesafe.space/1776094666446468637/attachments/98bbc533-b5eb-4bdc-9f89-eae373909f5f.webp"
                 alt="Yellow Mountain Logo"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto max-h-full object-contain"
               />
             </div>
@@ -429,6 +437,8 @@ export default function Team() {
               <img
                 src="https://vibe.filesafe.space/1776094666446468637/attachments/82593cbf-0d03-4aeb-9662-05cf227aaceb.png"
                 alt="Veteran Owned Business"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto max-h-full object-contain"
               />
             </div>

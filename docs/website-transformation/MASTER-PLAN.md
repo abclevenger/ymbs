@@ -85,7 +85,10 @@ Phase 2.5 priorities:
 **Phase 2.5 progress (repository):**
 - Font loading: CSS `@import` replaced with `<link rel="preconnect">` + non-discovery stylesheet in `index.html` (removes render-blocking sequential font discovery).
 - Hero LCP image: `fetchPriority="high"` + explicit dimensions added (`HeroSection.tsx`) to reduce CLS.
-- Outstanding: code splitting (App.tsx uses synchronous route imports), full Lighthouse measurement on representative devices, WCAG 2.2 AA sitewide audit.
+- Image audit complete (`IMAGE-OPTIMIZATION-AUDIT.md`): 48 `<img>` occurrences audited across 22 files; 15 below-the-fold images corrected with `loading="lazy" decoding="async"` + explicit dimensions (ScaleSection, TeamSection ×4, WhoWeServe ×4, FractionalCOO, Technology, Elevation ×2); hero LCP image confirmed correctly NOT lazy-loaded; ClientsBar/blog/team pages already correct. WebP/AVIF + `srcset` conversion pending dependency approval.
+- Bundle analysis complete (`BUNDLE-ANALYSIS.md`): no route-level code splitting (all ~70 routes synchronously imported in `App.tsx`) — the dominant optimization opportunity, deliberately deferred to a dedicated reviewed change because it interacts with `route-sync.test.ts` and the edge route registry. No duplicate dependencies found. All third-party scripts async.
+- Performance budget established (`PERFORMANCE-BUDGET.md`): budgets recorded as thresholds to validate once measurement tooling is available — **no performance numbers invented**; no Lighthouse/field tooling in this environment (documented limitation).
+- Outstanding: route-level code splitting (dedicated change), Lighthouse measurement, WCAG 2.2 AA sitewide audit, hero WebP variant (needs new brand asset from business owner).
 
 ### Phase 3 — Service Productization
 **Status: NOT STARTED**

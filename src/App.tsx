@@ -3,95 +3,157 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import {
   isBlogHost,
   default as BlogLayout,
 } from "@/components/layout/BlogLayout";
 import { resolveLegacyRedirect, resolveBlogRedirect } from "@/lib/redirects";
+/* Critical path stays synchronous: homepage, layout shell, 404.
+   All other routes are code-split so the initial bundle only ships
+   what the homepage needs (Phase 2.5 — performance). */
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import Operations from "./pages/Operations";
-import Leadership from "./pages/Leadership";
-import Communications from "./pages/Communications";
-import Services from "./pages/Services";
-
-import Insights from "./pages/Insights";
-import CyberAssessment from "./pages/CyberAssessment";
-import TechAssessment from "./pages/TechAssessment";
-import SeoAssessment from "./pages/SeoAssessment";
-import Contact from "./pages/Contact";
-import Policy from "./pages/Policy";
-import Terms from "./pages/Terms";
-import A2p from "./pages/A2p";
-import Accessibility from "./pages/Accessibility";
 import Layout from "./components/layout/Layout";
-import SystemHealthAssessment from "./pages/SystemHealthAssessment";
-import AssessmentDashboard from "./pages/AssessmentDashboard";
-import Elevation from "./pages/Elevation";
-import SeoServices from "./pages/SeoServices";
-import Portfolio from "./pages/Portfolio";
-import Team from "./pages/Team";
-import Sitemap from "./pages/Sitemap";
-import Suppliers from "./pages/Suppliers";
-import Support from "./pages/Support";
-import LlmKnowledge from "./pages/LlmKnowledge";
-import ScaleFramework from "./pages/ScaleFramework";
-import ScaleAssessment from "./pages/ScaleAssessment";
-import MichelleGriffith from "./pages/MichelleGriffith";
-import ExecutiveReadinessIntensive from "./pages/ExecutiveReadinessIntensive";
-import LawFirmPRSystem from "./pages/LawFirmPRSystem";
-import NonprofitConsulting from "./pages/NonprofitConsulting";
-import LawFirmTechnology from "./pages/LawFirmTechnology";
-import FractionalCOO from "./pages/FractionalCOO";
-import StrategicPlanning from "./pages/StrategicPlanning";
-import MissionFoundation from "./pages/MissionFoundation";
-import IntegratedExecutiveAdvisory from "./pages/IntegratedExecutiveAdvisory";
-import CompanyProfile from "./pages/CompanyProfile";
-import ClientResults from "./pages/ClientResults";
-import ThaniaClevenger from "./pages/ThaniaClevenger";
-import AshleyClevenger from "./pages/AshleyClevenger";
-import NestorOrtiz from "./pages/NestorOrtiz";
-import AnalyticsDashboard from "./pages/AnalyticsDashboard";
-import CaseStudyLawFirmIntake from "./pages/CaseStudyLawFirmIntake";
-import CaseStudyNonprofitTech from "./pages/CaseStudyNonprofitTech";
-import CaseStudyLawFirmWebsite from "./pages/CaseStudyLawFirmWebsite";
-import CaseStudyNonprofitGovernance from "./pages/CaseStudyNonprofitGovernance";
-import CaseStudyExecutiveReadiness from "./pages/CaseStudyExecutiveReadiness";
-import AssessmentResults from "./pages/AssessmentResults";
-import Blog from "./pages/Blog";
-import BlogArticle from "./pages/BlogArticle";
-import BlogSubdomainRedirect from "./pages/BlogSubdomainRedirect";
-import InsightsArticle from "./pages/InsightsArticle";
-import AiAutomation from "./pages/services/AiAutomation";
-import Cybersecurity from "./pages/services/Cybersecurity";
-import Connectivity from "./pages/services/Connectivity";
-import CrmWorkflow from "./pages/services/CrmWorkflow";
-import WebsiteSeo from "./pages/services/WebsiteSeo";
-import IotPhysicalSecurity from "./pages/services/IotPhysicalSecurity";
-import DigitalSignage from "./pages/services/DigitalSignage";
-import SoftwareSolutions from "./pages/services/SoftwareSolutions";
-import MobilityWorkforce from "./pages/services/MobilityWorkforce";
-import ReputationManagement from "./pages/services/ReputationManagement";
-import ExecutiveCommunications from "./pages/services/ExecutiveCommunications";
-import Governance from "./pages/services/Governance";
-import CommunityEngagement from "./pages/services/CommunityEngagement";
+
+const Operations = lazy(() => import("./pages/Operations"));
+const Leadership = lazy(() => import("./pages/Leadership"));
+const Communications = lazy(() => import("./pages/Communications"));
+const Services = lazy(() => import("./pages/Services"));
+
+const Insights = lazy(() => import("./pages/Insights"));
+const CyberAssessment = lazy(() => import("./pages/CyberAssessment"));
+const TechAssessment = lazy(() => import("./pages/TechAssessment"));
+const SeoAssessment = lazy(() => import("./pages/SeoAssessment"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Policy = lazy(() => import("./pages/Policy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const A2p = lazy(() => import("./pages/A2p"));
+const Accessibility = lazy(() => import("./pages/Accessibility"));
+const SystemHealthAssessment = lazy(
+  () => import("./pages/SystemHealthAssessment"),
+);
+const AssessmentDashboard = lazy(() => import("./pages/AssessmentDashboard"));
+const Elevation = lazy(() => import("./pages/Elevation"));
+const SeoServices = lazy(() => import("./pages/SeoServices"));
+const Portfolio = lazy(() => import("./pages/Portfolio"));
+const Team = lazy(() => import("./pages/Team"));
+const Sitemap = lazy(() => import("./pages/Sitemap"));
+const Suppliers = lazy(() => import("./pages/Suppliers"));
+const Support = lazy(() => import("./pages/Support"));
+const LlmKnowledge = lazy(() => import("./pages/LlmKnowledge"));
+const ScaleFramework = lazy(() => import("./pages/ScaleFramework"));
+const ScaleAssessment = lazy(() => import("./pages/ScaleAssessment"));
+const MichelleGriffith = lazy(() => import("./pages/MichelleGriffith"));
+const ExecutiveReadinessIntensive = lazy(
+  () => import("./pages/ExecutiveReadinessIntensive"),
+);
+const LawFirmPRSystem = lazy(() => import("./pages/LawFirmPRSystem"));
+const NonprofitConsulting = lazy(() => import("./pages/NonprofitConsulting"));
+const LawFirmTechnology = lazy(() => import("./pages/LawFirmTechnology"));
+const FractionalCOO = lazy(() => import("./pages/FractionalCOO"));
+const StrategicPlanning = lazy(() => import("./pages/StrategicPlanning"));
+const MissionFoundation = lazy(() => import("./pages/MissionFoundation"));
+const IntegratedExecutiveAdvisory = lazy(
+  () => import("./pages/IntegratedExecutiveAdvisory"),
+);
+const CompanyProfile = lazy(() => import("./pages/CompanyProfile"));
+const ClientResults = lazy(() => import("./pages/ClientResults"));
+const ThaniaClevenger = lazy(() => import("./pages/ThaniaClevenger"));
+const AshleyClevenger = lazy(() => import("./pages/AshleyClevenger"));
+const NestorOrtiz = lazy(() => import("./pages/NestorOrtiz"));
+const AnalyticsDashboard = lazy(() => import("./pages/AnalyticsDashboard"));
+const CaseStudyLawFirmIntake = lazy(
+  () => import("./pages/CaseStudyLawFirmIntake"),
+);
+const CaseStudyNonprofitTech = lazy(
+  () => import("./pages/CaseStudyNonprofitTech"),
+);
+const CaseStudyLawFirmWebsite = lazy(
+  () => import("./pages/CaseStudyLawFirmWebsite"),
+);
+const CaseStudyNonprofitGovernance = lazy(
+  () => import("./pages/CaseStudyNonprofitGovernance"),
+);
+const CaseStudyExecutiveReadiness = lazy(
+  () => import("./pages/CaseStudyExecutiveReadiness"),
+);
+const AssessmentResults = lazy(() => import("./pages/AssessmentResults"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogArticle = lazy(() => import("./pages/BlogArticle"));
+const BlogSubdomainRedirect = lazy(
+  () => import("./pages/BlogSubdomainRedirect"),
+);
+const InsightsArticle = lazy(() => import("./pages/InsightsArticle"));
+const AiAutomation = lazy(() => import("./pages/services/AiAutomation"));
+const Cybersecurity = lazy(() => import("./pages/services/Cybersecurity"));
+const Connectivity = lazy(() => import("./pages/services/Connectivity"));
+const CrmWorkflow = lazy(() => import("./pages/services/CrmWorkflow"));
+const WebsiteSeo = lazy(() => import("./pages/services/WebsiteSeo"));
+const IotPhysicalSecurity = lazy(
+  () => import("./pages/services/IotPhysicalSecurity"),
+);
+const DigitalSignage = lazy(() => import("./pages/services/DigitalSignage"));
+const SoftwareSolutions = lazy(
+  () => import("./pages/services/SoftwareSolutions"),
+);
+const MobilityWorkforce = lazy(
+  () => import("./pages/services/MobilityWorkforce"),
+);
+const ReputationManagement = lazy(
+  () => import("./pages/services/ReputationManagement"),
+);
+const ExecutiveCommunications = lazy(
+  () => import("./pages/services/ExecutiveCommunications"),
+);
+const Governance = lazy(() => import("./pages/services/Governance"));
+const CommunityEngagement = lazy(
+  () => import("./pages/services/CommunityEngagement"),
+);
 import { initCrossDomainTracking } from "@/lib/analytics";
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
-import TechnologyHub from "./pages/TechnologyHub";
-import ProfessionalServices from "./pages/ProfessionalServices";
-import MissionDriven from "./pages/MissionDriven";
-import PartnerNetwork from "./pages/PartnerNetwork";
-import AssessmentsHub from "./pages/AssessmentsHub";
-import SolutionOrganizationalGrowth from "./pages/solutions/OrganizationalGrowth";
-import SolutionAiAdoption from "./pages/solutions/AiAdoption";
-import SolutionTechnologyModernization from "./pages/solutions/TechnologyModernization";
-import SolutionOrganizationalChange from "./pages/solutions/OrganizationalChange";
+const TechnologyHub = lazy(() => import("./pages/TechnologyHub"));
+const ProfessionalServices = lazy(
+  () => import("./pages/ProfessionalServices"),
+);
+const MissionDriven = lazy(() => import("./pages/MissionDriven"));
+const PartnerNetwork = lazy(() => import("./pages/PartnerNetwork"));
+const AssessmentsHub = lazy(() => import("./pages/AssessmentsHub"));
+const SolutionOrganizationalGrowth = lazy(
+  () => import("./pages/solutions/OrganizationalGrowth"),
+);
+const SolutionAiAdoption = lazy(
+  () => import("./pages/solutions/AiAdoption"),
+);
+const SolutionTechnologyModernization = lazy(
+  () => import("./pages/solutions/TechnologyModernization"),
+);
+const SolutionOrganizationalChange = lazy(
+  () => import("./pages/solutions/OrganizationalChange"),
+);
 const queryClient = new QueryClient();
 
 const onBlogHost = isBlogHost();
 initCrossDomainTracking();
+
+/** Route-level chunk loading fallback — branded, minimal, no layout shift. */
+function RouteFallback() {
+  return (
+    <div
+      className="flex min-h-[60vh] items-center justify-center"
+      role="status"
+      aria-live="polite"
+    >
+      <span className="sr-only">Loading page…</span>
+      <span
+        className="h-8 w-8 animate-spin rounded-full border-2 border-primary/30 border-t-primary"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
 
 /**
  * Client-side fallback for legacy .html URLs on the main domain.
@@ -175,244 +237,248 @@ const App = () => (
           <BrowserRouter>
             {onBlogHost ? (
               <BlogLayout>
-                <Routes>
-                  <Route path="/" element={<Blog />} />
-                  <Route path="/:slug" element={<BlogArticle />} />
-                  {/* On the subdomain, /blog/:slug redirects to /:slug (canonical) */}
-                  <Route
-                    path="/blog/:slug"
-                    element={<BlogSubdomainRedirect />}
-                  />
-                  {/* Legacy /post/:slug → canonical article, or 404 if no replacement */}
-                  <Route
-                    path="/post/:slug"
-                    element={<BlogSubdomainRedirect />}
-                  />
-                  {/* Multi-segment unknown paths (e.g. /behind-the-brand/tag/x) → 404, not blog index */}
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
+                <Suspense fallback={<RouteFallback />}>
+                  <Routes>
+                    <Route path="/" element={<Blog />} />
+                    <Route path="/:slug" element={<BlogArticle />} />
+                    {/* On the subdomain, /blog/:slug redirects to /:slug (canonical) */}
+                    <Route
+                      path="/blog/:slug"
+                      element={<BlogSubdomainRedirect />}
+                    />
+                    {/* Legacy /post/:slug → canonical article, or 404 if no replacement */}
+                    <Route
+                      path="/post/:slug"
+                      element={<BlogSubdomainRedirect />}
+                    />
+                    {/* Multi-segment unknown paths (e.g. /behind-the-brand/tag/x) → 404, not blog index */}
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </Suspense>
               </BlogLayout>
             ) : (
               <Layout>
-                <Routes>
-                  <Route path="/" element={<Index />} />
-                  <Route path="/services" element={<Services />} />
-                  <Route path="/services/operations" element={<Operations />} />
-                  <Route
-                    path="/services/technology"
-                    element={<TechnologyHub />}
-                  />
-                  <Route path="/services/leadership" element={<Leadership />} />
-                  <Route
-                    path="/services/communications"
-                    element={<Communications />}
-                  />
-                  {/* Keeping old routes for backward compatibility if needed, or redirecting. We'll just map them to the same components for now */}
-                  <Route path="/insights" element={<Insights />} />
-                  <Route
-                    path="/assessments/cyber-readiness"
-                    element={<CyberAssessment />}
-                  />
-                  <Route
-                    path="/assessments/technology"
-                    element={<TechAssessment />}
-                  />
-                  <Route path="/assessments/seo" element={<SeoAssessment />} />
-                  <Route
-                    path="/assessments/system-health"
-                    element={<SystemHealthAssessment />}
-                  />
-                  <Route
-                    path="/assessments/dashboard"
-                    element={<AssessmentDashboard />}
-                  />
-                  {/* Central assessments hub — diagnostic entry point */}
-                  <Route path="/assessments" element={<AssessmentsHub />} />
-                  {/* Cross-pillar solution pages — enter through the problem */}
-                  <Route
-                    path="/solutions/organizational-growth"
-                    element={<SolutionOrganizationalGrowth />}
-                  />
-                  <Route
-                    path="/solutions/ai-adoption"
-                    element={<SolutionAiAdoption />}
-                  />
-                  <Route
-                    path="/solutions/technology-modernization"
-                    element={<SolutionTechnologyModernization />}
-                  />
-                  <Route
-                    path="/solutions/organizational-change"
-                    element={<SolutionOrganizationalChange />}
-                  />
-                  <Route path="/contact" element={<Contact />} />
-                  <Route path="/policy" element={<Policy />} />
-                  <Route path="/terms" element={<Terms />} />
-                  <Route path="/a2p" element={<A2p />} />
-                  <Route path="/accessibility" element={<Accessibility />} />
-                  <Route path="/elevation" element={<Elevation />} />
-                  <Route path="/services/seo" element={<SeoServices />} />
-                  <Route path="/portfolio" element={<Portfolio />} />
-                  <Route path="/team" element={<Team />} />
-                  <Route path="/sitemap" element={<Sitemap />} />
-                  <Route path="/suppliers" element={<Suppliers />} />
-                  <Route path="/support" element={<Support />} />
-                  <Route path="/llm-knowledge" element={<LlmKnowledge />} />
-                  <Route path="/scale" element={<ScaleFramework />} />
-                  <Route
-                    path="/scale/assessment"
-                    element={<ScaleAssessment />}
-                  />
-                  <Route
-                    path="/michelle-griffith"
-                    element={<MichelleGriffith />}
-                  />
-                  <Route
-                    path="/executive-readiness-intensive"
-                    element={<ExecutiveReadinessIntensive />}
-                  />
-                  <Route
-                    path="/law-firm-pr-system"
-                    element={<LawFirmPRSystem />}
-                  />
-                  <Route
-                    path="/nonprofit-consulting"
-                    element={<NonprofitConsulting />}
-                  />
-                  <Route
-                    path="/professional-services"
-                    element={<ProfessionalServices />}
-                  />
-                  <Route
-                    path="/mission-driven-organizations"
-                    element={<MissionDriven />}
-                  />
-                  <Route path="/partners" element={<PartnerNetwork />} />
-                  <Route
-                    path="/law-firm-technology"
-                    element={<LawFirmTechnology />}
-                  />
-                  <Route path="/fractional-coo" element={<FractionalCOO />} />
-                  <Route
-                    path="/strategic-planning"
-                    element={<StrategicPlanning />}
-                  />
-                  <Route
-                    path="/mission-foundation"
-                    element={<MissionFoundation />}
-                  />
-                  <Route
-                    path="/integrated-executive-advisory"
-                    element={<IntegratedExecutiveAdvisory />}
-                  />
-                  <Route path="/company-profile" element={<CompanyProfile />} />
-                  <Route path="/client-results" element={<ClientResults />} />
-                  <Route
-                    path="/thania-clevenger"
-                    element={<ThaniaClevenger />}
-                  />
-                  <Route
-                    path="/ashley-clevenger"
-                    element={<AshleyClevenger />}
-                  />
-                  <Route path="/nestor-ortiz" element={<NestorOrtiz />} />
-                  <Route
-                    path="/analytics-dashboard"
-                    element={<AnalyticsDashboard />}
-                  />
-                  <Route
-                    path="/case-studies/law-firm-intake-automation"
-                    element={<CaseStudyLawFirmIntake />}
-                  />
-                  <Route
-                    path="/case-studies/nonprofit-tech-consolidation"
-                    element={<CaseStudyNonprofitTech />}
-                  />
-                  <Route
-                    path="/case-studies/law-firm-website-transformation"
-                    element={<CaseStudyLawFirmWebsite />}
-                  />
-                  <Route
-                    path="/case-studies/nonprofit-governance-operations"
-                    element={<CaseStudyNonprofitGovernance />}
-                  />
-                  <Route
-                    path="/case-studies/executive-readiness-stakeholder-comms"
-                    element={<CaseStudyExecutiveReadiness />}
-                  />
-                  <Route
-                    path="/assessments/results"
-                    element={<AssessmentResults />}
-                  />
-                  {/* Insights — the single canonical blog. /insights/:slug is the
+                <Suspense fallback={<RouteFallback />}>
+                  <Routes>
+                    <Route path="/" element={<Index />} />
+                    <Route path="/services" element={<Services />} />
+                    <Route path="/services/operations" element={<Operations />} />
+                    <Route
+                      path="/services/technology"
+                      element={<TechnologyHub />}
+                    />
+                    <Route path="/services/leadership" element={<Leadership />} />
+                    <Route
+                      path="/services/communications"
+                      element={<Communications />}
+                    />
+                    {/* Keeping old routes for backward compatibility if needed, or redirecting. We'll just map them to the same components for now */}
+                    <Route path="/insights" element={<Insights />} />
+                    <Route
+                      path="/assessments/cyber-readiness"
+                      element={<CyberAssessment />}
+                    />
+                    <Route
+                      path="/assessments/technology"
+                      element={<TechAssessment />}
+                    />
+                    <Route path="/assessments/seo" element={<SeoAssessment />} />
+                    <Route
+                      path="/assessments/system-health"
+                      element={<SystemHealthAssessment />}
+                    />
+                    <Route
+                      path="/assessments/dashboard"
+                      element={<AssessmentDashboard />}
+                    />
+                    {/* Central assessments hub — diagnostic entry point */}
+                    <Route path="/assessments" element={<AssessmentsHub />} />
+                    {/* Cross-pillar solution pages — enter through the problem */}
+                    <Route
+                      path="/solutions/organizational-growth"
+                      element={<SolutionOrganizationalGrowth />}
+                    />
+                    <Route
+                      path="/solutions/ai-adoption"
+                      element={<SolutionAiAdoption />}
+                    />
+                    <Route
+                      path="/solutions/technology-modernization"
+                      element={<SolutionTechnologyModernization />}
+                    />
+                    <Route
+                      path="/solutions/organizational-change"
+                      element={<SolutionOrganizationalChange />}
+                    />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/policy" element={<Policy />} />
+                    <Route path="/terms" element={<Terms />} />
+                    <Route path="/a2p" element={<A2p />} />
+                    <Route path="/accessibility" element={<Accessibility />} />
+                    <Route path="/elevation" element={<Elevation />} />
+                    <Route path="/services/seo" element={<SeoServices />} />
+                    <Route path="/portfolio" element={<Portfolio />} />
+                    <Route path="/team" element={<Team />} />
+                    <Route path="/sitemap" element={<Sitemap />} />
+                    <Route path="/suppliers" element={<Suppliers />} />
+                    <Route path="/support" element={<Support />} />
+                    <Route path="/llm-knowledge" element={<LlmKnowledge />} />
+                    <Route path="/scale" element={<ScaleFramework />} />
+                    <Route
+                      path="/scale/assessment"
+                      element={<ScaleAssessment />}
+                    />
+                    <Route
+                      path="/michelle-griffith"
+                      element={<MichelleGriffith />}
+                    />
+                    <Route
+                      path="/executive-readiness-intensive"
+                      element={<ExecutiveReadinessIntensive />}
+                    />
+                    <Route
+                      path="/law-firm-pr-system"
+                      element={<LawFirmPRSystem />}
+                    />
+                    <Route
+                      path="/nonprofit-consulting"
+                      element={<NonprofitConsulting />}
+                    />
+                    <Route
+                      path="/professional-services"
+                      element={<ProfessionalServices />}
+                    />
+                    <Route
+                      path="/mission-driven-organizations"
+                      element={<MissionDriven />}
+                    />
+                    <Route path="/partners" element={<PartnerNetwork />} />
+                    <Route
+                      path="/law-firm-technology"
+                      element={<LawFirmTechnology />}
+                    />
+                    <Route path="/fractional-coo" element={<FractionalCOO />} />
+                    <Route
+                      path="/strategic-planning"
+                      element={<StrategicPlanning />}
+                    />
+                    <Route
+                      path="/mission-foundation"
+                      element={<MissionFoundation />}
+                    />
+                    <Route
+                      path="/integrated-executive-advisory"
+                      element={<IntegratedExecutiveAdvisory />}
+                    />
+                    <Route path="/company-profile" element={<CompanyProfile />} />
+                    <Route path="/client-results" element={<ClientResults />} />
+                    <Route
+                      path="/thania-clevenger"
+                      element={<ThaniaClevenger />}
+                    />
+                    <Route
+                      path="/ashley-clevenger"
+                      element={<AshleyClevenger />}
+                    />
+                    <Route path="/nestor-ortiz" element={<NestorOrtiz />} />
+                    <Route
+                      path="/analytics-dashboard"
+                      element={<AnalyticsDashboard />}
+                    />
+                    <Route
+                      path="/case-studies/law-firm-intake-automation"
+                      element={<CaseStudyLawFirmIntake />}
+                    />
+                    <Route
+                      path="/case-studies/nonprofit-tech-consolidation"
+                      element={<CaseStudyNonprofitTech />}
+                    />
+                    <Route
+                      path="/case-studies/law-firm-website-transformation"
+                      element={<CaseStudyLawFirmWebsite />}
+                    />
+                    <Route
+                      path="/case-studies/nonprofit-governance-operations"
+                      element={<CaseStudyNonprofitGovernance />}
+                    />
+                    <Route
+                      path="/case-studies/executive-readiness-stakeholder-comms"
+                      element={<CaseStudyExecutiveReadiness />}
+                    />
+                    <Route
+                      path="/assessments/results"
+                      element={<AssessmentResults />}
+                    />
+                    {/* Insights — the single canonical blog. /insights/:slug is the
                     article detail page. */}
-                  <Route path="/insights/:slug" element={<InsightsArticle />} />
-                  {/* Legacy /blog routes redirect to /insights to consolidate the
+                    <Route path="/insights/:slug" element={<InsightsArticle />} />
+                    {/* Legacy /blog routes redirect to /insights to consolidate the
                     two blog systems into one canonical blog. */}
-                  <Route
-                    path="/blog"
-                    element={<BlogRedirect to="/insights" />}
-                  />
-                  <Route path="/blog/:slug" element={<BlogSlugRedirect />} />
-                  {/* Technology sub-services */}
-                  <Route
-                    path="/services/technology/ai-automation"
-                    element={<AiAutomation />}
-                  />
-                  <Route
-                    path="/services/technology/cybersecurity"
-                    element={<Cybersecurity />}
-                  />
-                  <Route
-                    path="/services/technology/connectivity"
-                    element={<Connectivity />}
-                  />
-                  <Route
-                    path="/services/technology/crm-workflow"
-                    element={<CrmWorkflow />}
-                  />
-                  <Route
-                    path="/services/technology/website-seo"
-                    element={<WebsiteSeo />}
-                  />
-                  <Route
-                    path="/services/technology/iot-physical-security"
-                    element={<IotPhysicalSecurity />}
-                  />
-                  <Route
-                    path="/services/technology/digital-signage"
-                    element={<DigitalSignage />}
-                  />
-                  <Route
-                    path="/services/technology/software-solutions"
-                    element={<SoftwareSolutions />}
-                  />
-                  <Route
-                    path="/services/technology/mobility-workforce"
-                    element={<MobilityWorkforce />}
-                  />
-                  {/* Communications sub-services */}
-                  <Route
-                    path="/services/communications/reputation-management"
-                    element={<ReputationManagement />}
-                  />
-                  <Route
-                    path="/services/communications/executive-communications"
-                    element={<ExecutiveCommunications />}
-                  />
-                  {/* Operations sub-services */}
-                  <Route
-                    path="/services/operations/governance"
-                    element={<Governance />}
-                  />
-                  {/* Leadership sub-services */}
-                  <Route
-                    path="/services/leadership/community-engagement"
-                    element={<CommunityEngagement />}
-                  />
-                  {/* Legacy .html URLs redirect (server 301 first); else NotFound */}
-                  <Route path="*" element={<LegacyRedirectHandler />} />
-                </Routes>
+                    <Route
+                      path="/blog"
+                      element={<BlogRedirect to="/insights" />}
+                    />
+                    <Route path="/blog/:slug" element={<BlogSlugRedirect />} />
+                    {/* Technology sub-services */}
+                    <Route
+                      path="/services/technology/ai-automation"
+                      element={<AiAutomation />}
+                    />
+                    <Route
+                      path="/services/technology/cybersecurity"
+                      element={<Cybersecurity />}
+                    />
+                    <Route
+                      path="/services/technology/connectivity"
+                      element={<Connectivity />}
+                    />
+                    <Route
+                      path="/services/technology/crm-workflow"
+                      element={<CrmWorkflow />}
+                    />
+                    <Route
+                      path="/services/technology/website-seo"
+                      element={<WebsiteSeo />}
+                    />
+                    <Route
+                      path="/services/technology/iot-physical-security"
+                      element={<IotPhysicalSecurity />}
+                    />
+                    <Route
+                      path="/services/technology/digital-signage"
+                      element={<DigitalSignage />}
+                    />
+                    <Route
+                      path="/services/technology/software-solutions"
+                      element={<SoftwareSolutions />}
+                    />
+                    <Route
+                      path="/services/technology/mobility-workforce"
+                      element={<MobilityWorkforce />}
+                    />
+                    {/* Communications sub-services */}
+                    <Route
+                      path="/services/communications/reputation-management"
+                      element={<ReputationManagement />}
+                    />
+                    <Route
+                      path="/services/communications/executive-communications"
+                      element={<ExecutiveCommunications />}
+                    />
+                    {/* Operations sub-services */}
+                    <Route
+                      path="/services/operations/governance"
+                      element={<Governance />}
+                    />
+                    {/* Leadership sub-services */}
+                    <Route
+                      path="/services/leadership/community-engagement"
+                      element={<CommunityEngagement />}
+                    />
+                    {/* Legacy .html URLs redirect (server 301 first); else NotFound */}
+                    <Route path="*" element={<LegacyRedirectHandler />} />
+                  </Routes>
+                </Suspense>
               </Layout>
             )}
           </BrowserRouter>

@@ -226,6 +226,10 @@ export default function Elevation() {
                 src="https://vibe.filesafe.space/1776094666446468637/attachments/d31fec80-3f5f-401b-ab67-859321feb7ab.png"
                 alt="AI Dashboard"
                 className="rounded-[24px] shadow-[0_30px_120px_rgba(0,0,0,0.15)] border border-white/50 w-full object-cover"
+                loading="lazy"
+                decoding="async"
+                width="1200"
+                height="800"
               />
             </FadeUp>
           </div>
@@ -322,6 +326,8 @@ export default function Elevation() {
                     src="https://vibe.filesafe.space/1776094666446468637/attachments/d31fec80-3f5f-401b-ab67-859321feb7ab.png"
                     alt="Video Thumbnail"
                     className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-500"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(252,223,2,0.5)] group-hover:scale-110 transition-transform duration-300">
