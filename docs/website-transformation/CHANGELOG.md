@@ -24,3 +24,14 @@
 
 ### No Production Changes
 Phase 1 is documentation-only. No code, routes, redirects, metadata, or configuration were modified.
+
+## Phase 5.1 — HTTP Routing and Indexability
+
+### 2026-12-03
+- Established hosting architecture: AI Studio (Vibe) static hosting, not Cloudflare
+- Confirmed root cause: SPA catch-all returns 200 for all paths; `_redirects` and `_middleware.ts` are not executed by the host
+- Regenerated static routing fallback files (25 files in `public/`) from authoritative `src/lib/routes.ts`
+- Verified `cloudflare/edge-routing-worker.js` stays in sync with routes.ts (route-sync test extended)
+- Created `HTTP-ROUTING-AUDIT.md` and `HTTP-ROUTING-TEST-RESULTS.md`
+- Ran full test suite: 140/140 pass
+- Production HTTP 301/404 enforcement remains blocked until Cloudflare proxying is enabled on the domain (documented as external action)

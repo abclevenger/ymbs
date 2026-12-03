@@ -1,0 +1,109 @@
+# HTTP Routing Audit — 2026-12-03T17:04:38.141Z
+# Base: https://ymbs.pro
+
+OK   | valid    | / | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/
+OK   | valid    | /services | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services
+OK   | valid    | /services/operations | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/operations
+OK   | valid    | /services/technology | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/technology
+OK   | valid    | /services/leadership | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/leadership
+OK   | valid    | /services/communications | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/communications
+OK   | valid    | /insights | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/insights
+OK   | valid    | /assessments | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/assessments
+OK   | valid    | /assessments/cyber-readiness | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/assessments/cyber-readiness
+OK   | valid    | /assessments/technology | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/assessments/technology
+OK   | valid    | /assessments/seo | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/assessments/seo
+OK   | valid    | /assessments/system-health | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/assessments/system-health
+OK   | valid    | /solutions/organizational-growth | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/solutions/organizational-growth
+OK   | valid    | /solutions/ai-adoption | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/solutions/ai-adoption
+OK   | valid    | /solutions/technology-modernization | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/solutions/technology-modernization
+OK   | valid    | /solutions/organizational-change | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/solutions/organizational-change
+OK   | valid    | /contact | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/contact
+OK   | valid    | /policy | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/policy
+OK   | valid    | /terms | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/terms
+OK   | valid    | /a2p | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/a2p
+OK   | valid    | /accessibility | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/accessibility
+OK   | valid    | /elevation | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/elevation
+OK   | valid    | /services/seo | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/seo
+OK   | valid    | /portfolio | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/portfolio
+OK   | valid    | /team | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/team
+OK   | valid    | /sitemap | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/sitemap
+OK   | valid    | /suppliers | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/suppliers
+OK   | valid    | /support | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/support
+OK   | valid    | /llm-knowledge | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/llm-knowledge
+OK   | valid    | /scale | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/scale
+OK   | valid    | /scale/assessment | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/scale/assessment
+OK   | valid    | /michelle-griffith | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/michelle-griffith
+OK   | valid    | /executive-readiness-intensive | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/executive-readiness-intensive
+OK   | valid    | /law-firm-pr-system | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/law-firm-pr-system
+OK   | valid    | /nonprofit-consulting | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/nonprofit-consulting
+OK   | valid    | /professional-services | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/professional-services
+OK   | valid    | /mission-driven-organizations | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/mission-driven-organizations
+OK   | valid    | /partners | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/partners
+OK   | valid    | /law-firm-technology | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/law-firm-technology
+OK   | valid    | /fractional-coo | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/fractional-coo
+OK   | valid    | /strategic-planning | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/strategic-planning
+OK   | valid    | /mission-foundation | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/mission-foundation
+OK   | valid    | /integrated-executive-advisory | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/integrated-executive-advisory
+OK   | valid    | /company-profile | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/company-profile
+OK   | valid    | /client-results | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/client-results
+OK   | valid    | /thania-clevenger | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/thania-clevenger
+OK   | valid    | /ashley-clevenger | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/ashley-clevenger
+OK   | valid    | /nestor-ortiz | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/nestor-ortiz
+OK   | valid    | /case-studies/law-firm-intake-automation | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/case-studies/law-firm-intake-automation
+OK   | valid    | /case-studies/nonprofit-tech-consolidation | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/case-studies/nonprofit-tech-consolidation
+OK   | valid    | /case-studies/law-firm-website-transformation | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/case-studies/law-firm-website-transformation
+OK   | valid    | /case-studies/nonprofit-governance-operations | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/case-studies/nonprofit-governance-operations
+OK   | valid    | /case-studies/executive-readiness-stakeholder-comms | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/case-studies/executive-readiness-stakeholder-comms
+OK   | valid    | /services/technology/ai-automation | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/technology/ai-automation
+OK   | valid    | /services/technology/cybersecurity | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/technology/cybersecurity
+OK   | valid    | /services/technology/connectivity | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/technology/connectivity
+OK   | valid    | /services/technology/crm-workflow | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/technology/crm-workflow
+OK   | valid    | /services/technology/website-seo | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/technology/website-seo
+OK   | valid    | /services/technology/iot-physical-security | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/technology/iot-physical-security
+OK   | valid    | /services/technology/digital-signage | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/technology/digital-signage
+OK   | valid    | /services/technology/software-solutions | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/technology/software-solutions
+OK   | valid    | /services/technology/mobility-workforce | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/technology/mobility-workforce
+OK   | valid    | /services/communications/reputation-management | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/communications/reputation-management
+OK   | valid    | /services/communications/executive-communications | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/communications/executive-communications
+OK   | valid    | /services/operations/governance | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/operations/governance
+OK   | valid    | /services/leadership/community-engagement | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/services/leadership/community-engagement
+FAIL | redirect | /technology/digital-signage-menu-boards.html | expected: 301 -> /services/technology/digital-signage | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/technology/digital-signage-menu-boards.html
+FAIL | redirect | /technology/iot-physical-security.html | expected: 301 -> /services/technology/iot-physical-security | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/technology/iot-physical-security.html
+FAIL | redirect | /technology/ai-communications.html | expected: 301 -> /services/technology/ai-automation | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/technology/ai-communications.html
+FAIL | redirect | /technology/online-reputation-management.html | expected: 301 -> /services/communications/reputation-management | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/technology/online-reputation-management.html
+FAIL | redirect | /technology/software-solutions.html | expected: 301 -> /services/technology/software-solutions | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/technology/software-solutions.html
+FAIL | redirect | /technology/mobility-workforce.html | expected: 301 -> /services/technology/mobility-workforce | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/technology/mobility-workforce.html
+FAIL | redirect | /technology/digital-growth.html | expected: 301 -> /services/technology/website-seo | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/technology/digital-growth.html
+FAIL | redirect | /technology-services/technology-assessment.html | expected: 301 -> /assessments/technology | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/technology-services/technology-assessment.html
+FAIL | redirect | /enterprise-connectivity.html | expected: 301 -> /services/technology/connectivity | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/enterprise-connectivity.html
+FAIL | redirect | /comprehensive-technology-audit-services.html | expected: 301 -> /assessments/technology | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/comprehensive-technology-audit-services.html
+FAIL | redirect | /leadership/community-research-engagement.html | expected: 301 -> /services/leadership/community-engagement | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/leadership/community-research-engagement.html
+FAIL | redirect | /mission-foundation/board-governance-framework.html | expected: 301 -> /services/operations/governance | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/mission-foundation/board-governance-framework.html
+FAIL | redirect | /mission-foundation/ | expected: 301 -> /mission-foundation | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/mission-foundation/
+FAIL | redirect | /nonprofit-strategy-development-vs-traditional-business-models.html | expected: 301 -> /nonprofit-consulting | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/nonprofit-strategy-development-vs-traditional-business-models.html
+FAIL | redirect | /unlock-nonprofit-success-strategic-development.html | expected: 301 -> /nonprofit-consulting | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/unlock-nonprofit-success-strategic-development.html
+FAIL | redirect | /empowering-nonprofits-florida-ymbs-consulting-insights.html | expected: 301 -> /nonprofit-consulting | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/empowering-nonprofits-florida-ymbs-consulting-insights.html
+FAIL | redirect | /blog | expected: 301 -> /insights | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/blog
+FAIL | redirect | /operations | expected: 301 -> /services/operations | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/operations
+FAIL | redirect | /technology | expected: 301 -> /services/technology | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/technology
+FAIL | redirect | /communications | expected: 301 -> /services/communications | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/communications
+FAIL | redirect | /leadership | expected: 301 -> /services/leadership | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/leadership
+OK   | noindex  | /analytics-dashboard | expected: 200 (noindex) | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/analytics-dashboard
+OK   | noindex  | /assessments/dashboard | expected: 200 (noindex) | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/assessments/dashboard
+OK   | noindex  | /assessments/results | expected: 200 (noindex) | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/assessments/results
+FAIL | alias    | /index.html | expected: 301 -> / | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/index.html
+FAIL | alias    | /home | expected: 301 -> / | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/home
+FAIL | alias    | /home/ | expected: 301 -> / | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/home/
+FAIL | alias    | /index | expected: 301 -> / | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/index
+FAIL | alias    | /index/ | expected: 301 -> / | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/index/
+FAIL | unknown  | /seo-404-test-987654 | expected: 404 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/seo-404-test-987654
+FAIL | unknown  | /fake-path-nested/unknown | expected: 404 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/fake-path-nested/unknown
+OK   | edge     | /contact/ | expected: 200/301 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/contact/
+OK   | edge     | /team/ | expected: 200/301 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/team/
+OK   | edge     | /CONTACT | expected: 200/301 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/CONTACT
+OK   | edge     | /Contact | expected: 200/301 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/Contact
+OK   | edge     | /robots.txt | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/robots.txt
+OK   | edge     | /sitemap.xml | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/sitemap.xml
+OK   | edge     | /favicon.svg | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/favicon.svg
+OK   | edge     | /index-now-b5246913-dc40-4f3d-877d-be51133d3a77 | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/index-now-b5246913-dc40-4f3d-877d-be51133d3a77
+OK   | dynamic  | /insights/the-hidden-cost-of-disconnected-systems | expected: 200 | actual: 200 | hops: 0 | final: 200 https://ymbs.pro/insights/the-hidden-cost-of-disconnected-systems

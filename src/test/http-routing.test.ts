@@ -287,3 +287,80 @@ describe("HTTP Routing — Blog Subdomain Redirects", () => {
     expect(resolveBlogRedirect("/insights")).toBeNull();
   });
 });
+
+// ─── Phase 5.1: Redirect graph integrity ───
+
+describe("HTTP Routing — Redirect Graph Integrity (Phase 5.1)", () => {
+  const allRedirectSources: string[] = [
+    ...Object.keys(legacyRedirects),
+    ...homepageAliases,
+  ];
+
+  it("has no self-redirect loops", () => {
+    for (const [from, to] of Object.entries(legacyRedirects)) {
+      if (from === to) throw new Error(`Self-loop: ${from}`);
+    }
+  });
+
+  it("has no redirect chains (target is never another redirect source)", () => {
+    for (const [from, to] of Object.entries(legacyRedirects)) {
+      if (allRedirectSources.includes(to)) {
+        throw new Error(
+          `Chain: ${from} → ${to} (which is itself a redirect source)`,
+        );
+      }
+      // homepage alias destinations must be "/" or a valid page, not a redirect source
+      if (to === "/" || isValidPageRoute(to)) continue;
+      throw new Error(`Invalid destination for ${from}: ${to}`);
+    }
+  });
+
+  it("every redirect destination is a valid page or dynamic article slug", () => {
+    for (const [from, to] of Object.entries(legacyRedirects)) {
+      const isValid =
+        isValidPageRoute(to) ||
+        dynamicRoutePrefixes.some((p) => to.startsWith(p));
+      if (!isValid) throw new Error(`Dead target: ${from} → ${to}`);
+    }
+  });
+
+  it("resolveLegacyRedirect agrees with the declared legacyRedirects map", () => {
+    for (const [from, to] of Object.entries(legacyRedirects)) {
+      expect(resolveLegacyRedirect(from)).toBe(to);
+    }
+  });
+
+  it("homepage aliases resolve to / in one hop", () => {
+    for (const alias of homepageAliases) {
+      const dest = resolveLegacyRedirect(alias);
+      expect(dest).toBe("/");
+    }
+  });
+
+  it("resolveLegacyRedirect never resolves to another redirect source (single-hop guarantee)", () => {
+    for (const input of [
+      ...Object.keys(legacyRedirects),
+      ...homepageAliases,
+      "/anything-unknown-987654",
+    ]) {
+      const dest = resolveLegacyRedirect(input);
+      if (dest) expect(allRedirectSources).not.toContain(dest);
+    }
+  });
+
+  it("known valid pages are never classified as redirects", () => {
+    for (const route of validPageRoutes) {
+      expect(resolveLegacyRedirect(route)).toBeNull();
+    }
+  });
+
+  it("unknown URLs are not classified as valid pages (404 at edge)", () => {
+    for (const fake of [
+      "/seo-404-test-987654",
+      "/fake-path-nested/unknown",
+      "/FAKE-CASE-UPPER",
+    ]) {
+      expect(isValidPageRoute(fake)).toBe(false);
+    }
+  });
+});

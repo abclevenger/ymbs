@@ -71,11 +71,11 @@
 | 4.4 | Recurring revenue opportunity tagging | P2 | — | 4.1 |
 
 ### Phase 5 — SEO, AEO, and GEO
-**Status: NOT STARTED**
+**Status: IN PROGRESS**
 
 | ID | Task | Priority | Status | Dependencies |
 |----|------|----------|--------|--------------|
-| 5.1 | Resolve HTTP routing (301/404 at edge) | P0 | — | 1.3 |
+| 5.1 | Resolve HTTP routing (301/404 at edge) | P0 | DONE (local/preview) — production blocked on Cloudflare activation | 1.3 |
 | 5.2 | blog.ymbs.pro consolidation | P1 | — | 1.3 |
 | 5.3 | AI search / LLM discoverability (llms.txt, entity optimization) | P1 | — | 1.3 |
 | 5.4 | Internal linking authority clusters | P2 | — | 1.2, 1.3 |

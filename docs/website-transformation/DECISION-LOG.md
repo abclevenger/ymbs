@@ -44,11 +44,17 @@
 **Rationale:** Description is incomplete and unapproved. Placeholder marked [COPY NEEDED — MICHELLE / NESTOR].
 **Status:** Pending — requires copy from Michelle/Nestor
 
-### D-008: Edge routing fix deferred to Phase 5
+### D-008: Edge routing fix — hosting is AI Studio static, not Cloudflare
+**Date:** 2026-12-03 (updated)
+**Decision:** Production hosting is AI Studio (Vibe) static hosting. `_redirects` and `functions/_middleware.ts` are not executed. Static fallback files in `public/` are the host-executed mechanism. A complete Cloudflare Worker (`cloudflare/edge-routing-worker.js`) is ready to deploy the moment Cloudflare proxying is enabled on the domain.
+**Rationale:** Verified via live HTTP probes — legacy and unknown URLs return 200 + SPA shell. The host has a single catch-all SPA fallback.
+**Status:** Local/preview VERIFIED. Production 301/404 BLOCKED on Cloudflare activation (external action).
+
+### D-011: Single authoritative route source preserved
 **Date:** 2026-12-03
-**Decision:** HTTP 301/404 enforcement at edge layer is a Phase 5 task.
-**Rationale:** Requires confirming hosting platform capabilities and potentially Cloudflare Worker deployment.
-**Status:** Pending
+**Decision:** `src/lib/routes.ts` remains the single source of truth. Static fallback files, `_redirects`, the Cloudflare Worker, and the edge middleware all derive from it. Route-sync tests prevent drift.
+**Rationale:** Avoids a separate route list that can become outdated.
+**Status:** Approved
 
 ### D-009: No environment variables
 **Date:** 2026-12-03
