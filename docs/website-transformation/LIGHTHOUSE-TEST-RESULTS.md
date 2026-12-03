@@ -19,7 +19,8 @@ no-fabricated-measurements rule, **no scores are recorded or estimated.**
 
 ## Known factors that will cap scores regardless of optimization
 
-- Single-bundle JS (~70 synchronous route imports) — largest remaining lever.
+- ~~Single-bundle JS (~70 synchronous route imports)~~ — **RESOLVED**: route-level
+  `React.lazy` code splitting now implemented and verified (see `BUNDLE-ANALYSIS.md`).
 - Google Fonts stylesheet (only render-blocking external CSS).
 - Third-party scripts (GTM, TrailGuide, chat widget) — async but add main-thread work.
 - Static-host TTFB until edge routing/headers are deployed.

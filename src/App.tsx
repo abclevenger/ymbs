@@ -115,18 +115,14 @@ import { initCrossDomainTracking } from "@/lib/analytics";
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
 const TechnologyHub = lazy(() => import("./pages/TechnologyHub"));
-const ProfessionalServices = lazy(
-  () => import("./pages/ProfessionalServices"),
-);
+const ProfessionalServices = lazy(() => import("./pages/ProfessionalServices"));
 const MissionDriven = lazy(() => import("./pages/MissionDriven"));
 const PartnerNetwork = lazy(() => import("./pages/PartnerNetwork"));
 const AssessmentsHub = lazy(() => import("./pages/AssessmentsHub"));
 const SolutionOrganizationalGrowth = lazy(
   () => import("./pages/solutions/OrganizationalGrowth"),
 );
-const SolutionAiAdoption = lazy(
-  () => import("./pages/solutions/AiAdoption"),
-);
+const SolutionAiAdoption = lazy(() => import("./pages/solutions/AiAdoption"));
 const SolutionTechnologyModernization = lazy(
   () => import("./pages/solutions/TechnologyModernization"),
 );
@@ -262,12 +258,18 @@ const App = () => (
                   <Routes>
                     <Route path="/" element={<Index />} />
                     <Route path="/services" element={<Services />} />
-                    <Route path="/services/operations" element={<Operations />} />
+                    <Route
+                      path="/services/operations"
+                      element={<Operations />}
+                    />
                     <Route
                       path="/services/technology"
                       element={<TechnologyHub />}
                     />
-                    <Route path="/services/leadership" element={<Leadership />} />
+                    <Route
+                      path="/services/leadership"
+                      element={<Leadership />}
+                    />
                     <Route
                       path="/services/communications"
                       element={<Communications />}
@@ -282,7 +284,10 @@ const App = () => (
                       path="/assessments/technology"
                       element={<TechAssessment />}
                     />
-                    <Route path="/assessments/seo" element={<SeoAssessment />} />
+                    <Route
+                      path="/assessments/seo"
+                      element={<SeoAssessment />}
+                    />
                     <Route
                       path="/assessments/system-health"
                       element={<SystemHealthAssessment />}
@@ -370,7 +375,10 @@ const App = () => (
                       path="/integrated-executive-advisory"
                       element={<IntegratedExecutiveAdvisory />}
                     />
-                    <Route path="/company-profile" element={<CompanyProfile />} />
+                    <Route
+                      path="/company-profile"
+                      element={<CompanyProfile />}
+                    />
                     <Route path="/client-results" element={<ClientResults />} />
                     <Route
                       path="/thania-clevenger"
@@ -411,7 +419,10 @@ const App = () => (
                     />
                     {/* Insights — the single canonical blog. /insights/:slug is the
                     article detail page. */}
-                    <Route path="/insights/:slug" element={<InsightsArticle />} />
+                    <Route
+                      path="/insights/:slug"
+                      element={<InsightsArticle />}
+                    />
                     {/* Legacy /blog routes redirect to /insights to consolidate the
                     two blog systems into one canonical blog. */}
                     <Route

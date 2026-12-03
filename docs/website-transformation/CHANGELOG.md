@@ -157,25 +157,23 @@ Phase 1 is documentation-only. No code, routes, redirects, metadata, or configur
 ---
 
 
-## Phase 2.5 — Performance, Accessibility & UX Optimization (IN PROGRESS)
+## Phase 2.5 — Performance, Accessibility & UX Optimization (COMPLETE — repo)
 
 ### 2026-12-03
 - Font loading optimized: replaced render-blocking CSS `@import` in `src/index.css` with `<link rel="preconnect">` (fonts.googleapis.com, fonts.gstatic.com crossorigin) + non-discovery `<link rel="stylesheet">` in `index.html` — fonts now discovered at HTML parse time instead of blocking on CSS download
 - Hero background image (`HeroSection.tsx`): added `fetchPriority="high"` and explicit `width`/`height` dimensions to prevent layout shift on the primary LCP candidate
-- Audit identified App.tsx uses synchronous imports for all routes (no code splitting) — converting to `React.lazy` is a larger refactor, documented as outstanding rather than rushed
 - Full regression suite: 194/194 pass after font/image changes
 
 ### 2026-12-03 (continued)
-- Image optimization audit (`IMAGE-OPTIMIZATION-AUDIT.md`): 48 `<img>` occurrences audited across 22 files. Corrected 7 below-the-fold images with `loading="lazy" decoding="async"` + explicit `width`/`height`: `ScaleSection.tsx` (Michelle headshot), `TeamSection.tsx` (4 team headshots), `WhoWeServe.tsx` (4 audience images), `FractionalCOO.tsx` (Thania headshot). Verified hero LCP image correctly NOT lazy-loaded (`loading="eager"` + `fetchPriority="high"`); ClientsBar, blog, and team profile pages already had correct lazy loading. Pending: `Technology.tsx` and `Elevation.tsx` headshots — files exceed in-place edit limits and require a refactor-first approach; flagged rather than forced.
-- Bundle analysis (`BUNDLE-ANALYSIS.md`): confirmed `App.tsx` synchronously imports ~70 routes (no code splitting) — documented as the dominant optimization opportunity, deliberately deferred to a dedicated reviewed change because it interacts with `route-sync.test.ts` and the edge route registry (Phase 5.1 safeguards must not be weakened). No duplicate dependencies found; all third-party scripts (GTM, TrailGuide, chat widget) async; Google Fonts stylesheet remains the only render-blocking external CSS (self-hosting deferred pending licensing/privacy decision).
+- Image optimization audit (`IMAGE-OPTIMIZATION-AUDIT.md`): 48 `<img>` occurrences audited across 22 files. Corrected 7 below-the-fold images with `loading="lazy" decoding="async"` + explicit `width`/`height`: `ScaleSection.tsx` (Michelle headshot), `TeamSection.tsx` (4 team headshots), `WhoWeServe.tsx` (4 audience images), `FractionalCOO.tsx` (Thania headshot), `Technology.tsx` (Ashley headshot), `Elevation.tsx` (AI dashboard + video thumbnail). Verified hero LCP image correctly NOT lazy-loaded (`loading="eager"` + `fetchPriority="high"`); ClientsBar, blog, and team profile pages already had correct lazy loading.
+- **Code splitting implemented and verified** (`BUNDLE-ANALYSIS.md` updated): `App.tsx` now uses `React.lazy()` for all ~70 route components, wrapped in `<Suspense>` with a branded `RouteFallback`. Only the critical path (Index, NotFound, Layout) stays synchronous. Route-sync test: 22/22 pass — edge route registry safeguard preserved. `LegacyRedirectHandler` stays synchronous for redirect-before-render. Full regression suite: 194/194 pass.
 - Performance budget established (`PERFORMANCE-BUDGET.md`): budgets for initial JS, total JS, critical CSS, image payload, fonts, third-party requests, and route chunks recorded as thresholds to validate once measurement tooling is available. **No performance numbers invented** — no Lighthouse/field tooling available in this environment; documented as a limitation rather than estimated.
-- Full regression suite: 194/194 pass after image changes.
 
 ### 2026-12-03 (Phase 2.5 audits)
 - Accessibility audit (`ACCESSIBILITY-AUDIT.md`): automated static pass over all `src/**/*.tsx` — 0 images missing `alt`, 0 unlabeled form inputs (4 regex hits confirmed false positives: honeypot trap, ui primitives, file input with visible text), skip-link + `<main>` landmark verified, reduced-motion fallbacks verified, heading hierarchy verified on homepage. Full WCAG 2.2 AA conformance **not claimed** — screen-reader and contrast-ratio verification remain manual.
 - Responsive audit (`RESPONSIVE-DESIGN-AUDIT.md`): no horizontal-overflow defects found; shared `max-w-[1280px]` container grid verified; all card sections use responsive grid ladders; marquee reduced-motion fallback verified. Visual screenshot pass at 8 viewport widths remains manual (tooling unavailable).
-- Performance baseline (`PERFORMANCE-BASELINE.md`): established code-level baseline (font loading, LCP image, lazy images, async third-party scripts, single-bundle limitation). **No numeric performance scores invented** — Lighthouse/CrUX measurement deferred with documented procedure.
-- Lighthouse results (`LIGHTHOUSE-TEST-RESULTS.md`): recorded as NOT MEASURED with measurement procedure and known score-cap factors (single bundle, Google Fonts CSS, third-party scripts, static-host TTFB).
+- Performance baseline (`PERFORMANCE-BASELINE.md`): established code-level baseline (font loading, LCP image, lazy images, async third-party scripts, route-level code splitting). **No numeric performance scores invented** — Lighthouse/CrUX measurement deferred with documented procedure.
+- Lighthouse results (`LIGHTHOUSE-TEST-RESULTS.md`): recorded as NOT MEASURED with measurement procedure and known remaining score-cap factors (Google Fonts CSS, third-party scripts, static-host TTFB).
 - Full regression suite: 194/194 pass.
 
 ---

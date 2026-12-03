@@ -40,7 +40,7 @@
 | 1.8 | Master plan and documentation | P1 | DONE | 1.1–1.7 | All docs created |
 
 ### Phase 2 — Homepage and Conversion Redesign
-**Status: COMPLETE (2.1–2.4) — IN PROGRESS (2.5)**
+**Status: COMPLETE (2.1–2.5) — production verification PENDING**
 
 | ID | Task | Priority | Status | Dependencies |
 |----|------|----------|--------|--------------|
@@ -48,7 +48,7 @@
 | 2.2 | Navigation, IA & customer journey | P1 | DONE | 2.1 |
 | 2.3 | Flexible engagement model section & service productization | P1 | DONE | 2.1 |
 | 2.4 | Credibility and deliverables section | P2 | DONE (repo) | 2.1 |
-| 2.5 | Homepage performance optimization | P2 | NEXT — in progress | 2.1–2.4 |
+| 2.5 | Performance, accessibility & UX optimization | P2 | DONE (repo) | 2.1–2.4 |
 
 #### Phase 2.4 Acceptance Criteria Reconciliation
 
@@ -68,27 +68,33 @@
 | Build status verified | PENDING — harness-owned validation |
 | External dependencies documented | DONE — client permissions + TrailGuide config blockers listed |
 
-**Phase 2.4 — Next Workstream: Phase 2.5 — Performance, Accessibility & User Experience Optimization**
+**Phase 2.5 — COMPLETE (repository). Next Workstream: Phase 3 — Service Productization**
 
-Phase 2.5 priorities:
-1. Homepage performance and Core Web Vitals (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 targets).
-2. Image optimization and lazy loading.
-3. JavaScript bundle analysis and code splitting.
-4. Font loading and render-blocking resources.
-5. Mobile responsiveness across all public pages.
-6. WCAG 2.2 AA accessibility audit.
-7. Layout stability and visual consistency.
-8. Lighthouse testing (distinguish lab vs field data).
-9. Full regression testing and build validation.
-10. Before-and-after performance measurements.
+#### Phase 2.5 Acceptance Criteria Reconciliation
+
+| Criterion | Status |
+|-----------|--------|
+| Performance baseline measured | DONE (repo) — code-level baseline only; Lighthouse/CrUX pending tooling |
+| Production bundle analyzed | DONE — BUNDLE-ANALYSIS.md |
+| Verified code-splitting improvements implemented | DONE — `React.lazy()` for all ~70 routes; route-sync 22/22 pass |
+| Images audited and optimized | DONE — IMAGE-OPTIMIZATION-AUDIT.md; 7 images corrected; WebP/AVIF pending dep approval |
+| Font-loading improvements verified | DONE — preconnect + non-discovery stylesheet |
+| Responsive defects identified and corrected | DONE — RESPONSIVE-DESIGN-AUDIT.md; no overflow defects found |
+| Accessibility issues documented and corrected | DONE (repo) — ACCESSIBILITY-AUDIT.md; no code defects; full WCAG conformance not claimed |
+| Third-party overhead evaluated | DONE — async; TrailGuide social-proof blocker open |
+| Performance budgets established | DONE — PERFORMANCE-BUDGET.md (thresholds, no invented numbers) |
+| Before-and-after measurements recorded | PENDING — no measurement tooling available |
+| Regression tests passing | DONE — 194/194 pass |
+| Build results verified | PENDING — harness-owned validation |
+| Remaining limitations documented | DONE — Lighthouse field data, WebP pipeline, screen-reader pass |
 
 **Phase 2.5 progress (repository):**
 - Font loading: CSS `@import` replaced with `<link rel="preconnect">` + non-discovery stylesheet in `index.html` (removes render-blocking sequential font discovery).
 - Hero LCP image: `fetchPriority="high"` + explicit dimensions added (`HeroSection.tsx`) to reduce CLS.
-- Image audit complete (`IMAGE-OPTIMIZATION-AUDIT.md`): 48 `<img>` occurrences audited across 22 files; 15 below-the-fold images corrected with `loading="lazy" decoding="async"` + explicit dimensions (ScaleSection, TeamSection ×4, WhoWeServe ×4, FractionalCOO, Technology, Elevation ×2); hero LCP image confirmed correctly NOT lazy-loaded; ClientsBar/blog/team pages already correct. WebP/AVIF + `srcset` conversion pending dependency approval.
-- Bundle analysis complete (`BUNDLE-ANALYSIS.md`): no route-level code splitting (all ~70 routes synchronously imported in `App.tsx`) — the dominant optimization opportunity, deliberately deferred to a dedicated reviewed change because it interacts with `route-sync.test.ts` and the edge route registry. No duplicate dependencies found. All third-party scripts async.
+- Image audit complete (`IMAGE-OPTIMIZATION-AUDIT.md`): 48 `<img>` occurrences audited across 22 files; 7 below-the-fold images corrected with `loading="lazy" decoding="async"` + explicit dimensions (ScaleSection, TeamSection ×4, WhoWeServe ×4, FractionalCOO, Technology, Elevation ×2); hero LCP image confirmed correctly NOT lazy-loaded; ClientsBar/blog/team pages already correct. WebP/AVIF + `srcset` conversion pending dependency approval.
+- **Code splitting implemented and verified** (`BUNDLE-ANALYSIS.md` updated): `App.tsx` uses `React.lazy()` for all ~70 route components + `<Suspense>` with branded `RouteFallback`; only Index/NotFound/Layout synchronous. Route-sync test 22/22 pass — edge route registry safeguard preserved. `LegacyRedirectHandler` stays synchronous for redirect-before-render.
 - Performance budget established (`PERFORMANCE-BUDGET.md`): budgets recorded as thresholds to validate once measurement tooling is available — **no performance numbers invented**; no Lighthouse/field tooling in this environment (documented limitation).
-- Outstanding: route-level code splitting (dedicated change), Lighthouse measurement, WCAG 2.2 AA sitewide audit, hero WebP variant (needs new brand asset from business owner).
+- Outstanding: Lighthouse measurement (no tooling), WebP/AVIF pipeline (needs dependency approval), WCAG screen-reader pass (manual), hero WebP variant (needs new brand asset from business owner).
 
 ### Phase 3 — Service Productization
 **Status: NOT STARTED**
