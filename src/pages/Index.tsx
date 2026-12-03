@@ -10,10 +10,11 @@ import AssessBuildLead from "@/components/home/AssessBuildLead";
 import { HomepageProofStrip } from "@/components/proof/HomepageProof";
 import ClientsBar from "@/components/home/ClientsBar";
 import WhoWeServe from "@/components/home/WhoWeServe";
+import CredibilitySection from "@/components/home/CredibilitySection";
 import ProblemDiscovery from "@/components/home/ProblemDiscovery";
 import EcosystemSection from "@/components/home/EcosystemSection";
 import HowWeWork from "@/components/home/HowWeWork";
-import Deliverables from "@/components/home/Deliverables";
+import DeliverablesLibrary from "@/components/home/DeliverablesLibrary";
 import ScaleSection from "@/components/home/ScaleSection";
 import TeamSection from "@/components/home/TeamSection";
 import FinalCta from "@/components/home/FinalCta";
@@ -45,13 +46,14 @@ export default function Index() {
       <AssessBuildLead />
       <HomepageProofStrip variant="light" />
       <ClientsBar />
+      <CredibilitySection />
       <WhoWeServe />
       <ProblemDiscovery />
       <EcosystemSection />
       <MountainDivider orientation="light-to-dark" />
       <HowWeWork />
       <MountainDivider orientation="dark-to-light" />
-      <Deliverables />
+      <DeliverablesLibrary />
       <MountainDivider orientation="light-to-dark" />
       <ScaleSection />
       <MountainDivider orientation="dark-to-light" />

@@ -3,6 +3,7 @@ import CaseStudyTemplate, {
 } from "@/components/CaseStudyTemplate";
 
 const data: CaseStudyData = {
+  evidenceLevel: 1,
   slug: "executive-readiness-stakeholder-comms",
   client:
     "Mission-Driven Organization — Executive Readiness & Stakeholder Communications",

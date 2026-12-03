@@ -30,6 +30,18 @@ export interface CaseStudyData {
   quote?: string;
   quoteAuthor?: string;
   quoteTitle?: string;
+  /**
+   * Evidence level controls what may be publicly displayed:
+   *   1 — Representative Experience (describes capabilities, no specific metrics)
+   *   2 — Documented Project (approved project details, no verified metrics)
+   *   3 — Measurable Case Study (verified baseline + implementation + results)
+   *   4 — Client-Endorsed Case Study (client-approved outcomes + authorized testimonial)
+   *
+   * Specific result metrics are only rendered when evidenceLevel >= 3.
+   * Client quotes are only rendered when evidenceLevel >= 4.
+   * Defaults to 1 if omitted.
+   */
+  evidenceLevel?: 1 | 2 | 3 | 4;
   /** Relevant SCALE™ dimensions only — do not force all five. */
   scaleDimensions?: string[];
   /** Related service/pillar pages for internal linking. */
@@ -65,6 +77,9 @@ const staggerContainer: Variants = {
 };
 
 export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
+  const evidenceLevel = data.evidenceLevel ?? 1;
+  const showMetrics = evidenceLevel >= 3;
+  const showQuote = evidenceLevel >= 4 && !!data.quote;
   const description = `How YMBS helped ${data.client} solve ${data.industry.toLowerCase()} challenges across ${data.disciplines.join(", ")}.`;
   useEffect(() => {
     track.caseStudyViewed(data.disciplines[0]);
@@ -221,21 +236,42 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             className="text-2xl md:text-3xl font-bold mb-8 text-[#1A2433] text-center"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
-            Results
+            {showMetrics ? "Results" : "What This Engagement Produces"}
           </h2>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {data.results.map((result, i) => (
-              <div
-                key={i}
-                className="flex items-start gap-3 p-6 rounded-xl bg-zinc-50 border border-zinc-200"
-              >
-                <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
-                <span className="text-base text-[#1A2433] font-medium leading-relaxed">
-                  {result}
-                </span>
+          {showMetrics ? (
+            <div className="grid sm:grid-cols-2 gap-4">
+              {data.results.map((result, i) => (
+                <div
+                  key={i}
+                  className="flex items-start gap-3 p-6 rounded-xl bg-zinc-50 border border-zinc-200"
+                >
+                  <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
+                  <span className="text-base text-[#1A2433] font-medium leading-relaxed">
+                    {result}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="max-w-2xl mx-auto space-y-4">
+              <p className="text-base text-zinc-600 leading-relaxed text-center">
+                This engagement illustrates the type of work YMBS performs
+                across {data.disciplines.join(" and ")}. Specific outcome
+                metrics will be displayed as they are verified and approved for
+                publication.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 pt-2">
+                {data.disciplines.map((d) => (
+                  <span
+                    key={d}
+                    className="px-4 py-2 bg-zinc-50 border border-zinc-200 rounded-full text-sm font-medium text-[#1A2433]"
+                  >
+                    {d}
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          )}
         </motion.div>
       </section>
 
@@ -281,7 +317,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       )}
 
       {/* CLIENT QUOTE */}
-      {data.quote && (
+      {showQuote && (
         <section className="py-20 bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.1),transparent)]"></div>
           <motion.div

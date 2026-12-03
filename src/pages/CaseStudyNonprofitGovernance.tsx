@@ -3,6 +3,7 @@ import CaseStudyTemplate, {
 } from "@/components/CaseStudyTemplate";
 
 const data: CaseStudyData = {
+  evidenceLevel: 1,
   slug: "nonprofit-governance-operations",
   client: "Nonprofit — Governance & Operations Overhaul",
   industry: "Nonprofit",

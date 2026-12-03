@@ -3,6 +3,7 @@ import CaseStudyTemplate, {
 } from "@/components/CaseStudyTemplate";
 
 const data: CaseStudyData = {
+  evidenceLevel: 1,
   slug: "law-firm-intake-automation",
   client: "Florida Law Firm — Intake & CRM Automation",
   industry: "Legal Services",

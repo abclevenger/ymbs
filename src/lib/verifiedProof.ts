@@ -204,6 +204,232 @@ export const VERIFIED_PROOF_STRIP = [
 ];
 
 /* ----------------------------------------------------------------------- */
+/* DELIVERABLES LIBRARY — illustrative work products by discipline         */
+/* ----------------------------------------------------------------------- */
+
+export interface DeliverableGroup {
+  discipline: "Operations" | "Technology" | "Communications" | "Leadership" | "Assessment" | "Engagement";
+  items: string[];
+}
+
+export const DELIVERABLES_LIBRARY: DeliverableGroup[] = [
+  {
+    discipline: "Operations",
+    items: [
+      "Business process maps",
+      "Operational improvement roadmaps",
+      "Standard operating procedures (SOPs)",
+      "Accountability frameworks with clear decision rights",
+      "Performance dashboards",
+    ],
+  },
+  {
+    discipline: "Technology",
+    items: [
+      "Technology stack inventories (Living Technology Record)",
+      "Technology roadmaps",
+      "Vendor evaluation matrices",
+      "Systems architecture diagrams",
+      "Automation workflows",
+    ],
+  },
+  {
+    discipline: "Communications",
+    items: [
+      "Communications readiness assessments",
+      "Stakeholder communication plans",
+      "Messaging frameworks",
+      "Strategic communications roadmaps",
+      "V.I.T.A.L.™ campaign deliverables",
+    ],
+  },
+  {
+    discipline: "Leadership",
+    items: [
+      "Executive briefing documents",
+      "Organizational readiness reports",
+      "Strategic planning frameworks",
+      "Leadership action plans",
+      "Executive performance reviews",
+    ],
+  },
+  {
+    discipline: "Assessment",
+    items: [
+      "SCALE™ readiness scorecard",
+      "Priority action roadmap",
+      "Pillar-by-pillar findings",
+      "Recommended next steps",
+    ],
+  },
+  {
+    discipline: "Engagement",
+    items: [
+      "Project-based implementation plans",
+      "Fractional executive support plans",
+      "Ongoing advisory roadmaps",
+      "Diagnostic assessment reports",
+    ],
+  },
+];
+
+/* ----------------------------------------------------------------------- */
+/* INTERNAL EVIDENCE REGISTRY                                               */
+/*                                                                           */
+/* Tracks every credibility claim and its verification status. Entries     */
+/* marked verified: false must NOT be published as fact. The registry       */
+/* prevents unsupported claims from being accidentally surfaced during      */
+/* future development.                                                      */
+/* ----------------------------------------------------------------------- */
+
+export interface EvidenceEntry {
+  id: string;
+  project: string;
+  evidenceType: "testimonial" | "metric" | "credential" | "framework" | "industry-experience" | "deliverable";
+  source: string;
+  verificationStatus: "verified" | "pending" | "unverified";
+  publicationPermission: "granted" | "pending" | "not-sought";
+  confidentialityClassification: "public" | "internal" | "confidential";
+  relatedCapabilities: string[];
+  approvedClaims: string[];
+  lastVerificationDate: string;
+  responsibleTeamMember: string;
+}
+
+export const EVIDENCE_REGISTRY: EvidenceEntry[] = [
+  {
+    id: "EVD-001",
+    project: "Michelle Griffith — APR Credential",
+    evidenceType: "credential",
+    source: "Universal Accreditation Board / PRSA",
+    verificationStatus: "verified",
+    publicationPermission: "granted",
+    confidentialityClassification: "public",
+    relatedCapabilities: ["Communications"],
+    approvedClaims: ["Accredited in Public Relations (APR)"],
+    lastVerificationDate: "2026-12-03",
+    responsibleTeamMember: "Michelle Griffith",
+  },
+  {
+    id: "EVD-002",
+    project: "SCALE™ Framework",
+    evidenceType: "framework",
+    source: "YMBS proprietary methodology",
+    verificationStatus: "verified",
+    publicationPermission: "granted",
+    confidentialityClassification: "public",
+    relatedCapabilities: ["Operations", "Technology", "Communications", "Leadership"],
+    approvedClaims: ["SCALE™ operating framework with five dimensions"],
+    lastVerificationDate: "2026-12-03",
+    responsibleTeamMember: "YMBS",
+  },
+  {
+    id: "EVD-003",
+    project: "V.I.T.A.L.™ Methodology",
+    evidenceType: "framework",
+    source: "Michelle Griffith, APR — YMBS proprietary methodology",
+    verificationStatus: "verified",
+    publicationPermission: "granted",
+    confidentialityClassification: "public",
+    relatedCapabilities: ["Communications"],
+    approvedClaims: ["V.I.T.A.L.™ campaign methodology (Visibility → Interest → Trial → Acceptance → Loyalty)"],
+    lastVerificationDate: "2026-12-03",
+    responsibleTeamMember: "Michelle Griffith",
+  },
+  {
+    id: "EVD-004",
+    project: "Living Technology Record",
+    evidenceType: "framework",
+    source: "Ashley Clevenger — YMBS proprietary methodology",
+    verificationStatus: "verified",
+    publicationPermission: "granted",
+    confidentialityClassification: "public",
+    relatedCapabilities: ["Technology"],
+    approvedClaims: ["Living Technology Record — ongoing technology intelligence and management"],
+    lastVerificationDate: "2026-12-03",
+    responsibleTeamMember: "Ashley Clevenger",
+  },
+  {
+    id: "EVD-005",
+    project: "Compass 16 — Leadership Methodology",
+    evidenceType: "framework",
+    source: "Nestor Ortiz — YMBS proprietary methodology",
+    verificationStatus: "pending",
+    publicationPermission: "pending",
+    confidentialityClassification: "internal",
+    relatedCapabilities: ["Leadership"],
+    approvedClaims: [],
+    lastVerificationDate: "2026-12-03",
+    responsibleTeamMember: "Nestor Ortiz",
+  },
+  {
+    id: "EVD-006",
+    project: "Law Firm Intake Automation — Case Study Metrics",
+    evidenceType: "metric",
+    source: "CaseStudyLawFirmIntake.tsx",
+    verificationStatus: "unverified",
+    publicationPermission: "not-sought",
+    confidentialityClassification: "confidential",
+    relatedCapabilities: ["Technology", "Operations"],
+    approvedClaims: [],
+    lastVerificationDate: "2026-12-03",
+    responsibleTeamMember: "Ashley Clevenger",
+  },
+  {
+    id: "EVD-007",
+    project: "Nonprofit Tech Consolidation — Case Study Metrics",
+    evidenceType: "metric",
+    source: "CaseStudyNonprofitTech.tsx",
+    verificationStatus: "unverified",
+    publicationPermission: "not-sought",
+    confidentialityClassification: "confidential",
+    relatedCapabilities: ["Technology", "Operations"],
+    approvedClaims: [],
+    lastVerificationDate: "2026-12-03",
+    responsibleTeamMember: "Ashley Clevenger",
+  },
+  {
+    id: "EVD-008",
+    project: "Veteran-Owned Business Status",
+    evidenceType: "credential",
+    source: "YMBS company status",
+    verificationStatus: "verified",
+    publicationPermission: "granted",
+    confidentialityClassification: "public",
+    relatedCapabilities: [],
+    approvedClaims: ["Veteran-owned business"],
+    lastVerificationDate: "2026-12-03",
+    responsibleTeamMember: "YMBS",
+  },
+  {
+    id: "EVD-009",
+    project: "Client Testimonials (role-attributed)",
+    evidenceType: "testimonial",
+    source: "verifiedProof.ts — VERIFIED_TESTIMONIALS",
+    verificationStatus: "unverified",
+    publicationPermission: "not-sought",
+    confidentialityClassification: "confidential",
+    relatedCapabilities: ["Operations", "Technology", "Communications", "Leadership"],
+    approvedClaims: [],
+    lastVerificationDate: "2026-12-03",
+    responsibleTeamMember: "YMBS",
+  },
+  {
+    id: "EVD-010",
+    project: "Client Logos — Organizations We've Supported",
+    evidenceType: "industry-experience",
+    source: "ClientsBar.tsx — approved logo assets",
+    verificationStatus: "verified",
+    publicationPermission: "granted",
+    confidentialityClassification: "public",
+    relatedCapabilities: ["Technology", "Operations", "Communications", "Leadership"],
+    approvedClaims: ["Logos displayed with organization permission or public visibility"],
+    lastVerificationDate: "2026-12-03",
+    responsibleTeamMember: "YMBS",
+  },
+];
+
+/* ----------------------------------------------------------------------- */
 /* RE-EXPORTS for easy import                                              */
 /* ----------------------------------------------------------------------- */
 
