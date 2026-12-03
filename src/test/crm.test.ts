@@ -7,6 +7,7 @@ import {
   captureAttachments,
   serializeAttachments,
   ATTACHMENT_LIMITS,
+  __resetThrottleForTesting,
 } from "@/lib/crm";
 
 // ---------------------------------------------------------------------------
@@ -44,6 +45,8 @@ let fetchSpy: ReturnType<typeof vi.fn>;
 beforeEach(() => {
   fetchSpy = mockFetchOk();
   vi.stubGlobal("fetch", fetchSpy);
+  // Guarantee throttle-state isolation between tests.
+  __resetThrottleForTesting();
 });
 
 afterEach(() => {
@@ -316,5 +319,97 @@ describe("duplicate submit prevention contract", () => {
 
     await submitLead(baseInput);
     expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Client-side throttle (per formId)
+// ---------------------------------------------------------------------------
+// Uses deterministic fake timers so throttle windows are exact and tests do
+// not depend on real wall-clock latency.
+// ---------------------------------------------------------------------------
+describe("client-side submission throttle", () => {
+  const THROTTLE_MS = 4000;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-01-01T00:00:00Z"));
+    __resetThrottleForTesting();
+    vi.stubGlobal("fetch", mockFetchOk());
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("allows the first submission within the permitted limit", async () => {
+    const result = await submitLead(baseInput);
+    expect(result.ok).toBe(true);
+  });
+
+  it("blocks a second submission that exceeds the limit (same formId)", async () => {
+    await submitLead(baseInput);
+    // Advance just under the window — still throttled.
+    vi.setSystemTime(new Date("2026-01-01T00:00:03Z")); // +3s
+    const result = await submitLead(baseInput);
+    expect(result.ok).toBe(false);
+    const failure = result as Extract<typeof result, { ok: false }>;
+    expect(failure.error).toContain("wait");
+  });
+
+  it("recovers after the throttle window expires", async () => {
+    await submitLead(baseInput);
+    // Advance past the window.
+    vi.setSystemTime(new Date("2026-01-01T00:00:05Z")); // +5s > 4s
+    const result = await submitLead(baseInput);
+    expect(result.ok).toBe(true);
+  });
+
+  it("keeps independent throttle keys per formId", async () => {
+    await submitLead({ ...baseInput, formId: "Contact Form" });
+    // A different formId submitted immediately should NOT be throttled.
+    const result = await submitLead({
+      ...baseInput,
+      formId: "SCALE Assessment",
+    });
+    expect(result.ok).toBe(true);
+  });
+
+  it("prevents duplicate rapid submissions of the same formId", async () => {
+    await submitLead({ ...baseInput, formId: "Support Request" });
+    const immediate = await submitLead({
+      ...baseInput,
+      formId: "Support Request",
+    });
+    expect(immediate.ok).toBe(false);
+  });
+
+  it("isolates throttle state between tests (reset clears prior state)", async () => {
+    // Even though the previous test throttled "Support Request", the
+    // beforeEach reset means a fresh submission succeeds immediately.
+    const result = await submitLead({
+      ...baseInput,
+      formId: "Support Request",
+    });
+    expect(result.ok).toBe(true);
+  });
+
+  it("does not make a network request when throttled", async () => {
+    const localFetch = mockFetchOk();
+    vi.stubGlobal("fetch", localFetch);
+    await submitLead(baseInput);
+    vi.setSystemTime(new Date("2026-01-01T00:00:01Z")); // +1s, within window
+    await submitLead(baseInput);
+    // Only the first (allowed) call hit the network.
+    expect(localFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("throttle window is measured from the last successful submission", async () => {
+    await submitLead(baseInput); // t=0
+    vi.setSystemTime(new Date("2026-01-01T00:00:05Z")); // +5s → allowed, resets clock
+    await submitLead(baseInput);
+    vi.setSystemTime(new Date("2026-01-01T00:00:07Z")); // +2s from reset → throttled
+    const result = await submitLead(baseInput);
+    expect(result.ok).toBe(false);
   });
 });

@@ -109,16 +109,31 @@ export interface SubmitLeadInput {
  * Lightweight client-side submission throttle to deter rapid duplicate/bot
  * submissions. This is a UX safeguard only — enforceable rate limiting must
  * live at the edge layer (Cloudflare Worker). See SECURITY-HARDENING-PLAN.md.
+ *
+ * Throttling is keyed per `formId` so submitting one form (e.g. Contact) does
+ * not block an unrelated form (e.g. SCALE Assessment).
  */
 const MIN_SUBMIT_INTERVAL_MS = 4000;
-let lastSubmitTimestamp = 0;
+const throttleStore = new Map<string, number>();
 
-/** Returns true if a submission is allowed; false if it came too soon. */
-function submissionThrottleAllows(): boolean {
+/** Returns true if a submission is allowed for the given key; false if too soon. */
+function submissionThrottleAllows(key: string): boolean {
   const now = Date.now();
-  if (now - lastSubmitTimestamp < MIN_SUBMIT_INTERVAL_MS) return false;
-  lastSubmitTimestamp = now;
+  const last = throttleStore.get(key) ?? 0;
+  if (now - last < MIN_SUBMIT_INTERVAL_MS) return false;
+  throttleStore.set(key, now);
   return true;
+}
+
+/**
+ * Test-only throttle reset. In production builds `import.meta.env.MODE` is
+ * "production" (or "development"), so this is a no-op — the reset can never be
+ * triggered from a browser global or public endpoint. It exists solely so the
+ * vitest suite can guarantee throttle-state isolation between tests.
+ */
+export function __resetThrottleForTesting(): void {
+  if (import.meta.env?.MODE !== "test") return;
+  throttleStore.clear();
 }
 
 export interface CrmSuccess {
@@ -190,8 +205,8 @@ export async function submitLead(input: SubmitLeadInput): Promise<CrmResult> {
     return { ok: true };
   }
 
-  // Client-side throttle to deter rapid duplicate/bot submissions.
-  if (!submissionThrottleAllows()) {
+  // Client-side throttle to deter rapid duplicate/bot submissions (per formId).
+  if (!submissionThrottleAllows(formId)) {
     return {
       ok: false,
       error: "Please wait a few seconds before submitting again.",
