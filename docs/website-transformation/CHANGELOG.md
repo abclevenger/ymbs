@@ -1,5 +1,14 @@
 # YMBS Website Transformation — Changelog
 
+## Phase 2.2 — Navigation, IA & Customer Journey (2026-12-03)
+- Added SEO Assessment to navigation (assessmentLinks array) — was a real route but missing from nav
+- Created NAVIGATION-AUDIT.md, INFORMATION-ARCHITECTURE.md, CUSTOMER-JOURNEY-MAP.md, CTA-REGISTRY.md, NAVIGATION-TEST-RESULTS.md
+- Verified CTA hierarchy: "Get Clarity" is sole primary CTA; "Take the SCALE™ Assessment" is sole secondary
+- Verified prospective vs existing customer separation (utility bar vs main nav)
+- 194/194 regression tests pass; build clean
+
+## Phase 2.1 — Homepage & Conversion Redesign (2026-12-03)
+
 ## Phase 1 — Technical Foundation (Documentation Only)
 
 ### 2026-12-03

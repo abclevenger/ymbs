@@ -170,6 +170,7 @@ export const assessmentLinks = [
   { title: "SCALE™ Assessment", href: "/scale/assessment" },
   { title: "Technology Assessment", href: "/assessments/technology" },
   { title: "Cyber Readiness", href: "/assessments/cyber-readiness" },
+  { title: "SEO Assessment", href: "/assessments/seo" },
   { title: "System Health", href: "/assessments/system-health" },
   { title: "Assessment Dashboard", href: "/assessments/dashboard" },
 ];
