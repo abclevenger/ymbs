@@ -142,7 +142,20 @@
 | Regression tests passing | DONE — 227/227 pass (20 new) |
 | Build/TypeScript verified | DONE — build OK, TypeScript OK |
 
-Remaining Phase 3.2 work: Batch C — Assessment Conversion Pathways; related service recommendations; final acceptance testing.
+#### Phase 3.2 Batch C + Communications Layer Reconciliation
+
+| Criterion | Status |
+|-----------|--------|
+| Assessment conversion pathways | DONE — AssessmentResultsCTA + assessmentRecommendations wired to 4 assessments |
+| Assessment retake reset verified | DONE — 5 assessments; 9 tests in assessment-retake.test.ts |
+| Duplicate CRM submission on retake | DONE — no retake handler calls submitLead |
+| Communications across SCALE pillars | DONE — CommunicationsStrategicLayer on /services/communications |
+| Liability framed as readiness | DONE — "Liability & Governance Readiness", counsel collaboration, no legal advice |
+| Internal KPI owners / pricing excluded | DONE — verified by communications-layer.test.ts |
+| Regression tests passing | DONE — 243/243 pass |
+| Build/TypeScript verified | PENDING — harness-owned |
+
+Remaining Phase 3.2 work: none at repository level. Next workstream: Phase 3.3 — Industry-Specific Sales Funnels & Customer Acquisition.
 
 ### Phase 4 — CRM and Revenue Automation
 **Status: NOT STARTED**

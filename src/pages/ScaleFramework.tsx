@@ -3,6 +3,7 @@ import ScaleHero from "@/components/scale/ScaleHero";
 import ScaleOverview from "@/components/scale/ScaleOverview";
 import ScaleStages from "@/components/scale/ScaleStages";
 import ScalePillarMap from "@/components/scale/ScalePillarMap";
+import CommunicationsPillarLayer from "@/components/scale/CommunicationsPillarLayer";
 import ScaleLiabilityCallout from "@/components/scale/ScaleLiabilityCallout";
 import ScaleProducts from "@/components/scale/ScaleProducts";
 import ScaleJourney from "@/components/scale/ScaleJourney";

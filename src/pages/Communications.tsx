@@ -9,6 +9,7 @@ import { ProofCard } from "@/components/ProofCard";
 import SEOHead from "@/components/SEOHead";
 import ScaleIntersection from "@/components/ScaleIntersection";
 import CrossDisciplineSection from "@/components/home/CrossDisciplineSection";
+import CommunicationsStrategicLayer from "@/components/communications/CommunicationsStrategicLayer";
 
 const deliverables = [
   "Communications plan",
@@ -427,6 +428,9 @@ export default function Communications() {
             </div>
           </div>
         </section>
+
+        {/* 6b. COMMUNICATIONS ACROSS THE SCALE™ PILLARS */}
+        <CommunicationsStrategicLayer />
 
         {/* 7. MICHELLE INTRODUCTION */}
         <section className="py-20 bg-white border-t border-zinc-200">

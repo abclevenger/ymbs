@@ -266,3 +266,19 @@ All three batches (A: Fractional Leadership, B: Implementation Deliverables, C: 
 - Retake handlers do not trigger CRM submissions — no duplicate contact risk on retake
 - Created `src/test/assessment-retake.test.ts` — 9 regression tests covering result hiding, step/answer reset, lead-capture flag reset, SCALE draft clearing, and no-CRM-submission on retake
 - Full regression suite: 236/236 pass (227 existing + 9 new). Build: OK. TypeScript: OK.
+
+---
+
+## Phase 3.2 — Communications as a Shared SCALE™ Layer
+
+### 2026-12-11
+- Added `CommunicationsStrategicLayer` (`src/components/communications/CommunicationsStrategicLayer.tsx`) to the Communications discipline page, mounted between the integrated-model section and the Michelle Griffith introduction
+- Three new public sections:
+  - **Communications strengthens every SCALE™ pillar** — five cards (S/C/A/L/E) describing what communications adds to each pillar; L is framed as Liability & Governance *Readiness* with counsel collaboration, not legal advice
+  - **How the communications method connects to the work** — Discovery, V.I.T.A.L.™, packaged offerings, and measurement as one method at different depths
+  - **Five places senior communications counsel earns its keep** — onboarding communications, human review of AI-assisted drafts, executive reporting format, positioning/launch story, methodology ownership
+- Created `src/lib/communicationsLayer.ts` as the single content source for the section (`pillarCommunications`, `vitalConnections`, `communicationsLeadershipOpportunities`, `communicationsFrameworkLine`)
+- Deliberately excluded from public output: the internal 11-row KPI scorecard with named reporting owners, partner-agreement IP terms, and internal product-roadmap detail. Measurement is described at a public level only (what is tracked, not who reports it)
+- Created `src/test/communications-layer.test.ts` — 7 tests: pillar order, per-pillar copy presence, Liability readiness framing, framework line, four V.I.T.A.L. connections, five distinct opportunities, and no pricing/reporting-owner leakage
+- Full regression suite: 243/243 pass (236 existing + 7 new). Build: harness-owned, pending.
+- No changes to CRM mappings, analytics identifiers, routes, or assessment logic
