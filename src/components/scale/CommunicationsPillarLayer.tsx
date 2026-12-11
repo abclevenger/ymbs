@@ -1,5 +1,8 @@
 import { motion, Variants } from "framer-motion";
-import { communicationsPillars, communicationsLayerStatement } from "@/lib/communicationsLayer";
+import {
+  communicationsFrameworkLine,
+  pillarCommunications,
+} from "@/lib/communicationsLayer";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -42,7 +45,7 @@ export default function CommunicationsPillarLayer() {
             Communications strengthens every pillar
           </h2>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-            {communicationsLayerStatement}
+            {communicationsFrameworkLine}
           </p>
         </div>
 
@@ -53,7 +56,7 @@ export default function CommunicationsPillarLayer() {
           viewport={{ once: true, margin: "-80px" }}
           className="divide-y divide-border border-y border-border"
         >
-          {communicationsPillars.map((pillar) => (
+          {pillarCommunications.map((pillar) => (
             <motion.li
               key={pillar.pillar}
               variants={fadeUp}

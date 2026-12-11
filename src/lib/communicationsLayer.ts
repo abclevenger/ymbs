@@ -98,7 +98,7 @@ export const communicationsLeadershipOpportunities: CommunicationsOpportunity[] 
       title: "Methodology ownership",
       body: "V.I.T.A.L.™, the discovery method and the communications templates are documented and attributed alongside SCALE™ so ownership is clear as they are shared.",
     },
-];
+  ];
 
 export interface CommunicationsKpi {
   n: number;
@@ -147,8 +147,7 @@ export const communicationsKpis: CommunicationsKpi[] = [
     n: 4,
     stage: "Internal alignment",
     kpi: "Internal message reach",
-    measurement:
-      "Share of staff who open or confirm key announcements.",
+    measurement: "Share of staff who open or confirm key announcements.",
     pillar: "Culture",
     owner: "Client operations lead",
   },
@@ -165,8 +164,7 @@ export const communicationsKpis: CommunicationsKpi[] = [
     n: 6,
     stage: "Internal alignment",
     kpi: "Response preparedness",
-    measurement:
-      "Prepared response plan in place and reviewed on schedule.",
+    measurement: "Prepared response plan in place and reviewed on schedule.",
     pillar: "Liability & Governance Readiness",
     owner: "YMBS communications lead, with counsel as needed",
   },
@@ -183,8 +181,7 @@ export const communicationsKpis: CommunicationsKpi[] = [
     n: 8,
     stage: "Interest",
     kpi: "Audience engagement",
-    measurement:
-      "Website visits, content engagement and newsletter sign-ups.",
+    measurement: "Website visits, content engagement and newsletter sign-ups.",
     pillar: "Alignment",
     owner: "Client operations lead",
   },
