@@ -229,9 +229,9 @@ export default function StrategicMessaging() {
               Four questions that decide whether your message holds
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Messaging work is not a tagline exercise. It is deciding, in
-              plain language, what your organization is and how everyone who
-              speaks for it should describe it.
+              Messaging work is not a tagline exercise. It is deciding, in plain
+              language, what your organization is and how everyone who speaks
+              for it should describe it.
             </p>
           </motion.div>
 
@@ -303,9 +303,7 @@ export default function StrategicMessaging() {
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                    <span className="text-[15px] text-foreground">
-                      {point}
-                    </span>
+                    <span className="text-[15px] text-foreground">{point}</span>
                   </li>
                 ))}
               </ul>
@@ -334,9 +332,7 @@ export default function StrategicMessaging() {
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                    <span className="text-[15px] text-foreground">
-                      {point}
-                    </span>
+                    <span className="text-[15px] text-foreground">{point}</span>
                   </li>
                 ))}
               </ul>

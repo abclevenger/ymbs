@@ -32,6 +32,7 @@ const validPageRoutes = [
   "/services/technology",
   "/services/leadership",
   "/services/communications",
+  "/strategic-messaging",
   "/insights",
   "/assessments",
   "/assessments/cyber-readiness",

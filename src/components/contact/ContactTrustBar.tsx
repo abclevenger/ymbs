@@ -37,7 +37,9 @@ export default function ContactTrustBar() {
             </a>
           </div>
           <div>
-            <p className="text-sm font-bold text-zinc-900 mb-1">Response Time</p>
+            <p className="text-sm font-bold text-zinc-900 mb-1">
+              Response Time
+            </p>
             <p className="text-xs text-zinc-500">
               We follow up on submitted inquiries
             </p>

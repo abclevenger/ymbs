@@ -149,12 +149,12 @@ export default function MichelleGriffith() {
                   Talk With Michelle <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
-              <Link to="/services/communications">
+              <Link to="/strategic-messaging">
                 <Button
                   variant="outline"
                   className="bg-white/5 border-white/10 text-white hover:bg-white/10 font-bold text-lg px-10 py-7 h-auto rounded-full transition-all duration-300 backdrop-blur-md"
                 >
-                  Explore Communications Services
+                  Explore Strategic Messaging
                 </Button>
               </Link>
             </motion.div>

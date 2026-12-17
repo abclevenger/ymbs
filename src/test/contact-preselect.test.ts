@@ -42,6 +42,8 @@ describe("contact service preselection", () => {
   });
 
   it("ignores slugs that map to an option the form does not offer", () => {
-    expect(resolvePreselectedNeed("strategic-messaging", ["operations"])).toBeNull();
+    expect(
+      resolvePreselectedNeed("strategic-messaging", ["operations"]),
+    ).toBeNull();
   });
 });

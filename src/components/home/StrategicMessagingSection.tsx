@@ -30,9 +30,9 @@ export default function StrategicMessagingSection() {
               If your team explains what you do five different ways, a website
               rebuild is a good time to get everyone on the same page. Michelle
               Griffith helps businesses and nonprofits clarify what they do, who
-              they serve, and how to talk about their work. Work with Michelle on
-              a standalone messaging project or bring her in before YMBS designs
-              and builds your new site.
+              they serve, and how to talk about their work. Work with Michelle
+              on a standalone messaging project or bring her in before YMBS
+              designs and builds your new site.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -68,8 +68,8 @@ export default function StrategicMessagingSection() {
                     Standalone messaging project
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    Agree on what to say, who needs to hear it, and how to put it
-                    into words your team can use.
+                    Agree on what to say, who needs to hear it, and how to put
+                    it into words your team can use.
                   </p>
                 </div>
               </div>

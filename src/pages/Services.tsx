@@ -74,6 +74,10 @@ export default function Services() {
         { name: "Mission Foundation™", link: "/mission-foundation" },
         { name: "Strategic Planning", link: "/strategic-planning" },
         {
+          name: "Strategic Messaging & Communications",
+          link: "/strategic-messaging",
+        },
+        {
           name: "Technology Stack Implementation",
           link: "/services/technology",
         },
