@@ -80,6 +80,25 @@ export function buildArticleSchema(opts: ArticleSeoOptions) {
  * Builds the WebPage JSON-LD schema for the blog/insights index page.
  * Canonical is /insights on ymbs.pro (the single blog hub).
  */
+/**
+ * Builds a BreadcrumbList schema for a page. Mirrors the visible breadcrumb
+ * trail so structured data never claims a path the page does not show.
+ */
+export function buildBreadcrumbSchema(
+  items: Array<{ name: string; path: string }>,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
 export function buildBlogIndexSchema() {
   return {
     "@context": "https://schema.org",

@@ -1,21 +1,7 @@
-export interface BlogPost {
-  slug: string;
-  title: string;
-  category: string;
-  /**
-   * Original attribution, kept as source material so an approved byline can be
-   * restored later. It is NOT rendered unless `authorApproved` is true — see
-   * getPostAuthor().
-   */
-  author: string;
-  /** Set to true only once the named advisor has approved the byline. */
-  authorApproved?: boolean;
-  date: string;
-  excerpt: string;
-  image: string;
-  readTime: string;
-  content: string[];
-}
+import type { BlogPost } from "./blog/types";
+import { posts2026 } from "./blog/posts-2026";
+
+export type { BlogPost };
 
 /**
  * Byline rendered on every blog/insights article until an individual advisor
@@ -361,6 +347,7 @@ export const blogPosts: BlogPost[] = [
       "Finally, have an incident response plan. When something goes wrong, the plan should already exist. Who leads? Who communicates? What is the first step? A firm that improvises its response to a breach turns a manageable incident into a reputational crisis.",
     ],
   },
+  ...posts2026,
 ];
 
 export const blogCategories = [

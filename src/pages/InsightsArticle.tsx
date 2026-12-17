@@ -8,7 +8,7 @@ import {
   getPostAuthorLink,
   categoryServiceLinks,
 } from "@/lib/blogPosts";
-import { buildArticleSchema } from "@/lib/seo";
+import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo";
 import SEOHead from "@/components/SEOHead";
 import NotFound from "./NotFound";
 
@@ -35,21 +35,28 @@ export default function InsightsArticle() {
   return (
     <div className="flex flex-col min-h-screen">
       <SEOHead
-        title={`${post.title} | YMBS Blog`}
-        description={post.excerpt}
+        title={post.seoTitle || `${post.title} | YMBS Blog`}
+        description={post.metaDescription || post.excerpt}
         canonical={canonicalPath}
         ogImage={post.image}
         ogType="article"
-        schemaJson={buildArticleSchema({
-          title: post.title,
-          description: post.excerpt,
-          canonicalPath,
-          image: post.image,
-          author: getPostAuthor(post),
-          authorType: "Organization",
-          datePublished: post.date,
-          dateModified: post.date,
-        })}
+        schemaJson={[
+          buildArticleSchema({
+            title: post.title,
+            description: post.metaDescription || post.excerpt,
+            canonicalPath,
+            image: post.image,
+            author: getPostAuthor(post),
+            authorType: "Organization",
+            datePublished: post.date,
+            dateModified: post.date,
+          }),
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Insights", path: "/insights" },
+            { name: post.title, path: canonicalPath },
+          ]),
+        ]}
       />
       {/* Hero */}
       <section className="bg-dark-section text-white pt-32 pb-20 px-6 relative overflow-hidden">
@@ -92,7 +99,7 @@ export default function InsightsArticle() {
         <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-zinc-200 shadow-xl">
           <img
             src={post.image}
-            alt={post.title}
+            alt={post.imageAlt || post.title}
             className="w-full h-full object-cover"
           />
         </div>
