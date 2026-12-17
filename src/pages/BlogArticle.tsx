@@ -30,11 +30,15 @@ export default function BlogArticle() {
 
   if (!post) return <NotFound />;
 
-  const relatedPosts = blogPosts
-    .filter((p) => p.category === post.category && p.slug !== post.slug)
-    .slice(0, 2);
+  const relatedPosts = post.relatedSlugs
+    ? post.relatedSlugs.flatMap((relatedSlug) =>
+        blogPosts.filter((p) => p.slug === relatedSlug && p.slug !== post.slug),
+      ).slice(0, 2)
+    : blogPosts
+        .filter((p) => p.category === post.category && p.slug !== post.slug)
+        .slice(0, 2);
 
-  const service = categoryServiceLinks[post.category];
+  const service = post.service || categoryServiceLinks[post.category];
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -106,7 +110,11 @@ export default function BlogArticle() {
       <article className="py-16 bg-light-section">
         <div className="max-w-3xl mx-auto px-6">
           <div className="space-y-6">
-            {post.content.map((paragraph, i) => (
+            {post.content.map((paragraph, i) => paragraph.startsWith("## ") ? (
+              <h2 key={i} className="text-2xl font-bold text-[#1A2433] mt-10">
+                {paragraph.slice(3)}
+              </h2>
+            ) : (
               <p
                 key={i}
                 className="text-lg text-zinc-700 leading-relaxed"
