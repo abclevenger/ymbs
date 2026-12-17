@@ -77,6 +77,7 @@ export default function CrmWorkflowPage() {
         },
       ]}
       relatedArticleSlugs={[
+        "crm-implementation-checklist-small-business",
         "crm-selection-nonprofits-guide",
         "why-your-new-tech-stack-failed",
       ]}
