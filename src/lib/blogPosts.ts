@@ -1,5 +1,13 @@
 import type { BlogPost } from "./blog/types";
 import { posts2026 } from "./blog/posts-2026";
+import { websiteAndCrmPosts } from "./blog/posts-website-crm";
+import { operationsAndMessagingPosts } from "./blog/posts-coo-messaging";
+import { communicationsReputationPosts } from "./blog/posts-communications-reputation";
+import { nonprofitAndLegalPosts } from "./blog/posts-nonprofit-legal";
+import { operationsAndLeadershipPosts } from "./blog/posts-operations-leadership";
+import { technologyAutomationPosts } from "./blog/posts-technology-automation";
+import { websiteGrowthPosts } from "./blog/posts-website-growth";
+import { websiteAndTechPosts } from "./blog/posts-website-tech";
 
 export type { BlogPost };
 
@@ -9,7 +17,25 @@ export type { BlogPost };
  */
 export const DEFAULT_BLOG_AUTHOR = "YMBS Webmaster";
 
-export const blogPosts: BlogPost[] = [
+/**
+ * Slugs deliberately withheld from the published library.
+ *
+ * These drafts restate an article that already exists under a different slug.
+ * Publishing both would split the same search intent across two URLs
+ * (keyword cannibalization), so the original — which is already indexed — stays
+ * and the restatement is held back. The source copy is preserved in the module
+ * files so it can be used to *expand* the original article instead.
+ */
+const WITHHELD_DUPLICATE_SLUGS = new Set([
+  "aligning-internal-communications-during-change",
+  "nonprofit-audit-readiness",
+  "law-firm-intake-automation",
+  "crm-selection-for-nonprofits",
+  "choosing-legal-practice-management-software",
+  "cybersecurity-requirements-for-law-firms",
+]);
+
+const basePosts: BlogPost[] = [
   {
     slug: "why-your-new-tech-stack-failed",
     title: "Why Your New Tech Stack Failed (And How to Fix It)",
@@ -348,7 +374,33 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   ...posts2026,
+  ...websiteAndCrmPosts,
+  ...operationsAndMessagingPosts,
+  ...communicationsReputationPosts,
+  ...nonprofitAndLegalPosts,
+  ...operationsAndLeadershipPosts,
+  ...technologyAutomationPosts,
+  ...websiteGrowthPosts,
+  ...websiteAndTechPosts,
 ];
+
+/**
+ * Published article library.
+ *
+ * Deduplicated by slug — first occurrence wins, so an original article always
+ * keeps the URL it is already indexed under — and filtered against
+ * WITHHELD_DUPLICATE_SLUGS. Declaration order is preserved so the newest-first
+ * sort used by the index pages is unaffected.
+ */
+export const blogPosts: BlogPost[] = (() => {
+  const seen = new Set<string>();
+  return basePosts.filter((post) => {
+    if (WITHHELD_DUPLICATE_SLUGS.has(post.slug)) return false;
+    if (seen.has(post.slug)) return false;
+    seen.add(post.slug);
+    return true;
+  });
+})();
 
 export const blogCategories = [
   "All",
