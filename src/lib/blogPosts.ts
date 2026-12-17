@@ -2,13 +2,26 @@ export interface BlogPost {
   slug: string;
   title: string;
   category: string;
+  /**
+   * Original attribution, kept as source material so an approved byline can be
+   * restored later. It is NOT rendered unless `authorApproved` is true — see
+   * getPostAuthor().
+   */
   author: string;
+  /** Set to true only once the named advisor has approved the byline. */
+  authorApproved?: boolean;
   date: string;
   excerpt: string;
   image: string;
   readTime: string;
   content: string[];
 }
+
+/**
+ * Byline rendered on every blog/insights article until an individual advisor
+ * has approved being named as the author of that article.
+ */
+export const DEFAULT_BLOG_AUTHOR = "YMBS Webmaster";
 
 export const blogPosts: BlogPost[] = [
   {
@@ -366,6 +379,19 @@ export const authorLinks: Record<string, string> = {
   "Michelle Griffith": "/michelle-griffith",
   "Nestor Ortiz": "/nestor-ortiz",
 };
+
+/**
+ * Byline to display for a post. Falls back to the YMBS Webmaster until the
+ * named advisor has approved the attribution.
+ */
+export function getPostAuthor(post: BlogPost): string {
+  return post.authorApproved ? post.author : DEFAULT_BLOG_AUTHOR;
+}
+
+/** Profile link for the rendered byline. */
+export function getPostAuthorLink(post: BlogPost): string {
+  return post.authorApproved ? authorLinks[post.author] || "/team" : "/team";
+}
 
 export const categoryServiceLinks: Record<
   string,

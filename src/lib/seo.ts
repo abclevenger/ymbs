@@ -25,6 +25,12 @@ interface ArticleSeoOptions {
   canonicalPath: string; // e.g. /insights/my-article
   image?: string;
   author?: string;
+  /**
+   * "Organization" for content published under the YMBS editorial byline.
+   * Individual team members are only credited when their authorship has been
+   * explicitly approved (see `authorApproved` in src/lib/blogPosts.ts).
+   */
+  authorType?: "Person" | "Organization";
   datePublished?: string;
   dateModified?: string;
 }
@@ -45,11 +51,13 @@ export function buildArticleSchema(opts: ArticleSeoOptions) {
     url: canonicalUrl,
     image: opts.image ? [opts.image] : undefined,
     author: opts.author
-      ? {
-          "@type": "Person",
-          name: opts.author,
-          url: `${SITE_URL}/team`,
-        }
+      ? opts.authorType === "Organization"
+        ? { "@type": "Organization", name: opts.author, url: SITE_URL }
+        : {
+            "@type": "Person",
+            name: opts.author,
+            url: `${SITE_URL}/team`,
+          }
       : undefined,
     publisher: {
       ...ORG,

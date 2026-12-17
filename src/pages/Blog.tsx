@@ -6,7 +6,8 @@ import { Link } from "react-router-dom";
 import {
   blogPosts,
   blogCategories,
-  authorLinks,
+  getPostAuthor,
+  getPostAuthorLink,
   categoryServiceLinks,
 } from "@/lib/blogPosts";
 import { buildBlogIndexSchema } from "@/lib/seo";
@@ -149,11 +150,11 @@ export default function Blog() {
                       <span>
                         By{" "}
                         <a
-                          href={mainSite(authorLinks[post.author] || "/team")}
+                          href={mainSite(getPostAuthorLink(post))}
                           onClick={(e) => e.stopPropagation()}
                           className="text-primary font-medium hover:underline"
                         >
-                          {post.author}
+                          {getPostAuthor(post)}
                         </a>
                       </span>
                       <span className="flex items-center gap-1">

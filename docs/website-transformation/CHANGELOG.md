@@ -282,3 +282,17 @@ All three batches (A: Fractional Leadership, B: Implementation Deliverables, C: 
 - Created `src/test/communications-layer.test.ts` — 7 tests: pillar order, per-pillar copy presence, Liability readiness framing, framework line, four V.I.T.A.L. connections, five distinct opportunities, and no pricing/reporting-owner leakage
 - Full regression suite: 243/243 pass (236 existing + 7 new). Build: harness-owned, pending.
 - No changes to CRM mappings, analytics identifiers, routes, or assessment logic
+
+---
+
+## Blog Authorship — Webmaster Byline
+
+### 2026-12-17
+- Blog and Insights articles no longer credit individual team members (Thania Clevenger, Michelle Griffith, Nestor Ortiz, Ashley Clevenger) as authors unless that authorship has been explicitly approved
+- `src/lib/blogPosts.ts` now exposes `authorApproved?: boolean` per post plus `getPostAuthor()` / `getPostAuthorLink()` helpers. Unapproved posts publish under the YMBS Webmaster byline and link to `/team` instead of a personal bio
+- Original `author` values are preserved in the data layer (not deleted) so approved bylines can be restored by setting `authorApproved: true`
+- Updated `src/pages/Insights.tsx`, `src/pages/Blog.tsx`, `src/pages/InsightsArticle.tsx`, `src/pages/BlogArticle.tsx` to render through the helpers
+- `buildArticleSchema()` accepts `authorType` so unapproved posts emit `Organization` authorship (YMBS Webmaster) rather than a `Person` claim
+- Created `src/test/blog-authorship.test.ts` — 5 tests: Webmaster default, no unapproved team-member byline, `/team` link for unapproved posts, approved authors still credited, Organization schema with no leaked names
+- Full regression suite: 254/254 pass (249 existing + 5 new)
+- No changes to routes, CRM mappings, analytics identifiers, or article content

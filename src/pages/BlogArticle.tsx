@@ -2,7 +2,12 @@ import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, Clock, Calendar } from "lucide-react";
-import { blogPosts, authorLinks, categoryServiceLinks } from "@/lib/blogPosts";
+import {
+  blogPosts,
+  getPostAuthor,
+  getPostAuthorLink,
+  categoryServiceLinks,
+} from "@/lib/blogPosts";
 import { buildArticleSchema } from "@/lib/seo";
 import SEOHead from "@/components/SEOHead";
 import NotFound from "./NotFound";
@@ -44,7 +49,8 @@ export default function BlogArticle() {
           description: post.excerpt,
           canonicalPath,
           image: post.image,
-          author: post.author,
+          author: getPostAuthor(post),
+          authorType: "Organization",
           datePublished: post.date,
           dateModified: post.date,
         })}
@@ -70,10 +76,10 @@ export default function BlogArticle() {
           </h1>
           <div className="flex flex-wrap items-center gap-5 text-sm text-zinc-400">
             <a
-              href={mainSite(authorLinks[post.author] || "/team")}
+              href={mainSite(getPostAuthorLink(post))}
               className="text-primary font-medium hover:underline"
             >
-              By {post.author}
+              By {getPostAuthor(post)}
             </a>
             <span className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" /> {post.date}
@@ -120,16 +126,18 @@ export default function BlogArticle() {
           <div className="mt-16 pt-8 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg">
-                {post.author.charAt(0)}
+                {getPostAuthor(post).charAt(0)}
               </div>
               <div>
                 <a
-                  href={mainSite(authorLinks[post.author] || "/team")}
+                  href={mainSite(getPostAuthorLink(post))}
                   className="text-[#1A2433] font-bold hover:text-primary transition-colors"
                 >
-                  {post.author}
+                  {getPostAuthor(post)}
                 </a>
-                <p className="text-sm text-zinc-500">YMBS Advisor</p>
+                <p className="text-sm text-zinc-500">
+                  {post.authorApproved ? "YMBS Advisor" : "YMBS Editorial Team"}
+                </p>
               </div>
             </div>
             {service && (
