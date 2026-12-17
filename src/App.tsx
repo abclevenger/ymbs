@@ -20,6 +20,7 @@ import Layout from "./components/layout/Layout";
 const Operations = lazy(() => import("./pages/Operations"));
 const Leadership = lazy(() => import("./pages/Leadership"));
 const Communications = lazy(() => import("./pages/Communications"));
+const StrategicMessaging = lazy(() => import("./pages/StrategicMessaging"));
 const Services = lazy(() => import("./pages/Services"));
 
 const Insights = lazy(() => import("./pages/Insights"));
@@ -273,6 +274,10 @@ const App = () => (
                     <Route
                       path="/services/communications"
                       element={<Communications />}
+                    />
+                    <Route
+                      path="/strategic-messaging"
+                      element={<StrategicMessaging />}
                     />
                     {/* Keeping old routes for backward compatibility if needed, or redirecting. We'll just map them to the same components for now */}
                     <Route path="/insights" element={<Insights />} />

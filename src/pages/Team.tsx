@@ -352,12 +352,19 @@ export default function Team() {
             </div>
           </div>
 
-          <div className="text-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link to="/michelle-griffith">
               <Button className="bg-primary text-black hover:bg-primary/90 font-bold px-8 py-6 h-auto text-lg rounded-full">
                 Learn More About Michelle Griffith{" "}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
+            </Link>
+            <Link
+              to="/strategic-messaging"
+              className="text-primary font-bold text-sm inline-flex items-center gap-2 hover:gap-3 transition-all"
+            >
+              Strategic Messaging &amp; Communications
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

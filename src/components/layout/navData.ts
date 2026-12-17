@@ -94,6 +94,10 @@ export const whatWeDo = [
     children: [
       { title: "Communications Overview", href: "/services/communications" },
       {
+        title: "Strategic Messaging",
+        href: "/strategic-messaging",
+      },
+      {
         title: "Executive Communications",
         href: "/services/communications/executive-communications",
       },

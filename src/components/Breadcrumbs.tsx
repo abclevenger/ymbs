@@ -17,6 +17,7 @@ const routeLabels: Record<string, string> = {
   technology: "Technology",
   leadership: "Leadership",
   communications: "Communications",
+  "strategic-messaging": "Strategic Messaging",
   seo: "SEO Services",
   insights: "Insights",
   contact: "Contact",
