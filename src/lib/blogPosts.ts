@@ -8,9 +8,139 @@ export interface BlogPost {
   image: string;
   readTime: string;
   content: string[];
+  service?: { link: string; label: string };
+  relatedSlugs?: string[];
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    "slug": "small-business-website-rebuild-checklist",
+    "title": "Small Business Website Rebuild Checklist: What to Fix Before You Launch",
+    "category": "Technology & AI",
+    "author": "Ashley Clevenger",
+    "date": "Dec 17, 2026",
+    "excerpt": "Planning a website rebuild? Use this checklist to protect existing search traffic, improve lead conversion, and avoid costly launch mistakes.",
+    "image": "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
+    "readTime": "3 min read",
+    "service": {
+      "link": "/services/technology/website-seo",
+      "label": "Website & SEO Services"
+    },
+    "relatedSlugs": [
+      "why-your-new-tech-stack-failed",
+      "ai-for-small-business-reality-check"
+    ],
+    "content": [
+      "A website rebuild is not just a design project. It is a migration of the pages, search visibility, customer journeys, and business systems that support your company. A beautiful launch can still be a setback if customers cannot find the right pages or if inquiries stop reaching the right person. Before approving a new design, document what the existing site does and decide what the new one must do better.",
+      "## 1. Inventory the existing website",
+      "Export the current URLs, titles, and descriptions. Review which pages earn search impressions, receive backlinks, or generate inquiries. Keep useful pages even when they look dated. When a URL must change, plan a permanent redirect to the closest relevant replacement; sending every old page to the homepage is not an adequate migration plan. Record the old and new URL in a simple spreadsheet.",
+      "## 2. Define the customer journey",
+      "Pick the three most important actions a visitor should take. For a service business, that might be requesting a quote, calling, and finding out whether a service is available in their area. Make each action obvious on mobile. Build service pages around the questions people ask before buying: what the service includes, who it is for, what determines the price, and what happens after an inquiry.",
+      "## 3. Connect the website to your actual workflow",
+      "Test contact forms with a real internal test record. Confirm the inquiry reaches the CRM, creates or updates the appropriate contact, and alerts the person responsible for responding. Confirm consent language fits the intended communication and that the team can distinguish new sales inquiries from support requests. A successful form submission message is not evidence that your team received the lead.",
+      "## 4. Verify the technical SEO foundation",
+      "Check every priority URL for its correct HTTP status, unique title and description, a clear main heading, and an appropriate canonical URL. Confirm that the XML sitemap includes only intended indexable pages and that development noindex settings have not carried into production. Review images, mobile navigation, accessibility, and page performance. Use both rendered-page checks and an inspection of the HTML that crawlers receive.",
+      "## 5. Measure the launch",
+      "Record the baseline before launch: organic clicks, qualified inquiries, form completion rates, and page-level conversions where tracking permits. After launch, check redirects, search indexing, and conversion events. Compare equivalent periods rather than declaring success or failure from a single day of traffic. Assign someone to own the first month of monitoring and fixes.",
+      "YMBS approaches a rebuild as a business systems project, not just a change in appearance. Start with the customer journey and the existing search footprint, then make the technology serve those goals."
+    ]
+  },
+  {
+    "slug": "crm-implementation-checklist-small-business",
+    "title": "CRM Implementation Checklist for Small Businesses",
+    "category": "Technology & AI",
+    "author": "Ashley Clevenger",
+    "date": "Dec 17, 2026",
+    "excerpt": "Avoid a failed CRM rollout with a practical checklist for contact data, sales pipelines, automation, permissions, adoption, and reporting.",
+    "image": "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
+    "readTime": "3 min read",
+    "service": {
+      "link": "/services/technology/crm-workflow",
+      "label": "CRM & Workflow Services"
+    },
+    "relatedSlugs": [
+      "crm-selection-nonprofits-guide",
+      "why-your-new-tech-stack-failed"
+    ],
+    "content": [
+      "A CRM implementation succeeds when the team consistently uses it to move real work forward. Buying a subscription or importing a contact list is only the beginning. The goal is a reliable record of relationships, opportunities, and next steps that gives the team less administrative work rather than another system to maintain.",
+      "## Map the sales process before configuring software",
+      "Write down how a lead enters the business, who qualifies it, what a proposal looks like, and how a sale is handed off. Define each pipeline stage by an observable event. For example, a proposal sent is different from a proposal accepted. Every open opportunity should have an owner and a next action. If the team cannot explain the stage in plain language, simplify it.",
+      "## Prepare contact data",
+      "Identify the sources of customer information and agree on which system is authoritative for each field. Remove duplicates cautiously, preserve relevant history, and document how records are matched. Do not import every spreadsheet column simply because it exists. Decide which fields are required for the workflow and which are optional. Protect sensitive information with appropriate access controls and retention rules.",
+      "## Configure automation in a controlled order",
+      "Start with a small workflow: create a contact from a form, assign an owner, notify the owner, and record the source. Test happy paths, duplicate submissions, and failures before turning on additional automation. Avoid automatically sending marketing messages unless the appropriate consent and applicable requirements have been addressed. Keep a manual fallback for a failed integration.",
+      "## Set access and ownership",
+      "Give staff access to the information and actions needed for their roles. Assign responsibility for administration, configuration changes, integrations, and offboarding. Avoid shared administrator credentials. Document how the organization exports its data and recovers from an outage. The CRM should be an organizational asset, not a system only one employee understands.",
+      "## Train on real scenarios and measure adoption",
+      "Instead of showing every menu, train people to handle a new inquiry, follow up on an opportunity, update a record, and complete a handoff. Review time to first response, percentage of open opportunities with a next action, and the quality of the pipeline. Agree on definitions and compare results against a baseline. If adoption stalls, investigate the workflow before adding features.",
+      "A practical rollout can start with a single pipeline and one reliable integration. Once those work, expand into reporting, automation, and customer follow-up. YMBS helps organizations choose and configure systems around how their teams actually operate."
+    ]
+  },
+  {
+    "slug": "fractional-coo-cost-and-scope",
+    "title": "How Much Does a Fractional COO Cost? What Determines the Scope",
+    "category": "Operations & Governance",
+    "author": "Thania Clevenger",
+    "date": "Dec 17, 2026",
+    "excerpt": "Understand how fractional COO engagements are scoped, what drives their cost, and how to compare proposals without paying for unclear responsibilities.",
+    "image": "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
+    "readTime": "3 min read",
+    "service": {
+      "link": "/fractional-coo",
+      "label": "Fractional COO Services"
+    },
+    "relatedSlugs": [
+      "when-to-hire-fractional-coo",
+      "fractional-coo-vs-consultant"
+    ],
+    "content": [
+      "The cost of a fractional COO depends less on the job title than on the work the organization needs someone to own. A leadership team seeking occasional decision support has a different requirement from a team that needs a senior operator to redesign workflows, manage a transition, and establish an operating cadence. Comparing quotes without comparing scope can lead to the wrong engagement.",
+      "## What determines the cost?",
+      "Start with the organization's complexity: team size, number of locations, number of departments involved, and the maturity of its processes. A project involving one documented workflow is usually different from a cross-functional initiative with multiple stakeholders. The time required for implementation, the level of delegated decision authority, and the availability of internal staff also influence the scope.",
+      "## Understand the engagement models",
+      "A defined project can be appropriate when the outcome is specific, such as establishing an operating dashboard or documenting critical handoffs. A recurring fractional engagement is better suited to organizations needing ongoing executive accountability. Advisory support may fit a leadership team that already has the capacity to execute but needs experienced guidance on priorities and decisions. Clarify which model the proposal actually covers.",
+      "## Compare proposals on ownership, not just hours",
+      "Ask who is responsible for producing deliverables, implementing changes, coordinating internal staff, and reporting progress. Confirm the meeting cadence, what work happens outside meetings, how the scope changes, and what is excluded. A lower monthly fee can become expensive if your team must still perform all the implementation work. A higher fee is not automatically better if its deliverables are vague.",
+      "## Establish a useful first 90 days",
+      "Define the problems to address, the baseline, and the evidence of progress. For example, a team with inconsistent handoffs could track how often work is returned for missing information. An organization with unclear accountability could establish named process owners and review missed commitments. Agree on a manageable set of priorities and review them regularly rather than expecting every operational problem to disappear at once.",
+      "## Know when fractional support is not the answer",
+      "If the primary problem is a short-term capacity shortage, a project manager or contractor may be more suitable. If the organization needs full-time executive authority and continuous operational presence, a permanent hire may be the better solution. The point is to buy the capability required, not a prestigious title.",
+      "YMBS starts with the organization's actual operational needs before recommending a scope. A preliminary conversation can help determine whether a defined project, advisory support, or fractional leadership is the right next step."
+    ]
+  },
+  {
+    "slug": "strategic-messaging-framework-for-small-business",
+    "title": "Strategic Messaging Framework: How to Explain What Your Business Does",
+    "category": "Communications & Reputation",
+    "author": "Michelle Griffith",
+    "date": "Dec 17, 2026",
+    "excerpt": "Build a clear messaging framework that helps your website, sales team, and leadership explain your value consistently to the right audience.",
+    "image": "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
+    "readTime": "3 min read",
+    "service": {
+      "link": "/strategic-messaging",
+      "label": "Strategic Messaging Services"
+    },
+    "relatedSlugs": [
+      "aligning-internal-communications-change",
+      "preparing-for-difficult-board-presentation"
+    ],
+    "content": [
+      "When different people at a company explain its services differently, customers must do the work of figuring out what the business actually does. This problem becomes more visible during a website rebuild, a sales campaign, or a period of growth. The answer is not necessarily a clever tagline. It is an agreed messaging framework that gives the team a common starting point.",
+      "## Start with the audience and its problem",
+      "Choose a real audience rather than trying to appeal to everyone. Write down the situation that prompts that audience to seek help, the outcome they want, and the questions they need answered before taking action. Use the language customers use in conversations, rather than relying only on internal terminology. A message intended for a prospective client may need different supporting details from a message intended for a board member.",
+      "## Create a one-sentence value proposition",
+      "Explain who you serve, what problem you help solve, and what changes as a result. Avoid claims that cannot be demonstrated. A useful first sentence does not have to communicate every service the organization provides. Its job is to make the audience understand why continuing the conversation might be worthwhile.",
+      "## Choose three supporting messages",
+      "These should explain how the organization delivers its value. For each message, identify proof: a documented process, a verified credential, an example of a deliverable, or an approved client result. Keep proof separate from aspiration. If a claim cannot be supported, revise it rather than repeating it across more marketing channels.",
+      "## Translate the framework across channels",
+      "The website should explain the offer in clear language and help visitors choose a next step. A sales presentation should connect the same message to the prospect's specific situation. Internal communications should give staff the context to explain changes consistently. The words do not need to be identical in every channel, but the underlying meaning should remain stable.",
+      "## Test whether the message works",
+      "Ask someone unfamiliar with the business to read the homepage or listen to a brief description. Can they explain who the company serves, what problem it solves, and what to do next? Ask a salesperson and an operational leader to explain the offer separately. Differences reveal where the framework needs refinement. Repeat the exercise when the business introduces new services or changes its audience.",
+      "A strong messaging framework is a practical operating tool. It makes the next website update, proposal, and stakeholder conversation easier to prepare because the team has already agreed on the fundamentals."
+    ]
+  },
   {
     slug: "why-your-new-tech-stack-failed",
     title: "Why Your New Tech Stack Failed (And How to Fix It)",
