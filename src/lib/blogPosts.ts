@@ -124,7 +124,7 @@ export const blogPosts: BlogPost[] = [
     },
     "relatedSlugs": [
       "aligning-internal-communications-change",
-      "preparing-for-difficult-board-presentation"
+      "preparing-difficult-board-presentation"
     ],
     "content": [
       "When different people at a company explain its services differently, customers must do the work of figuring out what the business actually does. This problem becomes more visible during a website rebuild, a sales campaign, or a period of growth. The answer is not necessarily a clever tagline. It is an agreed messaging framework that gives the team a common starting point.",
