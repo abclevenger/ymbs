@@ -110,8 +110,21 @@ export default function InsightsArticle() {
               <Calendar className="w-3.5 h-3.5" /> {post.date}
             </span>
             <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" /> {post.readTime}
+              <Clock className="w-3.5 h-3.5" />
+              {post.readTime ||
+                `${Math.max(
+                  3,
+                  Math.ceil(
+                    post.content.join(" ").split(/\s+/).filter(Boolean).length /
+                      200,
+                  ),
+                )} min read`}
             </span>
+            {post.updated && (
+              <span className="flex items-center gap-1.5">
+                Reviewed {post.updated}
+              </span>
+            )}
           </div>
         </div>
       </section>
@@ -134,6 +147,27 @@ export default function InsightsArticle() {
       {/* Article body */}
       <article className="py-16 bg-light-section">
         <div className="max-w-3xl mx-auto px-6">
+          {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+            <div className="mb-10 rounded-2xl border border-primary/25 bg-white p-6 md:p-8 shadow-sm">
+              <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-4">
+                Key takeaways
+              </h2>
+              <ul className="space-y-3">
+                {post.keyTakeaways.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-3 text-base text-zinc-700 leading-relaxed"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="space-y-6">
             {blocks.map((block, i) => {
               if (block.type === "h2") {

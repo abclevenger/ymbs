@@ -110,3 +110,20 @@ export function buildBlogIndexSchema() {
     isPartOf: { ...ORG, "@type": "Organization" },
   };
 }
+
+/**
+ * Builds FAQPage schema from questions that are also rendered visibly on the
+ * page. Never call this with copy that a visitor cannot read — Google requires
+ * the marked-up answer to match the visible answer.
+ */
+export function buildFaqSchema(faq: Array<{ q: string; a: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
