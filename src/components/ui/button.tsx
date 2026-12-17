@@ -14,6 +14,18 @@ const buttonVariants = cva(
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
           "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+        // For outline buttons placed on the fixed navy sections. Uses explicit
+        // translucent-white surfaces so it can never inherit the light
+        // `bg-background` token, and a transparent ring offset so the focus ring
+        // stays visible against navy instead of drawing a cream halo.
+        "dark-outline":
+          "border-white/25 bg-white/5 text-white backdrop-blur-md hover:bg-white/10 hover:text-white hover:border-white/40 focus-visible:ring-primary focus-visible:ring-offset-transparent",
+        // For buttons placed on navy/dark sections. `outline` sets bg-background
+        // (cream), which wins over a bg-* utility passed via className and leaves
+        // white text on a near-white surface. This variant owns its surface so
+        // callers never have to fight the cascade.
+        onDark:
+          "border border-white/25 bg-white/5 text-white backdrop-blur-md hover:bg-white/15 hover:text-white hover:border-white/40 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",

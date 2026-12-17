@@ -15,7 +15,6 @@ import {
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import SEOHead from "@/components/SEOHead";
 import { track, initScrollDepthTracking } from "@/lib/analytics";
 
@@ -140,9 +139,6 @@ export default function StrategicMessaging() {
       <section className="relative bg-dark-section overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,160,23,0.10),transparent_60%)] pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-6 pt-10 pb-20 md:pt-12 md:pb-28">
-          <div className="mb-8">
-            <Breadcrumbs />
-          </div>
           <motion.div
             variants={staggerContainer}
             initial="hidden"
@@ -196,12 +192,7 @@ export default function StrategicMessaging() {
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-white/25 text-white hover:bg-white/10 hover:text-white"
-              >
+              <Button asChild size="lg" variant="onDark">
                 <Link to="/michelle-griffith">Meet Michelle Griffith</Link>
               </Button>
             </motion.div>
@@ -620,12 +611,7 @@ export default function StrategicMessaging() {
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white/25 text-white hover:bg-white/10 hover:text-white"
-            >
+            <Button asChild size="lg" variant="onDark">
               <Link to="/scale/assessment">Take the SCALE™ Assessment</Link>
             </Button>
           </motion.div>

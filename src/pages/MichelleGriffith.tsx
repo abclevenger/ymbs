@@ -151,8 +151,8 @@ export default function MichelleGriffith() {
               </Link>
               <Link to="/strategic-messaging">
                 <Button
-                  variant="outline"
-                  className="bg-white/5 border-white/10 text-white hover:bg-white/10 font-bold text-lg px-10 py-7 h-auto rounded-full transition-all duration-300 backdrop-blur-md"
+                  variant="onDark"
+                  className="font-bold text-lg px-10 py-7 h-auto rounded-full transition-all duration-300"
                 >
                   Explore Strategic Messaging
                 </Button>
@@ -338,16 +338,16 @@ export default function MichelleGriffith() {
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <Link to="/team">
                   <Button
-                    variant="outline"
-                    className="font-bold px-8 py-6 h-auto text-lg rounded-full border-white/20 text-white hover:bg-white/10 hover:text-white hover:border-white/30"
+                    variant="onDark"
+                    className="font-bold px-8 py-6 h-auto text-lg rounded-full"
                   >
                     Meet the Full Team <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                 </Link>
                 <Link to="/services/communications">
                   <Button
-                    variant="outline"
-                    className="font-bold px-8 py-6 h-auto text-lg rounded-full border-white/20 text-white hover:bg-white/10 hover:text-white hover:border-white/30"
+                    variant="onDark"
+                    className="font-bold px-8 py-6 h-auto text-lg rounded-full"
                   >
                     Explore Communications Services
                   </Button>
