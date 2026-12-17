@@ -21,6 +21,10 @@ const staggerContainer: Variants = {
  * Homepage introduction to Michelle Griffith's strategic messaging work.
  * Links to the full /strategic-messaging page. Copy is limited to verified
  * claims (APR credential, approved bio language).
+ *
+ * The primary CTA deep-links to the contact form with the
+ * "Strategic Messaging & Communications" service preselected
+ * (see src/lib/contactPreselect.ts).
  */
 export default function MessagingSection() {
   return (
@@ -34,18 +38,16 @@ export default function MessagingSection() {
       >
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <motion.div variants={fadeUp}>
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-4">
-              Strategic Messaging &amp; Communications
-            </p>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-5">
-              If your team explains what you do five different ways, the website
-              will too
+              Strategic Messaging &amp; Communications
             </h2>
             <p className="text-[15px] md:text-base text-muted-foreground leading-relaxed mb-6">
-              Michelle Griffith helps organizations agree on what to say, who
-              needs to hear it, and how to put it into words their team can use
-              — as a standalone engagement, or as part of a YMBS website
-              rebuild.
+              If your team explains what you do five different ways, a website
+              rebuild is a good time to get everyone on the same page. Michelle
+              Griffith helps businesses and nonprofits clarify what they do, who
+              they serve, and how to talk about their work. Work with Michelle on
+              a standalone messaging project or bring her in before YMBS designs
+              and builds your new site.
             </p>
             <div className="flex items-center gap-3 text-sm text-muted-foreground mb-8">
               <BadgeCheck className="w-5 h-5 text-primary shrink-0" />
@@ -56,14 +58,14 @@ export default function MessagingSection() {
                 asChild
                 className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold"
               >
-                <Link to="/contact?need=communications">
+                <Link to="/contact?service=strategic-messaging">
                   Talk About Your Messaging
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
               <Button asChild variant="outline" className="font-semibold">
                 <Link to="/strategic-messaging">
-                  See How Messaging Works
+                  Explore Strategic Messaging
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
@@ -92,13 +94,6 @@ export default function MessagingSection() {
                 </li>
               ))}
             </ul>
-            <Link
-              to="/strategic-messaging"
-              className="mt-7 text-primary font-bold text-sm inline-flex items-center gap-2 hover:gap-3 transition-all"
-            >
-              Explore Strategic Messaging
-              <ArrowRight className="w-4 h-4" />
-            </Link>
           </motion.div>
         </div>
       </motion.div>

@@ -15,6 +15,7 @@ import ProblemDiscovery from "@/components/home/ProblemDiscovery";
 import EcosystemSection from "@/components/home/EcosystemSection";
 import HowWeWork from "@/components/home/HowWeWork";
 import DeliverablesLibrary from "@/components/home/DeliverablesLibrary";
+import StrategicMessagingSection from "@/components/home/StrategicMessagingSection";
 import ScaleSection from "@/components/home/ScaleSection";
 import TeamSection from "@/components/home/TeamSection";
 import FinalCta from "@/components/home/FinalCta";
@@ -54,6 +55,7 @@ export default function Index() {
       <HowWeWork />
       <MountainDivider orientation="dark-to-light" />
       <DeliverablesLibrary />
+      <StrategicMessagingSection />
       <MountainDivider orientation="light-to-dark" />
       <ScaleSection />
       <MountainDivider orientation="dark-to-light" />

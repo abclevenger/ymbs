@@ -11,12 +11,16 @@ import {
   Loader2,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { track, initScrollDepthTracking } from "@/lib/analytics";
 import { captureAttribution } from "@/lib/attribution";
 import { submitLead, CRM_FIELDS } from "@/lib/crm";
 import { TrustSignals } from "@/components/TrustSignals";
 import SEOHead from "@/components/SEOHead";
+import { NEEDS_OPTIONS, NEEDS_IDS } from "@/components/contact/needsOptions";
+import { resolvePreselectedNeed } from "@/lib/contactPreselect";
+import WhatHappensSection from "@/components/contact/WhatHappensSection";
+import ContactTrustBar from "@/components/contact/ContactTrustBar";
 
 export default function Contact() {
   useEffect(() => {
@@ -41,35 +45,24 @@ export default function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
-  const needsOptions = [
-    {
-      id: "operations",
-      label: "Operations",
-      desc: "Workflows, governance, audits",
-    },
-    {
-      id: "technology",
-      label: "Technology",
-      desc: "Software, integrations, audits",
-    },
-    {
-      id: "leadership",
-      label: "Leadership",
-      desc: "Alignment, coaching, planning",
-    },
-    {
-      id: "communications",
-      label: "Communications",
-      desc: "Messaging, brand clarity",
-    },
-    {
-      id: "website",
-      label: "Website",
-      desc: "Design, development, maintenance",
-    },
-    { id: "seo", label: "SEO", desc: "Search visibility, audits, strategy" },
-    { id: "general", label: "General", desc: "Other inquiries or questions" },
-  ];
+  // Shared with /contact?service=<slug> preselection so the visible options and
+  // the accepted slugs can never drift apart.
+  const needsOptions = NEEDS_OPTIONS;
+  const [searchParams] = useSearchParams();
+
+  // /contact?service=strategic-messaging preselects that area of help. Missing or
+  // unrecognized values keep the form's normal empty default, and the visitor can
+  // always change the selection before submitting.
+  useEffect(() => {
+    const preselected = resolvePreselectedNeed(
+      searchParams.get("service") ?? searchParams.get("need"),
+      NEEDS_IDS,
+    );
+    if (!preselected) return;
+    setSelectedNeeds((prev) =>
+      prev.includes(preselected) ? prev : [preselected],
+    );
+  }, [searchParams]);
 
   const toggleNeed = (id: string) => {
     setSelectedNeeds((prev) =>
@@ -265,53 +258,7 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* WHAT HAPPENS */}
-      <section className="py-16 bg-zinc-50 border-b border-zinc-200">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-6 text-center">
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <span className="text-primary font-bold text-lg">1</span>
-              </div>
-              <h3 className="font-bold text-[#1A2433] mb-2">
-                30-minute conversation
-              </h3>
-              <p className="text-sm text-zinc-500">Understand the situation.</p>
-            </div>
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <span className="text-primary font-bold text-lg">2</span>
-              </div>
-              <h3 className="font-bold text-[#1A2433] mb-2">
-                Identify likely root cause
-              </h3>
-              <p className="text-sm text-zinc-500">
-                Determine which disciplines may be involved.
-              </p>
-            </div>
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <span className="text-primary font-bold text-lg">3</span>
-              </div>
-              <h3 className="font-bold text-[#1A2433] mb-2">
-                Recommend the next step
-              </h3>
-              <p className="text-sm text-zinc-500">
-                Assessment, project, fractional support, or no engagement.
-              </p>
-            </div>
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <span className="text-primary font-bold text-lg">4</span>
-              </div>
-              <h3 className="font-bold text-[#1A2433] mb-2">No obligation</h3>
-              <p className="text-sm text-zinc-500">
-                No unnecessary sales pressure.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <WhatHappensSection />
 
       <section
         id="contact-form"
@@ -701,53 +648,7 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* TRUST BAR */}
-      <section className="py-12 bg-zinc-50 border-t border-zinc-200">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div>
-              <p className="text-sm font-bold text-zinc-900 mb-1">
-                Yellow Mountain Business Solutions
-              </p>
-              <p className="text-xs text-zinc-500">
-                Veteran-Owned · Based in Florida
-              </p>
-            </div>
-            <div>
-              <p className="text-sm font-bold text-zinc-900 mb-1">Call Us</p>
-              <a
-                href="tel:+14077837496"
-                onClick={() => track.phoneClick("/contact")}
-                className="text-sm text-primary hover:underline"
-              >
-                407-783-7496
-              </a>
-            </div>
-            <div>
-              <p className="text-sm font-bold text-zinc-900 mb-1">Email Us</p>
-              <a
-                href="mailto:info@ymbs.pro"
-                onClick={() => track.emailClick("/contact")}
-                className="text-sm text-primary hover:underline"
-              >
-                info@ymbs.pro
-              </a>
-            </div>
-            <div>
-              <p className="text-sm font-bold text-zinc-900 mb-1">
-                Response Time
-              </p>
-              <p className="text-xs text-zinc-500">
-                We follow up on submitted inquiries
-              </p>
-            </div>
-          </div>
-          <p className="text-center mt-8 text-sm text-zinc-500">
-            No obligation. No hard pitch. Your details are used to respond to
-            your request.
-          </p>
-        </div>
-      </section>
+      <ContactTrustBar />
     </div>
   );
 }

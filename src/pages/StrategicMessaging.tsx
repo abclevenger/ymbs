@@ -181,7 +181,7 @@ export default function StrategicMessaging() {
                 className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold"
               >
                 <Link
-                  to="/contact?need=communications"
+                  to="/contact?service=strategic-messaging"
                   onClick={() =>
                     track.discoveryCallClick("strategic-messaging-hero")
                   }
@@ -431,7 +431,7 @@ export default function StrategicMessaging() {
                 className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold"
               >
                 <Link
-                  to="/contact?need=communications"
+                  to="/contact?service=strategic-messaging"
                   onClick={() =>
                     track.discoveryCallClick("strategic-messaging-executive")
                   }
@@ -607,7 +607,7 @@ export default function StrategicMessaging() {
               className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold"
             >
               <Link
-                to="/contact?need=communications"
+                to="/contact?service=strategic-messaging"
                 onClick={() =>
                   track.discoveryCallClick("strategic-messaging-final")
                 }
