@@ -143,7 +143,7 @@ export const communicationsReputationPosts: BlogPost[] = [
     relatedSlugs: [
       "how-to-develop-a-business-value-proposition",
       "strategic-messaging-framework-for-small-business",
-      "aligning-internal-communications-during-change",
+      "crisis-communications-readiness",
     ],
   },
   {
@@ -203,7 +203,7 @@ export const communicationsReputationPosts: BlogPost[] = [
     relatedSlugs: [
       "crisis-communications-readiness",
       "what-does-a-fractional-cco-do",
-      "aligning-internal-communications-during-change",
+      "how-to-develop-a-business-value-proposition",
     ],
   },
   {
