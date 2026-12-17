@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, Clock, Calendar } from "lucide-react";
@@ -8,9 +8,13 @@ import {
   getPostAuthorLink,
   categoryServiceLinks,
 } from "@/lib/blogPosts";
+import { parseContentBlocks } from "@/lib/blog/contentBlocks";
 import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo";
 import SEOHead from "@/components/SEOHead";
 import NotFound from "./NotFound";
+
+/** Shared heading treatment for in-article H2/H3 blocks. */
+const H2_STYLE = { fontFamily: "'Playfair Display', Georgia, serif" };
 
 export default function InsightsArticle() {
   const { slug } = useParams<{ slug: string }>();
@@ -24,11 +28,27 @@ export default function InsightsArticle() {
     window.scrollTo(0, 0);
   }, [slug]);
 
+  const blocks = useMemo(
+    () => (post ? parseContentBlocks(post.content) : []),
+    [post],
+  );
+
   if (!post) return <NotFound />;
 
-  const relatedPosts = blogPosts
-    .filter((p) => p.category === post.category && p.slug !== post.slug)
-    .slice(0, 2);
+  /**
+   * Curated related slugs win when the author supplied them; otherwise fall
+   * back to same-category posts so the section is never empty.
+   */
+  const curated = (post.relatedSlugs ?? [])
+    .map((s) => blogPosts.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p) && p!.slug !== post.slug);
+
+  const relatedPosts =
+    curated.length > 0
+      ? curated.slice(0, 2)
+      : blogPosts
+          .filter((p) => p.category === post.category && p.slug !== post.slug)
+          .slice(0, 2);
 
   const service = categoryServiceLinks[post.category];
 
@@ -73,7 +93,7 @@ export default function InsightsArticle() {
           </span>
           <h1
             className="text-3xl md:text-5xl font-bold mb-6 text-balance leading-tight"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            style={H2_STYLE}
           >
             {post.title}
           </h1>
@@ -100,6 +120,10 @@ export default function InsightsArticle() {
           <img
             src={post.image}
             alt={post.imageAlt || post.title}
+            width={1200}
+            height={675}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
@@ -109,21 +133,120 @@ export default function InsightsArticle() {
       <article className="py-16 bg-light-section">
         <div className="max-w-3xl mx-auto px-6">
           <div className="space-y-6">
-            {post.content.map((paragraph, i) => (
-              <p
-                key={i}
-                className="text-lg text-zinc-700 leading-relaxed"
-                style={{
-                  fontFamily:
-                    i === 0 ? "'Playfair Display', Georgia, serif" : undefined,
-                  fontSize: i === 0 ? "1.35rem" : undefined,
-                  color: i === 0 ? "#1A2433" : undefined,
-                }}
-              >
-                {paragraph}
-              </p>
-            ))}
+            {blocks.map((block, i) => {
+              if (block.type === "h2") {
+                return (
+                  <h2
+                    key={i}
+                    className="text-2xl md:text-3xl font-bold text-[#1A2433] pt-6 tracking-tight"
+                    style={H2_STYLE}
+                  >
+                    {block.text}
+                  </h2>
+                );
+              }
+
+              if (block.type === "h3") {
+                return (
+                  <h3
+                    key={i}
+                    className="text-xl font-bold text-[#1A2433] pt-2"
+                    style={H2_STYLE}
+                  >
+                    {block.text}
+                  </h3>
+                );
+              }
+
+              if (block.type === "ul") {
+                return (
+                  <ul key={i} className="space-y-2 pl-1">
+                    {block.items.map((item, j) => (
+                      <li
+                        key={j}
+                        className="flex gap-3 text-lg text-zinc-700 leading-relaxed"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                );
+              }
+
+              if (block.type === "ol") {
+                return (
+                  <ol key={i} className="space-y-2 pl-1">
+                    {block.items.map((item, j) => (
+                      <li
+                        key={j}
+                        className="flex gap-3 text-lg text-zinc-700 leading-relaxed"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-1 shrink-0 text-sm font-bold text-primary"
+                        >
+                          {j + 1}.
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ol>
+                );
+              }
+
+              // First paragraph gets the editorial lede treatment.
+              const isLede = i === 0;
+              return (
+                <p
+                  key={i}
+                  className="text-lg text-zinc-700 leading-relaxed"
+                  style={
+                    isLede
+                      ? {
+                          fontFamily: "'Playfair Display', Georgia, serif",
+                          fontSize: "1.35rem",
+                          color: "#1A2433",
+                        }
+                      : undefined
+                  }
+                >
+                  {block.text}
+                </p>
+              );
+            })}
           </div>
+
+          {/* In-article CTA + secondary link */}
+          {(post.cta || post.secondaryLink) && (
+            <div className="mt-12 rounded-2xl border border-primary/25 bg-white p-8 shadow-sm">
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-3">
+                Next step
+              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                {post.cta && (
+                  <Link to={post.cta.link}>
+                    <Button className="bg-primary text-black hover:bg-primary/90 font-bold rounded-full px-7 h-12">
+                      {post.cta.label}
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </Link>
+                )}
+                {post.secondaryLink && (
+                  <Link
+                    to={post.secondaryLink.link}
+                    className="text-[#1A2433] font-semibold inline-flex items-center gap-2 hover:text-primary hover:gap-3 transition-all"
+                  >
+                    {post.secondaryLink.label}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* Author + service CTA */}
           <div className="mt-16 pt-8 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -172,7 +295,7 @@ export default function InsightsArticle() {
           <div className="max-w-7xl mx-auto px-6">
             <h2
               className="text-2xl md:text-3xl font-bold mb-10 text-[#1A2433] text-center"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              style={H2_STYLE}
             >
               Related articles
             </h2>
@@ -186,8 +309,11 @@ export default function InsightsArticle() {
                   <div className="h-40 overflow-hidden">
                     <img
                       src={rp.image}
-                      alt={rp.title}
+                      alt={rp.imageAlt || rp.title}
+                      width={1200}
+                      height={675}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -197,9 +323,7 @@ export default function InsightsArticle() {
                     </span>
                     <h3
                       className="text-lg font-bold mb-2 group-hover:text-primary transition-colors text-[#1A2433]"
-                      style={{
-                        fontFamily: "'Playfair Display', Georgia, serif",
-                      }}
+                      style={H2_STYLE}
                     >
                       {rp.title}
                     </h3>
@@ -220,7 +344,7 @@ export default function InsightsArticle() {
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <h2
             className="text-3xl md:text-4xl font-bold mb-6 text-white"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            style={H2_STYLE}
           >
             Want help applying this to your organization?
           </h2>

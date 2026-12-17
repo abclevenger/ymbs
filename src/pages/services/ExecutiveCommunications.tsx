@@ -76,8 +76,8 @@ export default function ExecutiveCommunicationsPage() {
         },
       ]}
       relatedArticleSlugs={[
+        "strategic-messaging-framework-for-small-business",
         "preparing-difficult-board-presentation",
-        "aligning-internal-communications-change",
       ]}
       relatedServices={[
         { label: "Communications Strategy", path: "/services/communications" },

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, Clock, Calendar } from "lucide-react";
@@ -8,6 +8,7 @@ import {
   getPostAuthorLink,
   categoryServiceLinks,
 } from "@/lib/blogPosts";
+import { parseContentBlocks } from "@/lib/blog/contentBlocks";
 import { buildArticleSchema } from "@/lib/seo";
 import SEOHead from "@/components/SEOHead";
 import NotFound from "./NotFound";
@@ -28,11 +29,25 @@ export default function BlogArticle() {
     window.scrollTo(0, 0);
   }, [slug]);
 
+  const blocks = useMemo(
+    () => (post ? parseContentBlocks(post.content) : []),
+    [post],
+  );
+
   if (!post) return <NotFound />;
 
-  const relatedPosts = blogPosts
-    .filter((p) => p.category === post.category && p.slug !== post.slug)
-    .slice(0, 2);
+  const curated = (post.relatedSlugs ?? [])
+    .map((s) => blogPosts.find((p) => p.slug === s))
+    .filter(
+      (p): p is NonNullable<typeof p> => Boolean(p) && p!.slug !== post.slug,
+    );
+
+  const relatedPosts =
+    curated.length > 0
+      ? curated.slice(0, 2)
+      : blogPosts
+          .filter((p) => p.category === post.category && p.slug !== post.slug)
+          .slice(0, 2);
 
   const service = categoryServiceLinks[post.category];
 
@@ -106,20 +121,90 @@ export default function BlogArticle() {
       <article className="py-16 bg-light-section">
         <div className="max-w-3xl mx-auto px-6">
           <div className="space-y-6">
-            {post.content.map((paragraph, i) => (
-              <p
-                key={i}
-                className="text-lg text-zinc-700 leading-relaxed"
-                style={{
-                  fontFamily:
-                    i === 0 ? "'Playfair Display', Georgia, serif" : undefined,
-                  fontSize: i === 0 ? "1.35rem" : undefined,
-                  color: i === 0 ? "#1A2433" : undefined,
-                }}
-              >
-                {paragraph}
-              </p>
-            ))}
+            {blocks.map((block, i) => {
+              if (block.type === "h2") {
+                return (
+                  <h2
+                    key={i}
+                    className="text-2xl md:text-3xl font-bold text-[#1A2433] pt-6 tracking-tight"
+                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  >
+                    {block.text}
+                  </h2>
+                );
+              }
+
+              if (block.type === "h3") {
+                return (
+                  <h3
+                    key={i}
+                    className="text-xl font-bold text-[#1A2433] pt-2"
+                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  >
+                    {block.text}
+                  </h3>
+                );
+              }
+
+              if (block.type === "ul") {
+                return (
+                  <ul key={i} className="space-y-2 pl-1">
+                    {block.items.map((item, j) => (
+                      <li
+                        key={j}
+                        className="flex gap-3 text-lg text-zinc-700 leading-relaxed"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                );
+              }
+
+              if (block.type === "ol") {
+                return (
+                  <ol key={i} className="space-y-2 pl-1">
+                    {block.items.map((item, j) => (
+                      <li
+                        key={j}
+                        className="flex gap-3 text-lg text-zinc-700 leading-relaxed"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-1 shrink-0 text-sm font-bold text-primary"
+                        >
+                          {j + 1}.
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ol>
+                );
+              }
+
+              const isLede = i === 0;
+              return (
+                <p
+                  key={i}
+                  className="text-lg text-zinc-700 leading-relaxed"
+                  style={
+                    isLede
+                      ? {
+                          fontFamily: "'Playfair Display', Georgia, serif",
+                          fontSize: "1.35rem",
+                          color: "#1A2433",
+                        }
+                      : undefined
+                  }
+                >
+                  {block.text}
+                </p>
+              );
+            })}
           </div>
 
           {/* Author + service CTA */}

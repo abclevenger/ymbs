@@ -4,6 +4,7 @@ import SEOHead from "@/components/SEOHead";
 import { Link } from "react-router-dom";
 import { TrustSignals } from "@/components/TrustSignals";
 import ServiceRelatedLinks from "@/components/service/ServiceRelatedLinks";
+import RelatedReading from "@/components/blog/RelatedReading";
 import ServiceEngagementComparison from "@/components/service/ServiceEngagementComparison";
 import ScaleIntersection from "@/components/ScaleIntersection";
 import {
@@ -588,6 +589,12 @@ export default function FractionalCOO() {
         <ServiceRelatedLinks
           serviceId="fractional-coo"
           heading="Where fractional operations fits"
+        />
+
+        <RelatedReading
+          slugs={["fractional-coo-cost-and-scope"]}
+          heading="Related reading"
+          tone="white"
         />
 
         {/* ENGAGEMENT COMPARISON */}

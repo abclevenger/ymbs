@@ -76,7 +76,10 @@ export default function WebsiteSeoPage() {
           a: "Yes. SEO and conversion optimization are ongoing, not one-time. We offer continued optimization, content, and technical maintenance.",
         },
       ]}
-      relatedArticleSlugs={["why-your-new-tech-stack-failed"]}
+      relatedArticleSlugs={[
+        "small-business-website-rebuild-checklist",
+        "why-your-new-tech-stack-failed",
+      ]}
       relatedServices={[
         { label: "Technology Strategy", path: "/services/technology" },
         {

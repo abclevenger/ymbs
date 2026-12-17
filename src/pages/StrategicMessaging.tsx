@@ -542,6 +542,11 @@ export default function StrategicMessaging() {
                     href: "/scale/assessment",
                     desc: "Where communications readiness fits into the five SCALE™ dimensions.",
                   },
+                  {
+                    label: "Strategic messaging framework guide",
+                    href: "/insights/strategic-messaging-framework-for-small-business",
+                    desc: "How to build messaging your website, sales team, and leadership can all use.",
+                  },
                 ].map((link) => (
                   <Link
                     key={link.href}
