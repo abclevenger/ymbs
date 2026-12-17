@@ -46,7 +46,7 @@ export function buildArticleSchema(opts: ArticleSeoOptions) {
     image: opts.image ? [opts.image] : undefined,
     author: opts.author
       ? {
-          "@type": "Person",
+          "@type": opts.author === "YMBS Webmaster" ? "Organization" : "Person",
           name: opts.author,
           url: `${SITE_URL}/team`,
         }
