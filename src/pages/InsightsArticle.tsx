@@ -41,7 +41,9 @@ export default function InsightsArticle() {
    */
   const curated = (post.relatedSlugs ?? [])
     .map((s) => blogPosts.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p) && p!.slug !== post.slug);
+    .filter(
+      (p): p is NonNullable<typeof p> => Boolean(p) && p!.slug !== post.slug,
+    );
 
   const relatedPosts =
     curated.length > 0

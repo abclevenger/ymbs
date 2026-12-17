@@ -115,10 +115,9 @@ export default function Blog() {
           {filteredPosts.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredPosts.map((post) => (
-                <Link
+                <article
                   key={post.slug}
-                  to={articleLink(post.slug)}
-                  className="flex flex-col bg-white rounded-2xl border border-zinc-200 overflow-hidden group hover:shadow-lg hover:border-primary/30 transition-all duration-300"
+                  className="relative flex flex-col bg-white rounded-2xl border border-zinc-200 overflow-hidden group hover:shadow-lg hover:border-primary/30 transition-all duration-300"
                 >
                   <div className="h-48 overflow-hidden">
                     <img
@@ -136,12 +135,17 @@ export default function Blog() {
                       <span className="text-xs text-zinc-500">{post.date}</span>
                     </div>
                     <h3
-                      className="text-xl font-bold mb-3 group-hover:text-primary transition-colors text-[#1A2433]"
+                      className="text-xl font-bold mb-3 text-[#1A2433]"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                       }}
                     >
-                      {post.title}
+                      <a
+                        href={articleLink(post.slug)}
+                        className="group-hover:text-primary transition-colors after:absolute after:inset-0 after:content-['']"
+                      >
+                        {post.title}
+                      </a>
                     </h3>
                     <p className="text-zinc-600 text-sm leading-relaxed mb-4 flex-grow">
                       {post.excerpt}
@@ -151,8 +155,7 @@ export default function Blog() {
                         By{" "}
                         <a
                           href={mainSite(getPostAuthorLink(post))}
-                          onClick={(e) => e.stopPropagation()}
-                          className="text-primary font-medium hover:underline"
+                          className="relative z-10 text-primary font-medium hover:underline"
                         >
                           {getPostAuthor(post)}
                         </a>
@@ -170,14 +173,13 @@ export default function Blog() {
                           categoryServiceLinks[post.category]?.link ||
                             "/contact",
                         )}
-                        onClick={(e) => e.stopPropagation()}
-                        className="text-xs text-primary font-medium flex items-center gap-1 hover:gap-2 transition-all"
+                        className="relative z-10 text-xs text-primary font-medium flex items-center gap-1 hover:gap-2 transition-all"
                       >
                         <LinkIcon className="w-3 h-3" /> Service
                       </a>
                     </div>
                   </div>
-                </Link>
+                </article>
               ))}
             </div>
           ) : (

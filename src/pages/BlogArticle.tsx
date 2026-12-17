@@ -112,6 +112,8 @@ export default function BlogArticle() {
           <img
             src={post.image}
             alt={post.title}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
