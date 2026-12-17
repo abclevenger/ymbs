@@ -137,7 +137,9 @@ export default function BlogArticle() {
                 >
                   {post.author}
                 </a>
-                <p className="text-sm text-zinc-500">YMBS Advisor</p>
+                <p className="text-sm text-zinc-500">
+                  {post.author === "YMBS Webmaster" ? "YMBS Editorial Team" : "YMBS Advisor"}
+                </p>
               </div>
             </div>
             {service && (
