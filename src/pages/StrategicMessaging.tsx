@@ -164,12 +164,18 @@ export default function StrategicMessaging() {
             </motion.h1>
             <motion.p
               variants={fadeUp}
-              className="text-lg md:text-xl text-zinc-300 leading-relaxed mb-8"
+              className="text-lg md:text-xl text-zinc-300 leading-relaxed mb-4"
             >
-              If your team explains what you do five different ways, a new
-              website can carry that same confusion forward. Michelle Griffith
-              helps you agree on what to say, who needs to hear it, and how to
-              put it into words your team can use.
+              Michelle Griffith helps your team agree on what you do, who you
+              serve, and how to explain it consistently across your website,
+              presentations, and stakeholder communications.
+            </motion.p>
+            <motion.p
+              variants={fadeUp}
+              className="text-base text-zinc-400 leading-relaxed mb-8"
+            >
+              Available as a standalone messaging project, or as part of a YMBS
+              website rebuild.
             </motion.p>
             <motion.div
               variants={fadeUp}
@@ -418,8 +424,10 @@ export default function StrategicMessaging() {
                 the hardest questions.
               </p>
               <p className="text-[15px] text-zinc-400 leading-relaxed mb-8">
-                Crisis communications work is planned and scheduled in advance.
-                It is preparation, not an on-call emergency response service.
+                Michelle helps leaders prepare for difficult announcements,
+                media interviews, and sensitive stakeholder conversations.
+                Crisis planning is available by appointment — it is preparation,
+                not an on-call emergency response service.
               </p>
               <Button
                 asChild
