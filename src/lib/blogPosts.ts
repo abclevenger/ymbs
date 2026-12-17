@@ -17,7 +17,7 @@ export const blogPosts: BlogPost[] = [
     "slug": "small-business-website-rebuild-checklist",
     "title": "Small Business Website Rebuild Checklist: What to Fix Before You Launch",
     "category": "Technology & AI",
-    "author": "Ashley Clevenger",
+    "author": "YMBS Webmaster",
     "date": "Dec 17, 2026",
     "excerpt": "Planning a website rebuild? Use this checklist to protect existing search traffic, improve lead conversion, and avoid costly launch mistakes.",
     "image": "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
@@ -49,7 +49,7 @@ export const blogPosts: BlogPost[] = [
     "slug": "crm-implementation-checklist-small-business",
     "title": "CRM Implementation Checklist for Small Businesses",
     "category": "Technology & AI",
-    "author": "Ashley Clevenger",
+    "author": "YMBS Webmaster",
     "date": "Dec 17, 2026",
     "excerpt": "Avoid a failed CRM rollout with a practical checklist for contact data, sales pipelines, automation, permissions, adoption, and reporting.",
     "image": "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
@@ -81,7 +81,7 @@ export const blogPosts: BlogPost[] = [
     "slug": "fractional-coo-cost-and-scope",
     "title": "How Much Does a Fractional COO Cost? What Determines the Scope",
     "category": "Operations & Governance",
-    "author": "Thania Clevenger",
+    "author": "YMBS Webmaster",
     "date": "Dec 17, 2026",
     "excerpt": "Understand how fractional COO engagements are scoped, what drives their cost, and how to compare proposals without paying for unclear responsibilities.",
     "image": "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
@@ -113,7 +113,7 @@ export const blogPosts: BlogPost[] = [
     "slug": "strategic-messaging-framework-for-small-business",
     "title": "Strategic Messaging Framework: How to Explain What Your Business Does",
     "category": "Communications & Reputation",
-    "author": "Michelle Griffith",
+    "author": "YMBS Webmaster",
     "date": "Dec 17, 2026",
     "excerpt": "Build a clear messaging framework that helps your website, sales team, and leadership explain your value consistently to the right audience.",
     "image": "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
@@ -491,6 +491,7 @@ export const blogCategories = [
 ];
 
 export const authorLinks: Record<string, string> = {
+  "YMBS Webmaster": "/team",
   "Ashley Clevenger": "/ashley-clevenger",
   "Thania Clevenger": "/thania-clevenger",
   "Michelle Griffith": "/michelle-griffith",
