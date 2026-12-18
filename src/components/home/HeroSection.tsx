@@ -73,15 +73,18 @@ export default function HeroSection() {
             the classes — measured as a 5.7s mobile LCP against a 0.9s FCP.
             The id survives that stripping, so src/index.css carries a matching
             critical-CSS rule that paints this image at HTML parse time.
-            Keep the id, the URL and the opacity values in sync with the
-            "CRITICAL HERO CSS" block in src/index.css. */}
+
+            NO inline backgroundImage here on purpose. The stylesheet is the
+            single owner of the image URL, because it is the only copy that
+            survives to the browser before hydration. An inline style would be
+            stripped pre-hydration and then re-applied by React afterwards,
+            which — once the CSS carries breakpoint-scoped sources — would
+            override the responsive rule and force a second download of the
+            desktop file on mobile. Keep the id and the opacity values in sync
+            with the "CRITICAL HERO CSS" block in src/index.css. */}
         <div
           id="hero-ridge"
           className="absolute inset-0 bg-cover bg-center opacity-35 md:opacity-55 contrast-[1.12] saturate-[0.82] brightness-[0.92]"
-          style={{
-            backgroundImage:
-              "url(https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/68aa1b19aca9cd247f98e5e1.jpeg)",
-          }}
         />
         {/* Horizontal: darkest on the left for headline readability, opening
             toward the right so mountain ridgelines become visible */}

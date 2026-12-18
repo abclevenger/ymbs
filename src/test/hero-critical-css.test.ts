@@ -21,12 +21,14 @@ const hero = readFileSync(
 );
 const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
 
-const ridgeUrl = (source: string) => {
-  const match = source.match(
-    /https:\/\/assets\.cdn\.filesafe\.space\/[^"')\s]+\.jpeg/,
-  );
-  return match?.[0];
-};
+/**
+ * Every hero asset URL in a source file, in order. Matches both the legacy
+ * JPEG and the responsive WebP variants, so the same assertions hold before
+ * and after the image swap.
+ */
+const ridgeUrls = (source: string) =>
+  source.match(/https:\/\/assets\.cdn\.filesafe\.space\/[^"')\s,]+\.(?:jpeg|webp)/g) ??
+  [];
 
 describe("hero critical CSS", () => {
   it("gives the hero section, ridge and copy ids that survive attribute stripping", () => {
@@ -48,11 +50,16 @@ describe("hero critical CSS", () => {
     expect(markup).not.toContain("<style");
   });
 
-  it("uses the same ridge image URL in the component and the critical CSS", () => {
-    const inComponent = ridgeUrl(hero);
-    const inCss = ridgeUrl(css);
-    expect(inComponent).toBeTruthy();
-    expect(inCss).toBe(inComponent);
+  it("lets the stylesheet own the ridge image", () => {
+    // The host strips inline styles pre-hydration, so anything the component
+    // sets would only be re-applied at hydration — overriding the responsive
+    // rules and forcing a second download. CSS must be the single source.
+    expect(ridgeUrls(css).length).toBeGreaterThan(0);
+
+    // Strip comments first: HeroSection.tsx documents *why* it carries no
+    // inline backgroundImage, and that prose mentions the prop by name.
+    const markup = hero.replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+    expect(markup).not.toContain("backgroundImage");
   });
 
   it("matches the component's mobile and desktop opacity", () => {
@@ -95,5 +102,40 @@ describe("hero critical CSS", () => {
     const preload = html.indexOf('rel="preload"');
     expect(preconnect).toBeGreaterThan(-1);
     expect(preload).toBeGreaterThan(preconnect);
+  });
+
+  /**
+   * Forward guard for the responsive hero variants.
+   *
+   * Until the three WebP files are uploaded, the single JPEG is the source of
+   * truth and this test only re-asserts that CSS and component agree. Once any
+   * .webp URL appears in the stylesheet, the full contract is enforced: three
+   * distinct files, breakpoint-scoped rules, a matching imagesrcset preload,
+   * and no inline backgroundImage left on the component (the host strips it
+   * pre-hydration and React would re-apply it, forcing a second download).
+   */
+  it("keeps responsive hero variants in sync once they are configured", () => {
+    const webpUrls = ridgeUrls(css).filter((url) => url.endsWith(".webp"));
+
+    if (webpUrls.length === 0) {
+      // Pre-swap: the component intentionally carries no URL (the stylesheet
+      // is the single owner), so assert the CSS holds exactly one source.
+      expect(ridgeUrls(css).length).toBe(1);
+      return;
+    }
+
+    // Exactly three files, one per breakpoint, each declared once.
+    expect(webpUrls.length).toBe(3);
+    expect(new Set(webpUrls).size).toBe(3);
+    expect(css).toMatch(/@media \(min-width: 768px\)[\s\S]{0,200}#hero-ridge/);
+    expect(css).toMatch(/@media \(min-width: 1024px\)[\s\S]{0,200}#hero-ridge/);
+
+    // The preload must offer the same three candidates. A preload for a file
+    // the stylesheet never selects is a wasted request; a selected file that
+    // was never preloaded is a late LCP.
+    expect(html).toContain("imagesrcset");
+    expect(html).toContain("imagesizes");
+    for (const url of webpUrls) expect(html).toContain(url);
+    for (const url of ridgeUrls(html)) expect(webpUrls).toContain(url);
   });
 });
