@@ -9,6 +9,8 @@
 export {
   legacyRedirects,
   resolveLegacyRedirect,
+  articleSlugRedirects,
+  resolveArticleSlugRedirect,
   homepageAliases,
   validPageRoutes,
   noIndexRoutes,

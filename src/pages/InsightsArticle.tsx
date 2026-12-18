@@ -11,6 +11,7 @@ import {
 import { parseContentBlocks } from "@/lib/blog/contentBlocks";
 import { getPostReadTime } from "@/lib/blog/readTime";
 import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo";
+import { resolveArticleSlugRedirect } from "@/lib/redirects";
 import SEOHead from "@/components/SEOHead";
 import NotFound from "./NotFound";
 
@@ -22,6 +23,10 @@ export default function InsightsArticle() {
 
   const post = blogPosts.find((p) => p.slug === slug);
 
+  // A renamed article keeps resolving: the edge layer issues the 301, and this
+  // client-side fallback covers hosts that ignore redirect configuration.
+  const renamedSlug = slug ? resolveArticleSlugRedirect(slug) : null;
+
   // Canonical path is always /insights/:slug
   const canonicalPath = post ? `/insights/${post.slug}` : "/insights";
 
@@ -29,10 +34,23 @@ export default function InsightsArticle() {
     window.scrollTo(0, 0);
   }, [slug]);
 
+  useEffect(() => {
+    if (renamedSlug) window.location.replace(`/insights/${renamedSlug}`);
+  }, [renamedSlug]);
+
   const blocks = useMemo(
     () => (post ? parseContentBlocks(post.content) : []),
     [post],
   );
+
+  // Renamed article — render a noindex redirect screen instead of a soft 404.
+  if (renamedSlug) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#0B1D33] text-white">
+        <p className="text-white/60">Redirecting…</p>
+      </div>
+    );
+  }
 
   if (!post) return <NotFound />;
 

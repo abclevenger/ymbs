@@ -160,7 +160,31 @@ export const legacyRedirects: Record<string, string> = {
   "/technology": "/services/technology",
   "/communications": "/services/communications",
   "/leadership": "/services/leadership",
+
+  // Historical article slugs that were renamed during content consolidation.
+  // These must 301 rather than 404 so accumulated search authority and any
+  // existing backlinks transfer to the current canonical article.
+  "/insights/aligning-internal-communications-change":
+    "/insights/aligning-internal-communications-during-change",
 };
+
+/**
+ * Historical article slugs → current canonical slug.
+ *
+ * Kept separate from `legacyRedirects` because these live under the dynamic
+ * `/insights/` prefix: the edge layer resolves them before the dynamic-route
+ * check, and the article page resolves them client-side so a direct visit
+ * never renders a soft 404.
+ */
+export const articleSlugRedirects: Record<string, string> = {
+  "aligning-internal-communications-change":
+    "aligning-internal-communications-during-change",
+};
+
+/** Returns the current slug for a renamed article, or null. */
+export function resolveArticleSlugRedirect(slug: string): string | null {
+  return articleSlugRedirects[slug] ?? null;
+}
 
 /**
  * Returns the canonical destination for a main-domain legacy path, or null.

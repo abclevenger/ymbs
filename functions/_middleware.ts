@@ -131,6 +131,8 @@ const legacyRedirects: Record<string, string> = {
   "/empowering-nonprofits-florida-ymbs-consulting-insights.html":
     "/nonprofit-consulting",
   "/blog": "/insights",
+  "/insights/aligning-internal-communications-change":
+    "/insights/aligning-internal-communications-during-change",
   "/operations": "/services/operations",
   "/technology": "/services/technology",
   "/communications": "/services/communications",
