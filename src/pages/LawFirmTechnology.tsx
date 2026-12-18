@@ -365,7 +365,9 @@ export default function LawFirmTechnology() {
                   >
                     {step.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed">{step.desc}</p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {step.desc}
+                  </p>
                 </div>
               ))}
             </div>

@@ -52,7 +52,9 @@ export default function ScaleTeam() {
                 />
               </div>
               <h3 className="text-2xl font-bold text-white mb-3">{m.name}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{m.areas}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {m.areas}
+              </p>
             </motion.div>
           ))}
         </div>

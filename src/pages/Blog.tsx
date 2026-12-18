@@ -133,7 +133,9 @@ export default function Blog() {
                       <span className="text-xs font-bold text-primary uppercase tracking-wider">
                         {post.category}
                       </span>
-                      <span className="text-xs text-muted-foreground">{post.date}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {post.date}
+                      </span>
                     </div>
                     <h3
                       className="text-xl font-bold mb-3 text-[#1A2433]"

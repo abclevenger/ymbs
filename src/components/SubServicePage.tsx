@@ -276,7 +276,9 @@ export default function SubServicePage(props: SubServiceProps) {
                 >
                   {s.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
+                <p className="text-muted-foreground leading-relaxed">
+                  {s.desc}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -416,7 +418,9 @@ export default function SubServicePage(props: SubServiceProps) {
               >
                 {props.expert.name}
               </h3>
-              <p className="text-sm text-muted-foreground mb-4">{props.expert.title}</p>
+              <p className="text-sm text-muted-foreground mb-4">
+                {props.expert.title}
+              </p>
               <Link
                 to={props.expert.path}
                 className="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all"

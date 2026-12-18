@@ -182,7 +182,9 @@ export default function StrategicPlanning() {
                     >
                       {step.title}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed">{step.desc}</p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {step.desc}
+                    </p>
                   </div>
                 );
               })}

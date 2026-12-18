@@ -197,7 +197,9 @@ export default function AshleyClevenger() {
                   <p className="text-2xl font-bold text-primary mb-1">
                     {s.stat}
                   </p>
-                  <p className="text-sm text-muted-foreground font-medium">{s.label}</p>
+                  <p className="text-sm text-muted-foreground font-medium">
+                    {s.label}
+                  </p>
                 </div>
               ))}
             </div>
@@ -261,7 +263,9 @@ export default function AshleyClevenger() {
                     <h3 className="text-xl font-bold mb-3 text-white">
                       {item.title}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
                 );
               })}

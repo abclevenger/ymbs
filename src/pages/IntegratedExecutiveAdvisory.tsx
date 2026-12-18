@@ -296,7 +296,9 @@ export default function IntegratedExecutiveAdvisory() {
                     >
                       {item.title}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
                 );
               })}

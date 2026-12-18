@@ -14,7 +14,9 @@ export default function WhatHappensSection() {
             <h3 className="font-bold text-[#1A2433] mb-2">
               30-minute conversation
             </h3>
-            <p className="text-sm text-muted-foreground">Understand the situation.</p>
+            <p className="text-sm text-muted-foreground">
+              Understand the situation.
+            </p>
           </div>
           <div>
             <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">

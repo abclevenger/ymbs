@@ -77,7 +77,8 @@ const RECENT_ACTIVITY = [
 ];
 
 const STATUS_COLORS = {
-  Complete: "bg-zinc-100 text-zinc-700 dark:bg-zinc-900/30 dark:text-muted-foreground",
+  Complete:
+    "bg-zinc-100 text-zinc-700 dark:bg-zinc-900/30 dark:text-muted-foreground",
   "In Progress":
     "bg-zinc-100 text-zinc-700 dark:bg-zinc-900/30 dark:text-muted-foreground",
   "High Priority":

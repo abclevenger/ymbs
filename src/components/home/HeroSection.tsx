@@ -41,7 +41,10 @@ export default function HeroSection() {
   const [scaleOpen, setScaleOpen] = useState(false);
 
   return (
-    <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 flex items-center text-left px-6 overflow-hidden bg-dark-section">
+    <section
+      id="hero-section"
+      className="relative pt-28 pb-16 md:pt-32 md:pb-20 flex items-center text-left px-6 overflow-hidden bg-dark-section"
+    >
       {/* Ridge photo is a CSS background, not an <img>.
           As an <img> it was the mobile LCP element: a 547 KB JPEG that
           Lighthouse measured at 7.7s LCP against a 1.6s FCP. Because it sits
@@ -64,7 +67,16 @@ export default function HeroSection() {
         className="absolute inset-0 z-0"
         aria-hidden="true"
       >
+        {/* id="hero-ridge" is load-bearing: the hosting layer strips every
+            class and style attribute from the prerendered HTML, so this
+            background could only paint after React hydrated and re-applied
+            the classes — measured as a 5.7s mobile LCP against a 0.9s FCP.
+            The id survives that stripping, so index.html carries a matching
+            critical-CSS rule that paints this image at HTML parse time.
+            Keep the id, the URL and the opacity values in sync with
+            index.html. */}
         <div
+          id="hero-ridge"
           className="absolute inset-0 bg-cover bg-center opacity-35 md:opacity-55 contrast-[1.12] saturate-[0.82] brightness-[0.92]"
           style={{
             backgroundImage:

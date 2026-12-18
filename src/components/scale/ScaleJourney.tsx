@@ -85,7 +85,9 @@ export default function ScaleJourney() {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white mb-2">{s.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
+                <p className="text-muted-foreground leading-relaxed">
+                  {s.desc}
+                </p>
               </div>
             </motion.div>
           ))}

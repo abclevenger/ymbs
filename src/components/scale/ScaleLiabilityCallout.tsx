@@ -58,7 +58,10 @@ export default function ScaleLiabilityCallout() {
               </p>
               <ul className="space-y-3">
                 {doesNot.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-muted-foreground">
+                  <li
+                    key={i}
+                    className="flex items-start gap-3 text-muted-foreground"
+                  >
                     <span className="text-red-400/70 shrink-0 mt-0.5">✕</span>
                     <span className="leading-snug">{item}</span>
                   </li>
