@@ -1,40 +1,75 @@
-// Lead-capture gate shown after the SCALE quiz is completed, before results.
-// Submits to the CRM with all pillar scores + answers. Results are only
-// revealed after a confirmed successful CRM submission.
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowRight, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
-import { motion } from "framer-motion";
+import { AlertCircle, ArrowRight, Loader2, Mail } from "lucide-react";
+import { motion, Variants } from "framer-motion";
 
-interface Props {
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+interface ScaleLeadCaptureProps {
   isSubmitting: boolean;
   submitError: string | null;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  /** Dismiss the optional capture and keep reading the results. */
+  onSkip: () => void;
+  /** Name of the executive matched to the weakest pillar, when known. */
+  executiveName?: string;
 }
 
+/**
+ * Optional results-delivery capture.
+ *
+ * Results are shown before this form, so nothing here gates the scorecard.
+ * Marketing consent is a separate, unchecked checkbox — receiving the
+ * scorecard does not require opting in to marketing email.
+ */
 export function ScaleLeadCapture({
   isSubmitting,
   submitError,
   onSubmit,
-}: Props) {
+  onSkip,
+  executiveName,
+}: ScaleLeadCaptureProps) {
   return (
-    <section className="py-16 px-6 bg-light-section flex-1">
-      <div className="max-w-3xl mx-auto">
+    <section className="py-16 px-6 bg-light-section">
+      <div className="max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="card-light rounded-3xl p-10 md:p-14 text-center"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          className="card-light rounded-3xl p-10 md:p-12 text-center"
         >
-          <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle2 className="w-8 h-8" />
+          <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+            <Mail className="w-7 h-7 text-primary" />
           </div>
-          <h2 className="text-3xl font-bold text-zinc-900 mb-4">
-            Your SCALE™ Scorecard is Ready
+
+          <h2 className="text-2xl md:text-3xl font-bold text-zinc-900 mb-3">
+            Want a copy of your scorecard?
           </h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
-            Enter your details to unlock your full scorecard across all five
-            pillars. We'll also send your results to your inbox.
+          <p className="text-zinc-600 leading-relaxed mb-2">
+            Optional. Add your details and we'll email your results
+            {executiveName ? (
+              <>
+                {" "}
+                and offer a 30-minute review with{" "}
+                <span className="font-semibold text-zinc-800">
+                  {executiveName}
+                </span>
+                , who works with the bottleneck your score identified.
+              </>
+            ) : (
+              <> and offer a 30-minute review with the executive best matched to your biggest bottleneck.</>
+            )}
+          </p>
+          <p className="text-sm text-muted-foreground mb-8">
+            Your scorecard stays on this page either way.
           </p>
 
           <form
@@ -85,6 +120,23 @@ export function ScaleLeadCapture({
               />
             </div>
 
+            <div className="flex items-start gap-3 pt-1">
+              <input
+                id="marketingConsent"
+                name="marketingConsent"
+                type="checkbox"
+                value="yes"
+                className="mt-1 h-4 w-4 rounded border-zinc-300 text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              />
+              <Label
+                htmlFor="marketingConsent"
+                className="text-sm font-normal text-zinc-600 leading-snug"
+              >
+                Also send me occasional YMBS insights by email. Optional — you'll
+                get your scorecard either way.
+              </Label>
+            </div>
+
             {submitError && (
               <p className="text-sm text-red-500 flex items-center gap-1.5">
                 <AlertCircle className="w-4 h-4" /> {submitError}
@@ -99,14 +151,22 @@ export function ScaleLeadCapture({
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 w-5 h-5 animate-spin" />
-                  Saving Your Results...
+                  Sending Your Scorecard...
                 </>
               ) : (
                 <>
-                  Reveal My Scorecard <ArrowRight className="ml-2 w-5 h-5" />
+                  Email My Scorecard <ArrowRight className="ml-2 w-5 h-5" />
                 </>
               )}
             </Button>
+
+            <button
+              type="button"
+              onClick={onSkip}
+              className="w-full text-sm font-semibold text-muted-foreground hover:text-zinc-900 underline underline-offset-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 py-2"
+            >
+              No thanks — just show my results
+            </button>
           </form>
         </motion.div>
       </div>

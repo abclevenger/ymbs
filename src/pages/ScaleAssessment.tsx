@@ -23,6 +23,7 @@ import {
   restoreScaleDraft,
 } from "@/components/scale/scaleAssessmentData";
 import { ScaleLeadCapture } from "@/components/scale/ScaleLeadCapture";
+import { ScaleExecutiveRouting } from "@/components/scale/ScaleExecutiveRouting";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -34,14 +35,14 @@ const fadeUp: Variants = {
 };
 
 export default function ScaleAssessment() {
-  const [stage, setStage] = useState<"intro" | "quiz" | "lead" | "results">(
-    "intro",
-  );
+  const [stage, setStage] = useState<"intro" | "quiz" | "results">("intro");
   const [currentPillar, setCurrentPillar] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<string, Answer[]>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  // Results are shown before capture; this only tracks the optional hand-off.
+  const [isLeadCaptured, setIsLeadCaptured] = useState(false);
   const [restored, setRestored] = useState(false);
 
   useEffect(() => {
@@ -111,7 +112,8 @@ export default function ScaleAssessment() {
       } else {
         track.assessmentCompleted("SCALE");
         track.assessmentFunnelStep("SCALE", "completed");
-        setStage("lead");
+        // Results first — the scorecard is never gated behind a form.
+        setStage("results");
       }
     }, 250);
   };
@@ -634,6 +636,12 @@ export default function ScaleAssessment() {
                 </div>
               </motion.div>
             )}
+
+            {/* Named next step — routes the weakest pillar to an executive. */}
+            <ScaleExecutiveRouting
+              weakestLetter={weakest.letter}
+              weakestName={weakest.name}
+            />
 
             {/* CTAs */}
             <motion.div
