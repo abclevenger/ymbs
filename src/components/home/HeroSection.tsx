@@ -77,7 +77,10 @@ export default function HeroSection() {
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 w-full max-w-[1280px] mx-auto text-white"
       >
-        <div className="grid md:grid-cols-[58%_42%] gap-8 lg:gap-10 items-center">
+        {/* fr units (not %) so the column gap is subtracted from the track
+            space instead of being added on top of it — 58%+42%+gap overflowed
+            the viewport by 32px at 1280. */}
+        <div className="grid md:grid-cols-[58fr_42fr] gap-8 lg:gap-10 items-center">
           {/* LEFT COLUMN — copy */}
           <div className="max-w-xl">
             <p className="text-xs md:text-base font-semibold text-primary mb-4 md:mb-5 uppercase tracking-[0.12em] md:tracking-[0.15em]">

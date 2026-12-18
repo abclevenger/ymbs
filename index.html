@@ -52,37 +52,23 @@
     ></script>
     <!-- End TrailGuide Pixel -->
 
-    <!-- LeadConnector Chat Widget -->
-    <script>
-      (function (w, d, s, o, f, js, fjs) {
-        w["LeadConnectorChatWidget"] = o;
-        w[o] =
-          w[o] ||
-          function () {
-            (w[o].q = w[o].q || []).push(arguments);
-          };
-        js = d.createElement(s);
-        fjs = d.getElementsByTagName(s)[0];
-        js.id = o;
-        // core.esm.js is an ES module. Loading it as a classic script throws
-        // "Cannot use import statement outside a module" and the widget never
-        // initializes, so no chat bubble ever appears.
-        js.type = "module";
-        js.src = f;
-        js.async = 1;
-        fjs.parentNode.insertBefore(js, fjs);
-      })(
-        window,
-        document,
-        "script",
-        "leadconnector-chat-widget",
-        "https://widgets.leadconnectorhq.com/chat-widget-core/core.esm.js",
-      );
-      window.leadconnectorChatWidgetConfig = {
-        chatWidgetId: "6aff684831ba0fcd4f6e11b0",
-        locationId: "Qox9LgP4rnP1Zvis428l",
-      };
-    </script>
+    <!--
+      LeadConnector Chat Widget.
+
+      Use the vendor loader, not chat-widget-core/core.esm.js. The core module is
+      an internal bundle: it reads no global config object, so loading it with
+      `window.leadconnectorChatWidgetConfig` produced no bubble at all. The
+      loader reads the data-* attributes below, fetches the widget config from
+      the public config endpoint, then injects chat-widget.esm.js and mounts the
+      <chat-widget> element. Verified rendering a bubble in a real browser.
+    -->
+    <script
+      src="https://widgets.leadconnectorhq.com/loader.js"
+      data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+      data-widget-id="6aff684831ba0fcd4f6e11b0"
+      data-chat-type="emailChat"
+      data-location-id="Qox9LgP4rnP1Zvis428l"
+    ></script>
     <!-- End LeadConnector Chat Widget -->
   </head>
 

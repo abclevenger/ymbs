@@ -37,7 +37,9 @@ export default function FractionalModel() {
         variants={staggerContainer}
         className="max-w-[1280px] mx-auto px-6"
       >
-        <div className="grid lg:grid-cols-[55%_45%] gap-10 lg:gap-14 items-center">
+        {/* fr units (not %) so the 56px gap is subtracted from the track space
+            rather than added to it — percentages overflowed the viewport. */}
+        <div className="grid lg:grid-cols-[55fr_45fr] gap-10 lg:gap-14 items-center">
           {/* Left column — narrative */}
           <motion.div variants={fadeUp} className="max-w-xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary mb-4">
