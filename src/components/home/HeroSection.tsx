@@ -1,264 +1,185 @@
-import { useNavigate } from "react-router-dom";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight, PlayCircle, Award, Package, Wrench, Users } from "lucide-react";
 import { track } from "@/lib/analytics";
-import { ShieldCheck, Layers, Users, Wrench } from "lucide-react";
-import { useState } from "react";
 import ScalePreviewModal from "@/components/ScalePreviewModal";
+
+/**
+ * Homepage hero — sunrise photograph, one responsive asset per breakpoint.
+ *
+ * The hosting layer strips every `class`, `style` and inline <style> block from
+ * the prerendered HTML, so the hero layout is owned by the id-keyed rules in
+ * src/index.css (see docs/website-transformation/CRITICAL-CSS-CONVENTION.md).
+ * The Tailwind classes below mirror those rules for hydration consistency, but
+ * the stylesheet is the single source of truth.
+ *
+ * The <picture> element (not a CSS background) is what makes each device fetch
+ * only its own file. The matching preloads live in index.html and use the same
+ * media queries, so the preloaded file is always the selected file.
+ */
+const HERO_MOBILE_WEBP =
+  "https://files.leadconnectorhq.com/file/6b25a9184654d87179c229ef/ymbs-hero-mobile.webp";
+const HERO_MOBILE_JPG =
+  "https://files.leadconnectorhq.com/file/6b25a918ee09a920148e62fc/ymbs-hero-mobile.jpg";
+const HERO_TABLET_WEBP =
+  "https://files.leadconnectorhq.com/file/6b25a918b3af337a829722cf/ymbs-hero-tablet.webp";
+const HERO_TABLET_JPG =
+  "https://files.leadconnectorhq.com/file/6b25a918b3af337a829722da/ymbs-hero-tablet.jpg";
+const HERO_DESKTOP_WEBP =
+  "https://files.leadconnectorhq.com/file/6b25a918b3af337a829722e0/ymbs-hero-desktop.webp";
+const HERO_DESKTOP_JPG =
+  "https://files.leadconnectorhq.com/file/6b25a9189e14be218ec797c9/ymbs-hero-desktop.jpg";
+
+const HERO_ALT =
+  "Sunrise over autumn mountain ridges with red foliage and morning mist.";
 
 const proofPoints = [
   {
-    icon: Users,
+    icon: Award,
     label: "Senior expertise, on your terms.",
-    detail:
-      "The right experience for a project, ongoing guidance, or hands-on support—without a full-time executive.",
+    detail: "The right experience for a project, ongoing guidance, or a full rebuild.",
   },
   {
-    icon: ShieldCheck,
-    label: "Experienced specialists",
-  },
-  {
-    icon: Layers,
-    label: "Ready-to-use frameworks",
+    icon: Package,
+    label: "Ready-to-use deliverables",
+    detail: "Documents, systems and plans your team can put to work.",
   },
   {
     icon: Wrench,
     label: "Practical implementation",
+    detail: "We stay through the rollout, not just the recommendation.",
+  },
+  {
+    icon: Users,
+    label: "Cross-disciplinary team",
+    detail: "Operations, technology, communications and leadership together.",
   },
 ];
 
-/**
- * Homepage hero — dark navy treatment with the existing Appalachian
- * ridge background image and parallax. Copy is Michelle's approved wording.
- *
- * Eyebrow: "Built for the backbone of America." (audience/brand statement).
- * H1:      "Senior expertise. Built for how you actually work." (core value proposition).
- * Mobile: stacks vertically with the proof panel beneath the hero copy.
- */
 export default function HeroSection() {
-  const navigate = useNavigate();
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 600], [0, 120]);
-  const [scaleOpen, setScaleOpen] = useState(false);
-
   return (
-    <section
-      id="hero-section"
-      className="relative pt-28 pb-16 md:pt-32 md:pb-20 flex items-center text-left px-6 overflow-hidden bg-dark-section"
-    >
-      {/* Ridge photo is a CSS background, not an <img>.
-          As an <img> it was the mobile LCP element: a 547 KB JPEG that
-          Lighthouse measured at 7.7s LCP against a 1.6s FCP. Because it sits
-          behind two gradient overlays and is decorative, it is not a
-          meaningful LCP candidate — moving it to CSS lets the H1 paint at FCP
-          (~1.6s) while the photo streams in underneath. The parallax transform
-          and every overlay are unchanged, so the visual result is identical.
-
-          No opacity animation here. This div IS the LCP element (it paints the
-          largest area on mobile), so fading it in from 0 made the browser
-          record LCP only once the 1.6s fade finished — measured as a 1520ms gap
-          between FCP and LCP in a local trace. The inner div already sets the
-          resting opacity, so dropping the fade changes nothing visually at
-          rest; it only lets LCP land at first paint. The scale-in stays. */}
-      <motion.div
-        initial={{ scale: 1.1 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-        style={{ y }}
-        className="absolute inset-0 z-0"
-        aria-hidden="true"
+    <>
+      <section
+        id="hero-section"
+        className="relative flex items-end justify-center overflow-hidden bg-dark-section text-white text-center px-6 pb-12"
       >
-        {/* id="hero-ridge" is load-bearing: the hosting layer strips every
-            class and style attribute from the prerendered HTML, so this
-            background could only paint after React hydrated and re-applied
-            the classes — measured as a 5.7s mobile LCP against a 0.9s FCP.
-            The id survives that stripping, so src/index.css carries a matching
-            critical-CSS rule that paints this image at HTML parse time.
+        <picture id="hero-picture" className="absolute inset-0 block">
+          <source media="(max-width: 640px)" srcSet={HERO_MOBILE_WEBP} type="image/webp" />
+          <source media="(max-width: 640px)" srcSet={HERO_MOBILE_JPG} type="image/jpeg" />
+          <source
+            media="(min-width: 641px) and (max-width: 1024px)"
+            srcSet={HERO_TABLET_WEBP}
+            type="image/webp"
+          />
+          <source
+            media="(min-width: 641px) and (max-width: 1024px)"
+            srcSet={HERO_TABLET_JPG}
+            type="image/jpeg"
+          />
+          <source media="(min-width: 1025px)" srcSet={HERO_DESKTOP_WEBP} type="image/webp" />
+          <img
+            id="hero-image"
+            src={HERO_DESKTOP_JPG}
+            alt={HERO_ALT}
+            width={1920}
+            height={1080}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </picture>
 
-            NO inline backgroundImage here on purpose. The stylesheet is the
-            single owner of the image URL, because it is the only copy that
-            survives to the browser before hydration. An inline style would be
-            stripped pre-hydration and then re-applied by React afterwards,
-            which — once the CSS carries breakpoint-scoped sources — would
-            override the responsive rule and force a second download of the
-            desktop file on mobile. Keep the id and the opacity values in sync
-            with the "CRITICAL HERO CSS" block in src/index.css. */}
-        <div
-          id="hero-ridge"
-          className="absolute inset-0 bg-cover bg-center opacity-35 md:opacity-55 contrast-[1.12] saturate-[0.82] brightness-[0.92]"
-        />
-        {/* Horizontal: darkest on the left for headline readability, opening
-            toward the right so mountain ridgelines become visible */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#08172A]/95 via-[#08172A]/72 to-[#08172A]/50" />
-        {/* Vertical: anchor the top and bottom for editorial depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#08172A]/45 via-transparent to-[#08172A]/90" />
-        {/* Soft vignette for premium framing (clear center-right) */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_80%_at_62%_42%,transparent_48%,rgba(8,23,42,0.55))]" />
-        {/* Mobile: slightly stronger wash to keep small screens dark & simple */}
-        <div className="absolute inset-0 bg-[#08172A]/35 md:hidden" />
-      </motion.div>
+        {/* Uniform darkening so white text clears AA against the brightest sky. */}
+        <div id="hero-overlay" aria-hidden="true" />
+        {/* Directional scrim that keeps the sun clear of the copy. */}
+        <div id="hero-scrim" aria-hidden="true" />
 
-      {/* Hero copy is NOT gated on a JS animation.
-          It used to start at opacity:0 and fade in via framer-motion, which
-          meant the H1 could not paint until the bundle had parsed, hydrated
-          and started the animation — the actual cause of the 7.7s mobile LCP
-          against a 1.6s FCP. Painting it immediately makes the H1 the LCP
-          element at first paint. The ridge background is not faded in, so it
-          cannot delay LCP either.
+        <div id="hero-copy" className="relative z-10 w-full max-w-[640px]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary mb-4">
+            Fractional Executive &amp; Business Transformation
+          </p>
 
-          id="hero-copy" is load-bearing: #hero-ridge is absolutely positioned,
-          so once the hosting layer strips these classes the ridge would paint
-          over the headline. The critical-CSS rule in src/index.css restores
-          position/z-index for this id. Keep the id. */}
-      <div
-        id="hero-copy"
-        className="relative z-10 w-full max-w-[1280px] mx-auto text-white"
-      >
-        {/* fr units (not %) so the column gap is subtracted from the track
-            space instead of being added on top of it — 58%+42%+gap overflowed
-            the viewport by 32px at 1280. */}
-        <div className="grid md:grid-cols-[58fr_42fr] gap-8 lg:gap-10 items-center">
-          {/* LEFT COLUMN — copy */}
-          <div className="max-w-xl">
-            <p className="text-xs md:text-base font-semibold text-primary mb-4 md:mb-5 uppercase tracking-[0.12em] md:tracking-[0.15em]">
-              Built for the backbone of America.
-            </p>
+          <h1
+            id="hero-heading"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-5 leading-[1.08] tracking-tight text-white"
+            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+          >
+            Your business has outgrown the way it operates.
+          </h1>
 
-            <h1
-              className="text-[2.25rem] md:text-6xl lg:text-[4.25rem] font-bold mb-4 md:mb-5 text-balance leading-[1.05] tracking-tight text-white"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+          <p className="text-lg md:text-xl text-white/90 leading-relaxed mb-3">
+            We help growing organizations strengthen operations, modernize
+            technology, improve communications and access senior leadership
+            without the overhead of a full executive team.
+          </p>
+
+          <p className="text-base text-white/80 leading-relaxed mb-8">
+            One partner across four disciplines — Operations, Technology,
+            Communications and Leadership — with the implementation experience to
+            make the plan real.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+            <Link
+              to="/contact"
+              onClick={() => track("cta_click", { cta: "hero_get_clarity", location: "hero" })}
+              className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-colors"
             >
-              Senior expertise. Built for how you actually work.
-            </h1>
+              Get Clarity
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            </Link>
 
-            <p className="text-base md:text-xl text-zinc-100 mb-3 md:mb-4 leading-relaxed text-balance font-medium">
-              Get experienced support across Operations, Technology,
-              Communications, and Leadership — flexibly engaged when you need
-              it, without the overhead of a full-time executive team.
-            </p>
-
-            <div className="text-sm md:text-lg text-zinc-200 mb-6 md:mb-8 leading-relaxed text-balance">
-              <p>
-                From identifying what's holding your business back to
-                implementing practical solutions that move it forward, we help
-                you get real results — one priority at a time.
-              </p>
-            </div>
-
-            <div className="mb-6">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-2">
+            <ScalePreviewModal
+              trigger={
                 <button
-                  className="btn-glow w-full sm:w-auto bg-primary text-black hover:bg-primary/90 font-bold text-sm md:text-base px-8 md:px-10 h-14 rounded-full transition-all duration-300 hover:-translate-y-1"
-                  onClick={() => {
-                    track.discoveryCallClick("hero");
-                    navigate("/contact");
-                  }}
+                  type="button"
+                  onClick={() =>
+                    track("cta_click", { cta: "hero_scale_assessment", location: "hero" })
+                  }
+                  className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg border border-white/40 bg-white/10 text-white font-semibold text-base hover:bg-white/20 transition-colors"
                 >
-                  Get Clarity
-                </button>
-                <button
-                  className="w-full sm:w-auto bg-white/5 border border-white/15 text-white hover:bg-white/10 hover:text-white font-semibold text-sm md:text-base px-8 md:px-10 h-14 rounded-full transition-all duration-300 backdrop-blur-md"
-                  onClick={() => {
-                    track.assessmentStarted("SCALE");
-                    track.assessmentFunnelStep("SCALE", "hero_preview_open");
-                    setScaleOpen(true);
-                  }}
-                >
+                  <PlayCircle className="w-5 h-5" aria-hidden="true" />
                   Take the SCALE™ Assessment
                 </button>
-              </div>
-              {/* CTA microcopy — each line sits directly beneath its button */}
-              <div className="flex flex-col sm:flex-row gap-4 sm:gap-4">
-                <p className="text-xs text-muted-foreground font-medium tracking-wide sm:flex-1 sm:max-w-[220px]">
-                  Request a 30-minute conversation. We’ll follow up to arrange
-                  it.
-                </p>
-                <p className="text-xs text-muted-foreground font-medium tracking-wide sm:flex-1 sm:max-w-[260px]">
-                  A practical starting point to identify where the organization
-                  may need attention.
-                </p>
-              </div>
-            </div>
-
-            <p className="text-sm font-medium text-primary/90 tracking-wide">
-              Scale follows structure.
-            </p>
+              }
+            />
           </div>
 
-          {/* RIGHT COLUMN — editorial proof panel */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden md:block self-start lg:mt-[-8px]"
-          >
-            <div className="rounded-2xl bg-background border border-primary/25 p-10 lg:p-14 lg:mr-2 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-              <p
-                className="text-xl lg:text-2xl font-bold text-foreground mb-10 lg:mb-12 tracking-tight"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              >
-                What you get
-              </p>
-              <ul className="space-y-9 lg:space-y-10">
-                {proofPoints.map(({ icon: Icon, label, detail }) => (
-                  <li key={label} className="flex items-center gap-5">
-                    <span className="flex items-center justify-center w-13 h-13 lg:w-14 lg:h-14 rounded-full bg-primary/10 border border-primary/20 flex-shrink-0">
-                      <Icon className="w-6 h-6 text-primary" />
-                    </span>
-                    <span className="flex flex-col gap-1">
-                      <span className="text-lg lg:text-xl text-foreground font-medium leading-snug">
-                        {label}
-                      </span>
-                      {detail && (
-                        <span className="text-sm text-zinc-600 leading-relaxed">
-                          {detail}
-                        </span>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
+          <p className="mt-6 text-sm text-white/75">
+            No sales pressure. We start by understanding what's actually holding
+            you back.
+          </p>
         </div>
+      </section>
 
-        {/* Mobile proof panel — stacked beneath hero copy */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="md:hidden mt-10"
-        >
-          <div className="rounded-2xl bg-background border border-primary/25 p-7 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-            <p
-              className="text-base font-bold text-foreground mb-5 tracking-tight"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            >
-              What you get
-            </p>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {proofPoints.map(({ icon: Icon, label, detail }) => (
-                <li key={label} className="flex items-center gap-3">
-                  <span className="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex-shrink-0">
-                    <Icon className="w-4 h-4 text-primary" />
-                  </span>
-                  <span className="flex flex-col gap-1">
-                    <span className="text-sm text-foreground font-medium leading-snug">
-                      {label}
-                    </span>
-                    {detail && (
-                      <span className="text-xs text-zinc-600 leading-snug">
-                        {detail}
-                      </span>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </motion.div>
-      </div>
+      {/* Proof strip — answers "what do I actually get?" before the fold ends. */}
+      <section className="bg-dark-section border-t border-white/10">
+        <div className="max-w-[1280px] mx-auto px-6 py-6">
+          <ul className="hidden lg:grid grid-cols-4 gap-x-6 gap-y-4">
+            {proofPoints.map(({ icon: Icon, label, detail }) => (
+              <li key={label} className="flex gap-2.5 text-sm text-white/85">
+                <Icon className="w-4 h-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-white">{label}</p>
+                  {detail && <p className="mt-0.5 text-white/70 leading-snug">{detail}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
 
-      <ScalePreviewModal open={scaleOpen} onOpenChange={setScaleOpen} />
-    </section>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-4 lg:hidden">
+            {proofPoints.map(({ icon: Icon, label, detail }) => (
+              <li key={label} className="flex gap-2.5 text-sm text-white/85">
+                <Icon className="w-4 h-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-white">{label}</p>
+                  {detail && <p className="mt-0.5 text-white/70 leading-snug">{detail}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

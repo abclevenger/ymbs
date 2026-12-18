@@ -389,47 +389,102 @@
    Values mirror src/components/home/HeroSection.tsx. Guarded by
    src/test/hero-critical-css.test.ts.
    ========================================================================== */
+/* Mobile and tablet: copy sits in the lower third so the sun stays clear above
+   it. 85svh lets the next section peek into view. */
 #hero-section {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  justify-content: center;
   overflow: hidden;
-  padding: 7rem 1.5rem 4rem;
+  height: 85svh;
+  padding: 0 1.5rem 3rem;
   background-color: #0b1d33;
   color: #fff;
-  text-align: left;
+  text-align: center;
 }
 
-/* The ridge photo is a CSS background, so it cannot paint until its element
-   has a box. Absolute + inset keeps it filling the section once the parent
-   motion wrapper loses its own positioning classes. */
-#hero-ridge {
+#hero-picture {
   position: absolute;
   inset: 0;
-  background-image: url("https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/68aa1b19aca9cd247f98e5e1.jpeg");
-  background-size: cover;
-  background-position: center;
-  opacity: 0.35;
-  filter: contrast(1.12) saturate(0.82) brightness(0.92);
+  display: block;
 }
 
-/* #hero-ridge is absolutely positioned, so it would paint above the in-flow
-   hero copy once the copy's `relative z-10` classes are stripped. Lifting the
-   copy back into a positioned layer keeps the headline readable. */
+/* The <picture> element is what makes each device download only its own file.
+   object-fit keeps the photograph edge to edge without distortion. */
+#hero-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Uniform darkening: white text must clear AA against the brightest sky. */
+#hero-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.25) 45%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+/* Extra scrim behind the copy so the lower third stays readable. */
+#hero-scrim {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.65) 0%,
+    rgba(0, 0, 0, 0.35) 40%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+/* The image is absolutely positioned, so it would paint above the in-flow copy
+   once the copy's `relative z-10` classes are stripped. */
 #hero-copy {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 1280px;
+  max-width: 640px;
   margin-left: auto;
   margin-right: auto;
 }
 
-@media (min-width: 768px) {
+#hero-heading {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Desktop: left-aligned and vertically centred, with the sun left visible on
+   the right. 100vh with a 640px floor. */
+@media (min-width: 1025px) {
   #hero-section {
-    padding: 8rem 1.5rem 5rem;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    min-height: 640px;
+    padding: 5rem 4rem 4rem;
+    text-align: left;
   }
-  #hero-ridge {
-    opacity: 0.55;
+  #hero-image {
+    object-position: center 40%;
+  }
+  #hero-scrim {
+    background-image: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.45) 45%,
+      rgba(0, 0, 0, 0) 75%
+    );
+  }
+  #hero-copy {
+    margin-left: 0;
+    margin-right: auto;
   }
 }

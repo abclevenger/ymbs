@@ -46,32 +46,49 @@
     <!--
       Hero image host preconnect.
 
-      The preload below starts the request at HTML parse time, but without a
-      preconnect the browser still pays DNS + TCP + TLS to
-      assets.cdn.filesafe.space before the first byte of the image arrives.
-      On a throttled mobile profile that handshake measured ~150-300ms of pure
-      LCP delay. No `crossorigin` here: the hero is a CSS background image, so
-      it is fetched in no-cors mode.
+      The preloads below start the request at HTML parse time, but without a
+      preconnect the browser still pays DNS + TCP + TLS to the media host
+      before the first byte of the image arrives. On a throttled mobile profile
+      that handshake measured ~150-300ms of pure LCP delay.
     -->
-    <link rel="preconnect" href="https://assets.cdn.filesafe.space" />
+    <link rel="preconnect" href="https://files.leadconnectorhq.com" />
 
     <!--
-      Hero LCP image preload.
+      Hero LCP image preload — one candidate per breakpoint.
 
       The hero <img> is rendered by React, so its request could not start until
-      the bundle had parsed, hydrated and mounted — on mobile that pushed the
-      request to ~2s and LCP to 7.7s. Preloading here starts the fetch at HTML
-      parse time instead. Same URL as HeroSection.tsx; keep them in sync.
+      the bundle had parsed, hydrated and mounted. Preloading here starts the
+      fetch at HTML parse time instead.
 
-      NOTE: this is a 547KB JPEG and it is the mobile LCP element. Preloading
-      cannot make it smaller. Responsive WebP variants are the remaining fix —
-      see docs/website-transformation/HERO-IMAGE-PIPELINE.md and
-      scripts/optimize-hero-image.mjs.
+      These use `media` rather than `imagesrcset`/`imagesizes` on purpose: the
+      <picture> element in HeroSection.tsx selects on viewport width only, so a
+      DPR-aware srcset preload could fetch a file the <picture> never picks and
+      cause a second download. The media queries below are identical to the
+      <source> queries, so exactly one preload applies and it always matches the
+      selected file. Keep the URLs in sync with HeroSection.tsx.
     -->
     <link
       rel="preload"
       as="image"
-      href="https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/68aa1b19aca9cd247f98e5e1.jpeg"
+      type="image/webp"
+      media="(max-width: 640px)"
+      href="https://files.leadconnectorhq.com/file/6b25a9184654d87179c229ef/ymbs-hero-mobile.webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      media="(min-width: 641px) and (max-width: 1024px)"
+      href="https://files.leadconnectorhq.com/file/6b25a918b3af337a829722cf/ymbs-hero-tablet.webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      media="(min-width: 1025px)"
+      href="https://files.leadconnectorhq.com/file/6b25a918b3af337a829722e0/ymbs-hero-desktop.webp"
       fetchpriority="high"
     />
 
