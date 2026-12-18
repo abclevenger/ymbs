@@ -1,7 +1,13 @@
-import { useState } from "react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, PlayCircle, Award, Package, Wrench, Users } from "lucide-react";
+import {
+  ArrowRight,
+  PlayCircle,
+  Award,
+  Package,
+  Wrench,
+  Users,
+} from "lucide-react";
 import { track } from "@/lib/analytics";
 import ScalePreviewModal from "@/components/ScalePreviewModal";
 
@@ -17,6 +23,13 @@ import ScalePreviewModal from "@/components/ScalePreviewModal";
  * The <picture> element (not a CSS background) is what makes each device fetch
  * only its own file. The matching preloads live in index.html and use the same
  * media queries, so the preloaded file is always the selected file.
+ *
+ * Priority hint: the preloads in index.html carry `fetchpriority="high"` for the
+ * exact file each breakpoint selects, so the hero request starts at HTML parse
+ * time with the right priority before this component exists. The <img> also
+ * sets the attribute directly in an effect — React 18 does not recognise
+ * `fetchPriority` (it warns and the lowercase prop fails typechecking), so the
+ * attribute is applied on the node rather than rendered as a prop.
  */
 const HERO_MOBILE_WEBP =
   "https://files.leadconnectorhq.com/file/6b25a9184654d87179c229ef/ymbs-hero-mobile.webp";
@@ -38,7 +51,8 @@ const proofPoints = [
   {
     icon: Award,
     label: "Senior expertise, on your terms.",
-    detail: "The right experience for a project, ongoing guidance, or a full rebuild.",
+    detail:
+      "The right experience for a project, ongoing guidance, or a full rebuild.",
   },
   {
     icon: Package,
@@ -59,6 +73,13 @@ const proofPoints = [
 
 export default function HeroSection() {
   const [scaleOpen, setScaleOpen] = useState(false);
+  const heroImgRef = useRef<HTMLImageElement>(null);
+
+  // Apply the priority hint on the node: React 18 warns about the camelCase
+  // `fetchPriority` prop and the lowercase form does not typecheck.
+  useEffect(() => {
+    heroImgRef.current?.setAttribute("fetchpriority", "high");
+  }, []);
 
   return (
     <>
@@ -67,8 +88,16 @@ export default function HeroSection() {
         className="relative flex items-end justify-center overflow-hidden bg-dark-section text-white text-center px-6 pb-12"
       >
         <picture id="hero-picture" className="absolute inset-0 block">
-          <source media="(max-width: 640px)" srcSet={HERO_MOBILE_WEBP} type="image/webp" />
-          <source media="(max-width: 640px)" srcSet={HERO_MOBILE_JPG} type="image/jpeg" />
+          <source
+            media="(max-width: 640px)"
+            srcSet={HERO_MOBILE_WEBP}
+            type="image/webp"
+          />
+          <source
+            media="(max-width: 640px)"
+            srcSet={HERO_MOBILE_JPG}
+            type="image/jpeg"
+          />
           <source
             media="(min-width: 641px) and (max-width: 1024px)"
             srcSet={HERO_TABLET_WEBP}
@@ -79,7 +108,11 @@ export default function HeroSection() {
             srcSet={HERO_TABLET_JPG}
             type="image/jpeg"
           />
-          <source media="(min-width: 1025px)" srcSet={HERO_DESKTOP_WEBP} type="image/webp" />
+          <source
+            media="(min-width: 1025px)"
+            srcSet={HERO_DESKTOP_WEBP}
+            type="image/webp"
+          />
           <img
             id="hero-image"
             src={HERO_DESKTOP_JPG}
@@ -87,7 +120,7 @@ export default function HeroSection() {
             width={1920}
             height={1080}
             loading="eager"
-            fetchPriority="high"
+            ref={heroImgRef}
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -119,8 +152,8 @@ export default function HeroSection() {
 
           <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-6 sm:mb-8">
             One partner across four disciplines — Operations, Technology,
-            Communications and Leadership — with the implementation experience to
-            make the plan real.
+            Communications and Leadership — with the implementation experience
+            to make the plan real.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
@@ -161,10 +194,17 @@ export default function HeroSection() {
           <ul className="hidden lg:grid grid-cols-4 gap-x-6 gap-y-4">
             {proofPoints.map(({ icon: Icon, label, detail }) => (
               <li key={label} className="flex gap-2.5 text-sm text-white/85">
-                <Icon className="w-4 h-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                <Icon
+                  className="w-4 h-4 mt-0.5 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
                 <div>
                   <p className="font-semibold text-white">{label}</p>
-                  {detail && <p className="mt-0.5 text-white/70 leading-snug">{detail}</p>}
+                  {detail && (
+                    <p className="mt-0.5 text-white/70 leading-snug">
+                      {detail}
+                    </p>
+                  )}
                 </div>
               </li>
             ))}
@@ -173,10 +213,17 @@ export default function HeroSection() {
           <ul className="grid grid-cols-2 gap-x-6 gap-y-4 lg:hidden">
             {proofPoints.map(({ icon: Icon, label, detail }) => (
               <li key={label} className="flex gap-2.5 text-sm text-white/85">
-                <Icon className="w-4 h-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                <Icon
+                  className="w-4 h-4 mt-0.5 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
                 <div>
                   <p className="font-semibold text-white">{label}</p>
-                  {detail && <p className="mt-0.5 text-white/70 leading-snug">{detail}</p>}
+                  {detail && (
+                    <p className="mt-0.5 text-white/70 leading-snug">
+                      {detail}
+                    </p>
+                  )}
                 </div>
               </li>
             ))}

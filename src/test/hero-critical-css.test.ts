@@ -89,7 +89,9 @@ describe("hero critical CSS", () => {
     ]) {
       expect(sources.filter((s) => s.includes(media)).length).toBe(2);
     }
-    expect(sources.filter((s) => s.includes("(min-width: 1025px)")).length).toBe(1);
+    expect(
+      sources.filter((s) => s.includes("(min-width: 1025px)")).length,
+    ).toBe(1);
     expect(hero).toContain("src={HERO_DESKTOP_JPG}");
     // WebP must precede its JPEG fallback within each breakpoint.
     const firstJpg = hero.indexOf(".jpg");
@@ -100,11 +102,17 @@ describe("hero critical CSS", () => {
 
   it("keeps the LCP image eager, high priority and sized to prevent layout shift", () => {
     expect(hero).toContain('loading="eager"');
-    expect(hero).toContain('fetchPriority="high"');
     expect(hero).toContain("width={1920}");
     expect(hero).toContain("height={1080}");
     // Lazy loading the LCP element would delay it by definition.
     expect(hero).not.toContain('loading="lazy"');
+
+    // React 18 warns about the camelCase prop and its types reject the
+    // lowercase one, so the hint is applied to the node in an effect. The
+    // authoritative priority signal is the matching preload in index.html.
+    expect(hero).toContain('setAttribute("fetchpriority", "high")');
+    expect(hero).toContain("ref={heroImgRef}");
+    expect(hero).not.toContain("fetchPriority=");
   });
 
   it("uses the approved alt text", () => {
