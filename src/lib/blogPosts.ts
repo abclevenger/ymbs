@@ -17,8 +17,34 @@ import { legacyTechnologyPosts } from "./blog/posts-legacy-technology";
 import { legacyOperationsPosts } from "./blog/posts-legacy-operations";
 import { legacyLeadershipPosts } from "./blog/posts-legacy-leadership";
 import { contentExpansions } from "./blog/expansions";
+import { contentExpansionsAdvisory } from "./blog/expansions-advisory";
+import { contentExpansionsIndustry } from "./blog/expansions-industry";
+import { contentExpansionsDepth } from "./blog/expansions-depth";
 
 export type { BlogPost };
+
+/**
+ * Every additive expansion module, merged into one slug lookup.
+ *
+ * Depth passes are written as separate modules so each review is a single
+ * readable diff. Blocks from every module are concatenated per slug, so a later
+ * pass can extend an article an earlier pass already touched without having to
+ * restate the earlier copy.
+ */
+const allExpansions: Record<string, string[]> = (() => {
+  const merged: Record<string, string[]> = {};
+  for (const source of [
+    contentExpansions,
+    contentExpansionsAdvisory,
+    contentExpansionsIndustry,
+    contentExpansionsDepth,
+  ]) {
+    for (const [slug, blocks] of Object.entries(source)) {
+      merged[slug] = [...(merged[slug] ?? []), ...blocks];
+    }
+  }
+  return merged;
+})();
 
 /**
  * Byline rendered on every blog/insights article until an individual advisor
@@ -82,7 +108,7 @@ export const blogPosts: BlogPost[] = (() => {
       return true;
     })
     .map((post) => {
-      const extra = contentExpansions[post.slug];
+      const extra = allExpansions[post.slug];
       if (!extra || extra.length === 0) return post;
       return { ...post, content: [...post.content, ...extra] };
     });
