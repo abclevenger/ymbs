@@ -18,7 +18,13 @@ type GA4Event =
   | "cta_exposure"
   | "assessment_funnel_step"
   | "exit_intent"
-  | "sticky_cta_viewed";
+  | "sticky_cta_viewed"
+  // Insights engagement — article reads and the clicks that carry a reader
+  // from an article into a service, author profile or related resource.
+  | "insights_article_view"
+  | "insights_service_click"
+  | "insights_author_click"
+  | "insights_related_click";
 
 interface EventParams {
   page_path?: string;
@@ -203,3 +209,34 @@ export function observeCtaExposure(
   observer.observe(element);
   return () => observer.disconnect();
 }
+
+// ---------------------------------------------------------------------------
+// Insights engagement
+//
+// Article reads and the clicks that move a reader from an article into a
+// service page, an author profile or a related resource. These are the
+// signals that show which content actually assists a conversion.
+// ---------------------------------------------------------------------------
+
+export const insights = {
+  articleView: (slug: string, category: string) =>
+    trackEvent("insights_article_view", {
+      page_path: `/insights/${slug}`,
+      cta_label: category,
+    }),
+  serviceClick: (slug: string, servicePath: string) =>
+    trackEvent("insights_service_click", {
+      page_path: `/insights/${slug}`,
+      cta_location: servicePath,
+    }),
+  authorClick: (slug: string, author: string) =>
+    trackEvent("insights_author_click", {
+      page_path: `/insights/${slug}`,
+      cta_label: author,
+    }),
+  relatedClick: (fromSlug: string, toSlug: string) =>
+    trackEvent("insights_related_click", {
+      page_path: `/insights/${fromSlug}`,
+      cta_location: `/insights/${toSlug}`,
+    }),
+};

@@ -99,15 +99,34 @@ export function buildBreadcrumbSchema(
   };
 }
 
-export function buildBlogIndexSchema() {
+/**
+ * CollectionPage + ItemList for the Insights directory.
+ *
+ * Pass the posts actually rendered on the page so the list matches the visible
+ * cards. An ItemList that names articles a visitor cannot see is a schema
+ * mismatch, so this is only called with the full published set.
+ */
+export function buildBlogIndexSchema(
+  posts: Array<{ title: string; slug: string }> = [],
+) {
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "CollectionPage",
     name: "Insights & Resources | YMBS",
     description:
       "Practical insights on operations, technology, communications, leadership, and organizational growth for leaders who need clear next steps—not consulting jargon.",
     url: `${SITE_URL}/insights`,
     isPartOf: { ...ORG, "@type": "Organization" },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: posts.length,
+      itemListElement: posts.map((post, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: post.title,
+        url: `${SITE_URL}/insights/${post.slug}`,
+      })),
+    },
   };
 }
 

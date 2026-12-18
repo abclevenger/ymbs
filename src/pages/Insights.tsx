@@ -12,6 +12,7 @@ import {
 } from "@/lib/blogPosts";
 import { buildBlogIndexSchema } from "@/lib/seo";
 import { getPostReadTime } from "@/lib/blog/readTime";
+import { insights } from "@/lib/analytics";
 import SEOHead from "@/components/SEOHead";
 
 const categoryIntros: Record<string, string> = {
@@ -50,7 +51,7 @@ export default function Insights() {
         title="Insights & Resources | YMBS"
         description="Practical insights on operations, technology, communications, leadership, and organizational growth for leaders who need clear next steps—not consulting jargon."
         canonical="/insights"
-        schemaJson={buildBlogIndexSchema()}
+        schemaJson={buildBlogIndexSchema(blogPosts)}
       />
       <section className="bg-dark-section text-white pt-32 pb-24 px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(212,160,23,0.12),transparent)]"></div>
@@ -76,6 +77,7 @@ export default function Insights() {
               <Button
                 key={category}
                 variant={selectedCategory === category ? "default" : "outline"}
+                aria-pressed={selectedCategory === category}
                 className={
                   selectedCategory === category
                     ? "bg-primary text-black font-bold rounded-full"
@@ -130,7 +132,7 @@ export default function Insights() {
                   <div className="h-48 overflow-hidden">
                     <img
                       src={post.image}
-                      alt={post.title}
+                      alt={post.imageAlt || post.title}
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -140,7 +142,9 @@ export default function Insights() {
                       <span className="text-xs font-bold text-primary uppercase tracking-wider">
                         {post.category}
                       </span>
-                      <span className="text-xs text-zinc-500">{post.date}</span>
+                      <span className="text-xs text-zinc-500">
+                        {post.updated ? `Updated ${post.updated}` : post.date}
+                      </span>
                     </div>
                     <h3
                       className="text-xl font-bold mb-3 text-[#1A2433]"
@@ -163,6 +167,9 @@ export default function Insights() {
                         By{" "}
                         <Link
                           to={getPostAuthorLink(post)}
+                          onClick={() =>
+                            insights.authorClick(post.slug, getPostAuthor(post))
+                          }
                           className="relative z-10 text-primary font-medium hover:underline"
                         >
                           {getPostAuthor(post)}
@@ -180,6 +187,13 @@ export default function Insights() {
                         to={
                           categoryServiceLinks[post.category]?.link ||
                           "/contact"
+                        }
+                        onClick={() =>
+                          insights.serviceClick(
+                            post.slug,
+                            categoryServiceLinks[post.category]?.link ||
+                              "/contact",
+                          )
                         }
                         className="relative z-10 text-xs text-primary font-medium flex items-center gap-1 hover:gap-2 transition-all"
                       >

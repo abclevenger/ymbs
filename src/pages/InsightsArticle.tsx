@@ -12,6 +12,7 @@ import { ArticleBody } from "@/components/blog/ArticleBody";
 import { getPostReadTime } from "@/lib/blog/readTime";
 import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo";
 import { resolveArticleSlugRedirect } from "@/lib/redirects";
+import { insights } from "@/lib/analytics";
 import SEOHead from "@/components/SEOHead";
 import NotFound from "./NotFound";
 
@@ -37,6 +38,12 @@ export default function InsightsArticle() {
   useEffect(() => {
     if (renamedSlug) window.location.replace(`/insights/${renamedSlug}`);
   }, [renamedSlug]);
+
+  // Article read — the denominator for every other Insights engagement event.
+  useEffect(() => {
+    if (!post) return;
+    insights.articleView(post.slug, post.category);
+  }, [post]);
 
   // Renamed article — render a noindex redirect screen instead of a soft 404.
   if (renamedSlug) {
@@ -85,7 +92,7 @@ export default function InsightsArticle() {
             author: getPostAuthor(post),
             authorType: "Organization",
             datePublished: post.date,
-            dateModified: post.date,
+            dateModified: post.updated || post.date,
           }),
           buildBreadcrumbSchema([
             { name: "Home", path: "/" },
@@ -116,6 +123,7 @@ export default function InsightsArticle() {
           <div className="flex flex-wrap items-center gap-5 text-sm text-zinc-400">
             <Link
               to={getPostAuthorLink(post)}
+              onClick={() => insights.authorClick(post.slug, getPostAuthor(post))}
               className="text-primary font-medium hover:underline"
             >
               By {getPostAuthor(post)}
@@ -129,7 +137,7 @@ export default function InsightsArticle() {
             </span>
             {post.updated && (
               <span className="flex items-center gap-1.5">
-                Reviewed {post.updated}
+                Updated {post.updated}
               </span>
             )}
           </div>
@@ -185,7 +193,10 @@ export default function InsightsArticle() {
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 {post.cta && (
-                  <Link to={post.cta.link}>
+                  <Link
+                    to={post.cta.link}
+                    onClick={() => insights.serviceClick(post.slug, post.cta!.link)}
+                  >
                     <Button className="bg-primary text-black hover:bg-primary/90 font-bold rounded-full px-7 h-12">
                       {post.cta.label}
                       <ArrowRight className="ml-2 w-4 h-4" />

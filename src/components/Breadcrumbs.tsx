@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
 } from "@/components/ui/breadcrumb";
 import { Fragment } from "react";
+import { blogPosts } from "@/lib/blogPosts";
 
 // Route label map for readable breadcrumb names
 const routeLabels: Record<string, string> = {
@@ -64,7 +65,16 @@ const routeLabels: Record<string, string> = {
   "analytics-dashboard": "Analytics Dashboard",
 };
 
-function getLabel(segment: string): string {
+// Article slugs are opaque identifiers. A reader should see the article title
+// in the breadcrumb, not the slug, so resolve slugs against the content source.
+const articleTitles: Record<string, string> = Object.fromEntries(
+  blogPosts.map((post) => [post.slug, post.title]),
+);
+
+function getLabel(segment: string, parent?: string): string {
+  if (parent === "insights" && articleTitles[segment]) {
+    return articleTitles[segment];
+  }
   return (
     routeLabels[segment] || segment.charAt(0).toUpperCase() + segment.slice(1)
   );
@@ -78,9 +88,9 @@ function buildPathSegments(
     { label: "Home", href: "/" },
   ];
   let current = "";
-  segments.forEach((seg) => {
+  segments.forEach((seg, index) => {
     current += "/" + seg;
-    crumbs.push({ label: getLabel(seg), href: current });
+    crumbs.push({ label: getLabel(seg, segments[index - 1]), href: current });
   });
   return crumbs;
 }
