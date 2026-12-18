@@ -46,6 +46,10 @@ export const validPageRoutes: string[] = [
   "/elevation",
   "/services/seo",
   "/portfolio",
+  // Published portfolio detail pages. Only slugs with publicationStatus
+  // "published" in src/lib/portfolio/projects-published.ts appear here — a
+  // dynamic /portfolio/ prefix would turn every unknown slug into a soft 404.
+  "/portfolio/ymbs-website-transformation",
   "/team",
   "/sitemap",
   "/suppliers",

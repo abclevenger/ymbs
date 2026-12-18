@@ -39,6 +39,7 @@ const AssessmentDashboard = lazy(() => import("./pages/AssessmentDashboard"));
 const Elevation = lazy(() => import("./pages/Elevation"));
 const SeoServices = lazy(() => import("./pages/SeoServices"));
 const Portfolio = lazy(() => import("./pages/Portfolio"));
+const PortfolioProject = lazy(() => import("./pages/PortfolioProject"));
 const Team = lazy(() => import("./pages/Team"));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
 const Suppliers = lazy(() => import("./pages/Suppliers"));
@@ -328,6 +329,15 @@ const App = () => (
                     <Route path="/elevation" element={<Elevation />} />
                     <Route path="/services/seo" element={<SeoServices />} />
                     <Route path="/portfolio" element={<Portfolio />} />
+                    {/* Published portfolio detail pages. Explicit routes only —
+                        a dynamic /portfolio/:slug would make every unknown slug
+                        a soft 404 on a host that cannot return HTTP 404. */}
+                    <Route
+                      path="/portfolio/ymbs-website-transformation"
+                      element={
+                        <PortfolioProject slug="ymbs-website-transformation" />
+                      }
+                    />
                     <Route path="/team" element={<Team />} />
                     <Route path="/sitemap" element={<Sitemap />} />
                     <Route path="/suppliers" element={<Suppliers />} />

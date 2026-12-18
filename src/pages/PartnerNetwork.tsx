@@ -15,6 +15,7 @@ import {
   FileWarning,
 } from "lucide-react";
 import ScaleIntersection from "@/components/ScaleIntersection";
+import ReferralPartnerForm from "@/components/partners/ReferralPartnerForm";
 import { track } from "@/lib/analytics";
 
 const fadeUp: Variants = {
@@ -358,6 +359,73 @@ export default function PartnerNetwork() {
           context="The partner network is how SCALE handles Liability & Governance Readiness—when the assessment surfaces a regulated issue, YMBS coordinates the right licensed specialist rather than pretending one team does everything."
           theme="light"
         />
+
+        {/* Referral partner inquiry — roadmap item B6 */}
+        <section
+          id="referral-partner"
+          className="py-24 md:py-28 bg-white border-t border-zinc-200"
+        >
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+            className="max-w-5xl mx-auto px-6"
+          >
+            <div className="grid lg:grid-cols-[1fr_1.15fr] gap-12 items-start">
+              <motion.div variants={fadeUp}>
+                <h2
+                  className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                >
+                  Refer a client. Stay the specialist.
+                </h2>
+                <p className="text-lg text-zinc-600 leading-relaxed mb-6">
+                  Most organizations don&apos;t need another vendor. They need
+                  someone to coordinate the ones they already have. If you serve
+                  clients whose problem sits outside your scope, a referral keeps
+                  the relationship intact instead of sending them elsewhere.
+                </p>
+                <ul className="space-y-3 mb-8">
+                  {[
+                    "You keep the client relationship and your own scope of work.",
+                    "YMBS coordinates operations, technology, communications and leadership.",
+                    "Specialist work stays with you, under your own engagement.",
+                    "No commission, referral fee or exclusivity is implied.",
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-zinc-700 leading-snug"
+                    >
+                      <ArrowRight
+                        className="w-4 h-4 text-primary shrink-0 mt-1"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-sm text-zinc-500 leading-relaxed">
+                  We reply personally. If the fit isn&apos;t there, we&apos;ll
+                  say so.
+                </p>
+              </motion.div>
+
+              <motion.div
+                variants={fadeUp}
+                className="rounded-2xl border border-zinc-200 bg-[#F8F8F6] p-8"
+              >
+                <h3
+                  className="text-xl font-bold text-zinc-900 mb-6"
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                >
+                  Partnership inquiry
+                </h3>
+                <ReferralPartnerForm />
+              </motion.div>
+            </div>
+          </motion.div>
+        </section>
 
         {/* Final CTA */}
         <section className="py-24 md:py-28 bg-[#F8F8F6] border-t border-zinc-200 text-center">

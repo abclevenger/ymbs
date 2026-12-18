@@ -51,6 +51,7 @@ const validPageRoutes = [
   "/elevation",
   "/services/seo",
   "/portfolio",
+  "/portfolio/ymbs-website-transformation",
   "/team",
   "/sitemap",
   "/suppliers",

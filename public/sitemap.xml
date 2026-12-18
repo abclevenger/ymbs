@@ -287,7 +287,12 @@
   </url>
   <url>
     <loc>https://ymbs.pro/portfolio</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ymbs.pro/portfolio/ymbs-website-transformation</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
