@@ -1,9 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink, FileCheck2 } from "lucide-react";
-import {
-  deploymentLabel,
-  type ListedProject,
-} from "@/lib/portfolio";
+import { deploymentLabel, type ListedProject } from "@/lib/portfolio";
 
 /**
  * Portfolio card.

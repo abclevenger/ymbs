@@ -383,8 +383,9 @@ export default function PartnerNetwork() {
                 <p className="text-lg text-zinc-600 leading-relaxed mb-6">
                   Most organizations don&apos;t need another vendor. They need
                   someone to coordinate the ones they already have. If you serve
-                  clients whose problem sits outside your scope, a referral keeps
-                  the relationship intact instead of sending them elsewhere.
+                  clients whose problem sits outside your scope, a referral
+                  keeps the relationship intact instead of sending them
+                  elsewhere.
                 </p>
                 <ul className="space-y-3 mb-8">
                   {[

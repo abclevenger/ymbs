@@ -52,11 +52,15 @@ describe("referral partner form wiring", () => {
   it("requires explicit consent, unchecked by default", () => {
     expect(form).toContain("consent: false");
     expect(form).toContain('type="checkbox"');
-    expect(form).toContain("Please confirm we may contact you about partnering.");
+    expect(form).toContain(
+      "Please confirm we may contact you about partnering.",
+    );
   });
 
   it("does not promise a commission or referral fee", () => {
-    expect(form).toContain("No commission, referral fee or contractual commitment");
+    expect(form).toContain(
+      "No commission, referral fee or contractual commitment",
+    );
     // No affirmative offer of payment anywhere in the form.
     expect(form).not.toMatch(/(earn|paid|payout|revenue share)\s+\d/i);
   });
@@ -67,8 +71,15 @@ describe("referral partner form wiring", () => {
   });
 
   it("reports a real failure instead of a silent success", () => {
-    expect(form).toContain("setSubmitError(result.error)");
+    // The failure branch must read the message off the discriminated union
+    // (`!result.ok` → `CrmFailure.error`), never a success-only field.
+    expect(form).toContain("if (!result.ok)");
+    expect(form).toContain("setSubmitError(result.error");
     expect(form).toContain('role="alert"');
+    // Success may only be announced after the failure branch has been skipped.
+    expect(form.indexOf("if (!result.ok)")).toBeLessThan(
+      form.indexOf('setStatus("done")'),
+    );
   });
 });
 
@@ -79,7 +90,9 @@ describe("referral partner form placement", () => {
   });
 
   it("keeps the existing partner positioning and disclaimer intact", () => {
-    expect(partners).toContain("YMBS is not a law firm and does not provide legal advice.");
+    expect(partners).toContain(
+      "YMBS is not a law firm and does not provide legal advice.",
+    );
     expect(partners).toContain("Trusted Specialist Network");
   });
 

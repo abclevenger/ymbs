@@ -5,7 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { HoneypotField } from "@/components/HoneypotField";
-import { CRM_FIELDS, splitFullName, submitLead } from "@/lib/crm";
+import {
+  CRM_FIELDS,
+  isCrmFailure,
+  splitFullName,
+  submitLead,
+} from "@/lib/crm";
 import { track } from "@/lib/analytics";
 
 /**
@@ -59,9 +64,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function ReferralPartnerForm() {
   const [form, setForm] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "done" | "error"
+  >("idle");
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -96,7 +101,8 @@ export default function ReferralPartnerForm() {
     if (!validate()) return;
 
     const honeypot =
-      (new FormData(event.currentTarget).get("company_website") as string) ?? "";
+      (new FormData(event.currentTarget).get("company_website") as string) ??
+      "";
 
     setStatus("submitting");
     setSubmitError(null);
@@ -128,15 +134,17 @@ export default function ReferralPartnerForm() {
       honeypot,
     });
 
-    if (result.ok) {
-      track.contactFormSubmitted("Referral partner", form.partnerType);
-      setStatus("done");
-      setForm(EMPTY);
+    if (isCrmFailure(result)) {
+      setStatus("error");
+      // Narrowed to `CrmFailure` by the predicate, which carries the
+      // server/vendor message.
+      setSubmitError(result.error || "Something went wrong. Please try again.");
       return;
     }
 
-    setStatus("error");
-    setSubmitError(result.error);
+    track.contactFormSubmitted("Referral partner", form.partnerType);
+    setStatus("done");
+    setForm(EMPTY);
   };
 
   if (status === "done") {
@@ -177,7 +185,9 @@ export default function ReferralPartnerForm() {
             value={form.fullName}
             onChange={(e) => set("fullName", e.target.value)}
             aria-invalid={Boolean(errors.fullName)}
-            aria-describedby={errors.fullName ? "partner-name-error" : undefined}
+            aria-describedby={
+              errors.fullName ? "partner-name-error" : undefined
+            }
             className="mt-2"
           />
           {errors.fullName && (
@@ -295,7 +305,9 @@ export default function ReferralPartnerForm() {
             checked={form.consent}
             onChange={(e) => set("consent", e.target.checked)}
             aria-invalid={Boolean(errors.consent)}
-            aria-describedby={errors.consent ? "partner-consent-error" : undefined}
+            aria-describedby={
+              errors.consent ? "partner-consent-error" : undefined
+            }
             className="mt-1 h-4 w-4 rounded border-zinc-300 text-primary focus-visible:ring-2 focus-visible:ring-ring"
           />
           <span>

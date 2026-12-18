@@ -26,9 +26,7 @@
  * completed client work.
  */
 
-import {
-  PUBLISHED_PROJECTS,
-} from "./projects-published";
+import { PUBLISHED_PROJECTS } from "./projects-published";
 import { LISTED_PROJECTS } from "./projects-listed";
 import { CANDIDATE_PROJECTS } from "./projects-candidates";
 import {

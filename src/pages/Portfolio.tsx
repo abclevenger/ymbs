@@ -80,12 +80,14 @@ export default function Portfolio() {
               style={serif}
             >
               Websites rebuilt to be found,{" "}
-              <span className="text-gradient-primary">trusted and measured.</span>
+              <span className="text-gradient-primary">
+                trusted and measured.
+              </span>
             </h1>
             <p className="text-lg md:text-xl text-white/80 mb-6 max-w-3xl mx-auto text-balance">
               Every project here was rebuilt around the same priorities:
-              prerendered content a crawler can read, performance that holds on a
-              phone, and a clear path from a search result to a conversation.
+              prerendered content a crawler can read, performance that holds on
+              a phone, and a clear path from a search result to a conversation.
             </p>
           </div>
         </section>
@@ -213,7 +215,10 @@ export default function Portfolio() {
                 to="/client-results"
                 className="card-light card-interactive group/card p-7 flex flex-col"
               >
-                <h3 className="text-xl font-bold text-zinc-900 mb-2" style={serif}>
+                <h3
+                  className="text-xl font-bold text-zinc-900 mb-2"
+                  style={serif}
+                >
                   Experience &amp; Deliverables
                 </h3>
                 <p className="text-zinc-600 text-sm leading-relaxed flex-grow">
@@ -231,7 +236,10 @@ export default function Portfolio() {
                 to="/case-studies/law-firm-website-transformation"
                 className="card-light card-interactive group/card p-7 flex flex-col"
               >
-                <h3 className="text-xl font-bold text-zinc-900 mb-2" style={serif}>
+                <h3
+                  className="text-xl font-bold text-zinc-900 mb-2"
+                  style={serif}
+                >
                   Case Studies
                 </h3>
                 <p className="text-zinc-600 text-sm leading-relaxed flex-grow">
@@ -253,7 +261,10 @@ export default function Portfolio() {
         <section className="py-24 bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(212,160,23,0.1),transparent)]" />
           <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white" style={serif}>
+            <h2
+              className="text-3xl md:text-4xl font-bold mb-6 text-white"
+              style={serif}
+            >
               Ready to modernize your own site?
             </h2>
             <p className="text-lg text-white/70 mb-10 text-balance">

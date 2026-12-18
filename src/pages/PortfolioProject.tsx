@@ -235,7 +235,10 @@ export default function PortfolioProject({ slug }: { slug: string }) {
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               Measurements
             </p>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#1A2433] mb-4" style={serif}>
+            <h2
+              className="text-2xl md:text-3xl font-bold text-[#1A2433] mb-4"
+              style={serif}
+            >
               What was measured, and how
             </h2>
             <p className="text-zinc-600 mb-8 max-w-2xl">
@@ -252,16 +255,28 @@ export default function PortfolioProject({ slug }: { slug: string }) {
                 </caption>
                 <thead>
                   <tr className="border-b border-zinc-200">
-                    <th scope="col" className="py-3 pr-4 text-xs font-bold uppercase tracking-wider text-zinc-500">
+                    <th
+                      scope="col"
+                      className="py-3 pr-4 text-xs font-bold uppercase tracking-wider text-zinc-500"
+                    >
                       Metric
                     </th>
-                    <th scope="col" className="py-3 pr-4 text-xs font-bold uppercase tracking-wider text-zinc-500">
+                    <th
+                      scope="col"
+                      className="py-3 pr-4 text-xs font-bold uppercase tracking-wider text-zinc-500"
+                    >
                       Value
                     </th>
-                    <th scope="col" className="py-3 pr-4 text-xs font-bold uppercase tracking-wider text-zinc-500">
+                    <th
+                      scope="col"
+                      className="py-3 pr-4 text-xs font-bold uppercase tracking-wider text-zinc-500"
+                    >
                       Status
                     </th>
-                    <th scope="col" className="py-3 text-xs font-bold uppercase tracking-wider text-zinc-500">
+                    <th
+                      scope="col"
+                      className="py-3 text-xs font-bold uppercase tracking-wider text-zinc-500"
+                    >
                       Source
                     </th>
                   </tr>
@@ -269,7 +284,10 @@ export default function PortfolioProject({ slug }: { slug: string }) {
                 <tbody>
                   {project.measurements.map((m) => (
                     <tr key={m.label} className="border-b border-zinc-100">
-                      <th scope="row" className="py-4 pr-4 text-sm font-semibold text-zinc-900">
+                      <th
+                        scope="row"
+                        className="py-4 pr-4 text-sm font-semibold text-zinc-900"
+                      >
                         {m.label}
                       </th>
                       <td className="py-4 pr-4 text-sm font-bold text-zinc-900">
@@ -299,11 +317,14 @@ export default function PortfolioProject({ slug }: { slug: string }) {
             </div>
 
             <div className="mt-8 flex items-start gap-3 rounded-xl border border-zinc-200 bg-light-section px-5 py-4">
-              <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+              <Info
+                className="w-5 h-5 text-primary shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
               <p className="text-sm text-zinc-600 leading-relaxed">
                 Lighthouse figures are lab measurements from a single run and
-                vary by device and network. They are reported here as a baseline,
-                not as a guarantee of future results.
+                vary by device and network. They are reported here as a
+                baseline, not as a guarantee of future results.
               </p>
             </div>
           </div>

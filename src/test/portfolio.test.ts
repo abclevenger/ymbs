@@ -83,8 +83,13 @@ describe("published projects", () => {
     for (const p of published) {
       expect(p.challenge, `${p.slug} challenge`).toBeTruthy();
       expect(p.scope, `${p.slug} scope`).toBeTruthy();
-      expect(p.deliverables?.length, `${p.slug} deliverables`).toBeGreaterThan(0);
-      expect(p.relatedServices?.length, `${p.slug} related services`).toBeGreaterThan(0);
+      expect(p.deliverables?.length, `${p.slug} deliverables`).toBeGreaterThan(
+        0,
+      );
+      expect(
+        p.relatedServices?.length,
+        `${p.slug} related services`,
+      ).toBeGreaterThan(0);
     }
   });
 
@@ -129,9 +134,10 @@ describe("public projection", () => {
     expect(publicProjects.length).toBeGreaterThan(0);
     for (const p of publicProjects) {
       for (const field of PRIVATE_FIELDS) {
-        expect(p as unknown as Record<string, unknown>, `${p.slug} ${field}`).not.toHaveProperty(
-          field,
-        );
+        expect(
+          p as unknown as Record<string, unknown>,
+          `${p.slug} ${field}`,
+        ).not.toHaveProperty(field);
       }
     }
   });

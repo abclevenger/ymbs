@@ -40,16 +40,10 @@ export type EngagementType =
  * `internal-only`     — never rendered anywhere public.
  */
 export type PublicationStatus =
-  | "published"
-  | "approval-required"
-  | "draft"
-  | "internal-only";
+  "published" | "approval-required" | "draft" | "internal-only";
 
 export type ClientPermission =
-  | "granted"
-  | "pending"
-  | "not-sought"
-  | "not-required";
+  "granted" | "pending" | "not-sought" | "not-required";
 
 /** Publication evidence level, per PORTFOLIO-PUBLICATION-CHECKLIST.md. */
 export type EvidenceLevel = 1 | 2 | 3 | 4;

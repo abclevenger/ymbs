@@ -63,12 +63,16 @@ describe("robots directive", () => {
   it("no noindex route appears in the sitemap", () => {
     const sitemap = read("public/sitemap.xml");
     for (const route of noIndexRoutes) {
-      expect(sitemap, `${route} is in the sitemap`).not.toContain(`<loc>https://ymbs.pro${route}</loc>`);
+      expect(sitemap, `${route} is in the sitemap`).not.toContain(
+        `<loc>https://ymbs.pro${route}</loc>`,
+      );
     }
   });
 
   it("the sitemap has no duplicate URLs", () => {
-    const locs = [...read("public/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const locs = [
+      ...read("public/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g),
+    ].map((m) => m[1]);
     expect(locs.length).toBeGreaterThan(100);
     expect(new Set(locs).size).toBe(locs.length);
   });

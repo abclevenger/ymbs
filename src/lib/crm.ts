@@ -149,6 +149,19 @@ export interface CrmFailure {
 
 export type CrmResult = CrmSuccess | CrmFailure;
 
+/**
+ * Type-predicate guard for `CrmResult`.
+ *
+ * This project compiles with `strict: false`, so without `strictNullChecks`
+ * the boolean literals in `ok` widen to `boolean` and TypeScript can no longer
+ * discriminate the union via `if (!result.ok)`. Accessing `result.error` in
+ * that branch then fails to compile. A predicate narrows the union explicitly
+ * and keeps working regardless of the strictness flags.
+ */
+export function isCrmFailure(result: CrmResult): result is CrmFailure {
+  return result.ok === false;
+}
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------

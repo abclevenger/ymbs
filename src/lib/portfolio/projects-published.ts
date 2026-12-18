@@ -80,7 +80,8 @@ export const PUBLISHED_PROJECTS: PortfolioProject[] = [
         label: "Sitemap URLs returning prerendered HTML",
         value: "117 / 117",
         verified: true,
-        source: "Repository verification — public/sitemap.xml + prerender audit",
+        source:
+          "Repository verification — public/sitemap.xml + prerender audit",
         measuredAt: "2026-12-18",
       },
       {
