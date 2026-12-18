@@ -9,6 +9,9 @@ import { technologyAutomationPosts } from "./blog/posts-technology-automation";
 import { growthLeadershipPosts } from "./blog/posts-growth-leadership";
 import { websiteGrowthPosts } from "./blog/posts-website-growth";
 import { websiteAndTechPosts } from "./blog/posts-website-tech";
+import { legacyTechnologyPosts } from "./blog/posts-legacy-technology";
+import { legacyOperationsPosts } from "./blog/posts-legacy-operations";
+import { legacyLeadershipPosts } from "./blog/posts-legacy-leadership";
 
 export type { BlogPost };
 
@@ -35,175 +38,11 @@ export const DEFAULT_BLOG_AUTHOR = "YMBS Webmaster";
 const WITHHELD_DUPLICATE_SLUGS = new Set<string>([]);
 
 const basePosts: BlogPost[] = [
-  {
-    slug: "why-your-new-tech-stack-failed",
-    title: "Why Your New Tech Stack Failed (And How to Fix It)",
-    category: "Technology & AI",
-    author: "Ashley Clevenger",
-    date: "Oct 12, 2025",
-    excerpt:
-      "You bought the software, trained the team, and a year later everyone is back to using spreadsheets. Here's why that happens and the exact steps to reverse it.",
-    image:
-      "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    content: [
-      "Most technology implementations fail not because the software is bad, but because the organization around it was never ready. The tool was purchased before the workflow was understood, the team was trained before the process was defined, and adoption was assumed rather than earned.",
-      "The pattern is predictable: a leadership team sees a demo, gets excited, signs a contract, and expects transformation. Six months later, usage has collapsed, the old spreadsheets are back, and the new platform is an expensive ghost town.",
-      "The fix starts with a simple question: what is the actual problem this tool is solving? If you cannot answer that in one sentence with a measurable outcome, you are buying software, not solving a problem.",
-      "Before any new implementation, document the current workflow end to end. Identify the friction points. Define what success looks like in 90 days. Then—and only then—evaluate whether a new tool is even the right answer.",
-      "Adoption is not a training problem. It is a design problem. If the new system makes people's jobs harder, they will work around it. The goal is to make the right way the easy way.",
-      "At YMBS, we have seen organizations recover failed implementations by stepping back, mapping the real workflow, and rebuilding the system around how the work actually happens—not how the vendor demo pretended it did.",
-    ],
-  },
-  {
-    slug: "tribal-knowledge-trap-nonprofits",
-    title: "The 'Tribal Knowledge' Trap in Nonprofits",
-    category: "Operations & Governance",
-    author: "Thania Clevenger",
-    date: "Sep 28, 2025",
-    excerpt:
-      "When key processes live entirely in the heads of your most veteran staff members, your organization is at massive risk. Here is how to extract and document that knowledge.",
-    image:
-      "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    content: [
-      "In many nonprofits, the most important processes exist nowhere on paper. They live in the memory of one or two long-tenured staff members who quietly hold the organization together. This is not loyalty—it is a liability.",
-      "When that person goes on vacation, gets sick, or leaves, the organization discovers how fragile its operations actually are. Grant reports miss deadlines. Board packets are incomplete. Reimbursements stall. The gap is invisible until it is catastrophic.",
-      "The solution is not to hire more people. It is to make the knowledge transferable. Start with the processes that would cause the most disruption if they stopped tomorrow. Document them step by step, with the person who currently owns them.",
-      "The goal is not a massive binder no one reads. It is a living system of documented workflows that any qualified person could follow. Start small, prioritize by risk, and build the habit of documentation into how work gets done.",
-      "Tribal knowledge feels efficient because it avoids the work of writing things down. But the cost is paid later—at the worst possible moment—when that knowledge walks out the door.",
-    ],
-  },
-  {
-    slug: "getting-your-board-to-make-decisions",
-    title: "Getting Your Board to Actually Make Decisions",
-    category: "Leadership & Organizational Strategy",
-    author: "Nestor Ortiz",
-    date: "Sep 15, 2025",
-    excerpt:
-      "If your board meetings feel like endless discussions that never lead to action items, your governance structure needs a reset. Try this framework at your next meeting.",
-    image:
-      "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    content: [
-      "A board that discusses endlessly but decides nothing is not a governance body—it is a committee of concern. The symptom is familiar: the same topics appear on every agenda, conversations circle without landing, and action items are vague or absent.",
-      "The root cause is usually unclear decision rights. When no one knows who actually has authority to decide, every decision becomes a group negotiation. That is exhausting and ineffective.",
-      "Start by clarifying which decisions belong to the board, which belong to the executive director, and which require joint sign-off. Write it down. Make it visible. Most boards have never had this conversation explicitly.",
-      "Next, structure agendas around decisions, not updates. If an item does not require a decision, it does not need board time. Send updates in writing. Reserve meeting time for the choices that actually require collective judgment.",
-      "Finally, close every agenda item with a clear action: who decides, who acts, and by when. If you cannot answer those three questions, the item is not ready for the board.",
-    ],
-  },
-  {
-    slug: "cybersecurity-basics-mission-driven-orgs",
-    title: "Cybersecurity Basics for Mission-Driven Orgs",
-    category: "Technology & AI",
-    author: "Ashley Clevenger",
-    date: "Aug 30, 2025",
-    excerpt:
-      "You don't need a massive enterprise budget to protect your organization's data. Start with these five fundamental security practices that cost almost nothing.",
-    image:
-      "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    content: [
-      "Mission-driven organizations are not too small to be targeted. In fact, they are often preferred targets precisely because they tend to underinvest in security while holding sensitive donor, client, and operational data.",
-      "The good news is that the vast majority of breaches are preventable with fundamentals—not expensive enterprise tools. Here are five practices that cost almost nothing and eliminate most risk.",
-      "First, enable multi-factor authentication on every account that supports it. This single step blocks the overwhelming majority of automated account takeover attempts. It is free and takes minutes.",
-      "Second, stop reusing passwords. A password manager costs a few dollars per user per month and eliminates the single most common breach vector: credential reuse across services.",
-      "Third, keep systems updated. Unpatched software is the entry point for most ransomware. Turn on automatic updates wherever possible and assign someone to own it.",
-      "Fourth, back up your data in a way that is disconnected from your network. If ransomware encrypts your primary systems, a clean offline backup is your recovery path.",
-      "Fifth, train your team. Most breaches start with a human clicking something they should not have. A short, regular training cadence beats a once-a-year compliance video.",
-    ],
-  },
-  {
-    slug: "when-to-hire-fractional-coo",
-    title: "When to Hire a Fractional COO",
-    category: "Operations & Governance",
-    author: "Thania Clevenger",
-    date: "Aug 14, 2025",
-    excerpt:
-      "You're too big to run operations off the side of your desk, but too small for a full-time executive hire. Here is how a fractional COO bridges the gap.",
-    image:
-      "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    content: [
-      "There is a stage every growing organization hits where the founder or executive director can no longer personally hold every operational thread. Things start slipping. Decisions get delayed. The organization is too complex to run on instinct alone.",
-      "At the same time, a full-time COO at $150,000+ per year is often more than the organization can justify. The work exists, but not at 40 hours a week every week. This is the gap a fractional COO fills.",
-      "A fractional COO brings senior operational leadership at a fraction of the cost—typically a set number of days per month or a scoped engagement. You get executive-level structure, governance, and execution without the full-time commitment.",
-      "The right time to consider it is when you notice recurring symptoms: unclear ownership, inconsistent processes, leadership spending time on operations instead of strategy, or growth exposing weaknesses that did not matter when you were smaller.",
-      "The wrong time is when you want someone to simply execute your existing chaos more efficiently. A fractional COO's value is in building the systems that make the chaos unnecessary—not in working harder inside it.",
-    ],
-  },
-  {
-    slug: "preparing-difficult-board-presentation",
-    title: "Preparing for a Difficult Board Presentation",
-    category: "Communications & Reputation",
-    author: "Michelle Griffith",
-    date: "Jun 15, 2025",
-    excerpt:
-      "When the message matters and the room is tough, preparation is everything. A framework for walking in composed, disciplined, and ready.",
-    image:
-      "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    content: [
-      "A difficult board presentation is not a test of your slides. It is a test of your composure, your clarity, and your preparation for the questions you hope no one asks.",
-      "Most leaders prepare the presentation and hope the Q&A goes easy. The leaders who succeed do the opposite—they spend more time preparing for the hardest questions than for the slides themselves.",
-      "Start by identifying the three questions you most hope the board does not ask. Those are the questions you must answer best. Draft clear, honest, 60-second responses to each one.",
-      "Next, align your message. Know your one sentence—the single thing you want every board member to walk away believing. If you cannot state it in one sentence, you have not finished preparing.",
-      "Finally, rehearse out loud, ideally with someone who will push back. The first time you hear a hard question should not be in the boardroom. Composure comes from having already navigated the discomfort in advance.",
-      "When the message matters and the room is tough, you do not rise to the occasion. You fall to your level of preparation. Make that level high enough.",
-    ],
-  },
-  {
-    slug: "fractional-coo-vs-consultant",
-    title: "Fractional COO vs. Consultant: What's the Difference",
-    category: "Operations & Governance",
-    author: "Thania Clevenger",
-    date: "May 5, 2025",
-    excerpt:
-      "A consultant recommends. A fractional COO implements. Understanding the difference helps you hire the right kind of help for your situation.",
-    image:
-      "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    content: [
-      "The terms get used interchangeably, but they describe fundamentally different engagements. A consultant studies your organization and delivers recommendations. A fractional COO takes ownership of operations and implements.",
-      "Consultants are valuable when you need expertise you do not have and a fresh perspective. They diagnose, advise, and leave. The implementation is your problem. This is the right choice when you have the capacity to execute and only need the strategy.",
-      "A fractional COO is the right choice when the problem is not just strategy but execution. When you know something needs to change but no one has the time or seniority to drive it. When operations need leadership, not just advice.",
-      "The cost structure differs too. Consultants often bill by project or deliverable. Fractional COOs typically work on a monthly engagement for a defined scope of time. You get ongoing senior leadership without a full-time hire.",
-      "The mistake organizations make is hiring a consultant when they actually need execution, then being frustrated that nothing changed. The recommendations were probably right. No one was there to implement them.",
-      "Ask yourself: do we need someone to tell us what to do, or someone to help us do it? The answer tells you which you need.",
-    ],
-  },
-  {
-    slug: "ai-for-small-business-reality-check",
-    title: "AI for Small Business: A Reality Check",
-    category: "Technology & AI",
-    author: "Ashley Clevenger",
-    date: "Mar 28, 2025",
-    excerpt:
-      "AI is powerful, but most small businesses are applying it in the wrong places. Here is how to find where AI actually creates value versus where it creates noise.",
-    image:
-      "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    content: [
-      "Every small business leader is being told they need AI. Most are not sure what that means. The result is a wave of AI implementations that look impressive and deliver nothing measurable.",
-      "The first question is not what AI can do, but what your organization actually needs. AI is a tool, not a strategy. A tool without a problem to solve is an expense, not an investment.",
-      "The highest-ROI applications of AI for small organizations are unglamorous: summarizing documents, drafting first versions of communications, categorizing data, answering routine questions. These eliminate hours of repetitive work without requiring enterprise infrastructure.",
-      "The lowest-ROI applications are the ones that sound impressive: autonomous agents, complex decision systems, replacing human judgment in high-stakes situations. These are where AI is least reliable and most likely to create new problems.",
-      "A practical test: if a task is repetitive, predictable, and low-risk if done imperfectly, it is a candidate for AI. If a task requires judgment, context, or carries real consequences for error, keep a human in the loop.",
-      "Start small, measure, and expand what works. The organizations benefiting from AI are not the ones that adopted the most—they are the ones that adopted the right things, in the right order, with the right expectations.",
-    ],
-  },
-  {
-    slug: "nonprofit-succession-planning-guide",
-    title: "Nonprofit Succession Planning: A Practical Guide",
-    category: "Leadership & Organizational Strategy",
-    author: "Nestor Ortiz",
-    date: "Mar 15, 2025",
-    excerpt:
-      "Executive transitions are the most dangerous moment for a nonprofit. Here is how to plan for succession before it becomes a crisis.",
-    image:
-      "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    content: [
-      "Most nonprofits do not plan for executive succession until the executive director announces they are leaving. By then, the organization is already behind. The result is a rushed search, a poor transition, and sometimes years of recovery.",
-      "Succession planning is not about identifying a single replacement. It is about building an organization that can withstand a leadership change. That means documented processes, distributed knowledge, and a leadership team that can function without a single person holding every thread.",
-      "Start with the operational question: if the executive director left tomorrow, what would break? The answer reveals where the organization is most fragile. Those are the areas to document, cross-train, and strengthen before a transition is imminent.",
-      "Then address the leadership question: who on the current team could grow into greater responsibility? Succession is not always an external search. Sometimes the answer is internal, but only if you have invested in developing that talent.",
-      "Finally, build the transition plan. A transition is not a single event; it is a process that spans months. The outgoing leader's knowledge, relationships, and institutional memory need to transfer deliberately, not disappear on their last day.",
-      "The organizations that handle transitions well are the ones that started planning years before they needed to. Succession planning is not about anticipating departure—it is about building resilience.",
-    ],
-  },
+  // Original articles, expanded on Dec 18, 2026. Kept in their own modules so
+  // the library index stays readable and each file stays diffable.
+  ...legacyTechnologyPosts,
+  ...legacyOperationsPosts,
+  ...legacyLeadershipPosts,
   ...posts2026,
   ...websiteAndCrmPosts,
   ...operationsAndMessagingPosts,
