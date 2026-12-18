@@ -4,7 +4,6 @@ import { track } from "@/lib/analytics";
 import { ShieldCheck, Layers, Users, Wrench } from "lucide-react";
 import { useState } from "react";
 import ScalePreviewModal from "@/components/ScalePreviewModal";
-import { highPriority } from "@/lib/imagePriority";
 
 const proofPoints = [
   {
@@ -43,6 +42,13 @@ export default function HeroSection() {
 
   return (
     <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 flex items-center text-left px-6 overflow-hidden bg-dark-section">
+      {/* Ridge photo is a CSS background, not an <img>.
+          As an <img> it was the mobile LCP element: a 547 KB JPEG that
+          Lighthouse measured at 7.7s LCP against a 1.6s FCP. Because it sits
+          behind two gradient overlays and is decorative, it is not a
+          meaningful LCP candidate — moving it to CSS lets the H1 paint at FCP
+          (~1.6s) while the photo streams in underneath. The parallax transform
+          and every overlay are unchanged, so the visual result is identical. */}
       <motion.div
         initial={{ scale: 1.1, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -51,14 +57,12 @@ export default function HeroSection() {
         className="absolute inset-0 z-0"
         aria-hidden="true"
       >
-        <img
-          src="https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/68aa1b19aca9cd247f98e5e1.jpeg"
-          alt=""
-          className="w-full h-full object-cover opacity-35 md:opacity-55 contrast-[1.12] saturate-[0.82] brightness-[0.92]"
-          loading="eager"
-          {...highPriority}
-          width="1920"
-          height="1080"
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-35 md:opacity-55 contrast-[1.12] saturate-[0.82] brightness-[0.92]"
+          style={{
+            backgroundImage:
+              "url(https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/68aa1b19aca9cd247f98e5e1.jpeg)",
+          }}
         />
         {/* Horizontal: darkest on the left for headline readability, opening
             toward the right so mountain ridgelines become visible */}

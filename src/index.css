@@ -16,7 +16,11 @@
     --popover: 40 15% 98%;
     --popover-foreground: 215 50% 14%;
 
-    --primary: 41 80% 36%; /* Rich Gold #D4A017 */
+    /* Rich Gold #D4A017. The lightness was 36%, which is a darker gold than
+       the brand value and only reached ~3.5:1 against the navy sections it is
+       most used on. 46% is the actual brand gold and clears 4.5:1 on navy
+       while keeping black-on-gold buttons well above 4.5:1. */
+    --primary: 41 80% 46%;
     --primary-foreground: 215 50% 14%;
 
     --secondary: 215 25% 88%; /* Soft Gray #D9DDE2 */
@@ -42,6 +46,14 @@
     --brand-warm: 40 15% 95%; /* #F5F3EF */
     --brand-gray: 215 18% 86%; /* #D9DDE2 */
     --brand-slate: 215 33% 15%; /* #1A2433 */
+
+    /* Gold text tokens. The brand fill gold (#D4A017) only reaches 2.1:1 on
+       white and cream, so gold *text* needs two variants:
+         --primary-ink    darker gold, 5.4:1 on white / 4.9:1 on #F5F3EF
+         --primary-bright lighter gold, 9.3:1 on #0B1D33
+       Both are applied automatically by the .text-primary override below. */
+    --primary-ink: 41 78% 30%;
+    --primary-bright: 41 85% 62%;
 
     --brand-dark: 215 56% 13%; /* Navy for header */
     --brand-dark-foreground: 40 15% 95%;
@@ -240,6 +252,71 @@
   }
   .clients-marquee:hover {
     animation-play-state: paused;
+  }
+
+  /* Gold text needs two inks, not one.
+
+     Brand gold (#D4A017) is legible on navy but only ~2:1 on the cream and
+     white sections, which is where most `text-primary` labels live. Rather
+     than darkening the brand colour everywhere, light sections get a darker
+     gold ink that clears 4.5:1 while staying recognisably the same hue. */
+  .bg-light-section .text-primary,
+  .bg-alt-section .text-primary,
+  .card-light .text-primary {
+    color: hsl(41 80% 28%);
+  }
+
+  /* WCAG 2.2 target size (minimum) — footer link rows are text-xs inside a
+     space-y list, so their hit area was ~16px tall. */
+  footer li > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+
+  /* ---------------------------------------------------------------
+     Accessible gold text.
+
+     `text-primary` is used for eyebrows, labels and small captions on
+     both cream and navy surfaces. The brand gold fails WCAG AA as text
+     on light backgrounds (2.1:1), so the token is swapped by surface:
+
+       light surface  -> --primary-ink    (5.4:1 on white)
+       dark surface   -> --primary-bright (9.3:1 on #0B1D33)
+
+     Order matters: the dark-surface rules come first, then light
+     containers nested inside dark sections (e.g. the hero "What you
+     get" panel) reset back to ink gold. `[class~="bg-[#0B1D33]"]`
+     matches that exact class token only, so it never catches
+     `selection:text-[#0B1D33]` on a light wrapper.
+     --------------------------------------------------------------- */
+  .text-primary {
+    color: hsl(var(--primary-ink));
+  }
+
+  .bg-dark-section .text-primary,
+  .bg-brand-dark .text-primary,
+  .dark .text-primary,
+  footer .text-primary,
+  [class~="bg-[#0B1D33]"] .text-primary,
+  [class~="bg-[#0D2038]"] .text-primary,
+  [class~="bg-[#08172A]"] .text-primary,
+  [class~="bg-[#1A2433]"] .text-primary,
+  [class~="bg-[#050505]"] .text-primary,
+  [class~="bg-[#0A0A0C]"] .text-primary,
+  [class~="bg-zinc-900"] .text-primary {
+    color: hsl(var(--primary-bright));
+  }
+
+  /* Light cards sitting inside dark sections go back to ink gold. */
+  .bg-background .text-primary,
+  .bg-card .text-primary,
+  .bg-white .text-primary,
+  .bg-light-section .text-primary,
+  .bg-alt-section .text-primary,
+  [class~="bg-[#F5F3EF]"] .text-primary,
+  [class~="bg-[#F8F8F6]"] .text-primary {
+    color: hsl(var(--primary-ink));
   }
 }
 

@@ -29,7 +29,9 @@ export function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="font-bold mb-3 text-white text-sm">Company</h4>
+            {/* h2, not h4: the footer sits after page h1/h2s, and skipping
+                levels fails the heading-order audit. Styled identically. */}
+            <h2 className="font-bold mb-3 text-white text-sm">Company</h2>
             <ul className="space-y-1.5 text-xs text-white/60">
               <li>
                 <a href={mainSiteHref("/team")} className="hover:text-primary">

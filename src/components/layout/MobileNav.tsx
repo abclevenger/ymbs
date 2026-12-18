@@ -43,13 +43,18 @@ export function MobileNav() {
   return (
     <Sheet>
       <SheetTrigger asChild>
+        {/* Icon-only trigger: without an accessible name this is the only
+            control a screen reader or agentic browser cannot identify, which
+            failed the mobile accessibility and agentic-browsing audits. */}
         <Button
           variant="ghost"
           size="icon"
+          aria-label="Open navigation menu"
           className="lg:hidden text-white hover:bg-white/10"
         >
           <svg
             className="h-6 w-6"
+            aria-hidden="true"
             fill="none"
             stroke="currentColor"
             strokeWidth={2}

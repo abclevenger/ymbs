@@ -26,13 +26,42 @@
       href="https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a834da88143df7d494dd261.png"
     />
 
+    <!--
+      Hero LCP image preload.
+
+      The hero <img> is rendered by React, so its request could not start until
+      the bundle had parsed, hydrated and mounted — on mobile that pushed the
+      request to ~2s and LCP to 7.7s. Preloading here starts the fetch at HTML
+      parse time instead. Same URL as HeroSection.tsx; keep them in sync.
+    -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/68aa1b19aca9cd247f98e5e1.jpeg"
+      fetchpriority="high"
+    />
+
     <!-- Fonts: discovered at HTML parse time instead of a render-blocking CSS @import -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      Non-blocking font load. A plain stylesheet link blocks first paint until
+      the Google Fonts CSS round-trip completes; media="print" makes the browser
+      fetch it without blocking, then onload flips it to all. The <noscript>
+      copy keeps fonts working when JS is disabled.
+    -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+      />
+    </noscript>
 
     <!--
       Per-page <title>, <meta description>, canonical, Open Graph, and Twitter
@@ -41,8 +70,16 @@
       statically here to avoid duplicate / conflicting tags.
     -->
 
-    <!-- TrailGuide Pixel -->
+    <!--
+      TrailGuide Pixel — deferred.
+
+      This was a synchronous third-party script in <head>, so it blocked HTML
+      parsing (and therefore first paint) on every page. Nothing on the page
+      depends on it during parse, so `defer` keeps the integration intact while
+      removing it from the critical path.
+    -->
     <script
+      defer
       nowprocket
       nitro-exclude
       type="text/javascript"
