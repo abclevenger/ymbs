@@ -36,18 +36,23 @@ import ScalePreviewModal from "@/components/ScalePreviewModal";
  * original wording — do not reword, shorten or "improve" it. The source of
  * truth is docs/website-transformation/HOMEPAGE-CONTENT-INVENTORY.md.
  */
+/**
+ * Sunless variants. The photograph ships without a sun so the painted
+ * `.sunset-sun` layer is the only sun on screen — with the sunny originals the
+ * photographed sun stayed put while the painted one climbed, showing two suns.
+ */
 const HERO_MOBILE_WEBP =
-  "https://files.leadconnectorhq.com/file/6b25a9184654d87179c229ef/ymbs-hero-mobile.webp";
+  "https://files.leadconnectorhq.com/file/6b25b3cfb3af337a82986301/ymbs-hero-mobile-nosun.webp";
 const HERO_MOBILE_JPG =
-  "https://files.leadconnectorhq.com/file/6b25a918ee09a920148e62fc/ymbs-hero-mobile.jpg";
+  "https://files.leadconnectorhq.com/file/6b25b3cfdd5f6a8bea5fd597/ymbs-hero-mobile-nosun.jpg";
 const HERO_TABLET_WEBP =
-  "https://files.leadconnectorhq.com/file/6b25a918b3af337a829722cf/ymbs-hero-tablet.webp";
+  "https://files.leadconnectorhq.com/file/6b25b3cfd3d58a684be00890/ymbs-hero-tablet-nosun.webp";
 const HERO_TABLET_JPG =
-  "https://files.leadconnectorhq.com/file/6b25a918b3af337a829722da/ymbs-hero-tablet.jpg";
+  "https://files.leadconnectorhq.com/file/6b25b3cfa35c70a8c3adbc64/ymbs-hero-tablet-nosun.jpg";
 const HERO_DESKTOP_WEBP =
-  "https://files.leadconnectorhq.com/file/6b25a918b3af337a829722e0/ymbs-hero-desktop.webp";
+  "https://files.leadconnectorhq.com/file/6b25b3cf2bf66533592908ae/ymbs-hero-desktop-nosun.webp";
 const HERO_DESKTOP_JPG =
-  "https://files.leadconnectorhq.com/file/6b25a9189e14be218ec797c9/ymbs-hero-desktop.jpg";
+  "https://files.leadconnectorhq.com/file/6b25b3cfee09a920148fa7fb/ymbs-hero-desktop-nosun.jpg";
 
 const HERO_ALT =
   "Sunrise over autumn mountain ridges with red foliage and morning mist.";
@@ -57,11 +62,14 @@ const HERO_ALT =
  * plus the object-position vertical factor (`py`) that #hero-image uses.
  * The sunrise effect maps these into hero coordinates with the same cover math
  * the browser applies, so the sun always crests the real ridgeline.
+ *
+ * Sun diameter is deliberately NOT here — it is derived from hero height in
+ * the effect so the orb stays legible on every breakpoint.
  */
 const SUN_POS = {
-  desktop: { w: 1920, h: 1080, x: 1381, y: 226, hz: 252, d: 22, py: 0.4 },
-  tablet: { w: 1152, h: 1536, x: 713, y: 491, hz: 521, d: 22, py: 0.5 },
-  mobile: { w: 864, h: 1536, x: 463, y: 491, hz: 521, d: 22, py: 0.5 },
+  desktop: { w: 1920, h: 1080, x: 1381, y: 226, hz: 252, py: 0.4 },
+  tablet: { w: 1152, h: 1536, x: 713, y: 491, hz: 521, py: 0.5 },
+  mobile: { w: 864, h: 1536, x: 463, y: 491, hz: 521, py: 0.5 },
 } as const;
 
 type ProofPoint = {
@@ -116,7 +124,9 @@ export default function HeroSection() {
     const dusk = sunsetDuskRef.current;
     if (!hero || !img || !clip || !sun || !dusk) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let intro = reduce ? 1 : 0;
     let ticking = false;
     let scrollFrame = 0;
@@ -140,7 +150,10 @@ export default function HeroSection() {
       const sx = ox + p.x * s;
       const sy = oy + p.y * s;
       const hz = oy + p.hz * s;
-      const d = Math.max(p.d * s, 18);
+      // Sun diameter is hero-relative, not image-relative: at the image scale
+      // the spec's 22px became an 18px speck that could not read as a sunrise.
+      // 5.5% of hero height keeps the orb legible at every breakpoint.
+      const d = Math.max(H * 0.055, 26);
       // 0 = first light, 1 = full sunrise, complete at 70% of the hero height.
       const scrollT = Math.min(Math.max(window.scrollY / (H * 0.7), 0), 1);
       const t = reduce ? 1 : Math.min(0.15 * intro + scrollT, 1);
