@@ -10,6 +10,7 @@ import {
 } from "@/lib/blogPosts";
 import { parseContentBlocks } from "@/lib/blog/contentBlocks";
 import { buildArticleSchema } from "@/lib/seo";
+import { getPostReadTime } from "@/lib/blog/readTime";
 import SEOHead from "@/components/SEOHead";
 import NotFound from "./NotFound";
 import { isBlogHost } from "@/components/layout/BlogLayout";
@@ -100,7 +101,7 @@ export default function BlogArticle() {
               <Calendar className="w-3.5 h-3.5" /> {post.date}
             </span>
             <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" /> {post.readTime}
+              <Clock className="w-3.5 h-3.5" /> {getPostReadTime(post)}
             </span>
           </div>
         </div>

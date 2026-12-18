@@ -23,7 +23,6 @@ export const websiteAndCrmPosts: BlogPost[] = [
       "https://vibe.filesafe.space/1776094666446468637/assets/942dee02-2758-410f-894d-8f443b3667b1.png",
     imageAlt:
       "Website development workspace showing page architecture, analytics dashboards and conversion planning notes",
-    readTime: "8 min read",
     cta: {
       label: "Explore Website Development & SEO Services",
       link: "/services/technology/website-seo",
@@ -100,7 +99,6 @@ export const websiteAndCrmPosts: BlogPost[] = [
       "https://vibe.filesafe.space/1776094666446468637/assets/34823f50-cabd-4eaf-9172-d2a342244a28.png",
     imageAlt:
       "Connected CRM dashboards showing customer records, sales pipeline stages and automated follow-up workflows",
-    readTime: "8 min read",
     cta: {
       label: "Explore CRM & Workflow Automation Services",
       link: "/services/technology/crm-workflow",

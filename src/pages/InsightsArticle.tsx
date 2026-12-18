@@ -9,6 +9,7 @@ import {
   categoryServiceLinks,
 } from "@/lib/blogPosts";
 import { parseContentBlocks } from "@/lib/blog/contentBlocks";
+import { getPostReadTime } from "@/lib/blog/readTime";
 import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo";
 import SEOHead from "@/components/SEOHead";
 import NotFound from "./NotFound";
@@ -111,14 +112,7 @@ export default function InsightsArticle() {
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5" />
-              {post.readTime ||
-                `${Math.max(
-                  3,
-                  Math.ceil(
-                    post.content.join(" ").split(/\s+/).filter(Boolean).length /
-                      200,
-                  ),
-                )} min read`}
+              {getPostReadTime(post)}
             </span>
             {post.updated && (
               <span className="flex items-center gap-1.5">

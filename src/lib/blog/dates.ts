@@ -48,6 +48,9 @@ export function modifiedIso(date: string, updated?: string): string {
 }
 
 /** Sort key: the date an article actually became public. */
-export function publicationSortKey(date: string, scheduledDate?: string): string {
+export function publicationSortKey(
+  date: string,
+  scheduledDate?: string,
+): string {
   return scheduledDate ? toIsoDate(scheduledDate) : toIsoDate(date);
 }

@@ -77,7 +77,7 @@ export default function ReputationManagementPage() {
       ]}
       relatedArticleSlugs={[
         "crisis-communications-readiness",
-        "aligning-internal-communications-change",
+        "aligning-internal-communications-during-change",
       ]}
       relatedServices={[
         { label: "Communications Strategy", path: "/services/communications" },

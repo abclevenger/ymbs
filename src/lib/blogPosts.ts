@@ -45,7 +45,6 @@ const basePosts: BlogPost[] = [
       "You bought the software, trained the team, and a year later everyone is back to using spreadsheets. Here's why that happens and the exact steps to reverse it.",
     image:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    readTime: "6 min read",
     content: [
       "Most technology implementations fail not because the software is bad, but because the organization around it was never ready. The tool was purchased before the workflow was understood, the team was trained before the process was defined, and adoption was assumed rather than earned.",
       "The pattern is predictable: a leadership team sees a demo, gets excited, signs a contract, and expects transformation. Six months later, usage has collapsed, the old spreadsheets are back, and the new platform is an expensive ghost town.",
@@ -65,7 +64,6 @@ const basePosts: BlogPost[] = [
       "When key processes live entirely in the heads of your most veteran staff members, your organization is at massive risk. Here is how to extract and document that knowledge.",
     image:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    readTime: "5 min read",
     content: [
       "In many nonprofits, the most important processes exist nowhere on paper. They live in the memory of one or two long-tenured staff members who quietly hold the organization together. This is not loyalty—it is a liability.",
       "When that person goes on vacation, gets sick, or leaves, the organization discovers how fragile its operations actually are. Grant reports miss deadlines. Board packets are incomplete. Reimbursements stall. The gap is invisible until it is catastrophic.",
@@ -84,7 +82,6 @@ const basePosts: BlogPost[] = [
       "If your board meetings feel like endless discussions that never lead to action items, your governance structure needs a reset. Try this framework at your next meeting.",
     image:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    readTime: "5 min read",
     content: [
       "A board that discusses endlessly but decides nothing is not a governance body—it is a committee of concern. The symptom is familiar: the same topics appear on every agenda, conversations circle without landing, and action items are vague or absent.",
       "The root cause is usually unclear decision rights. When no one knows who actually has authority to decide, every decision becomes a group negotiation. That is exhausting and ineffective.",
@@ -103,7 +100,6 @@ const basePosts: BlogPost[] = [
       "You don't need a massive enterprise budget to protect your organization's data. Start with these five fundamental security practices that cost almost nothing.",
     image:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    readTime: "7 min read",
     content: [
       "Mission-driven organizations are not too small to be targeted. In fact, they are often preferred targets precisely because they tend to underinvest in security while holding sensitive donor, client, and operational data.",
       "The good news is that the vast majority of breaches are preventable with fundamentals—not expensive enterprise tools. Here are five practices that cost almost nothing and eliminate most risk.",
@@ -124,7 +120,6 @@ const basePosts: BlogPost[] = [
       "You're too big to run operations off the side of your desk, but too small for a full-time executive hire. Here is how a fractional COO bridges the gap.",
     image:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    readTime: "6 min read",
     content: [
       "There is a stage every growing organization hits where the founder or executive director can no longer personally hold every operational thread. Things start slipping. Decisions get delayed. The organization is too complex to run on instinct alone.",
       "At the same time, a full-time COO at $150,000+ per year is often more than the organization can justify. The work exists, but not at 40 hours a week every week. This is the gap a fractional COO fills.",
@@ -143,7 +138,6 @@ const basePosts: BlogPost[] = [
       "When the message matters and the room is tough, preparation is everything. A framework for walking in composed, disciplined, and ready.",
     image:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    readTime: "6 min read",
     content: [
       "A difficult board presentation is not a test of your slides. It is a test of your composure, your clarity, and your preparation for the questions you hope no one asks.",
       "Most leaders prepare the presentation and hope the Q&A goes easy. The leaders who succeed do the opposite—they spend more time preparing for the hardest questions than for the slides themselves.",
@@ -163,7 +157,6 @@ const basePosts: BlogPost[] = [
       "A consultant recommends. A fractional COO implements. Understanding the difference helps you hire the right kind of help for your situation.",
     image:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    readTime: "5 min read",
     content: [
       "The terms get used interchangeably, but they describe fundamentally different engagements. A consultant studies your organization and delivers recommendations. A fractional COO takes ownership of operations and implements.",
       "Consultants are valuable when you need expertise you do not have and a fresh perspective. They diagnose, advise, and leave. The implementation is your problem. This is the right choice when you have the capacity to execute and only need the strategy.",
@@ -183,7 +176,6 @@ const basePosts: BlogPost[] = [
       "AI is powerful, but most small businesses are applying it in the wrong places. Here is how to find where AI actually creates value versus where it creates noise.",
     image:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    readTime: "7 min read",
     content: [
       "Every small business leader is being told they need AI. Most are not sure what that means. The result is a wave of AI implementations that look impressive and deliver nothing measurable.",
       "The first question is not what AI can do, but what your organization actually needs. AI is a tool, not a strategy. A tool without a problem to solve is an expense, not an investment.",
@@ -203,7 +195,6 @@ const basePosts: BlogPost[] = [
       "Executive transitions are the most dangerous moment for a nonprofit. Here is how to plan for succession before it becomes a crisis.",
     image:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    readTime: "6 min read",
     content: [
       "Most nonprofits do not plan for executive succession until the executive director announces they are leaving. By then, the organization is already behind. The result is a rushed search, a poor transition, and sometimes years of recovery.",
       "Succession planning is not about identifying a single replacement. It is about building an organization that can withstand a leadership change. That means documented processes, distributed knowledge, and a leadership team that can function without a single person holding every thread.",

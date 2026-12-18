@@ -11,6 +11,7 @@ import {
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import SEOHead from "@/components/SEOHead";
 import { blogPosts } from "@/lib/blogPosts";
+import { getPostReadTime } from "@/lib/blog/readTime";
 import ScaleIntersection from "@/components/ScaleIntersection";
 
 // Maps each pillar to its most relevant SCALE dimensions
@@ -499,7 +500,7 @@ export default function SubServicePage(props: SubServiceProps) {
                     </p>
                     <div className="flex items-center justify-between text-xs text-zinc-500">
                       <span>{article.author}</span>
-                      <span>{article.readTime}</span>
+                      <span>{getPostReadTime(article)}</span>
                     </div>
                   </div>
                 </motion.div>

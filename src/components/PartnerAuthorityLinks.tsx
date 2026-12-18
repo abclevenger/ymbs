@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, FileText, Compass, Layers } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion, Variants } from "framer-motion";
 import { track } from "@/lib/analytics";
+import { getPostReadTime } from "@/lib/blog/readTime";
 import {
   partnerAuthority,
   getInsightsByAuthor,
@@ -81,7 +82,7 @@ export default function PartnerAuthorityLinks({
                       <span>
                         <span className="font-medium">{ins.title}</span>
                         <span className="block text-xs text-zinc-400 mt-0.5">
-                          {ins.category} · {ins.readTime}
+                          {ins.category} · {getPostReadTime(ins)}
                         </span>
                       </span>
                     </Link>

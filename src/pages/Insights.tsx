@@ -11,6 +11,7 @@ import {
   categoryServiceLinks,
 } from "@/lib/blogPosts";
 import { buildBlogIndexSchema } from "@/lib/seo";
+import { getPostReadTime } from "@/lib/blog/readTime";
 import SEOHead from "@/components/SEOHead";
 
 const categoryIntros: Record<string, string> = {
@@ -168,7 +169,7 @@ export default function Insights() {
                         </Link>
                       </span>
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" /> {post.readTime}
+                        <Clock className="w-3 h-3" /> {getPostReadTime(post)}
                       </span>
                     </div>
                     <div className="flex items-center justify-between mt-auto pt-4 border-t border-zinc-100">

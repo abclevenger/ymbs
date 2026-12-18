@@ -22,7 +22,6 @@ export const operationsAndMessagingPosts: BlogPost[] = [
       "https://vibe.filesafe.space/1776094666446468637/assets/5062348b-b64c-44f1-ae2b-23ad01fe4e58.png",
     imageAlt:
       "Executive reviewing business workflows, organizational structure and operational performance measures",
-    readTime: "7 min read",
     cta: {
       label: "Explore Fractional COO Services",
       link: "/fractional-coo",
@@ -99,7 +98,6 @@ export const operationsAndMessagingPosts: BlogPost[] = [
       "https://vibe.filesafe.space/1776094666446468637/assets/83dbc0ab-2f25-464e-a335-08cb630c5d4e.png",
     imageAlt:
       "Leadership team collaborating around audience profiles, brand positioning and messaging strategy documents",
-    readTime: "7 min read",
     cta: {
       label: "Explore Strategic Messaging Services",
       link: "/strategic-messaging",
@@ -109,7 +107,7 @@ export const operationsAndMessagingPosts: BlogPost[] = [
       link: "/michelle-griffith",
     },
     relatedSlugs: [
-      "aligning-internal-communications-change",
+      "aligning-internal-communications-during-change",
       "preparing-difficult-board-presentation",
     ],
     content: [

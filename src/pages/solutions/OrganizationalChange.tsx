@@ -79,7 +79,7 @@ const data: SolutionData = {
   },
   relatedInsights: [
     {
-      slug: "aligning-internal-communications-change",
+      slug: "aligning-internal-communications-during-change",
       title: "Aligning Internal Communications During Change",
     },
     {

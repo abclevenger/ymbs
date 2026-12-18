@@ -8,11 +8,7 @@
  * - `archived`        — retained for history, removed from the index
  */
 export type PostStatus =
-  | "published"
-  | "scheduled"
-  | "draft"
-  | "requires-review"
-  | "archived";
+  "published" | "scheduled" | "draft" | "requires-review" | "archived";
 
 export interface BlogPost {
   slug: string;
