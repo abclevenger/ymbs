@@ -127,55 +127,56 @@ export default function EngagementModels() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
           {modes.map((m, i) => (
-            <motion.div
-              variants={fadeUp}
-              key={i}
-              className="card-light rounded-2xl p-7 md:p-8 flex flex-col h-full"
-            >
-              <h3
-                className="text-[1.35rem] font-bold mb-3 text-[#1A2433]"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              >
-                {m.title}
-              </h3>
-              <p className="text-[15px] text-zinc-600 leading-relaxed mb-6">
-                {m.desc}
-              </p>
-
-              <ul className="space-y-2.5 mb-6">
-                {m.benefits.map((b) => (
-                  <li
-                    key={b}
-                    className="flex items-start gap-2 text-sm text-[#1A2433]"
-                  >
-                    <span
-                      className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5"
-                      aria-hidden="true"
-                    >
-                      <Check className="w-3 h-3" />
-                    </span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-auto pt-5 border-t border-zinc-200">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
-                  Best fit
-                </p>
-                <p className="text-sm text-zinc-600 leading-relaxed mb-4">
-                  {m.bestFit}
-                </p>
-                <Link
-                  to={m.cta.href}
-                  onClick={() =>
-                    track.discoveryCallClick(`engagement_${m.cta.pillar}`)
-                  }
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary transition-colors group"
+            // The motion wrapper owns the entrance animation (it writes an
+            // inline transform). The card itself sits inside so the CSS
+            // hover/focus transform is never overridden by that inline style.
+            <motion.div variants={fadeUp} key={i} className="h-full">
+              <div className="card-light card-interactive group/card rounded-2xl p-7 md:p-8 flex flex-col h-full">
+                <h3
+                  className="text-[1.35rem] font-bold mb-3 text-[#1A2433]"
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
-                  {m.cta.label}
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
+                  {m.title}
+                </h3>
+                <p className="text-[15px] text-zinc-600 leading-relaxed mb-6">
+                  {m.desc}
+                </p>
+
+                <ul className="space-y-2.5 mb-6">
+                  {m.benefits.map((b) => (
+                    <li
+                      key={b}
+                      className="flex items-start gap-2 text-sm text-[#1A2433]"
+                    >
+                      <span
+                        className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5"
+                        aria-hidden="true"
+                      >
+                        <Check className="w-3 h-3" />
+                      </span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-auto pt-5 border-t border-zinc-200">
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
+                    Best fit
+                  </p>
+                  <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                    {m.bestFit}
+                  </p>
+                  <Link
+                    to={m.cta.href}
+                    onClick={() =>
+                      track.discoveryCallClick(`engagement_${m.cta.pillar}`)
+                    }
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-primary underline-offset-4 decoration-2 group-hover/card:underline group-focus-within/card:underline"
+                  >
+                    {m.cta.label}
+                    <ArrowRight className="w-4 h-4 transition-transform duration-[250ms] ease-out group-hover/card:translate-x-1 group-focus-within/card:translate-x-1" />
+                  </Link>
+                </div>
               </div>
             </motion.div>
           ))}

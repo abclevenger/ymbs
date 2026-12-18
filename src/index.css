@@ -172,6 +172,62 @@
     box-shadow: 0 20px 60px rgba(11, 29, 51, 0.1);
   }
 
+  /* ------------------------------------------------------------------
+     Interactive cards — premium hover / keyboard-focus feedback.
+
+     Reusable pattern for actionable cards (engagement models, assessment
+     catalogue). Apply alongside .card-light or any bordered card.
+
+     Design constraints, all deliberate:
+     - Transform only (translate + scale), so nothing reflows.
+     - The 1px border is reserved at rest; only its colour changes, so
+       the box never resizes.
+     - z-index lifts the active card above its neighbours without
+       covering their content (the lift is 6px, the scale ~1.75%).
+     - Hover is gated to devices with a hover capability and a fine
+       pointer, so touch devices never get a stuck hover state.
+     - :focus-within always applies, so keyboard users get identical
+       feedback.
+     - prefers-reduced-motion drops the movement but keeps the colour
+       and shadow change, so the affordance survives.
+     - No will-change: it would promote every card to its own layer and
+       cost more than the transition saves.
+     ------------------------------------------------------------------ */
+  .card-interactive {
+    position: relative;
+    z-index: 0;
+    border: 1px solid rgba(11, 29, 51, 0.08);
+    transition:
+      transform 250ms ease-out,
+      box-shadow 250ms ease-out,
+      border-color 250ms ease-out;
+  }
+  .card-interactive:focus-within {
+    z-index: 2;
+    transform: translateY(-6px) scale(1.035);
+    border-color: rgba(212, 160, 23, 0.5);
+    box-shadow:
+      0 24px 48px -12px rgba(11, 29, 51, 0.28),
+      0 8px 20px -8px rgba(11, 29, 51, 0.16);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-interactive:hover {
+      z-index: 2;
+      transform: translateY(-6px) scale(1.035);
+      border-color: rgba(212, 160, 23, 0.5);
+      box-shadow:
+        0 24px 48px -12px rgba(11, 29, 51, 0.28),
+        0 8px 20px -8px rgba(11, 29, 51, 0.16);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-interactive,
+    .card-interactive:hover,
+    .card-interactive:focus-within {
+      transform: none;
+    }
+  }
+
   /* Button Glow */
   .btn-glow {
     box-shadow: 0 0 30px rgba(212, 160, 23, 0.25);

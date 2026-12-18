@@ -51,7 +51,7 @@ export default function AssessmentCatalog() {
               {group.items.map((item) => (
                 <div
                   key={item.name}
-                  className="bg-light-section rounded-2xl border border-zinc-200 p-6 flex flex-col"
+                  className="card-interactive group/card bg-light-section rounded-2xl p-6 flex flex-col"
                 >
                   <div className="flex items-center gap-2 mb-3">
                     {item.live ? (
@@ -79,7 +79,8 @@ export default function AssessmentCatalog() {
                           track.assessmentFunnelStep(item.name, "hub-click")
                         }
                       >
-                        {item.cta} <ArrowRight className="ml-2 w-4 h-4" />
+                        {item.cta}{" "}
+                        <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-[250ms] ease-out group-hover/card:translate-x-1 group-focus-within/card:translate-x-1" />
                       </Button>
                     </Link>
                   ) : (
@@ -88,7 +89,8 @@ export default function AssessmentCatalog() {
                         variant="outline"
                         className="w-full font-bold rounded-full border-zinc-300 text-[#1A2433] hover:border-primary/40 hover:text-primary transition-all"
                       >
-                        {item.cta} <ArrowRight className="ml-2 w-4 h-4" />
+                        {item.cta}{" "}
+                        <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-[250ms] ease-out group-hover/card:translate-x-1 group-focus-within/card:translate-x-1" />
                       </Button>
                     </Link>
                   )}

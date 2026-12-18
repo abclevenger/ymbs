@@ -366,3 +366,16 @@ All three batches (A: Fractional Leadership, B: Implementation Deliverables, C: 
 - **Routing remains externally blocked.** Cloudflare edge worker stays staged and unactivated; DNS remains DNS-only. No DNS, proxy, hosting or production metadata changed
 - **Content expansion suspended** until routing is resolved or formally accepted as blocked. Three gap service pages drafted and held for approval
 - Regression suite: **348/348 passing**. Build OK. TypeScript OK
+
+### 2026-12-18 — Interactive card pattern (engagement models + assessment cards)
+- **Added `.card-interactive`** to `src/index.css` — a reusable, CSS-only hover/focus affordance: `translateY(-6px) scale(1.035)`, gold border, deeper navy shadow, `z-index: 2`, 250ms ease-out
+- **No layout shift by construction:** transform-only movement, and the 1px border is reserved at rest so only its colour changes. Verified in-browser: card box 287×526.39 → 297.04×544.81 (transform), sibling box unchanged at 287×526.39
+- **Hover gated** behind `@media (hover: hover) and (pointer: fine)` so touch devices cannot latch a stuck hover state; `:focus-within` gives keyboard users identical feedback
+- **`prefers-reduced-motion`** drops the movement but keeps border and shadow — verified: `transform: none`, border `rgba(212,160,23,.5)`, shadow unchanged
+- **Wiring fix:** the Framer Motion entrance wrapper writes an inline `transform`, which would beat a stylesheet rule. The card class moved to an inner element; the animated wrapper keeps only `h-full`
+- **CTA affordance:** underline + 4px arrow nudge on both hover and focus-within (verified `matrix(1,0,0,1,4,0)`)
+- **Reused** on the four engagement model cards and the eight assessment cards (`/assessments`)
+- **No JavaScript or animation library added** — pure CSS transitions
+- **Verified:** no horizontal overflow at 375/768/1024/1280/1440; no console errors; `will-change` deliberately omitted so cards are not all promoted to their own layer
+- New guard: `src/test/card-interaction.test.ts` (14 tests) locks the transform values, border reservation, hover gating, reduced-motion handling and component wiring
+- Regression suite: **362/362 passing**. Build OK. TypeScript OK
