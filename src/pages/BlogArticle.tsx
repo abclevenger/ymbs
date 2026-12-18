@@ -10,6 +10,7 @@ import {
 } from "@/lib/blogPosts";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { buildArticleSchema } from "@/lib/seo";
+import { highPriority } from "@/lib/imagePriority";
 import { getPostReadTime } from "@/lib/blog/readTime";
 import SEOHead from "@/components/SEOHead";
 import NotFound from "./NotFound";
@@ -108,7 +109,7 @@ export default function BlogArticle() {
           <img
             src={post.image}
             alt={post.title}
-            fetchPriority="high"
+            {...highPriority}
             decoding="async"
             className="w-full h-full object-cover"
           />

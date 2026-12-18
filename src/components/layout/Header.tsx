@@ -369,8 +369,11 @@ export function Header() {
 
               {/* Insights */}
               <NavigationMenuItem>
-                <Link to="/insights">
-                  <NavigationMenuLink
+                {/* asChild so the router Link *is* the anchor — nesting a
+                    NavigationMenuLink inside a Link produced <a> inside <a>. */}
+                <NavigationMenuLink asChild>
+                  <Link
+                    to="/insights"
                     className={cn(
                       navigationMenuTriggerStyle(),
                       "bg-transparent text-white hover:bg-white/10 hover:text-white focus:bg-white/10 focus:text-white",
@@ -378,8 +381,8 @@ export function Header() {
                     )}
                   >
                     Insights
-                  </NavigationMenuLink>
-                </Link>
+                  </Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>

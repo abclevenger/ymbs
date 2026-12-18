@@ -38,10 +38,14 @@ export default function ExitIntentModal() {
     };
 
     const handleMouseOut = (e: MouseEvent) => {
-      // Only trigger when cursor leaves the top of the viewport (toward tabs/close)
-      if (e.clientY <= 0) {
-        trigger();
-      }
+      // `mouseout` bubbles from every element, so a bare clientY check fires
+      // whenever the pointer crosses the top pixel row — including on first
+      // paint, which opened this dialog over the page before the visitor had
+      // read anything. A genuine exit leaves the document entirely, which the
+      // browser reports as a null relatedTarget.
+      if (e.relatedTarget !== null) return;
+      if (e.clientY > 0) return;
+      trigger();
     };
 
     // Mobile fallback: trigger after reaching ~70% of page

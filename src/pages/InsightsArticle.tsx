@@ -10,6 +10,7 @@ import {
 } from "@/lib/blogPosts";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { getPostReadTime } from "@/lib/blog/readTime";
+import { highPriority } from "@/lib/imagePriority";
 import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo";
 import { resolveArticleSlugRedirect } from "@/lib/redirects";
 import { insights } from "@/lib/analytics";
@@ -154,7 +155,7 @@ export default function InsightsArticle() {
             alt={post.imageAlt || post.title}
             width={1200}
             height={675}
-            fetchPriority="high"
+            {...highPriority}
             decoding="async"
             className="w-full h-full object-cover"
           />
