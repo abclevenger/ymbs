@@ -84,4 +84,16 @@ describe("hero critical CSS", () => {
     expect(html).toMatch(/rel="preload"[\s\S]{0,200}as="image"/);
     expect(html).toMatch(/fetchpriority="high"/);
   });
+
+  it("preconnects to the hero image host before the preload", () => {
+    // Without this the browser pays DNS + TCP + TLS to the asset host before
+    // the preloaded image can start, which measured ~150-300ms of LCP delay on
+    // mobile. The preconnect must come first to be useful.
+    const preconnect = html.indexOf(
+      'rel="preconnect" href="https://assets.cdn.filesafe.space"',
+    );
+    const preload = html.indexOf('rel="preload"');
+    expect(preconnect).toBeGreaterThan(-1);
+    expect(preload).toBeGreaterThan(preconnect);
+  });
 });

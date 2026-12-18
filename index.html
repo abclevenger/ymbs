@@ -44,12 +44,29 @@
     -->
 
     <!--
+      Hero image host preconnect.
+
+      The preload below starts the request at HTML parse time, but without a
+      preconnect the browser still pays DNS + TCP + TLS to
+      assets.cdn.filesafe.space before the first byte of the image arrives.
+      On a throttled mobile profile that handshake measured ~150-300ms of pure
+      LCP delay. No `crossorigin` here: the hero is a CSS background image, so
+      it is fetched in no-cors mode.
+    -->
+    <link rel="preconnect" href="https://assets.cdn.filesafe.space" />
+
+    <!--
       Hero LCP image preload.
 
       The hero <img> is rendered by React, so its request could not start until
       the bundle had parsed, hydrated and mounted — on mobile that pushed the
       request to ~2s and LCP to 7.7s. Preloading here starts the fetch at HTML
       parse time instead. Same URL as HeroSection.tsx; keep them in sync.
+
+      NOTE: this is a 547KB JPEG and it is the mobile LCP element. Preloading
+      cannot make it smaller. Responsive WebP variants are the remaining fix —
+      see docs/website-transformation/HERO-IMAGE-PIPELINE.md and
+      scripts/optimize-hero-image.mjs.
     -->
     <link
       rel="preload"
