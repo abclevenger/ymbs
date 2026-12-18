@@ -6,6 +6,7 @@
 //   - success is only returned when the CRM actually accepts the request
 
 import { buildAttributionPayload } from "@/lib/attribution";
+import { markExitIntentConverted } from "@/lib/exitIntent";
 
 // ---------------------------------------------------------------------------
 // Configuration (public, browser-side tracking credentials)
@@ -292,6 +293,8 @@ export async function submitLead(input: SubmitLeadInput): Promise<CrmResult> {
       };
     }
 
+    // A confirmed lead opts this visitor out of exit-intent interruption.
+    markExitIntentConverted();
     return { ok: true };
   } catch (err) {
     const message =
