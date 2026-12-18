@@ -7,13 +7,16 @@ import { changeAndReputationPosts } from "./blog/posts-change-reputation";
 import { nonprofitPosts } from "./blog/posts-nonprofit";
 import { legalPosts } from "./blog/posts-legal";
 import { operationsAndLeadershipPosts } from "./blog/posts-operations-leadership";
-import { technologyAutomationPosts } from "./blog/posts-technology-automation";
+import { techCrmComparePosts } from "./blog/posts-tech-crm-compare";
+import { techAutomationPosts } from "./blog/posts-tech-automation";
+import { techCostPosts } from "./blog/posts-tech-cost";
 import { growthLeadershipPosts } from "./blog/posts-growth-leadership";
 import { websiteGrowthPosts } from "./blog/posts-website-growth";
 import { websiteAndTechPosts } from "./blog/posts-website-tech";
 import { legacyTechnologyPosts } from "./blog/posts-legacy-technology";
 import { legacyOperationsPosts } from "./blog/posts-legacy-operations";
 import { legacyLeadershipPosts } from "./blog/posts-legacy-leadership";
+import { contentExpansions } from "./blog/expansions";
 
 export type { BlogPost };
 
@@ -53,7 +56,9 @@ const basePosts: BlogPost[] = [
   ...nonprofitPosts,
   ...legalPosts,
   ...operationsAndLeadershipPosts,
-  ...technologyAutomationPosts,
+  ...techCrmComparePosts,
+  ...techAutomationPosts,
+  ...techCostPosts,
   ...growthLeadershipPosts,
   ...websiteGrowthPosts,
   ...websiteAndTechPosts,
@@ -69,12 +74,18 @@ const basePosts: BlogPost[] = [
  */
 export const blogPosts: BlogPost[] = (() => {
   const seen = new Set<string>();
-  return basePosts.filter((post) => {
-    if (WITHHELD_DUPLICATE_SLUGS.has(post.slug)) return false;
-    if (seen.has(post.slug)) return false;
-    seen.add(post.slug);
-    return true;
-  });
+  return basePosts
+    .filter((post) => {
+      if (WITHHELD_DUPLICATE_SLUGS.has(post.slug)) return false;
+      if (seen.has(post.slug)) return false;
+      seen.add(post.slug);
+      return true;
+    })
+    .map((post) => {
+      const extra = contentExpansions[post.slug];
+      if (!extra || extra.length === 0) return post;
+      return { ...post, content: [...post.content, ...extra] };
+    });
 })();
 
 export const blogCategories = [
