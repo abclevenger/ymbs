@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, Clock, Calendar } from "lucide-react";
@@ -8,7 +8,7 @@ import {
   getPostAuthorLink,
   categoryServiceLinks,
 } from "@/lib/blogPosts";
-import { parseContentBlocks } from "@/lib/blog/contentBlocks";
+import { ArticleBody } from "@/components/blog/ArticleBody";
 import { getPostReadTime } from "@/lib/blog/readTime";
 import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo";
 import { resolveArticleSlugRedirect } from "@/lib/redirects";
@@ -37,11 +37,6 @@ export default function InsightsArticle() {
   useEffect(() => {
     if (renamedSlug) window.location.replace(`/insights/${renamedSlug}`);
   }, [renamedSlug]);
-
-  const blocks = useMemo(
-    () => (post ? parseContentBlocks(post.content) : []),
-    [post],
-  );
 
   // Renamed article — render a noindex redirect screen instead of a soft 404.
   if (renamedSlug) {
@@ -180,93 +175,7 @@ export default function InsightsArticle() {
               </ul>
             </div>
           )}
-          <div className="space-y-6">
-            {blocks.map((block, i) => {
-              if (block.type === "h2") {
-                return (
-                  <h2
-                    key={i}
-                    className="text-2xl md:text-3xl font-bold text-[#1A2433] pt-6 tracking-tight"
-                    style={H2_STYLE}
-                  >
-                    {block.text}
-                  </h2>
-                );
-              }
-
-              if (block.type === "h3") {
-                return (
-                  <h3
-                    key={i}
-                    className="text-xl font-bold text-[#1A2433] pt-2"
-                    style={H2_STYLE}
-                  >
-                    {block.text}
-                  </h3>
-                );
-              }
-
-              if (block.type === "ul") {
-                return (
-                  <ul key={i} className="space-y-2 pl-1">
-                    {block.items.map((item, j) => (
-                      <li
-                        key={j}
-                        className="flex gap-3 text-lg text-zinc-700 leading-relaxed"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                );
-              }
-
-              if (block.type === "ol") {
-                return (
-                  <ol key={i} className="space-y-2 pl-1">
-                    {block.items.map((item, j) => (
-                      <li
-                        key={j}
-                        className="flex gap-3 text-lg text-zinc-700 leading-relaxed"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-1 shrink-0 text-sm font-bold text-primary"
-                        >
-                          {j + 1}.
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ol>
-                );
-              }
-
-              // First paragraph gets the editorial lede treatment.
-              const isLede = i === 0;
-              return (
-                <p
-                  key={i}
-                  className="text-lg text-zinc-700 leading-relaxed"
-                  style={
-                    isLede
-                      ? {
-                          fontFamily: "'Playfair Display', Georgia, serif",
-                          fontSize: "1.35rem",
-                          color: "#1A2433",
-                        }
-                      : undefined
-                  }
-                >
-                  {block.text}
-                </p>
-              );
-            })}
-          </div>
+          <ArticleBody content={post.content} />
 
           {/* In-article CTA + secondary link */}
           {(post.cta || post.secondaryLink) && (

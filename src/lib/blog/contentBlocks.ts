@@ -169,10 +169,7 @@ export function contentToPlainText(content: string[]): string {
         return block.items.map(stripInline).join(" ");
       }
       if (block.type === "table") {
-        return [block.head, ...block.rows]
-          .flat()
-          .map(stripInline)
-          .join(" ");
+        return [block.head, ...block.rows].flat().map(stripInline).join(" ");
       }
       return stripInline(block.text);
     })

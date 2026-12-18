@@ -56,7 +56,9 @@ describe("content block parser", () => {
       const text =
         block.type === "ul" || block.type === "ol"
           ? block.items.join(" ")
-          : block.text;
+          : block.type === "table"
+            ? [block.head, ...block.rows].flat().join(" ")
+            : block.text;
       expect(text).not.toMatch(/^#/);
       expect(text).not.toMatch(/^-\s/);
       expect(text).not.toMatch(/^\d+\.\s/);

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, Clock, Calendar } from "lucide-react";
@@ -8,7 +8,7 @@ import {
   getPostAuthorLink,
   categoryServiceLinks,
 } from "@/lib/blogPosts";
-import { parseContentBlocks } from "@/lib/blog/contentBlocks";
+import { ArticleBody } from "@/components/blog/ArticleBody";
 import { buildArticleSchema } from "@/lib/seo";
 import { getPostReadTime } from "@/lib/blog/readTime";
 import SEOHead from "@/components/SEOHead";
@@ -29,11 +29,6 @@ export default function BlogArticle() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
-
-  const blocks = useMemo(
-    () => (post ? parseContentBlocks(post.content) : []),
-    [post],
-  );
 
   if (!post) return <NotFound />;
 
@@ -123,92 +118,7 @@ export default function BlogArticle() {
       {/* Article body */}
       <article className="py-16 bg-light-section">
         <div className="max-w-3xl mx-auto px-6">
-          <div className="space-y-6">
-            {blocks.map((block, i) => {
-              if (block.type === "h2") {
-                return (
-                  <h2
-                    key={i}
-                    className="text-2xl md:text-3xl font-bold text-[#1A2433] pt-6 tracking-tight"
-                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                  >
-                    {block.text}
-                  </h2>
-                );
-              }
-
-              if (block.type === "h3") {
-                return (
-                  <h3
-                    key={i}
-                    className="text-xl font-bold text-[#1A2433] pt-2"
-                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                  >
-                    {block.text}
-                  </h3>
-                );
-              }
-
-              if (block.type === "ul") {
-                return (
-                  <ul key={i} className="space-y-2 pl-1">
-                    {block.items.map((item, j) => (
-                      <li
-                        key={j}
-                        className="flex gap-3 text-lg text-zinc-700 leading-relaxed"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                );
-              }
-
-              if (block.type === "ol") {
-                return (
-                  <ol key={i} className="space-y-2 pl-1">
-                    {block.items.map((item, j) => (
-                      <li
-                        key={j}
-                        className="flex gap-3 text-lg text-zinc-700 leading-relaxed"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-1 shrink-0 text-sm font-bold text-primary"
-                        >
-                          {j + 1}.
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ol>
-                );
-              }
-
-              const isLede = i === 0;
-              return (
-                <p
-                  key={i}
-                  className="text-lg text-zinc-700 leading-relaxed"
-                  style={
-                    isLede
-                      ? {
-                          fontFamily: "'Playfair Display', Georgia, serif",
-                          fontSize: "1.35rem",
-                          color: "#1A2433",
-                        }
-                      : undefined
-                  }
-                >
-                  {block.text}
-                </p>
-              );
-            })}
-          </div>
+          <ArticleBody content={post.content} />
 
           {/* Author + service CTA */}
           <div className="mt-16 pt-8 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-6">
