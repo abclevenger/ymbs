@@ -125,10 +125,14 @@
       Deferred third-party integrations.
 
       Measured on a throttled mobile profile (390x844, 1.6Mbps, 150ms RTT, 4x
-      CPU): the hero background image is the LCP element in every configuration,
-      and blocking these three scripts changed LCP by under 600ms. They are not
-      the LCP cause — the 547KB hero JPEG is — but together they are roughly
-      180KB competing with that image during the critical window.
+      CPU): the hero photograph is the LCP element in every configuration, and
+      blocking these scripts changed LCP by under 600ms. They are not the LCP
+      cause — the hero image is — but together they are roughly 180KB competing
+      with that image during the critical window.
+
+      The hero now ships as three WebP variants (mobile / tablet / desktop, with
+      JPEG fallbacks) instead of one 547KB JPEG, so the LCP resource itself is
+      much smaller. See docs/website-transformation/HERO-IMAGE-PIPELINE.md.
 
       Injecting them after `load` keeps every integration intact while taking
       them off the critical path. GTM's dataLayer is already initialised

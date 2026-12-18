@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, PlayCircle, Award, Package, Wrench, Users } from "lucide-react";
 import { track } from "@/lib/analytics";
@@ -56,6 +58,8 @@ const proofPoints = [
 ];
 
 export default function HeroSection() {
+  const [scaleOpen, setScaleOpen] = useState(false);
+
   return (
     <>
       <section
@@ -95,25 +99,25 @@ export default function HeroSection() {
         <div id="hero-scrim" aria-hidden="true" />
 
         <div id="hero-copy" className="relative z-10 w-full max-w-[640px]">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary mb-4">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-primary mb-3 sm:mb-4">
             Fractional Executive &amp; Business Transformation
           </p>
 
           <h1
             id="hero-heading"
-            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-5 leading-[1.08] tracking-tight text-white"
+            className="text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 leading-[1.08] tracking-tight text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Your business has outgrown the way it operates.
           </h1>
 
-          <p className="text-lg md:text-xl text-white/90 leading-relaxed mb-3">
+          <p className="text-base sm:text-lg md:text-xl text-white/90 leading-relaxed mb-3">
             We help growing organizations strengthen operations, modernize
             technology, improve communications and access senior leadership
             without the overhead of a full executive team.
           </p>
 
-          <p className="text-base text-white/80 leading-relaxed mb-8">
+          <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-6 sm:mb-8">
             One partner across four disciplines — Operations, Technology,
             Communications and Leadership — with the implementation experience to
             make the plan real.
@@ -122,34 +126,33 @@ export default function HeroSection() {
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
             <Link
               to="/contact"
-              onClick={() => track("cta_click", { cta: "hero_get_clarity", location: "hero" })}
+              onClick={() => track.discoveryCallClick("hero")}
               className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-colors"
             >
               Get Clarity
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </Link>
 
-            <ScalePreviewModal
-              trigger={
-                <button
-                  type="button"
-                  onClick={() =>
-                    track("cta_click", { cta: "hero_scale_assessment", location: "hero" })
-                  }
-                  className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg border border-white/40 bg-white/10 text-white font-semibold text-base hover:bg-white/20 transition-colors"
-                >
-                  <PlayCircle className="w-5 h-5" aria-hidden="true" />
-                  Take the SCALE™ Assessment
-                </button>
-              }
-            />
+            <button
+              type="button"
+              onClick={() => {
+                track.assessmentStarted("SCALE");
+                setScaleOpen(true);
+              }}
+              className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg border border-white/40 bg-white/10 text-white font-semibold text-base hover:bg-white/20 transition-colors"
+            >
+              <PlayCircle className="w-5 h-5" aria-hidden="true" />
+              Take the SCALE™ Assessment
+            </button>
           </div>
 
-          <p className="mt-6 text-sm text-white/75">
+          <p className="mt-4 sm:mt-6 text-xs sm:text-sm text-white/75">
             No sales pressure. We start by understanding what's actually holding
             you back.
           </p>
         </div>
+
+        <ScalePreviewModal open={scaleOpen} onOpenChange={setScaleOpen} />
       </section>
 
       {/* Proof strip — answers "what do I actually get?" before the fold ends. */}
