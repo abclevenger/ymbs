@@ -26,7 +26,7 @@ export const contentExpansionsDepth: Record<string, string[]> = {
     "> A decision that is not written down is a decision that will be re-litigated by whoever remembers it differently.",
     "## Record decisions, not minutes",
     "A decision log — date, decision, owner, implementation date — is more useful than verbatim minutes and takes a fraction of the time to produce. It also gives new members a way to understand why the organization operates as it does.",
-    "Related: [board governance essentials](/insights/nonprofit-board-governance-essentials) and [board governance framework](/mission-foundation/board-governance-framework).",
+    "Related: [board governance essentials](/insights/nonprofit-board-governance-essentials) and [board governance framework](/services/operations/governance).",
   ],
 
   "nonprofit-succession-planning-guide": [
@@ -120,7 +120,7 @@ export const contentExpansionsDepth: Record<string, string[]> = {
     "> Before hiring for a bottleneck, check whether a rule created it. Rules are cheaper to change than headcount.",
     "## Fix one, then re-measure",
     "Removing a constraint moves it somewhere else. Fix the largest wait, re-measure the same five instances, and expect a new constraint to appear upstream or downstream. That is normal — the goal is throughput, not the absence of constraints.",
-    "Related: [operations services](/operations) and [how to scale without hiring more employees](/insights/how-to-scale-without-hiring-more-employees).",
+    "Related: [operations services](/services/operations) and [how to scale without hiring more employees](/insights/how-to-scale-without-hiring-more-employees).",
   ],
 
   "building-leadership-accountability-systems": [
@@ -139,7 +139,7 @@ export const contentExpansionsDepth: Record<string, string[]> = {
     "> The first sign that an accountability system is working is that bad news arrives early.",
     "## Start with three outcomes",
     "Do not roll this out across the whole organization at once. Pick three outcomes that matter this quarter, name owners, agree the measure and start the weekly review. Three is enough to prove the mechanism and small enough that it survives the first busy month.",
-    "Related: [leadership services](/leadership) and [fractional COO services](/fractional-coo).",
+    "Related: [leadership services](/services/leadership) and [fractional COO services](/fractional-coo).",
   ],
 
   "how-to-scale-without-hiring-more-employees": [
@@ -158,7 +158,7 @@ export const contentExpansionsDepth: Record<string, string[]> = {
     "> If every request is treated as unique, every request costs the same as the hardest one.",
     "## Know when a hire is the right answer",
     "Hire when the constraint is genuinely capacity that cannot be removed, when the work requires judgement that cannot be standardised, or when the volume is stable enough to justify a permanent role. Hiring into a process problem usually produces a new person doing the same rework.",
-    "Related: [operations services](/operations) and [how to identify operational bottlenecks](/insights/how-to-identify-operational-bottlenecks).",
+    "Related: [operations services](/services/operations) and [how to identify operational bottlenecks](/insights/how-to-identify-operational-bottlenecks).",
   ],
 
   "seo-vs-google-ads-small-business": [
@@ -268,7 +268,7 @@ export const contentExpansionsDepth: Record<string, string[]> = {
     "> Count the integrations you will have to maintain, not the features you will never use.",
     "## Write the decision down",
     "Record what you chose, what you rejected, and why. Six months later, when someone asks why the organization uses a particular platform, the reasoning is the difference between a considered decision and an accident nobody can explain.",
-    "Related: [technology advisory](/services/technology/technology-advisory) and [technology assessment](/assessments/technology).",
+    "Related: [technology advisory](/services/technology) and [technology assessment](/assessments/technology).",
   ],
 
   "ai-automation-for-service-businesses": [
@@ -361,6 +361,6 @@ export const contentExpansionsDepth: Record<string, string[]> = {
     "> The most common ransomware story is not a missing backup. It is a backup nobody had restored from.",
     "## Write the one-page response plan",
     "Who to call, in what order, who talks to clients, who talks to the bank, and what gets disconnected first. One page, printed, stored offline. The plan matters more than the tooling in the first hour.",
-    "Related: [cybersecurity services](/services/technology/cybersecurity) and [cybersecurity assessment](/assessments/cyber).",
+    "Related: [cybersecurity services](/services/technology/cybersecurity) and [cybersecurity assessment](/assessments/cyber-readiness).",
   ],
 };

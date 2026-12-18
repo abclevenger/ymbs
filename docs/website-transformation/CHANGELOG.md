@@ -353,3 +353,16 @@ All three batches (A: Fractional Leadership, B: Implementation Deliverables, C: 
 - **Not verified — no authenticated access:** Search Atlas scoring inputs, competitor set, keyword positions, data freshness, backlink quality, GSC/GA integration status. All marked as requiring account access rather than estimated
 - No fabricated search volumes, difficulty scores, ranking positions or traffic estimates
 - Regression suite unchanged (no code touched)
+
+### 2026-12-18 — Critical SEO routing remediation (soft 404s)
+- **Measured production baseline.** Probed all 67 `validPageRoutes` individually: **0 fall back to the shell** — every valid route returns a 32–35 KB prerendered document. The defect is confined to paths that are not valid routes
+- **Confirmed the two response classes:** ~33 KB prerendered vs **12,958 B bare shell with no `<title>` element at all**. 22 legacy/unknown URLs probed: **zero redirects, zero 4xx**
+- **Confirmed the host serves only prerendered route output plus a catch-all shell.** `public/insights/aligning-internal-communications-change/index.html` exists in the repo with a correct canonical and `noindex`, and production still returns the shell for that path. `_redirects`, `404.html`, the static stubs and `functions/_middleware.ts` are all ignored
+- **Implemented:** `SEOHead` now always emits an explicit `robots` directive (`index, follow` unless `noIndex`). A valid page that falls back to the shell reasserts indexability after hydration
+- **Rejected as unsafe:** a global `noindex` on the shared shell (`index.html`). The host's prerenderer builds each page head from the shell, so it risks noindexing all 117 valid pages. Documented rather than shipped
+- **Verified clean:** sitemap 117/117 return 200 and prerendered; no invalid URL in the sitemap; internal links use current slugs only; 0 duplicate titles/descriptions
+- **Explicit limitations recorded:** a client-rendered 404 returning HTTP 200 is not a 404; a meta-refresh or JS redirect is not an HTTP 301. Neither is fixable in application code on this host
+- Created `URL-RESPONSE-MATRIX.md` and `HOSTING-ROUTING-ESCALATION.md` (reproducible curl evidence, ready-to-send escalation message, edge-worker risk/rollback table, post-remediation verification plan)
+- **Routing remains externally blocked.** Cloudflare edge worker stays staged and unactivated; DNS remains DNS-only. No DNS, proxy, hosting or production metadata changed
+- **Content expansion suspended** until routing is resolved or formally accepted as blocked. Three gap service pages drafted and held for approval
+- Regression suite: **348/348 passing**. Build OK. TypeScript OK

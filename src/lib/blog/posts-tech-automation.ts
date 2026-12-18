@@ -197,7 +197,7 @@ export const techAutomationPosts: BlogPost[] = [
       "Ask specifically: which fields sync, in which direction, how often, and what happens on conflict. A partial integration that overwrites a field is worse than no integration at all.",
       "## Plan for the person who leaves",
       "A stack that only one person understands is a business risk. Document the systems, the logins, the integrations and the automations. Keep credentials in a shared password manager rather than one person's memory.",
-      "This is also where the [Living Technology Record](/services/technology/technology-advisory) idea earns its place: a maintained inventory of what you run, why, what it costs and who owns it.",
+      "This is also where the [Living Technology Record](/services/technology) idea earns its place: a maintained inventory of what you run, why, what it costs and who owns it.",
       "## A realistic selection sequence",
       "1. Document the process you are trying to support.",
       "2. List the systems currently involved and what each does.",

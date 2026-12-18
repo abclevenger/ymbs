@@ -51,7 +51,20 @@ export default function SEOHead({
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
-      {noIndex && <meta name="robots" content="noindex, nofollow" />}
+      {/*
+        Always emit an explicit robots directive.
+
+        The host serves a bare SPA shell (no <title>, no canonical) for any
+        path that does not have a prerendered file, and returns HTTP 200 for
+        it. If that shell ever carries a noindex directive, a valid page that
+        falls back to it would inherit noindex after hydration. Declaring
+        `index, follow` explicitly here means every valid route reasserts its
+        indexability once React mounts, regardless of what the shell said.
+      */}
+      <meta
+        name="robots"
+        content={noIndex ? "noindex, nofollow" : "index, follow"}
+      />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content={ogType} />

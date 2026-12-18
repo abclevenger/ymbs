@@ -56,7 +56,7 @@ export const contentExpansions: Record<string, string[]> = {
     "> Ownership is a scoping decision, not an afterthought. If a build cannot be handed over with documentation and credentials, you are renting access to your own business process.",
     "## The ongoing cost nobody budgets for",
     "Custom software is not a one-time purchase. It has a maintenance life: dependency updates, security patches, hosting, monitoring, and changes when the business changes. Budget a recurring maintenance allowance before you approve the build, and name the person responsible for it. A build with no maintenance owner becomes a liability within two or three years.",
-    "If you are weighing a build against configuration, a [technology stack review](/services/technology/technology-advisory) is usually cheaper than a build and answers the same question.",
+    "If you are weighing a build against configuration, a [technology stack review](/services/technology) is usually cheaper than a build and answers the same question.",
   ],
 
   "choosing-the-right-technology-stack": [
@@ -262,7 +262,7 @@ export const contentExpansions: Record<string, string[]> = {
     "> A board that defers the same item three times does not need more information. It needs someone to make a recommendation and accept being wrong.",
     "## When the board genuinely cannot decide",
     "Sometimes the block is a real conflict of mandate — for example, a board that wants growth while the organization's reserves cannot support it. In that case the useful move is to make the trade-off explicit rather than to keep presenting the same proposal. Name the constraint, present two viable paths, and ask the board to choose which constraint it accepts.",
-    "Related: [preparing for a difficult board presentation](/insights/preparing-difficult-board-presentation) and [board governance](/mission-foundation/board-governance-framework).",
+    "Related: [preparing for a difficult board presentation](/insights/preparing-difficult-board-presentation) and [board governance](/services/operations/governance).",
   ],
 
   "nonprofit-succession-planning-guide": [
@@ -363,7 +363,7 @@ export const contentExpansions: Record<string, string[]> = {
     "> The most common failure is announcing a change and measuring nothing afterwards. Without a 30-day check, drift is invisible until it is expensive.",
     "## What to do when adoption stalls",
     "Ask the people not adopting what the change costs them personally — time, status, or a measure they can no longer hit. The answer is usually fixable and rarely what leadership assumed.",
-    "Related: [aligning internal communications during change](/insights/aligning-internal-communications-change) and [organizational change solutions](/solutions/organizational-change).",
+    "Related: [aligning internal communications during change](/insights/aligning-internal-communications-during-change) and [organizational change solutions](/solutions/organizational-change).",
   ],
 
   "reputation-management-for-local-businesses": [
@@ -491,7 +491,7 @@ export const contentExpansions: Record<string, string[]> = {
     "Written communication scales and can be referenced later. Recorded communication carries tone, which matters when the message is unwelcome. For anything difficult, a short recorded message followed by a written summary and a live conversation covers all three needs: tone, record and dialogue.",
     "## The annual rhythm",
     "Set the year's fixed points once — annual priorities, mid-year review, budget, board cycle, seasonal peaks — and treat everything else as additive. An organization that communicates only when something happens communicates least when things are steady, which is exactly when trust is built.",
-    "Related: [aligning internal communications during change](/insights/aligning-internal-communications-change) and [strategic messaging](/strategic-messaging).",
+    "Related: [aligning internal communications during change](/insights/aligning-internal-communications-during-change) and [strategic messaging](/strategic-messaging).",
   ],
 
   "law-firm-cybersecurity-requirements": [

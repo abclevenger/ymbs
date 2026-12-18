@@ -21,7 +21,7 @@ export const contentExpansionsIndustry: Record<string, string[]> = {
     "## Term limits and succession",
     "Term limits prevent a board from becoming a social club and force the succession conversation while there is still time. Pair them with a written description of the skills the board needs, so recruitment is about gaps rather than acquaintances.",
     "> A board that cannot describe its own composition by skill is recruiting by comfort, which is how boards end up with eleven people who think alike.",
-    "Related: [nonprofit succession planning](/insights/nonprofit-succession-planning-guide) and [board governance framework](/mission-foundation/board-governance-framework).",
+    "Related: [nonprofit succession planning](/insights/nonprofit-succession-planning-guide) and [board governance framework](/services/operations/governance).",
   ],
 
   "how-to-develop-a-business-value-proposition": [
@@ -95,7 +95,7 @@ export const contentExpansionsIndustry: Record<string, string[]> = {
     "> A procedure nobody has tested is a hypothesis about how the work happens.",
     "## Keep it alive",
     "Assign an owner per procedure and a review date. Change the document in the same week the process changes, or it becomes wrong quietly and then gets ignored. Procedures that are visibly maintained get used; procedures that are visibly stale train people to distrust documentation.",
-    "Related: [tribal knowledge trap](/insights/tribal-knowledge-trap-nonprofits) and [operations services](/operations).",
+    "Related: [tribal knowledge trap](/insights/tribal-knowledge-trap-nonprofits) and [operations services](/services/operations).",
   ],
 
   "why-your-website-isnt-generating-leads": [
