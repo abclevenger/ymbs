@@ -52,6 +52,18 @@ const HERO_DESKTOP_JPG =
 const HERO_ALT =
   "Sunrise over autumn mountain ridges with red foliage and morning mist.";
 
+/**
+ * Sun position (x, y) and horizon line (hz) in *image* pixels for each crop,
+ * plus the object-position vertical factor (`py`) that #hero-image uses.
+ * The sunrise effect maps these into hero coordinates with the same cover math
+ * the browser applies, so the sun always crests the real ridgeline.
+ */
+const SUN_POS = {
+  desktop: { w: 1920, h: 1080, x: 1381, y: 226, hz: 252, d: 22, py: 0.4 },
+  tablet: { w: 1152, h: 1536, x: 713, y: 491, hz: 521, d: 22, py: 0.5 },
+  mobile: { w: 864, h: 1536, x: 463, y: 491, hz: 521, d: 22, py: 0.5 },
+} as const;
+
 type ProofPoint = {
   icon: LucideIcon;
   label: string;
@@ -82,7 +94,11 @@ const proofPoints: ProofPoint[] = [
 
 export default function HeroSection() {
   const [scaleOpen, setScaleOpen] = useState(false);
+  const heroSectionRef = useRef<HTMLElement>(null);
   const heroImgRef = useRef<HTMLImageElement>(null);
+  const sunsetClipRef = useRef<HTMLDivElement>(null);
+  const sunsetSunRef = useRef<HTMLDivElement>(null);
+  const sunsetDuskRef = useRef<HTMLDivElement>(null);
 
   // Apply the priority hint on the node: React 18 warns about the camelCase
   // `fetchPriority` prop and the lowercase form does not typecheck.
@@ -90,10 +106,96 @@ export default function HeroSection() {
     heroImgRef.current?.setAttribute("fetchpriority", "high");
   }, []);
 
+  // Scroll-driven sunrise. The photograph ships without a sun; this paints one
+  // that crests the ridgeline on load and climbs as the hero scrolls out.
+  useEffect(() => {
+    const hero = heroSectionRef.current;
+    const img = heroImgRef.current;
+    const clip = sunsetClipRef.current;
+    const sun = sunsetSunRef.current;
+    const dusk = sunsetDuskRef.current;
+    if (!hero || !img || !clip || !sun || !dusk) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let intro = reduce ? 1 : 0;
+    let ticking = false;
+    let scrollFrame = 0;
+    let introFrame = 0;
+
+    const draw = () => {
+      ticking = false;
+      const vw = window.innerWidth;
+      const p =
+        vw <= 640
+          ? SUN_POS.mobile
+          : vw <= 1024
+            ? SUN_POS.tablet
+            : SUN_POS.desktop;
+      const W = hero.clientWidth;
+      const H = hero.clientHeight;
+      // Same cover math the browser applies to #hero-image.
+      const s = Math.max(W / p.w, H / p.h);
+      const ox = (W - p.w * s) / 2;
+      const oy = (H - p.h * s) * p.py;
+      const sx = ox + p.x * s;
+      const sy = oy + p.y * s;
+      const hz = oy + p.hz * s;
+      const d = Math.max(p.d * s, 18);
+      // 0 = first light, 1 = full sunrise, complete at 70% of the hero height.
+      const scrollT = Math.min(Math.max(window.scrollY / (H * 0.7), 0), 1);
+      const t = reduce ? 1 : Math.min(0.15 * intro + scrollT, 1);
+      const start = hz + d * 0.15;
+      const end = sy - H * 0.1;
+      const y = start + (end - start) * t;
+
+      clip.style.height = `${hz}px`;
+      sun.style.left = `${sx}px`;
+      sun.style.top = `${y}px`;
+      sun.style.width = `${d * (1 + 0.15 * t)}px`;
+      sun.style.height = sun.style.width;
+      sun.style.filter = `hue-rotate(${-18 * (1 - t)}deg) saturate(${
+        1 + 0.6 * (1 - t)
+      }) brightness(${0.85 + 0.25 * t})`;
+      sun.style.opacity = String(0.75 + 0.25 * t);
+      dusk.style.opacity = String(0.6 * (1 - t));
+    };
+
+    const request = () => {
+      if (ticking) return;
+      ticking = true;
+      scrollFrame = window.requestAnimationFrame(draw);
+    };
+
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+
+    if (!reduce) {
+      const t0 = performance.now();
+      const step = (now: number) => {
+        intro = Math.min((now - t0) / 1600, 1);
+        draw();
+        if (intro < 1) introFrame = window.requestAnimationFrame(step);
+      };
+      introFrame = window.requestAnimationFrame(step);
+    }
+
+    if (img.complete) draw();
+    else img.addEventListener("load", draw);
+
+    return () => {
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+      window.cancelAnimationFrame(scrollFrame);
+      window.cancelAnimationFrame(introFrame);
+      img.removeEventListener("load", draw);
+    };
+  }, []);
+
   return (
     <>
       <section
         id="hero-section"
+        ref={heroSectionRef}
         className="relative flex items-end justify-center overflow-hidden bg-dark-section text-white text-center px-6 pb-12"
       >
         <picture id="hero-picture" className="absolute inset-0 block">
@@ -131,9 +233,18 @@ export default function HeroSection() {
             loading="eager"
             ref={heroImgRef}
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="hero-photo absolute inset-0 w-full h-full object-cover"
           />
         </picture>
+
+        {/* Sunless photograph + these two layers = the sunrise. Decorative
+            only, so the whole group is hidden from assistive technology. */}
+        <div className="sunset" aria-hidden="true">
+          <div className="sunset-clip" ref={sunsetClipRef}>
+            <div className="sunset-sun" ref={sunsetSunRef} />
+          </div>
+          <div className="sunset-dusk" ref={sunsetDuskRef} />
+        </div>
 
         {/* Uniform darkening so white text clears AA against the brightest sky. */}
         <div id="hero-overlay" aria-hidden="true" />

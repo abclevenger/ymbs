@@ -174,3 +174,65 @@ describe("hero critical CSS", () => {
     expect(preload).toBeGreaterThan(preconnect);
   });
 });
+
+/**
+ * The photograph ships without a sun. The sunrise is painted by two decorative
+ * layers plus a scroll effect, so these assertions guard the pieces that would
+ * silently break the illusion: layer order, the z-index stack that keeps the
+ * copy readable, the per-crop sun coordinates, and reduced-motion behaviour.
+ */
+describe("hero sunrise effect", () => {
+  const block = (selector: string) => {
+    const start = css.indexOf(`${selector} {`);
+    expect(start).toBeGreaterThan(-1);
+    return css.slice(start, css.indexOf("}", start));
+  };
+
+  it("renders the sun and dawn layers as decorative siblings of the photograph", () => {
+    for (const cls of ["sunset", "sunset-clip", "sunset-sun", "sunset-dusk"]) {
+      expect(hero).toContain(`className="${cls}"`);
+    }
+    expect(hero).toContain('aria-hidden="true"');
+    // Above the photograph, below the copy.
+    expect(hero.indexOf("</picture>")).toBeLessThan(
+      hero.indexOf('className="sunset"'),
+    );
+    expect(hero.indexOf('className="sunset"')).toBeLessThan(
+      hero.indexOf('id="hero-copy"'),
+    );
+  });
+
+  it("styles the sunrise layers from the bundled stylesheet", () => {
+    expect(block(".sunset")).toContain("z-index: 1");
+    expect(block(".sunset")).toContain("pointer-events: none");
+    expect(block(".sunset-clip")).toContain("overflow: hidden");
+    expect(block(".sunset-sun")).toContain("border-radius: 50%");
+    expect(block(".sunset-dusk")).toContain("opacity: 0");
+  });
+
+  it("keeps the readability overlay above the sun and the copy above both", () => {
+    expect(block("#hero-overlay")).toContain("z-index: 2");
+    expect(block("#hero-scrim")).toContain("z-index: 2");
+    expect(block("#hero-copy")).toContain("z-index: 10");
+    expect(block("#hero-heading")).toContain(
+      "text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4)",
+    );
+  });
+
+  it("carries the sun position table for all three crops", () => {
+    expect(hero).toMatch(
+      /desktop: \{ w: 1920, h: 1080, x: 1381, y: 226, hz: 252/,
+    );
+    expect(hero).toMatch(
+      /tablet: \{ w: 1152, h: 1536, x: 713, y: 491, hz: 521/,
+    );
+    expect(hero).toMatch(/mobile: \{ w: 864, h: 1536, x: 463, y: 491, hz: 521/);
+  });
+
+  it("honours reduced motion and cleans up its listeners", () => {
+    expect(hero).toContain("prefers-reduced-motion: reduce");
+    expect(hero).toContain("const t = reduce ? 1 :");
+    expect(hero).toContain('removeEventListener("scroll", request');
+    expect(hero).toContain("cancelAnimationFrame");
+  });
+});
