@@ -2,6 +2,40 @@
 
 **Status:** BLOCKED on asset upload (external). Code-side work is complete.
 
+## Verified production state — 2026-12-18, 4:38 PM
+
+Measured against the live site, not the preview. Every claim below is a direct
+HTTP observation.
+
+| Check | Result |
+|---|---|
+| Prerendered HTML served | **Yes** — `id="hero-ridge"` and `id="hero-copy"` both present in the initial response |
+| Deployed CSS bundle | `assets/index-DG3Sx99W.css` |
+| `#hero-ridge` rule in that bundle | **Present**, `background-image: url(...68aa1b19aca9cd247f98e5e1.jpeg)` |
+| Hero image actually served | `image/jpeg`, **547,555 bytes**, `cache-control: public, max-age=31536000` |
+| WebP variants uploaded | **No** — zero `.webp` hero references anywhere in the deployed CSS or HTML |
+| Hero preload in production | Points at the same 547,555-byte JPEG |
+| `seo.ymbs.pro` requested in production | **No** — 0 references; the inline bootstrap is stripped by the host |
+| Entry `type="module"` script in production HTML | **Absent** (8 `modulepreload` hints remain) — see note below |
+
+**Conclusion:** the ID-based critical-CSS fix is deployed and working. The hero
+paints pre-hydration. The 6.0s mobile LCP is caused entirely by the 547 KB JPEG
+still being the only hero asset. No further code change can reduce it.
+
+### Note on the missing entry script
+
+Production HTML contains 8 `rel="modulepreload"` hints but no
+`<script type="module">` tag, and no `assets/index-*.js` reference. This is
+consistent with the same attribute-stripping behaviour that removes inline
+scripts and `class`/`style` attributes. It also explains why the chat widget no
+longer appears in Lighthouse screenshots.
+
+This needs confirmation from the hosting provider before any action is taken —
+if the entry script is genuinely absent for real browsers, client-side
+interactivity (forms, chat, analytics) is affected. **Do not "fix" this by
+re-adding the tag** until the host's behaviour is confirmed; the prerendered
+pages currently render and navigate correctly without it.
+
 ## The measured problem
 
 The homepage hero background (`#hero-ridge`) is the **mobile LCP element**.

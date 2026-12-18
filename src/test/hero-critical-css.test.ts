@@ -27,8 +27,9 @@ const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
  * and after the image swap.
  */
 const ridgeUrls = (source: string) =>
-  source.match(/https:\/\/assets\.cdn\.filesafe\.space\/[^"')\s,]+\.(?:jpeg|webp)/g) ??
-  [];
+  source.match(
+    /https:\/\/assets\.cdn\.filesafe\.space\/[^"')\s,]+\.(?:jpeg|webp)/g,
+  ) ?? [];
 
 describe("hero critical CSS", () => {
   it("gives the hero section, ridge and copy ids that survive attribute stripping", () => {
