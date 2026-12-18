@@ -11,7 +11,9 @@ interface BrowseByExpertiseProps {
  * Compact expert directory. Only verified advisors from the team page appear
  * here, and each links to both a profile and that advisor's published work.
  */
-export default function BrowseByExpertise({ articleCounts }: BrowseByExpertiseProps) {
+export default function BrowseByExpertise({
+  articleCounts,
+}: BrowseByExpertiseProps) {
   return (
     <section aria-labelledby="browse-expertise-heading" className="space-y-6">
       <div className="max-w-2xl">
@@ -45,8 +47,12 @@ export default function BrowseByExpertise({ articleCounts }: BrowseByExpertisePr
                 decoding="async"
                 className="h-14 w-14 rounded-full object-cover"
               />
-              <h3 className="mt-4 text-base font-bold text-white">{expert.name}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-zinc-400">{expert.title}</p>
+              <h3 className="mt-4 text-base font-bold text-white">
+                {expert.name}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                {expert.title}
+              </p>
 
               <ul className="mt-3 flex flex-wrap gap-1.5">
                 {expert.expertise.map((area) => (
@@ -71,7 +77,8 @@ export default function BrowseByExpertise({ articleCounts }: BrowseByExpertisePr
                   to={`/insights?author=${encodeURIComponent(expert.name)}`}
                   className="block text-xs text-zinc-400 hover:text-white"
                 >
-                  {count} {count === 1 ? "article" : "articles"} by {expert.name.split(" ")[0]}
+                  {count} {count === 1 ? "article" : "articles"} by{" "}
+                  {expert.name.split(" ")[0]}
                 </Link>
               </div>
             </div>

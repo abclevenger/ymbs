@@ -8,7 +8,7 @@ const IMG_TECH =
  * Part of the December 2026 authority expansion.
  */
 export const techCrmComparePosts: BlogPost[] = [
-{
+  {
     slug: "all-in-one-crm-vs-enterprise-crm",
     title: "All-in-One CRM vs. Enterprise CRM: Which Fits a Small Business?",
     seoTitle: "All-in-One CRM vs. Enterprise CRM | YMBS",
@@ -114,7 +114,7 @@ export const techCrmComparePosts: BlogPost[] = [
       "how-to-reduce-business-software-costs",
     ],
   },
-{
+  {
     slug: "ai-automation-for-service-businesses",
     title: "AI Automation for Small Service Businesses",
     seoTitle: "AI Automation for Small Service Businesses | YMBS",

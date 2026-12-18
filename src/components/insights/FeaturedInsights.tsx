@@ -38,7 +38,9 @@ export default function FeaturedInsights({
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => {
           const author = getPostAuthor(post);
-          const dateLabel = post.updated ? `Updated ${post.updated}` : post.date;
+          const dateLabel = post.updated
+            ? `Updated ${post.updated}`
+            : post.date;
           const serviceLink = getServiceLink(post);
 
           return (

@@ -67,7 +67,9 @@ export function getDiscipline(id: string): Discipline | undefined {
 export function getDisciplineForCategory(
   category: string,
 ): Discipline | undefined {
-  return disciplines.find((discipline) => discipline.categories.includes(category));
+  return disciplines.find((discipline) =>
+    discipline.categories.includes(category),
+  );
 }
 
 /**
@@ -101,7 +103,9 @@ function publishedAt(post: { date: string }): number {
 function revisedAt(post: { date: string; updated?: string }): number {
   if (!post.updated) return publishedAt(post);
   const parsed = Date.parse(post.updated);
-  return Number.isNaN(parsed) ? publishedAt(post) : Math.max(parsed, publishedAt(post));
+  return Number.isNaN(parsed)
+    ? publishedAt(post)
+    : Math.max(parsed, publishedAt(post));
 }
 
 /**
@@ -186,7 +190,11 @@ export const insightExperts: InsightExpert[] = [
   {
     name: "Ashley Clevenger",
     title: "Business Technology, Growth & Sales Operations",
-    expertise: ["CRM & Sales Systems", "AI & Automation", "SEO & Digital Systems"],
+    expertise: [
+      "CRM & Sales Systems",
+      "AI & Automation",
+      "SEO & Digital Systems",
+    ],
     profileLink: "/ashley-clevenger",
     photo:
       "https://vibe.filesafe.space/1776094666446468637/attachments/51e89f65-186a-4fdc-84c6-eadc6e1a2e2c.jpg",
@@ -195,7 +203,11 @@ export const insightExperts: InsightExpert[] = [
   {
     name: "Thania Clevenger",
     title: "Operations, Governance & Organizational Strategy",
-    expertise: ["Standard Operating Procedures", "Governance", "Accountability Systems"],
+    expertise: [
+      "Standard Operating Procedures",
+      "Governance",
+      "Accountability Systems",
+    ],
     profileLink: "/thania-clevenger",
     photo:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904440722007d7ffee3e5b.png",
@@ -204,7 +216,11 @@ export const insightExperts: InsightExpert[] = [
   {
     name: "Michelle Griffith",
     title: "Strategic Communications, Operations & Growth",
-    expertise: ["Strategic Communications", "Executive Readiness", "Reputation & Crisis Counsel"],
+    expertise: [
+      "Strategic Communications",
+      "Executive Readiness",
+      "Reputation & Crisis Counsel",
+    ],
     profileLink: "/michelle-griffith",
     photo:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a90453a9a0fb7c669893ce7.png",
@@ -213,7 +229,11 @@ export const insightExperts: InsightExpert[] = [
   {
     name: "Nestor Ortiz",
     title: "Leadership, Organizational Development & Executive Strategy",
-    expertise: ["Strategic Planning", "Executive Alignment", "Change Leadership"],
+    expertise: [
+      "Strategic Planning",
+      "Executive Alignment",
+      "Change Leadership",
+    ],
     profileLink: "/nestor-ortiz",
     photo:
       "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a9047cf0dae815363fd4e1d.png",

@@ -8,7 +8,7 @@ const IMG_TECH =
  * Part of the December 2026 authority expansion.
  */
 export const techCostPosts: BlogPost[] = [
-{
+  {
     slug: "how-to-reduce-business-software-costs",
     title: "How to Reduce Business Software Costs Without Breaking Operations",
     seoTitle: "How to Reduce Business Software Costs | YMBS",
@@ -120,7 +120,7 @@ export const techCostPosts: BlogPost[] = [
       "all-in-one-crm-vs-enterprise-crm",
     ],
   },
-{
+  {
     slug: "when-your-business-needs-custom-software",
     title: "When Your Business Actually Needs Custom Software",
     seoTitle: "When Your Business Needs Custom Software | YMBS",

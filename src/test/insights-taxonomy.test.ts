@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { blogPosts } from "@/lib/blogPosts";
+import { blogPosts, getPostAuthor } from "@/lib/blogPosts";
 import { validPageRoutes } from "@/lib/routes";
 import type { BlogPost } from "@/lib/blog/types";
 import {
@@ -29,7 +29,9 @@ describe("Insights taxonomy", () => {
       (post) => !getDisciplineForCategory(post.category),
     );
 
-    expect(orphans.map((post) => `${post.slug} → ${post.category}`)).toEqual([]);
+    expect(orphans.map((post) => `${post.slug} → ${post.category}`)).toEqual(
+      [],
+    );
   });
 
   it("groups every discipline under at least one article category", () => {
@@ -40,7 +42,9 @@ describe("Insights taxonomy", () => {
   });
 
   it("only features articles that exist and are published", () => {
-    expect(featuredInsightSlugs.length).toBeLessThanOrEqual(MAX_FEATURED_INSIGHTS);
+    expect(featuredInsightSlugs.length).toBeLessThanOrEqual(
+      MAX_FEATURED_INSIGHTS,
+    );
 
     for (const slug of featuredInsightSlugs) {
       const post = blogPosts.find((p) => p.slug === slug);
@@ -89,10 +93,15 @@ describe("Insights taxonomy", () => {
 
   it("matches queries against title, summary, author and tags", () => {
     const sample = published[0];
+    const author = getPostAuthor(sample);
 
-    expect(matchesInsightQuery(sample, "")).toBe(true);
-    expect(matchesInsightQuery(sample, sample.title.slice(0, 12))).toBe(true);
-    expect(matchesInsightQuery(sample, "zzzz-no-such-term")).toBe(false);
+    expect(matchesInsightQuery(sample, "", author)).toBe(true);
+    expect(matchesInsightQuery(sample, sample.title.slice(0, 12), author)).toBe(
+      true,
+    );
+    expect(matchesInsightQuery(sample, "zzzz-no-such-term", author)).toBe(
+      false,
+    );
   });
 
   it("hides drafts, archived and unscheduled articles", () => {
@@ -105,10 +114,14 @@ describe("Insights taxonomy", () => {
     // Scheduled without a date, or with a future date, stays out of the index.
     expect(isPublicPost(withStatus({ status: "scheduled" }))).toBe(false);
     expect(
-      isPublicPost(withStatus({ status: "scheduled", scheduledDate: "2099-01-01" })),
+      isPublicPost(
+        withStatus({ status: "scheduled", scheduledDate: "2099-01-01" }),
+      ),
     ).toBe(false);
     expect(
-      isPublicPost(withStatus({ status: "scheduled", scheduledDate: "2020-01-01" })),
+      isPublicPost(
+        withStatus({ status: "scheduled", scheduledDate: "2020-01-01" }),
+      ),
     ).toBe(true);
     expect(isPublicPost(withStatus({ status: "published" }))).toBe(true);
   });

@@ -26,7 +26,7 @@ export const contentExpansionsIndustry: Record<string, string[]> = {
 
   "how-to-develop-a-business-value-proposition": [
     "## Build it from evidence, not adjectives",
-    "A value proposition assembled from words like \"trusted\", \"innovative\" and \"dedicated\" is not a value proposition. Build it from three pieces of evidence you already have: what customers say when they explain why they chose you, what you do that competitors do not, and what measurably changes for the customer.",
+    'A value proposition assembled from words like "trusted", "innovative" and "dedicated" is not a value proposition. Build it from three pieces of evidence you already have: what customers say when they explain why they chose you, what you do that competitors do not, and what measurably changes for the customer.',
     "| Input | Where to get it |",
     "| Why customers chose you | Ask the last ten customers directly |",
     "| What you do differently | Compare your process to two competitors' published process |",
@@ -108,9 +108,9 @@ export const contentExpansionsIndustry: Record<string, string[]> = {
     "| Offer | Is the next step obvious, and is it the right size for a first step? |",
     "| Mechanics | Does the form actually deliver to a person who responds? |",
     "## The mechanics failure is more common than the design failure",
-    "Before redesigning anything, submit your own form and see what happens. Does the notification arrive? Does the contact reach the CRM? Does anyone reply within a day? A surprising share of \"the website doesn't work\" problems are a form delivering to an inbox nobody monitors.",
+    'Before redesigning anything, submit your own form and see what happens. Does the notification arrive? Does the contact reach the CRM? Does anyone reply within a day? A surprising share of "the website doesn\'t work" problems are a form delivering to an inbox nobody monitors.',
     "## The offer problem",
-    "\"Contact us\" is a weak offer because it asks the visitor to commit without knowing what happens next. A stronger first step names the outcome and the effort: a fifteen-minute call, a short assessment, a written review. The smaller and more specific the first step, the more people take it.",
+    '"Contact us" is a weak offer because it asks the visitor to commit without knowing what happens next. A stronger first step names the outcome and the effort: a fifteen-minute call, a short assessment, a written review. The smaller and more specific the first step, the more people take it.',
     "> A form with no stated response time asks the visitor to trust an unknown. State the response time, then meet it.",
     "## Fix in order",
     "Fix mechanics first, then the offer, then clarity, then design. Design changes are the most expensive and the least likely to be the actual cause. Organizations frequently rebuild a site that had a broken form.",

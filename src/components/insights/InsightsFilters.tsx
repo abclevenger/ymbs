@@ -1,7 +1,11 @@
 import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { disciplines, insightSortOptions, type InsightsSort } from "@/lib/insights/disciplines";
+import {
+  disciplines,
+  insightSortOptions,
+  type InsightsSort,
+} from "@/lib/insights/disciplines";
 
 interface InsightsFiltersProps {
   query: string;
@@ -74,11 +78,17 @@ export default function InsightsFilters({
             <select
               id="insights-sort"
               value={sort}
-              onChange={(event) => onSortChange(event.target.value as InsightsSort)}
+              onChange={(event) =>
+                onSortChange(event.target.value as InsightsSort)
+              }
               className={selectClass}
             >
               {insightSortOptions.map((option) => (
-                <option key={option.value} value={option.value} className="text-black">
+                <option
+                  key={option.value}
+                  value={option.value}
+                  className="text-black"
+                >
                   {option.label}
                 </option>
               ))}
@@ -99,7 +109,11 @@ export default function InsightsFilters({
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by discipline">
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label="Filter by discipline"
+      >
         <Button
           type="button"
           variant={discipline === "all" ? "default" : "outline"}

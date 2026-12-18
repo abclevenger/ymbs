@@ -44,14 +44,19 @@ export default function Insights() {
   // An unknown discipline in the URL falls back to "all" rather than showing
   // an empty directory.
   const discipline =
-    disciplineParam === "all" || disciplines.some((item) => item.id === disciplineParam)
+    disciplineParam === "all" ||
+    disciplines.some((item) => item.id === disciplineParam)
       ? disciplineParam
       : "all";
 
-  const published = useMemo(() => blogPosts.filter((post) => isPublicPost(post)), []);
+  const published = useMemo(
+    () => blogPosts.filter((post) => isPublicPost(post)),
+    [],
+  );
 
   const authors = useMemo(
-    () => Array.from(new Set(published.map((post) => getPostAuthor(post)))).sort(),
+    () =>
+      Array.from(new Set(published.map((post) => getPostAuthor(post)))).sort(),
     [published],
   );
 
@@ -144,8 +149,8 @@ export default function Insights() {
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-300">
             Practical guidance on business operations, technology, strategic
-            communications and fractional leadership — from the professionals who
-            help organizations navigate these challenges every day.
+            communications and fractional leadership — from the professionals
+            who help organizations navigate these challenges every day.
           </p>
         </div>
       </section>
@@ -199,8 +204,8 @@ export default function Insights() {
                   No articles match those filters
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
-                  Try a broader search term, or clear the filters to see the full
-                  library.
+                  Try a broader search term, or clear the filters to see the
+                  full library.
                 </p>
                 <Button
                   type="button"

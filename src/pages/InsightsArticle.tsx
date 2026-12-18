@@ -123,7 +123,9 @@ export default function InsightsArticle() {
           <div className="flex flex-wrap items-center gap-5 text-sm text-zinc-400">
             <Link
               to={getPostAuthorLink(post)}
-              onClick={() => insights.authorClick(post.slug, getPostAuthor(post))}
+              onClick={() =>
+                insights.authorClick(post.slug, getPostAuthor(post))
+              }
               className="text-primary font-medium hover:underline"
             >
               By {getPostAuthor(post)}
@@ -195,7 +197,9 @@ export default function InsightsArticle() {
                 {post.cta && (
                   <Link
                     to={post.cta.link}
-                    onClick={() => insights.serviceClick(post.slug, post.cta!.link)}
+                    onClick={() =>
+                      insights.serviceClick(post.slug, post.cta!.link)
+                    }
                   >
                     <Button className="bg-primary text-black hover:bg-primary/90 font-bold rounded-full px-7 h-12">
                       {post.cta.label}

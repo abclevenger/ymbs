@@ -8,7 +8,7 @@ const IMG_TECH =
  * Part of the December 2026 authority expansion.
  */
 export const techAutomationPosts: BlogPost[] = [
-{
+  {
     slug: "business-process-automation-examples",
     title: "Business Process Automation Examples for Service Businesses",
     seoTitle: "Business Process Automation Examples | YMBS",
@@ -143,7 +143,7 @@ export const techAutomationPosts: BlogPost[] = [
       "crm-implementation-checklist-small-business",
     ],
   },
-{
+  {
     slug: "choosing-the-right-technology-stack",
     title: "Choosing the Right Technology Stack for a Small Business",
     seoTitle: "Choosing the Right Technology Stack | YMBS",
