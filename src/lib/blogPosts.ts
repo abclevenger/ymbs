@@ -2,8 +2,10 @@ import type { BlogPost } from "./blog/types";
 import { posts2026 } from "./blog/posts-2026";
 import { websiteAndCrmPosts } from "./blog/posts-website-crm";
 import { operationsAndMessagingPosts } from "./blog/posts-coo-messaging";
-import { communicationsReputationPosts } from "./blog/posts-communications-reputation";
-import { nonprofitAndLegalPosts } from "./blog/posts-nonprofit-legal";
+import { messagingPosts } from "./blog/posts-messaging";
+import { changeAndReputationPosts } from "./blog/posts-change-reputation";
+import { nonprofitPosts } from "./blog/posts-nonprofit";
+import { legalPosts } from "./blog/posts-legal";
 import { operationsAndLeadershipPosts } from "./blog/posts-operations-leadership";
 import { technologyAutomationPosts } from "./blog/posts-technology-automation";
 import { growthLeadershipPosts } from "./blog/posts-growth-leadership";
@@ -46,8 +48,10 @@ const basePosts: BlogPost[] = [
   ...posts2026,
   ...websiteAndCrmPosts,
   ...operationsAndMessagingPosts,
-  ...communicationsReputationPosts,
-  ...nonprofitAndLegalPosts,
+  ...messagingPosts,
+  ...changeAndReputationPosts,
+  ...nonprofitPosts,
+  ...legalPosts,
   ...operationsAndLeadershipPosts,
   ...technologyAutomationPosts,
   ...growthLeadershipPosts,

@@ -196,7 +196,7 @@ export const websiteAndCrmPosts: BlogPost[] = [
       "### Keep pipeline stages meaningful",
       "Each pipeline stage should represent a real business milestone — something that actually changes about the customer's status. If your team cannot explain what a stage means in one sentence, it is too granular or too vague.",
       "A workable small-business pipeline is usually four to six stages: New Inquiry, Contacted, Qualified, Proposal Sent, Won, Lost. Add stages only when a genuine decision point exists between them.",
-      "### Decide what \"lost\" means",
+      '### Decide what "lost" means',
       "Most CRMs accumulate stale opportunities because nobody agreed on when to close them. Define a rule — for example, no response after three attempts over ten business days — and configure the system to enforce it. A pipeline full of unclosed records is worse than no pipeline, because it makes forecasting meaningless.",
       "## 2. Clean up your customer data",
       "Importing disorganized information into a new platform creates a more expensive version of the same problem. Data cleanup is unglamorous and it is the single highest-leverage step in the project.",

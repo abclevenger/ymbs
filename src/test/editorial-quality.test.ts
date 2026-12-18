@@ -9,7 +9,10 @@ import {
 } from "@/lib/blogPosts";
 import { countArticleWords, getPostReadTime } from "@/lib/blog/readTime";
 
-const sitemap = readFileSync(resolve(process.cwd(), "public/sitemap.xml"), "utf8");
+const sitemap = readFileSync(
+  resolve(process.cwd(), "public/sitemap.xml"),
+  "utf8",
+);
 const slugs = new Set(blogPosts.map((p) => p.slug));
 
 /** Editorial depth target for a substantial guide. Advisory, not a hard rule. */
@@ -61,7 +64,9 @@ describe("editorial quality — library integrity", () => {
   });
 
   it("uses clean, canonical-safe slugs", () => {
-    const bad = blogPosts.filter((p) => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug));
+    const bad = blogPosts.filter(
+      (p) => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug),
+    );
     expect(bad.map((p) => p.slug)).toEqual([]);
   });
 
@@ -127,16 +132,16 @@ describe("editorial quality — sitemap", () => {
   });
 
   it("contains no duplicate insights URLs", () => {
-    const urls = [...sitemap.matchAll(/<loc>([^<]*\/insights\/[^<]*)<\/loc>/g)].map(
-      (m) => m[1],
-    );
+    const urls = [
+      ...sitemap.matchAll(/<loc>([^<]*\/insights\/[^<]*)<\/loc>/g),
+    ].map((m) => m[1]);
     expect(new Set(urls).size).toBe(urls.length);
   });
 
   it("contains no insights URL without a matching article", () => {
-    const urls = [...sitemap.matchAll(/<loc>[^<]*\/insights\/([^<]*)<\/loc>/g)].map(
-      (m) => m[1],
-    );
+    const urls = [
+      ...sitemap.matchAll(/<loc>[^<]*\/insights\/([^<]*)<\/loc>/g),
+    ].map((m) => m[1]);
     const orphans = urls.filter((slug) => !slugs.has(slug));
     expect(orphans).toEqual([]);
   });
