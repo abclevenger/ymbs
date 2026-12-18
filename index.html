@@ -64,6 +64,10 @@
         js = d.createElement(s);
         fjs = d.getElementsByTagName(s)[0];
         js.id = o;
+        // core.esm.js is an ES module. Loading it as a classic script throws
+        // "Cannot use import statement outside a module" and the widget never
+        // initializes, so no chat bubble ever appears.
+        js.type = "module";
         js.src = f;
         js.async = 1;
         fjs.parentNode.insertBefore(js, fjs);

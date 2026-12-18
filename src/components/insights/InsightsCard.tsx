@@ -52,7 +52,8 @@ export default function InsightsCard({
           <span className="text-zinc-500">{dateLabel}</span>
           <span className="flex items-center gap-1 text-zinc-500">
             <Clock aria-hidden="true" className="h-3 w-3" />
-            {getPostReadTime(post)} min read
+            {/* getPostReadTime already returns "N min read" — never append the unit. */}
+            {getPostReadTime(post)}
           </span>
         </div>
 
