@@ -86,7 +86,11 @@ export function routeFromWeakestPillar(letter: string): RoutingResult | null {
 
   const primary = executives[id];
   const secondary =
-    key === "A" ? executives.nestor : key === "E" ? executives.thania : undefined;
+    key === "A"
+      ? executives.nestor
+      : key === "E"
+        ? executives.thania
+        : undefined;
 
   return { primary, reason: reasons[key], secondary };
 }

@@ -65,7 +65,11 @@ export function ScaleLeadCapture({
                 , who works with the bottleneck your score identified.
               </>
             ) : (
-              <> and offer a 30-minute review with the executive best matched to your biggest bottleneck.</>
+              <>
+                {" "}
+                and offer a 30-minute review with the executive best matched to
+                your biggest bottleneck.
+              </>
             )}
           </p>
           <p className="text-sm text-muted-foreground mb-8">
@@ -132,8 +136,8 @@ export function ScaleLeadCapture({
                 htmlFor="marketingConsent"
                 className="text-sm font-normal text-zinc-600 leading-snug"
               >
-                Also send me occasional YMBS insights by email. Optional — you'll
-                get your scorecard either way.
+                Also send me occasional YMBS insights by email. Optional —
+                you'll get your scorecard either way.
               </Label>
             </div>
 

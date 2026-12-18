@@ -1,8 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  executives,
-  routeFromWeakestPillar,
-} from "@/lib/scaleRouting";
+import { executives, routeFromWeakestPillar } from "@/lib/scaleRouting";
 
 describe("SCALE executive routing", () => {
   it("routes every pillar letter to a real executive", () => {

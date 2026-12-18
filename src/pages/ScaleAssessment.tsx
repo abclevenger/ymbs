@@ -24,6 +24,7 @@ import {
 } from "@/components/scale/scaleAssessmentData";
 import { ScaleLeadCapture } from "@/components/scale/ScaleLeadCapture";
 import { ScaleExecutiveRouting } from "@/components/scale/ScaleExecutiveRouting";
+import { routeFromWeakestPillar } from "@/lib/scaleRouting";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -61,7 +62,7 @@ export default function ScaleAssessment() {
             setAnswers(saved.answers);
             setCurrentPillar(saved.pillarIndex);
             setCurrentQuestion(saved.questionIndex);
-            setStage(saved.complete ? "lead" : "quiz");
+            setStage(saved.complete ? "results" : "quiz");
             track.assessmentFunnelStep("SCALE", "draft_restored");
           }
         }
@@ -147,6 +148,7 @@ export default function ScaleAssessment() {
     setCurrentPillar(0);
     setCurrentQuestion(0);
     setSubmitError(null);
+    setIsLeadCaptured(false);
     try {
       localStorage.removeItem("ymbs_scale_draft");
     } catch {
@@ -214,6 +216,7 @@ export default function ScaleAssessment() {
       return;
     }
 
+    setIsLeadCaptured(true);
     setStage("results");
   };
 
@@ -433,15 +436,6 @@ export default function ScaleAssessment() {
             </motion.div>
           </div>
         </section>
-      )}
-
-      {/* Lead Capture Stage */}
-      {stage === "lead" && (
-        <ScaleLeadCapture
-          isSubmitting={isSubmitting}
-          submitError={submitError}
-          onSubmit={handleLeadSubmit}
-        />
       )}
 
       {/* Results Stage */}
@@ -684,6 +678,17 @@ export default function ScaleAssessment() {
             </div>
           </div>
         </section>
+      )}
+
+      {/* Optional results delivery — the scorecard is never gated behind it. */}
+      {stage === "results" && !isLeadCaptured && (
+        <ScaleLeadCapture
+          isSubmitting={isSubmitting}
+          submitError={submitError}
+          onSubmit={handleLeadSubmit}
+          onSkip={() => setIsLeadCaptured(true)}
+          executiveName={routeFromWeakestPillar(weakest.letter)?.primary.name}
+        />
       )}
     </div>
   );
