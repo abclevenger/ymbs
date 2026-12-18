@@ -1,3 +1,19 @@
+/**
+ * Editorial lifecycle status for an article.
+ *
+ * - `published`       — live and indexable
+ * - `scheduled`       — approved, not yet indexable until `scheduledDate` passes
+ * - `draft`           — in progress, never rendered
+ * - `requires-review` — live but flagged for editorial review
+ * - `archived`        — retained for history, removed from the index
+ */
+export type PostStatus =
+  | "published"
+  | "scheduled"
+  | "draft"
+  | "requires-review"
+  | "archived";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -19,18 +35,30 @@ export interface BlogPost {
    * the article — never inferred from their subject-matter expertise.
    */
   reviewer?: string;
+  /**
+   * ORIGINAL publication date. This is the date the article first appeared
+   * publicly and must never be changed by a later rewrite — see `updated`.
+   */
   date: string;
-  /** Human-readable last-reviewed date, e.g. "Dec 17, 2026". */
+  /**
+   * Last substantive revision date. Set only when the body copy actually
+   * changed in a way a reader would notice. Drives `dateModified` in
+   * structured data and the visible "Updated" line.
+   */
   updated?: string;
+  /**
+   * Scheduled publication date (ISO 8601). Only meaningful for
+   * `status: "scheduled"`; the article stays out of the index until it passes.
+   */
+  scheduledDate?: string;
+  /** Last editorial review date, whether or not the body changed. */
+  lastReviewed?: string;
+  /** Editorial lifecycle status. Defaults to `published`. */
+  status?: PostStatus;
   excerpt: string;
   image: string;
   /** Descriptive alt text for the featured image. Falls back to `title`. */
   imageAlt?: string;
-  /**
-   * Display reading time. Optional — when omitted it is derived from the body
-   * by getPostReadTime() so new articles cannot drift out of sync.
-   */
-  readTime?: string;
   /**
    * Body blocks, rendered in order:
    *   "## Heading"  → H2

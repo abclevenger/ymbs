@@ -33,3 +33,21 @@ export function toIsoDate(value: string): string {
 
   return `${match[3]}-${month}-${match[2].padStart(2, "0")}`;
 }
+
+/** ISO 8601 date for the original publication date. */
+export function publishedIso(date: string): string {
+  return toIsoDate(date);
+}
+
+/**
+ * ISO 8601 date for `dateModified`. Falls back to the publication date when an
+ * article has never received a substantive revision — never invents a date.
+ */
+export function modifiedIso(date: string, updated?: string): string {
+  return updated ? toIsoDate(updated) : toIsoDate(date);
+}
+
+/** Sort key: the date an article actually became public. */
+export function publicationSortKey(date: string, scheduledDate?: string): string {
+  return scheduledDate ? toIsoDate(scheduledDate) : toIsoDate(date);
+}

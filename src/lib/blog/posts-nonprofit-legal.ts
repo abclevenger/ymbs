@@ -84,7 +84,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     category: "Nonprofit Management",
     author: "YMBS Webmaster",
     authorApproved: true,
-    date: "Dec 17, 2026",
+    date: "Apr 22, 2025",
     updated: "Dec 17, 2026",
     excerpt:
       "The right nonprofit CRM is the one your staff will actually maintain. Everything else is a feature comparison.",
@@ -150,7 +150,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     category: "Nonprofit Management",
     author: "YMBS Webmaster",
     authorApproved: true,
-    date: "Dec 17, 2026",
+    date: "Jul 10, 2025",
     updated: "Dec 17, 2026",
     excerpt:
       "Audit findings are usually documentation and control problems, not accounting errors. Both are preventable with process.",
@@ -215,7 +215,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     category: "Nonprofit Management",
     author: "YMBS Webmaster",
     authorApproved: true,
-    date: "Dec 17, 2026",
+    date: "May 18, 2025",
     updated: "Dec 17, 2026",
     excerpt:
       "Boards struggle less from bad intentions than from unclear roles and meetings that never reach a decision.",
@@ -275,7 +275,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     category: "Law Firm Technology",
     author: "YMBS Webmaster",
     authorApproved: true,
-    date: "Dec 17, 2026",
+    date: "May 30, 2025",
     updated: "Dec 17, 2026",
     excerpt:
       "Intake automation should remove the administrative delay, not the attorney's judgment about whether to take the matter.",
@@ -335,7 +335,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     category: "Law Firm Technology",
     author: "YMBS Webmaster",
     authorApproved: true,
-    date: "Dec 17, 2026",
+    date: "Jun 28, 2025",
     updated: "Dec 17, 2026",
     excerpt:
       "Practice management software is where the firm's work lives. Choose it on how you actually practice, not on a feature checklist.",
@@ -463,7 +463,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     category: "Law Firm Technology",
     author: "YMBS Webmaster",
     authorApproved: true,
-    date: "Dec 17, 2026",
+    date: "Feb 28, 2025",
     updated: "Dec 17, 2026",
     excerpt:
       "Law firms hold exactly what attackers want: confidential information, financial data and a professional obligation to protect both.",
