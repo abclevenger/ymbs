@@ -23,7 +23,9 @@ export function toIsoDate(value: string): string {
   const trimmed = value.trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
 
-  const match = trimmed.match(/^([A-Za-z]{3})[A-Za-z]*\.?\s+(\d{1,2}),?\s+(\d{4})$/);
+  const match = trimmed.match(
+    /^([A-Za-z]{3})[A-Za-z]*\.?\s+(\d{1,2}),?\s+(\d{4})$/,
+  );
   if (!match) return trimmed;
 
   const month = MONTHS[match[1].toLowerCase()];

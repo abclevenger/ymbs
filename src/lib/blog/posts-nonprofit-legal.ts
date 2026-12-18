@@ -89,8 +89,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     excerpt:
       "The right nonprofit CRM is the one your staff will actually maintain. Everything else is a feature comparison.",
     image: IMG_NONPROFIT,
-    imageAlt:
-      "Nonprofit CRM evaluation matrix comparing platforms",
+    imageAlt: "Nonprofit CRM evaluation matrix comparing platforms",
     keyTakeaways: [
       "Define your constituent data model before comparing platforms.",
       "Staff capacity is a selection criterion, not an implementation detail.",
@@ -156,8 +155,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     excerpt:
       "Audit findings are usually documentation and control problems, not accounting errors. Both are preventable with process.",
     image: IMG_NONPROFIT,
-    imageAlt:
-      "Audit preparation binders and financial documentation",
+    imageAlt: "Audit preparation binders and financial documentation",
     keyTakeaways: [
       "Most findings trace to missing documentation or unclear approval authority.",
       "Segregation of duties matters even in small teams — document the compensating control.",
@@ -222,8 +220,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     excerpt:
       "Boards struggle less from bad intentions than from unclear roles and meetings that never reach a decision.",
     image: IMG_NONPROFIT,
-    imageAlt:
-      "Nonprofit board meeting with agenda and governance documents",
+    imageAlt: "Nonprofit board meeting with agenda and governance documents",
     keyTakeaways: [
       "Distinguish governance from management in writing.",
       "Committees need charters and defined authority.",
@@ -283,8 +280,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     excerpt:
       "Intake automation should remove the administrative delay, not the attorney's judgment about whether to take the matter.",
     image: IMG_LEGAL,
-    imageAlt:
-      "Law firm intake workflow with routing and scheduling steps",
+    imageAlt: "Law firm intake workflow with routing and scheduling steps",
     keyTakeaways: [
       "Automate routing, scheduling and follow-up first — not qualification.",
       "Response time is the largest controllable variable in intake conversion.",
@@ -344,8 +340,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     excerpt:
       "Practice management software is where the firm's work lives. Choose it on how you actually practice, not on a feature checklist.",
     image: IMG_LEGAL,
-    imageAlt:
-      "Legal practice management software comparison on a desk",
+    imageAlt: "Legal practice management software comparison on a desk",
     keyTakeaways: [
       "Map your matter lifecycle before evaluating platforms.",
       "Migration risk is the most underestimated cost.",

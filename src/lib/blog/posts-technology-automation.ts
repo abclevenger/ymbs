@@ -22,8 +22,7 @@ export const technologyAutomationPosts: BlogPost[] = [
     excerpt:
       "The right CRM is the one your team will actually use, configured around how you already sell. Platform prestige is not a requirement.",
     image: IMG_TECH,
-    imageAlt:
-      "Two CRM dashboards compared side by side on a desktop monitor",
+    imageAlt: "Two CRM dashboards compared side by side on a desktop monitor",
     keyTakeaways: [
       "All-in-one platforms reduce integration work; enterprise platforms reduce constraints.",
       "Configuration effort, not licence cost, is usually the larger expense.",
@@ -164,8 +163,7 @@ export const technologyAutomationPosts: BlogPost[] = [
     excerpt:
       "Most software waste is not a bad vendor. It is a tool nobody uses, a seat nobody cancelled, or two products doing the same job.",
     image: IMG_TECH,
-    imageAlt:
-      "Software subscription inventory and renewal calendar on a desk",
+    imageAlt: "Software subscription inventory and renewal calendar on a desk",
     keyTakeaways: [
       "Build one inventory before making any cuts — most businesses cannot list what they pay for.",
       "Unused seats and overlapping tools usually save more than switching vendors.",
@@ -229,8 +227,7 @@ export const technologyAutomationPosts: BlogPost[] = [
     excerpt:
       "Vendors demo their best case. Requirements decide whether that case is yours. Write the requirements first.",
     image: IMG_TECH,
-    imageAlt:
-      "Requirements document and vendor comparison matrix on a desk",
+    imageAlt: "Requirements document and vendor comparison matrix on a desk",
     keyTakeaways: [
       "Write requirements before you take a single demo.",
       "Total cost of ownership includes implementation, training and exit.",
@@ -360,8 +357,7 @@ export const technologyAutomationPosts: BlogPost[] = [
     excerpt:
       "Custom software is a long-term commitment, not a purchase. The default answer should be no until the evidence says otherwise.",
     image: IMG_TECH,
-    imageAlt:
-      "Software architecture sketch beside a configuration checklist",
+    imageAlt: "Software architecture sketch beside a configuration checklist",
     keyTakeaways: [
       "Exhaust configuration and process change before commissioning a build.",
       "Custom software carries ongoing ownership cost, not just a build cost.",

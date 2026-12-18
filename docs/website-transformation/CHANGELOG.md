@@ -320,3 +320,21 @@ All three batches (A: Fractional Leadership, B: Implementation Deliverables, C: 
 - Full regression suite: **272/272 pass**. Build: harness-owned, pending.
 - No changes to routes, CRM mappings, analytics identifiers, or assessment logic
 - **Owner approval still required:** pricing figures, performance claims, and any individual advisor byline before publication
+
+---
+
+## Search Atlas SEO Recovery & Growth Strategy
+
+### 2026-12-18
+- **Documentation only — no website code changed.** Search Atlas account actions remain PENDING (no authenticated access from this environment)
+- Created `SEARCH-ATLAS-STRATEGY.md` — 16-point response to the brief, with an explicit evidence boundary separating owner-supplied metrics from repository-verifiable facts
+- Created `KEYWORD-MAP.md` — one primary keyword per URL across 25 service pages, 13 sub-service pages, 5 assessments and 49 articles; plus 5 unmapped intents recorded as content gaps
+- Created `SEO-90-DAY-ROADMAP.md` — three 30-day windows with owner/engineering split and empty measurement cells that stay empty until real data exists
+- **Diagnosis recorded:** Technical 94 is not the constraint. Content 24 and AI visibility 0 share one mechanical cause — article and service body copy is absent from the initial HTML response (SPA shell). Prerendering is the single highest-leverage fix
+- **Property isolation recommended:** URL-prefix property on `https://ymbs.pro/` so `app.ymbs.pro` and client subdomains cannot contaminate corporate Authority/Content scores
+- **Cannibalization identified (6 cases):** C1 `/services/seo` vs `/services/technology/website-seo` (needs owner consolidation decision); C2 `/fractional-coo` + 4 COO articles; C3 `/strategic-messaging` + `/michelle-griffith` + messaging article; C4 `/nonprofit-consulting` vs `/mission-driven-organizations`; C5 law firm pair (acceptable); C6 `/blog` client-side-only redirect
+- **Content gaps verified by slug inventory (5):** GoHighLevel vs HubSpot, business growth readiness checklist, fractional executive vs full-time hiring, founder-dependency (SMB), SMB cybersecurity fundamentals
+- **No fabricated search volumes, difficulty scores, ranking positions or traffic estimates** were produced — every such field is marked as requiring Search Atlas access
+- **No backlink disavow recommended** at 260 referring domains without a manual action
+- No changes to routes, CRM mappings, analytics identifiers, article content, or assessment logic
+- Regression suite unchanged at 272/272 (no code touched)

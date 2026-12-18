@@ -260,3 +260,14 @@ Remaining Phase 3.2 work: none at repository level. Next workstream: Phase 3.3 �
 - **Production pending:** deploy + Search Console reindex request
 - **Owner approval required:** pricing/performance claims, individual bylines
 - **Still open:** `blog.ymbs.pro` consolidation (external hosting), prerendering for crawler-visible article HTML, `llms.txt`
+
+### Phase 5 — Search Atlas Recovery (strategy: Complete in repo / account actions: Production pending)
+- Baseline reported by owner: Technical 94 · Content 24 · Authority 18 · UX 43 · AI visibility 0 · ~50 organic visits · 10 keywords · 681 backlinks · 260 referring domains (unverified — Search Atlas only)
+- **Root diagnosis:** Content and AI-visibility scores are depressed by one mechanical cause — body copy is not in the initial HTML response. Prerendering outranks any content or link work
+- Deliverables: `SEARCH-ATLAS-STRATEGY.md`, `KEYWORD-MAP.md`, `SEO-90-DAY-ROADMAP.md`
+- Cannibalization: 6 cases identified, 1 requiring owner decision (`/services/seo` vs `/services/technology/website-seo`)
+- Content gaps: 5 verified missing intents; publish before any further expansion
+- **Production pending (owner, Search Atlas):** URL-prefix property isolation, re-crawl, competitor rebuild by service category, keyword cleanup, branded vs non-branded views, backlink export review, OTTO field-ownership matrix
+- **Production pending (engineering):** prerendering, edge 301/404 deployment, `/llms.txt`
+- **Owner approval required:** C1 consolidation, prerendering hosting change, OTTO ownership matrix
+- No fabricated volumes, difficulty scores, rankings or traffic estimates

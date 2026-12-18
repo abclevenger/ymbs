@@ -22,8 +22,7 @@ export const communicationsReputationPosts: BlogPost[] = [
     excerpt:
       "A value proposition is not a tagline. It is the sentence your team uses to explain who you help and what changes for them.",
     image: IMG_COMMS,
-    imageAlt:
-      "Value proposition worksheet with audience and outcome columns",
+    imageAlt: "Value proposition worksheet with audience and outcome columns",
     keyTakeaways: [
       "Write the value proposition for your team, not for your homepage.",
       "Name the audience and the change, not the service category.",
@@ -73,7 +72,10 @@ export const communicationsReputationPosts: BlogPost[] = [
       label: "Explore Strategic Messaging",
       link: "/strategic-messaging",
     },
-    secondaryLink: { label: "Meet Michelle Griffith", link: "/michelle-griffith" },
+    secondaryLink: {
+      label: "Meet Michelle Griffith",
+      link: "/michelle-griffith",
+    },
     relatedSlugs: [
       "strategic-messaging-framework-for-small-business",
       "why-your-business-messaging-isnt-working",
@@ -94,8 +96,7 @@ export const communicationsReputationPosts: BlogPost[] = [
     excerpt:
       "Messaging problems rarely look like messaging problems. They look like long sales cycles, repeated questions and inconsistent proposals.",
     image: IMG_COMMS,
-    imageAlt:
-      "Sales conversation notes showing repeated customer questions",
+    imageAlt: "Sales conversation notes showing repeated customer questions",
     keyTakeaways: [
       "Repeated customer questions are a messaging signal, not a sales training problem.",
       "If proposals vary in structure, the positioning is unresolved.",
@@ -160,8 +161,7 @@ export const communicationsReputationPosts: BlogPost[] = [
     excerpt:
       "Executive communications is a system, not a talent. The system is what makes a leader reliable in the moments that matter.",
     image: IMG_COMMS,
-    imageAlt:
-      "Executive briefing notes and stakeholder map on a navy desk",
+    imageAlt: "Executive briefing notes and stakeholder map on a navy desk",
     keyTakeaways: [
       "Define the audiences a leader must reach and what each needs to hear.",
       "Message discipline means the same three points, adapted per audience.",
@@ -220,8 +220,7 @@ export const communicationsReputationPosts: BlogPost[] = [
     excerpt:
       "Readiness is not a binder. It is knowing who decides, who speaks, and what you will say first — before the situation is live.",
     image: IMG_COMMS,
-    imageAlt:
-      "Crisis response checklist and contact tree on a desk",
+    imageAlt: "Crisis response checklist and contact tree on a desk",
     keyTakeaways: [
       "Decide in advance who has authority to speak and who does not.",
       "Prepare holding statements for your most likely scenarios.",
@@ -286,8 +285,7 @@ export const communicationsReputationPosts: BlogPost[] = [
     excerpt:
       "Staff do not resist change because they were told about it. They resist because nobody told them what to do differently on Monday.",
     image: IMG_COMMS,
-    imageAlt:
-      "Change communication timeline with staff briefing notes",
+    imageAlt: "Change communication timeline with staff briefing notes",
     keyTakeaways: [
       "Communicate what changes for each role, not just what changes for the organization.",
       "Managers need the message before staff do.",
@@ -353,8 +351,7 @@ export const communicationsReputationPosts: BlogPost[] = [
     excerpt:
       "Reputation is what a stranger finds in ninety seconds. Most of it is controllable, and almost none of it is about spin.",
     image: IMG_COMMS,
-    imageAlt:
-      "Local business review responses and search results on a screen",
+    imageAlt: "Local business review responses and search results on a screen",
     keyTakeaways: [
       "Ask for reviews at the moment of delivered value, not at the end of a project.",
       "Respond to criticism with facts and a path forward, not defensiveness.",

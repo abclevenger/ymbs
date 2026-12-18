@@ -66,7 +66,10 @@ export const operationsAndLeadershipPosts: BlogPost[] = [
       label: "Explore Fractional COO Services",
       link: "/fractional-coo",
     },
-    relatedSlugs: ["fractional-coo-cost-and-scope", "when-to-hire-fractional-coo"],
+    relatedSlugs: [
+      "fractional-coo-cost-and-scope",
+      "when-to-hire-fractional-coo",
+    ],
   },
   {
     slug: "creating-sops-employees-actually-use",
@@ -81,8 +84,7 @@ export const operationsAndLeadershipPosts: BlogPost[] = [
     excerpt:
       "A procedure nobody reads is documentation theater. Write fewer, shorter, owned procedures that match the work.",
     image: IMG_OPS,
-    imageAlt:
-      "Process documentation and workflow steps laid out on a desk",
+    imageAlt: "Process documentation and workflow steps laid out on a desk",
     keyTakeaways: [
       "Document the twenty percent of steps that cause the most errors, not every keystroke.",
       "Every procedure needs a named owner and a review date.",
@@ -118,7 +120,10 @@ export const operationsAndLeadershipPosts: BlogPost[] = [
       label: "Explore Operations Services",
       link: "/operations",
     },
-    relatedSlugs: ["how-to-identify-operational-bottlenecks", "how-to-scale-without-hiring-more-employees"],
+    relatedSlugs: [
+      "how-to-identify-operational-bottlenecks",
+      "how-to-scale-without-hiring-more-employees",
+    ],
   },
   {
     slug: "why-strategic-plans-fail",
@@ -133,8 +138,7 @@ export const operationsAndLeadershipPosts: BlogPost[] = [
     excerpt:
       "Most plans do not fail at the thinking stage. They fail at the follow-through stage, because nobody owns the follow-through.",
     image: IMG_LEAD,
-    imageAlt:
-      "Leadership team reviewing a strategic roadmap on a navy table",
+    imageAlt: "Leadership team reviewing a strategic roadmap on a navy table",
     keyTakeaways: [
       "A plan without a named owner per priority is a wish list.",
       "Three priorities with a review cadence outperform twelve priorities with none.",
@@ -173,7 +177,10 @@ export const operationsAndLeadershipPosts: BlogPost[] = [
       label: "Explore Leadership Services",
       link: "/leadership",
     },
-    relatedSlugs: ["building-leadership-accountability-systems", "fractional-coo-vs-full-time-coo"],
+    relatedSlugs: [
+      "building-leadership-accountability-systems",
+      "fractional-coo-vs-full-time-coo",
+    ],
   },
   {
     slug: "what-does-a-fractional-cco-do",

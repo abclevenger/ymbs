@@ -21,20 +21,18 @@ export const DEFAULT_BLOG_AUTHOR = "YMBS Webmaster";
 /**
  * Slugs deliberately withheld from the published library.
  *
- * These drafts restate an article that already exists under a different slug.
- * Publishing both would split the same search intent across two URLs
- * (keyword cannibalization), so the original — which is already indexed — stays
- * and the restatement is held back. The source copy is preserved in the module
- * files so it can be used to *expand* the original article instead.
+ * Use this only when two drafts restate the same search intent and publishing
+ * both would split that intent across two URLs (keyword cannibalization). The
+ * source copy stays in the module files so it can be used to *expand* the
+ * surviving article instead.
+ *
+ * Currently empty: the six drafts that were previously withheld here
+ * (internal-communications alignment, nonprofit audit readiness, law firm
+ * intake automation, nonprofit CRM selection, practice management software,
+ * law firm cybersecurity) are now the only published article for their intent,
+ * so each one is live and indexable.
  */
-const WITHHELD_DUPLICATE_SLUGS = new Set([
-  "aligning-internal-communications-during-change",
-  "nonprofit-audit-readiness",
-  "law-firm-intake-automation",
-  "crm-selection-for-nonprofits",
-  "choosing-legal-practice-management-software",
-  "cybersecurity-requirements-for-law-firms",
-]);
+const WITHHELD_DUPLICATE_SLUGS = new Set<string>([]);
 
 const basePosts: BlogPost[] = [
   {
@@ -133,25 +131,6 @@ const basePosts: BlogPost[] = [
       "A fractional COO brings senior operational leadership at a fraction of the cost—typically a set number of days per month or a scoped engagement. You get executive-level structure, governance, and execution without the full-time commitment.",
       "The right time to consider it is when you notice recurring symptoms: unclear ownership, inconsistent processes, leadership spending time on operations instead of strategy, or growth exposing weaknesses that did not matter when you were smaller.",
       "The wrong time is when you want someone to simply execute your existing chaos more efficiently. A fractional COO's value is in building the systems that make the chaos unnecessary—not in working harder inside it.",
-    ],
-  },
-  {
-    slug: "aligning-internal-communications-change",
-    title: "Aligning Internal Communications During Change",
-    category: "Communications & Reputation",
-    author: "Michelle Griffith",
-    date: "Jul 22, 2025",
-    excerpt:
-      "The fastest way to derail an organizational change is inconsistent messaging. How to ensure your leadership team speaks with one voice.",
-    image:
-      "https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/6a904acb9a0fb7c66989d43a.png",
-    readTime: "5 min read",
-    content: [
-      "During organizational change, the message your team receives is rarely the message leadership sent. It passes through layers of managers, each adding their own interpretation, until what reaches the front line bears little resemblance to the original intent.",
-      "This is not a communication problem—it is an alignment problem. If your leadership team is not saying the same thing in the same way, the organization will fill the gaps with speculation. And speculation during change is almost always worse than the truth.",
-      "Start with a single, clear message framework. What is changing, why, what it means for people, and what happens next. Every leader should be able to deliver this in under two minutes without notes.",
-      "Then equip managers to cascade it. Give them the talking points, the anticipated questions, and the approved answers. Do not assume managers will figure out what to say—they need the same clarity leadership has.",
-      "Finally, listen. Set up channels to hear what is actually landing. If the message is being misunderstood, the problem is almost never the audience. It is the sender. Adjust and repeat.",
     ],
   },
   {

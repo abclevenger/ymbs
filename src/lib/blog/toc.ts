@@ -30,7 +30,10 @@ export function buildToc(blocks: ContentBlock[]): TocEntry[] {
 
     const count = seen.get(base) ?? 0;
     seen.set(base, count + 1);
-    entries.push({ id: count === 0 ? base : `${base}-${count + 1}`, text: block.text });
+    entries.push({
+      id: count === 0 ? base : `${base}-${count + 1}`,
+      text: block.text,
+    });
   }
 
   return entries;
