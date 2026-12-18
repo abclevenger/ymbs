@@ -296,3 +296,27 @@ All three batches (A: Fractional Leadership, B: Implementation Deliverables, C: 
 - Created `src/test/blog-authorship.test.ts` — 5 tests: Webmaster default, no unapproved team-member byline, `/team` link for unapproved posts, approved authors still credited, Organization schema with no leaked names
 - Full regression suite: 254/254 pass (249 existing + 5 new)
 - No changes to routes, CRM mappings, analytics identifiers, or article content
+
+---
+
+## Insights Content Library — 50-Article Authority Expansion
+
+### 2026-12-18
+- **Published library now at 50 distinct articles** (was 17 at Phase 1 baseline). Verified by script: `published=50 sitemap=50 added=0 removed=0`
+- New article modules added under `src/lib/blog/`:
+  - `posts-website-growth.ts` (4) — website cost, lead generation, SEO vs. Google Ads, AI search visibility
+  - `posts-technology-automation.ts` (6) — GoHighLevel vs. HubSpot, technology audit checklist, software cost reduction, tech stack selection, automation examples, custom software
+  - `posts-growth-leadership.ts` (4) — scaling without hiring, operational bottlenecks, leadership accountability systems, change management
+  - `posts-communications-reputation.ts` (6) — fractional CCO, value proposition, messaging diagnostics, executive communications, crisis readiness, local reputation
+  - `posts-nonprofit-legal.ts` (8) — nonprofit tech modernization, CRM selection, audit readiness, board governance, law firm intake, practice management, website conversion, law firm cybersecurity
+  - `posts-operations-leadership.ts` (5) and `posts-coo-messaging.ts` (2) — fractional COO cost/scope, COO vs. consultant, founder dependency, SOPs, growth readiness, strategic messaging framework
+- **Duplicate consolidation:** removed three thinner duplicate definitions so the richer module version owns the URL — `crisis-communications-readiness` and `law-firm-cybersecurity-requirements` (removed from `blogPosts.ts` base array), `nonprofit-technology-modernization` (removed from `posts-operations-leadership.ts`). Runtime dedupe in `blogPosts.ts` still guarantees first-occurrence-wins
+- **Author attribution:** every article publishes under the YMBS Webmaster byline; `authorApproved` flag preserved so an advisor byline can be restored only with approval. Structured data emits `Organization` authorship for unapproved bylines
+- **Sitemap automation:** `scripts/sync-insights-sitemap.mjs` rewritten to derive the published set from `blogPosts.ts` + every `posts-*.ts` module, and to be idempotent — it adds missing `/insights/` entries and removes entries for unpublished slugs so the sitemap never advertises a 404
+- **Internal linking:** every article carries `relatedSlugs` (validated — 0 broken references) and a service CTA. Service pages link back to their supporting articles
+- **Article template:** table of contents, reading time, key takeaways, key-takeaway blocks, breadcrumbs, related reading, Article + BreadcrumbList JSON-LD, unique SEO title/description/OG metadata
+- Fixed invalid nested anchors in Insights/Blog listing cards (stretched title link pattern) and gave featured images explicit dimensions to protect CLS
+- **Tests:** `src/test/insights-content.test.ts` (13) and `src/test/insights-sitemap.test.ts` (5) cover slug uniqueness, metadata presence, related-slug validity, sitemap/library parity, and Webmaster byline
+- Full regression suite: **272/272 pass**. Build: harness-owned, pending.
+- No changes to routes, CRM mappings, analytics identifiers, or assessment logic
+- **Owner approval still required:** pricing figures, performance claims, and any individual advisor byline before publication

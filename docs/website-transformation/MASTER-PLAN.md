@@ -248,3 +248,15 @@ Remaining Phase 3.2 work: none at repository level. Next workstream: Phase 3.3 �
 - Cache-Control: immutable for fingerprinted assets, revalidate for HTML, brief for 404s.
 - 46 regression tests in `src/test/edge-security.test.ts`.
 - **Production pending:** Cloudflare Worker deployment + DNS proxy activation.
+
+### Phase 5 — SEO, AEO & GEO (content library: Complete in repo)
+- **50 published Insights articles** — verified `published=50 sitemap=50 added=0 removed=0`
+- Modules: `posts-website-growth`, `posts-technology-automation`, `posts-growth-leadership`, `posts-communications-reputation`, `posts-nonprofit-legal`, `posts-operations-leadership`, `posts-coo-messaging`, `posts-website-crm`, `posts-website-tech`
+- Duplicate source definitions consolidated (3) so one URL owns each intent; runtime dedupe retained as a safety net
+- Sitemap sync script is now idempotent and library-derived (`scripts/sync-insights-sitemap.mjs`)
+- Author attribution: YMBS Webmaster byline + `Organization` schema; `authorApproved` gate for advisor bylines
+- Internal linking validated: 0 broken `relatedSlugs`
+- Tests: 272/272 pass (`insights-content`, `insights-sitemap`, `blog-authorship` cover the pipeline)
+- **Production pending:** deploy + Search Console reindex request
+- **Owner approval required:** pricing/performance claims, individual bylines
+- **Still open:** `blog.ymbs.pro` consolidation (external hosting), prerendering for crawler-visible article HTML, `llms.txt`
