@@ -4,9 +4,10 @@ import {
   ArrowRight,
   PlayCircle,
   Award,
+  Users,
   Package,
   Wrench,
-  Users,
+  type LucideIcon,
 } from "lucide-react";
 import { track } from "@/lib/analytics";
 import ScalePreviewModal from "@/components/ScalePreviewModal";
@@ -30,6 +31,10 @@ import ScalePreviewModal from "@/components/ScalePreviewModal";
  * sets the attribute directly in an effect — React 18 does not recognise
  * `fetchPriority` (it warns and the lowercase prop fails typechecking), so the
  * attribute is applied on the node rather than rendered as a prop.
+ *
+ * COPY IS OWNED BY THE COMMUNICATIONS TEAM. Every string below is the approved
+ * original wording — do not reword, shorten or "improve" it. The source of
+ * truth is docs/website-transformation/HOMEPAGE-CONTENT-INVENTORY.md.
  */
 const HERO_MOBILE_WEBP =
   "https://files.leadconnectorhq.com/file/6b25a9184654d87179c229ef/ymbs-hero-mobile.webp";
@@ -47,27 +52,31 @@ const HERO_DESKTOP_JPG =
 const HERO_ALT =
   "Sunrise over autumn mountain ridges with red foliage and morning mist.";
 
-const proofPoints = [
+type ProofPoint = {
+  icon: LucideIcon;
+  label: string;
+  /** Only the first point carried a description line in the approved copy. */
+  detail?: string;
+};
+
+const proofPoints: ProofPoint[] = [
   {
     icon: Award,
     label: "Senior expertise, on your terms.",
     detail:
-      "The right experience for a project, ongoing guidance, or a full rebuild.",
+      "The right experience for a project, ongoing guidance, or hands-on support—without a full-time executive.",
+  },
+  {
+    icon: Users,
+    label: "Experienced specialists",
   },
   {
     icon: Package,
-    label: "Ready-to-use deliverables",
-    detail: "Documents, systems and plans your team can put to work.",
+    label: "Ready-to-use frameworks",
   },
   {
     icon: Wrench,
     label: "Practical implementation",
-    detail: "We stay through the rollout, not just the recommendation.",
-  },
-  {
-    icon: Users,
-    label: "Cross-disciplinary team",
-    detail: "Operations, technology, communications and leadership together.",
   },
 ];
 
@@ -133,7 +142,7 @@ export default function HeroSection() {
 
         <div id="hero-copy" className="relative z-10 w-full max-w-[640px]">
           <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-primary mb-3 sm:mb-4">
-            Fractional Executive &amp; Business Transformation
+            Built for the backbone of America.
           </p>
 
           <h1
@@ -141,47 +150,57 @@ export default function HeroSection() {
             className="text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 leading-[1.08] tracking-tight text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
-            Your business has outgrown the way it operates.
+            Senior expertise. Built for how you actually work.
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-white/90 leading-relaxed mb-3">
-            We help growing organizations strengthen operations, modernize
-            technology, improve communications and access senior leadership
-            without the overhead of a full executive team.
+            Get experienced support across Operations, Technology,
+            Communications, and Leadership — flexibly engaged when you need it,
+            without the overhead of a full-time executive team.
           </p>
 
           <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-6 sm:mb-8">
-            One partner across four disciplines — Operations, Technology,
-            Communications and Leadership — with the implementation experience
-            to make the plan real.
+            From identifying what's holding your business back to implementing
+            practical solutions that move it forward, we help you get real
+            results — one priority at a time.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-            <Link
-              to="/contact"
-              onClick={() => track.discoveryCallClick("hero")}
-              className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-colors"
-            >
-              Get Clarity
-              <ArrowRight className="w-5 h-5" aria-hidden="true" />
-            </Link>
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center lg:justify-start">
+            <div className="flex flex-col items-center lg:items-start">
+              <Link
+                to="/contact"
+                onClick={() => track.discoveryCallClick("hero")}
+                className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-colors"
+              >
+                Get Clarity
+                <ArrowRight className="w-5 h-5" aria-hidden="true" />
+              </Link>
+              <p className="mt-2 max-w-[17rem] text-xs sm:text-sm text-white/75 leading-snug text-center lg:text-left">
+                Request a 30-minute conversation. We'll follow up to arrange it.
+              </p>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                track.assessmentStarted("SCALE");
-                setScaleOpen(true);
-              }}
-              className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg border border-white/40 bg-white/10 text-white font-semibold text-base hover:bg-white/20 transition-colors"
-            >
-              <PlayCircle className="w-5 h-5" aria-hidden="true" />
-              Take the SCALE™ Assessment
-            </button>
+            <div className="flex flex-col items-center lg:items-start">
+              <button
+                type="button"
+                onClick={() => {
+                  track.assessmentStarted("SCALE");
+                  setScaleOpen(true);
+                }}
+                className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg border border-white/40 bg-white/10 text-white font-semibold text-base hover:bg-white/20 transition-colors"
+              >
+                <PlayCircle className="w-5 h-5" aria-hidden="true" />
+                Take the SCALE™ Assessment
+              </button>
+              <p className="mt-2 max-w-[17rem] text-xs sm:text-sm text-white/75 leading-snug text-center lg:text-left">
+                A practical starting point to identify where the organization
+                may need attention.
+              </p>
+            </div>
           </div>
 
-          <p className="mt-4 sm:mt-6 text-xs sm:text-sm text-white/75">
-            No sales pressure. We start by understanding what's actually holding
-            you back.
+          <p className="mt-6 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-primary">
+            Scale follows structure.
           </p>
         </div>
 
@@ -191,6 +210,10 @@ export default function HeroSection() {
       {/* Proof strip — answers "what do I actually get?" before the fold ends. */}
       <section className="bg-dark-section border-t border-white/10">
         <div className="max-w-[1280px] mx-auto px-6 py-6">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-4 text-center lg:text-left">
+            What you get
+          </p>
+
           <ul className="hidden lg:grid grid-cols-4 gap-x-6 gap-y-4">
             {proofPoints.map(({ icon: Icon, label, detail }) => (
               <li key={label} className="flex gap-2.5 text-sm text-white/85">
