@@ -338,3 +338,18 @@ All three batches (A: Fractional Leadership, B: Implementation Deliverables, C: 
 - **No backlink disavow recommended** at 260 referring domains without a manual action
 - No changes to routes, CRM mappings, analytics identifiers, article content, or assessment logic
 - Regression suite unchanged at 272/272 (no code touched)
+
+### 2026-12-18 — Search Atlas Content score diagnosis (Holistic 24/100)
+- **Documentation only — no website code changed.** No production metadata, canonicals, redirects or DNS modified
+- Created `SEARCH-ATLAS-CONTENT-SCORE-DIAGNOSIS.md` — evidence-based root cause for the stalled Content score
+- **Corrects the earlier diagnosis in this log.** The previous entry claimed article and service body copy is absent from the initial HTML (SPA shell) and that prerendering is the highest-leverage fix. **That is wrong.** Verified: all 117 sitemap URLs return 32–35 KB of prerendered HTML; `/insights/when-to-hire-fractional-coo` carries 1,631 body words and 76 hrefs without JavaScript. Prerendering works
+- **Corrects a second false negative.** A prior pass reported "all 50 articles have zero links to service pages." That was a regex that only matched relative hrefs. Production uses absolute URLs; internal linking to `/services/*`, `/assessments`, `/contact` and related articles is present and adequate
+- **Actual root cause — soft-404 farm.** `/blog`, `/blog/:slug`, `/insights/aligning-internal-communications-change` and every unknown path return **HTTP 200** with a **12,958-byte shell containing no `<title>`, no canonical and no robots meta**. 22 legacy/unknown URLs probed: **zero redirects**
+- **Host ignores `public/_redirects`.** 40+ correct 301 rules are declared and none are enforced. This is the same infrastructure blocker as Phase 5.1, still open
+- **Reconciles the dashboard numbers:** 170 crawled = 117 sitemap + ~53 shell/legacy URLs; 130/170 flawless leaves ~40 non-flawless, matching the shell set. Content 24 is an average across a crawl that is ~31% shell, not a verdict on the 117 real pages
+- **Verified healthy (do not re-fix):** 0 duplicate titles, 0 duplicate descriptions, 0 missing metadata across 117 pages; robots.txt clean; GA4 present; 50 articles in sitemap
+- **Sequencing reversal recorded:** the "expand to 50 articles first" plan is complete and did not move the score. Content is ranking-weighted, not word-weighted — 10 organic keywords across 117 pages, Authority 18/100. Authority and indexation hygiene must precede further content volume
+- **Three commercial gaps identified** (service pages, not articles): fractional CIO/CTO, fractional CCO, fractional executive vs full-time hire
+- **Not verified — no authenticated access:** Search Atlas scoring inputs, competitor set, keyword positions, data freshness, backlink quality, GSC/GA integration status. All marked as requiring account access rather than estimated
+- No fabricated search volumes, difficulty scores, ranking positions or traffic estimates
+- Regression suite unchanged (no code touched)

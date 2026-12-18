@@ -234,7 +234,9 @@ describe("hero sunrise effect", () => {
     expect(block(".sunrise-glow")).toContain("var(--sy");
     expect(block(".sunrise-cue")).toContain("animation:");
     // The cue is decorative and must not be announced.
-    expect(hero).toMatch(/className="sunrise-cue"[\s\S]{0,120}aria-hidden="true"/);
+    expect(hero).toMatch(
+      /className="sunrise-cue"[\s\S]{0,120}aria-hidden="true"/,
+    );
   });
 
   it("drives progress from the pin, not the hero", () => {

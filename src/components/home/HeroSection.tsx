@@ -442,8 +442,8 @@ export default function HeroSection() {
 
             <p className="text-base sm:text-lg md:text-xl text-white/90 leading-relaxed mb-3">
               Get experienced support across Operations, Technology,
-              Communications, and Leadership — flexibly engaged when you need it,
-              without the overhead of a full-time executive team.
+              Communications, and Leadership — flexibly engaged when you need
+              it, without the overhead of a full-time executive team.
             </p>
 
             <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-6 sm:mb-8">
