@@ -1,0 +1,87 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Clock } from "lucide-react";
+import type { BlogPost } from "@/lib/blog/types";
+import { getPostAuthor, getPostAuthorLink } from "@/lib/blogPosts";
+import { getPostReadTime } from "@/lib/blog/readTime";
+
+interface InsightsCardProps {
+  post: BlogPost;
+  serviceLink: string;
+  onAuthorClick?: () => void;
+  onServiceClick?: () => void;
+}
+
+/**
+ * A single article card.
+ *
+ * The title link is stretched across the card so the whole card is clickable,
+ * while the author and service links sit above it on their own layer. That
+ * keeps one tab stop per destination instead of nesting anchors.
+ */
+export default function InsightsCard({
+  post,
+  serviceLink,
+  onAuthorClick,
+  onServiceClick,
+}: InsightsCardProps) {
+  const author = getPostAuthor(post);
+  const dateLabel = post.updated ? `Updated ${post.updated}` : post.date;
+
+  return (
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/5 transition-colors hover:border-primary/40">
+      <div className="h-44 overflow-hidden">
+        <img
+          src={post.image}
+          alt={post.imageAlt || post.title}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          <span className="font-bold uppercase tracking-wider text-primary">
+            {post.category}
+          </span>
+          <span className="text-zinc-500">{dateLabel}</span>
+          <span className="flex items-center gap-1 text-zinc-500">
+            <Clock aria-hidden="true" className="h-3 w-3" />
+            {getPostReadTime(post)} min read
+          </span>
+        </div>
+
+        <h3 className="mt-3 text-lg font-bold leading-snug text-white">
+          <Link
+            to={`/insights/${post.slug}`}
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F1A2B]"
+          >
+            {post.title}
+          </Link>
+        </h3>
+
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">
+          {post.excerpt}
+        </p>
+
+        <div className="mt-auto flex items-center justify-between gap-4 pt-5 text-sm">
+          <Link
+            to={getPostAuthorLink(post)}
+            onClick={onAuthorClick}
+            className="relative z-10 text-primary hover:underline"
+          >
+            {author}
+          </Link>
+          <Link
+            to={serviceLink}
+            onClick={onServiceClick}
+            className="relative z-10 flex items-center gap-1 text-xs font-medium text-primary hover:gap-2"
+          >
+            Related service
+            <ArrowRight aria-hidden="true" className="h-3 w-3" />
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}

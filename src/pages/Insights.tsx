@@ -1,255 +1,239 @@
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ArrowRight, Search, Link as LinkIcon, Clock } from "lucide-react";
-import { Link } from "react-router-dom";
+import SEOHead from "@/components/SEOHead";
 import {
   blogPosts,
-  blogCategories,
-  getPostAuthor,
-  getPostAuthorLink,
   categoryServiceLinks,
+  getPostAuthor,
 } from "@/lib/blogPosts";
+import type { BlogPost } from "@/lib/blog/types";
 import { buildBlogIndexSchema } from "@/lib/seo";
-import { getPostReadTime } from "@/lib/blog/readTime";
 import { insights } from "@/lib/analytics";
-import SEOHead from "@/components/SEOHead";
+import InsightsFilters from "@/components/insights/InsightsFilters";
+import FeaturedInsights from "@/components/insights/FeaturedInsights";
+import InsightsCard from "@/components/insights/InsightsCard";
+import BrowseByExpertise from "@/components/insights/BrowseByExpertise";
+import MethodologySection from "@/components/insights/MethodologySection";
+import InsightsConversion from "@/components/insights/InsightsConversion";
+import {
+  disciplines,
+  featuredInsightSlugs,
+  getDisciplineForCategory,
+  isPublicPost,
+  matchesInsightQuery,
+  MAX_FEATURED_INSIGHTS,
+  sortInsights,
+  type InsightsSort,
+} from "@/lib/insights/disciplines";
 
-const categoryIntros: Record<string, string> = {
-  "Operations & Governance":
-    "Practical guidance on workflows, governance, documentation, and operational execution for nonprofits and growing organizations.",
-  "Technology & AI":
-    "Technology strategy, systems, automation, AI, and cybersecurity for mission-driven organizations.",
-  "Communications & Reputation":
-    "Executive communications, messaging, reputation, and high-stakes readiness for leaders.",
-  "Leadership & Organizational Strategy":
-    "Strategic planning, team alignment, facilitation, and leadership development.",
-  "Nonprofit Management":
-    "Nonprofit governance, board development, funder reporting, and organizational health.",
-  "Law Firm Technology":
-    "Legal practice management, CRM, intake, automation, and cybersecurity for law firms.",
-};
+const serviceLinkFor = (post: BlogPost) =>
+  categoryServiceLinks[post.category]?.link || "/contact";
 
 export default function Insights() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [params, setParams] = useSearchParams();
 
-  const filteredPosts = useMemo(() => {
-    return blogPosts.filter((post) => {
-      const matchesSearch =
-        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesCategory =
-        selectedCategory === "All" || post.category === selectedCategory;
-      return matchesSearch && matchesCategory;
+  const query = params.get("q") ?? "";
+  const disciplineParam = params.get("discipline") ?? "all";
+  const topic = params.get("topic") ?? "all";
+  const author = params.get("author") ?? "all";
+  const sortParam = params.get("sort");
+  const sort: InsightsSort =
+    sortParam === "newest" || sortParam === "oldest" ? sortParam : "updated";
+
+  // An unknown discipline in the URL falls back to "all" rather than showing
+  // an empty directory.
+  const discipline =
+    disciplineParam === "all" || disciplines.some((item) => item.id === disciplineParam)
+      ? disciplineParam
+      : "all";
+
+  const published = useMemo(() => blogPosts.filter((post) => isPublicPost(post)), []);
+
+  const authors = useMemo(
+    () => Array.from(new Set(published.map((post) => getPostAuthor(post)))).sort(),
+    [published],
+  );
+
+  const articleCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const post of published) {
+      const name = getPostAuthor(post);
+      counts[name] = (counts[name] ?? 0) + 1;
+    }
+    return counts;
+  }, [published]);
+
+  const disciplineCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const post of published) {
+      const match = getDisciplineForCategory(post.category);
+      if (match) counts[match.id] = (counts[match.id] ?? 0) + 1;
+    }
+    return counts;
+  }, [published]);
+
+  const topicCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const post of published) {
+      counts[post.category] = (counts[post.category] ?? 0) + 1;
+    }
+    return counts;
+  }, [published]);
+
+  const filtered = useMemo(() => {
+    const matches = published.filter((post) => {
+      if (discipline !== "all") {
+        const match = getDisciplineForCategory(post.category);
+        if (!match || match.id !== discipline) return false;
+      }
+      if (topic !== "all" && post.category !== topic) return false;
+      if (author !== "all" && getPostAuthor(post) !== author) return false;
+      return matchesInsightQuery(post, query, getPostAuthor(post));
     });
-  }, [searchQuery, selectedCategory]);
+    return sortInsights(matches, sort);
+  }, [published, discipline, topic, author, query, sort]);
+
+  const hasFilters =
+    query.trim().length > 0 ||
+    discipline !== "all" ||
+    topic !== "all" ||
+    author !== "all" ||
+    sort !== "updated";
+
+  // Featured articles are editorial picks, so they only appear on the
+  // unfiltered directory and never duplicate a card in the grid below.
+  const featured = useMemo(() => {
+    if (hasFilters) return [];
+    return featuredInsightSlugs
+      .map((slug) => published.find((post) => post.slug === slug))
+      .filter((post): post is BlogPost => Boolean(post))
+      .slice(0, MAX_FEATURED_INSIGHTS);
+  }, [published, hasFilters]);
+
+  const featuredSlugs = new Set(featured.map((post) => post.slug));
+  const gridPosts = featured.length
+    ? filtered.filter((post) => !featuredSlugs.has(post.slug))
+    : filtered;
+
+  const setParam = (key: string, value: string, fallback = "all") => {
+    const next = new URLSearchParams(params);
+    if (!value || value === fallback) next.delete(key);
+    else next.set(key, value);
+    setParams(next, { replace: true });
+  };
+
+  const clearAll = () => setParams(new URLSearchParams(), { replace: true });
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <>
       <SEOHead
-        title="Insights & Resources | YMBS"
-        description="Practical insights on operations, technology, communications, leadership, and organizational growth for leaders who need clear next steps—not consulting jargon."
+        title="Business Insights & Expert Perspectives | YMBS"
+        description="Explore expert guidance on business operations, technology, strategic communications and fractional leadership from Yellow Mountain Business Solutions."
         canonical="/insights"
-        schemaJson={buildBlogIndexSchema(blogPosts)}
+        schemaJson={buildBlogIndexSchema(published)}
       />
-      <section className="bg-dark-section text-white pt-32 pb-24 px-6 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(212,160,23,0.12),transparent)]"></div>
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h1
-            className="text-4xl md:text-6xl font-bold mb-6 text-balance"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-          >
-            Insights & Resources
+
+      <section className="bg-dark-section px-6 pb-12 pt-28 text-white">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+            YMBS Knowledge Center
+          </p>
+          <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight md:text-4xl">
+            Business Insights &amp; Expert Perspectives
           </h1>
-          <p className="text-xl text-white/80 max-w-2xl mx-auto text-balance">
-            Practical insights on operations, technology, communications,
-            leadership, and organizational growth—written for leaders who need
-            useful answers, not consulting jargon.
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-300">
+            Practical guidance on business operations, technology, strategic
+            communications and fractional leadership — from the professionals who
+            help organizations navigate these challenges every day.
           </p>
         </div>
       </section>
 
-      <section className="py-12 bg-light-section border-b border-zinc-200">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex flex-wrap gap-2">
-            {blogCategories.map((category) => (
-              <Button
-                key={category}
-                variant={selectedCategory === category ? "default" : "outline"}
-                aria-pressed={selectedCategory === category}
-                className={
-                  selectedCategory === category
-                    ? "bg-primary text-black font-bold rounded-full"
-                    : "bg-white font-medium rounded-full border-zinc-300"
-                }
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </Button>
-            ))}
-          </div>
-          <div className="relative w-full md:w-72 shrink-0">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
-            <Input
-              placeholder="Search articles..."
-              className="pl-9 bg-white"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+      <div className="bg-dark-section px-6 pb-20 text-white">
+        <div className="mx-auto max-w-6xl space-y-12">
+          {featured.length > 0 && (
+            <FeaturedInsights
+              posts={featured}
+              getServiceLink={serviceLinkFor}
+              onAuthorClick={(post) =>
+                insights.authorClick(post.slug, getPostAuthor(post))
+              }
+              onServiceClick={(post) =>
+                insights.serviceClick(post.slug, serviceLinkFor(post))
+              }
             />
-          </div>
-        </div>
-      </section>
-
-      {selectedCategory !== "All" && categoryIntros[selectedCategory] && (
-        <section className="py-8 bg-white border-b border-zinc-200">
-          <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-lg text-zinc-600 max-w-2xl">
-              {categoryIntros[selectedCategory]}
-            </p>
-            <Link to={categoryServiceLinks[selectedCategory].link}>
-              <Button
-                variant="outline"
-                className="font-bold rounded-full border-primary text-primary hover:bg-primary hover:text-black transition-all whitespace-nowrap"
-              >
-                Explore {categoryServiceLinks[selectedCategory].label}{" "}
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-            </Link>
-          </div>
-        </section>
-      )}
-
-      <section className="py-16 bg-light-section">
-        <div className="max-w-7xl mx-auto px-6">
-          {filteredPosts.length > 0 ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredPosts.map((post) => (
-                <article
-                  key={post.slug}
-                  className="relative flex flex-col bg-white rounded-2xl border border-zinc-200 overflow-hidden group hover:shadow-lg hover:border-primary/30 transition-all duration-300"
-                >
-                  <div className="h-48 overflow-hidden">
-                    <img
-                      src={post.image}
-                      alt={post.imageAlt || post.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-6 flex flex-col flex-grow">
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-bold text-primary uppercase tracking-wider">
-                        {post.category}
-                      </span>
-                      <span className="text-xs text-zinc-500">
-                        {post.updated ? `Updated ${post.updated}` : post.date}
-                      </span>
-                    </div>
-                    <h3
-                      className="text-xl font-bold mb-3 text-[#1A2433]"
-                      style={{
-                        fontFamily: "'Playfair Display', Georgia, serif",
-                      }}
-                    >
-                      <Link
-                        to={`/insights/${post.slug}`}
-                        className="group-hover:text-primary transition-colors after:absolute after:inset-0 after:content-['']"
-                      >
-                        {post.title}
-                      </Link>
-                    </h3>
-                    <p className="text-zinc-600 text-sm leading-relaxed mb-4 flex-grow">
-                      {post.excerpt}
-                    </p>
-                    <div className="flex items-center gap-3 text-xs text-zinc-400 mb-4">
-                      <span>
-                        By{" "}
-                        <Link
-                          to={getPostAuthorLink(post)}
-                          onClick={() =>
-                            insights.authorClick(post.slug, getPostAuthor(post))
-                          }
-                          className="relative z-10 text-primary font-medium hover:underline"
-                        >
-                          {getPostAuthor(post)}
-                        </Link>
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" /> {getPostReadTime(post)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between mt-auto pt-4 border-t border-zinc-100">
-                      <span className="text-[#0B1D33] font-bold text-sm flex items-center group-hover:text-primary transition-colors">
-                        Read Article <ArrowRight className="ml-2 w-4 h-4" />
-                      </span>
-                      <Link
-                        to={
-                          categoryServiceLinks[post.category]?.link ||
-                          "/contact"
-                        }
-                        onClick={() =>
-                          insights.serviceClick(
-                            post.slug,
-                            categoryServiceLinks[post.category]?.link ||
-                              "/contact",
-                          )
-                        }
-                        className="relative z-10 text-xs text-primary font-medium flex items-center gap-1 hover:gap-2 transition-all"
-                      >
-                        <LinkIcon className="w-3 h-3" /> Service
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-24">
-              <h3 className="text-2xl font-bold mb-2 text-[#1A2433]">
-                No articles found
-              </h3>
-              <p className="text-zinc-500">
-                Try adjusting your search or category filter.
-              </p>
-              <Button
-                variant="outline"
-                className="mt-6 font-bold rounded-full"
-                onClick={() => {
-                  setSearchQuery("");
-                  setSelectedCategory("All");
-                }}
-              >
-                Clear Filters
-              </Button>
-            </div>
           )}
-        </div>
-      </section>
 
-      <section className="py-24 bg-dark-section relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
-        <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
-          <h2
-            className="text-3xl md:text-4xl font-bold mb-6 text-white"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-          >
-            Ready to fix what's holding your organization back?
-          </h2>
-          <p className="text-lg text-zinc-400 mb-10 max-w-xl mx-auto">
-            Get clarity. We'll help identify what's broken and tell you what
-            we'd do next.
-          </p>
-          <Link to="/contact">
-            <Button
-              size="lg"
-              className="bg-primary text-black hover:bg-primary/90 font-bold px-10 h-14 text-base rounded-full btn-glow transition-all hover:-translate-y-1"
+          <section aria-labelledby="all-insights-heading" className="space-y-6">
+            <h2
+              id="all-insights-heading"
+              className="text-sm font-bold uppercase tracking-[0.18em] text-primary"
             >
-              Get Clarity
-            </Button>
-          </Link>
+              All insights
+            </h2>
+
+            <InsightsFilters
+              query={query}
+              discipline={discipline}
+              topic={topic}
+              author={author}
+              sort={sort}
+              authors={authors}
+              disciplineCounts={disciplineCounts}
+              topicCounts={topicCounts}
+              resultCount={filtered.length}
+              totalCount={published.length}
+              hasFilters={hasFilters}
+              onQueryChange={(value) => setParam("q", value, "")}
+              onDisciplineChange={(value) => setParam("discipline", value)}
+              onTopicChange={(value) => setParam("topic", value)}
+              onAuthorChange={(value) => setParam("author", value)}
+              onSortChange={(value) => setParam("sort", value, "updated")}
+              onClear={clearAll}
+            />
+
+            {gridPosts.length === 0 ? (
+              <div className="rounded-xl border border-white/10 bg-white/5 p-10 text-center">
+                <h3 className="text-lg font-bold text-white">
+                  No articles match those filters
+                </h3>
+                <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
+                  Try a broader search term, or clear the filters to see the full
+                  library.
+                </p>
+                <Button
+                  type="button"
+                  onClick={clearAll}
+                  className="mt-5 rounded-full bg-primary font-bold text-black hover:bg-primary/90"
+                >
+                  Clear filters
+                </Button>
+              </div>
+            ) : (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {gridPosts.map((post) => (
+                  <InsightsCard
+                    key={post.slug}
+                    post={post}
+                    serviceLink={serviceLinkFor(post)}
+                    onAuthorClick={() =>
+                      insights.authorClick(post.slug, getPostAuthor(post))
+                    }
+                    onServiceClick={() =>
+                      insights.serviceClick(post.slug, serviceLinkFor(post))
+                    }
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+
+          <BrowseByExpertise articleCounts={articleCounts} />
+          <MethodologySection />
+          <InsightsConversion />
         </div>
-      </section>
-    </div>
+      </div>
+    </>
   );
 }
