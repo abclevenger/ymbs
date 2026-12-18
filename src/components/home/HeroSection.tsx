@@ -104,8 +104,13 @@ type Geometry = {
   d: number;
   start: number;
   end: number;
-  /** True when the orb's travel had to be capped to stay clear of the copy. */
+  /**
+   * True when the corridor between the header and the copy was tighter than the
+   * orb, so the climb was abandoned and the orb parks just above the ridge.
+   */
   capped: boolean;
+  /** True when no corridor exists and the orb must not be painted at all. */
+  hidden: boolean;
 };
 
 export default function HeroSection() {
@@ -149,8 +154,17 @@ export default function HeroSection() {
 
     /**
      * Everything that only changes on resize: the cover math, the orb size and
-     * the travel range. Measuring the copy once per resize keeps the per-frame
-     * work to a single rect read on the pin.
+     * the travel corridor. Measuring the copy once per resize keeps the
+     * per-frame work to a single rect read on the pin.
+     *
+     * Corridor priorities, in order:
+     *   1. never overlap the copy block (headline, body, buttons)
+     *   2. never go under the sticky header
+     *   3. within what is left, rise as high as possible
+     * The end position may only ever be lowered toward the ridge — never below
+     * it. If the corridor is tighter than the orb, the climb is abandoned and
+     * the orb parks just above the ridgeline; the glow and the lighting change
+     * carry the effect instead.
      */
     const measure = () => {
       const vw = window.innerWidth;
@@ -168,58 +182,89 @@ export default function HeroSection() {
       const oy = (H - p.h * s) * p.py;
       const sx = ox + p.x * s;
       const hz = oy + p.hz * s;
+      // Priority 2 — the sticky header. The utility bar collapses on scroll and
+      // the sunrise plays out while the header is compact, so measuring the
+      // expanded height would squeeze the corridor down to a few pixels.
+      let headerFloor = 0;
+      const header = document.querySelector("header");
+      if (header) {
+        const bar = header.firstElementChild;
+        const barH =
+          bar instanceof HTMLElement ? bar.getBoundingClientRect().height : 0;
+        headerFloor = Math.max(header.getBoundingClientRect().height - barH, 0);
+      }
+
       // Spec: max(p.d * s * 2.5, 56px) on desktop/tablet, 44px on mobile.
-      const d = Math.max(p.d * s * 2.5, vw <= 640 ? 44 : 56);
+      const specD = Math.max(p.d * s * 2.5, vw <= 640 ? 44 : 56);
+      // A short viewport can leave less sky than the orb needs. Rather than
+      // hiding the sunrise outright, shrink the orb to fit the band between the
+      // header and the ridgeline, down to a legible 34px floor. Below that
+      // there is no sunrise to show and the glow carries the effect.
+      const band = Math.max(hz - headerFloor - 4, 0);
+      const d = Math.min(specD, Math.max(band / 1.1, 34));
 
       // Start mostly hidden below the ridge, so only the bloom shows at first.
       const start = hz + d * 0.6;
-      // Just above the ridgeline — the fallback when the copy blocks the climb.
-      const aboveRidge = hz - d * 0.6;
+      // The orb grows 10% on the way up, so the corridor is budgeted for the
+      // largest it will get.
+      const rEnd = (d * 1.1) / 2;
+      const GAP = 12;
+      // Highest the orb may finish, and the ridge bound its bottom edge may
+      // never cross.
+      const highest = hz - H * 0.35;
+      const ridge = hz - rEnd;
 
-      let end = hz - H * 0.35;
-      let capped = false;
-
-      // The sticky header covers the top of the pinned hero, so anything above
-      // its bottom edge is invisible. Measure it rather than assume a height.
-      const header = document.querySelector("header");
-      let headerBottom = 0;
-      if (header) {
-        // The utility bar collapses on scroll, and the sunrise plays out while
-        // the header is compact. Measuring the expanded height would squeeze
-        // the orb's travel down to a few pixels.
-        const bar = header.firstElementChild;
-        const barH =
-          bar instanceof HTMLElement && bar.tagName === "DIV"
-            ? bar.getBoundingClientRect().height
-            : 0;
-        headerBottom = Math.max(header.getBoundingClientRect().height - barH, 0);
-      }
-
-      // Never let the orb sit behind the headline or buttons. The cap only
-      // applies when the orb would actually land on the copy — capping on a
-      // horizontal overlap alone parked the sun behind the headline on phones.
+      // Priority 1 — the copy block. A genuine intersection needs both axes:
+      // on desktop the copy sits on the left and the orb on the right, so they
+      // never actually conflict even though both live inside the hero.
+      let copyCeiling = Number.POSITIVE_INFINITY;
+      let copyTop = Number.POSITIVE_INFINITY;
+      let overlapsX = false;
       const copy = hero.querySelector<HTMLElement>("#hero-copy");
       if (copy) {
         const heroRect = hero.getBoundingClientRect();
         const copyRect = copy.getBoundingClientRect();
-        const copyTop = copyRect.top - heroRect.top;
+        copyTop = copyRect.top - heroRect.top;
         const copyLeft = copyRect.left - heroRect.left;
         const copyRight = copyRect.right - heroRect.left;
-        const overlapsX = sx + d / 2 > copyLeft && sx - d / 2 < copyRight;
-        // The orb grows 10% on the way up, so test the largest it will get.
-        const wouldHitCopy = overlapsX && end + (d * 1.1) / 2 > copyTop - 12;
-        if (wouldHitCopy) {
-          const yMax = copyTop - (d * 1.1) / 2 - 12;
-          if (yMax >= aboveRidge) end = Math.min(end, yMax);
-          else end = aboveRidge;
-          capped = true;
-        }
+        overlapsX = sx + rEnd > copyLeft && sx - rEnd < copyRight;
+        // The orb climbs from below, so its bottom edge is what has to clear
+        // the top of the copy.
+        if (overlapsX) copyCeiling = copyTop - rEnd;
       }
 
-      // Keep the orb clear of the sticky header and inside the viewport.
-      end = Math.max(end, headerBottom + (d * 1.1) / 2 + 10, d / 2 + 16);
+      // Priority 3 — rise as high as possible inside what is left.
+      const floor = Math.max(highest, headerFloor + rEnd + 2);
+      const ceiling = Math.min(copyCeiling, ridge);
 
-      geom = { sx, hz, d, start, end, capped };
+      let end: number;
+      let capped = false;
+      let hidden = false;
+      if (floor <= ceiling) {
+        // There is room. Prefer the comfortable gap and give it up only when
+        // the corridor is too tight to afford it — a short viewport can leave
+        // just enough for the orb itself and nothing more.
+        const gapped = Math.max(highest, headerFloor + rEnd + GAP);
+        const gappedCeiling = Math.min(copyCeiling - GAP, ridge);
+        end = gapped <= gappedCeiling ? gapped : floor;
+      } else {
+        // The corridor is tighter than the orb. Do not force it into a clamp:
+        // park it just above the ridgeline (hz - d) and let the glow and the
+        // lighting change carry the effect. `ridge` is the hard floor, so this
+        // can only ever lower the orb toward the ridge, never below it.
+        capped = true;
+        // The header floor is a hard minimum and the ridge a hard maximum, so
+        // the resting place is squeezed between them. Lowering toward the ridge
+        // is allowed; crossing it is not.
+        const headerMin = headerFloor + rEnd + 2;
+        end = Math.min(Math.max(hz - d, headerMin), ridge);
+        // No corridor at all, or the resting place is inside the copy: leave
+        // the orb unpainted rather than covering text or sliding under chrome.
+        if (headerMin > ridge) hidden = true;
+        else if (overlapsX && end + rEnd > copyTop) hidden = true;
+      }
+
+      geom = { sx, hz, d, start, end, capped, hidden };
     };
 
     const draw = () => {
@@ -247,7 +292,12 @@ export default function HeroSection() {
       sun.style.filter = `hue-rotate(${-18 * (1 - t)}deg) saturate(${
         1 + 0.6 * (1 - t)
       }) brightness(${0.85 + 0.25 * t})`;
-      sun.style.opacity = String(0.75 + 0.25 * t);
+      // When the corridor is too tight the orb can end up entirely below the
+      // ridge, where the clip would hide it anyway. Skip the paint so the
+      // effect is carried by the glow and the lighting instead of a stray arc.
+      const clearsRidge = y - d / 2 < g.hz - 1;
+      sun.style.opacity =
+        g.hidden || !clearsRidge ? "0" : String(0.75 + 0.25 * t);
 
       // Deep pre-dawn blue at t=0 lifting to full colour at t=1.
       dusk.style.opacity = String(0.85 * (1 - t));
@@ -291,17 +341,23 @@ export default function HeroSection() {
     if (img.complete) draw();
     else img.addEventListener("load", draw);
 
-    // The copy's height depends on the webfont, so re-measure once it settles —
-    // otherwise the travel range is computed against fallback metrics.
+    // The copy's box — and therefore the whole corridor — depends on the
+    // webfont and the hero image, both of which settle after the first paint.
+    // Measuring once at mount would budget the climb against fallback metrics,
+    // so re-measure when they land and on the first deliberate scroll.
     let cancelled = false;
-    document.fonts?.ready.then(() => {
+    const remeasure = () => {
       if (!cancelled) onResize();
-    });
+    };
+    document.fonts?.ready.then(remeasure);
+    window.addEventListener("load", remeasure);
 
     return () => {
       cancelled = true;
       window.removeEventListener("scroll", request);
+      window.removeEventListener("scroll", remeasure);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("load", remeasure);
       window.cancelAnimationFrame(scrollFrame);
       window.cancelAnimationFrame(introFrame);
       img.removeEventListener("load", draw);
