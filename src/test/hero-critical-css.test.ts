@@ -122,7 +122,9 @@ describe("hero critical CSS", () => {
   });
 
   it("matches the component's section height and alignment", () => {
-    expect(css).toContain("height: 85svh");
+    // The hero fills the viewport while it is pinned, so the sunrise can play
+    // out without sliding the photograph away.
+    expect(css).toContain("height: 100svh");
     expect(css).toContain("height: 100vh");
     expect(css).toContain("min-height: 640px");
     expect(css).toContain("object-fit: cover");
@@ -207,7 +209,41 @@ describe("hero sunrise effect", () => {
     expect(block(".sunset")).toContain("pointer-events: none");
     expect(block(".sunset-clip")).toContain("overflow: hidden");
     expect(block(".sunset-sun")).toContain("border-radius: 50%");
-    expect(block(".sunset-dusk")).toContain("opacity: 0");
+    // The page opens in deep pre-dawn blue, so the resting value is 0.85 —
+    // the first paint is already tinted before the script runs.
+    expect(block(".sunset-dusk")).toContain("opacity: 0.85");
+  });
+
+  it("pins the hero so the sunrise has scroll distance", () => {
+    expect(block("#sunrise-pin")).toContain("height: 200vh");
+    expect(block("#hero-section")).toContain("position: sticky");
+    expect(block("#hero-section")).toContain("top: 0");
+    // Mobile gets a shorter pin so the effect does not cost extra scrolling.
+    expect(css).toContain("height: 170svh");
+    // Reduced motion removes the pin entirely.
+    const reduced = css.slice(css.lastIndexOf("prefers-reduced-motion"));
+    expect(reduced).toContain("#sunrise-pin");
+    expect(reduced).toContain("height: auto");
+  });
+
+  it("spreads a warm glow from the sun and shows a scroll cue", () => {
+    expect(hero).toContain('className="sunrise-glow"');
+    expect(hero).toContain('className="sunrise-cue"');
+    expect(block(".sunrise-glow")).toContain("mix-blend-mode: screen");
+    expect(block(".sunrise-glow")).toContain("var(--sx");
+    expect(block(".sunrise-glow")).toContain("var(--sy");
+    expect(block(".sunrise-cue")).toContain("animation:");
+    // The cue is decorative and must not be announced.
+    expect(hero).toMatch(/className="sunrise-cue"[\s\S]{0,120}aria-hidden="true"/);
+  });
+
+  it("drives progress from the pin, not the hero", () => {
+    expect(hero).toContain("pin.offsetHeight - hero.offsetHeight");
+    expect(hero).toContain("pin.getBoundingClientRect().top");
+    // One rAF per scroll event, and no filter on the photograph itself.
+    expect(hero).toContain("if (ticking) return;");
+    expect(hero).toContain("requestAnimationFrame(draw)");
+    expect(hero).not.toMatch(/hero\.style\.filter/);
   });
 
   it("keeps the readability overlay above the sun and the copy above both", () => {
