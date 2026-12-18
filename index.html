@@ -29,53 +29,19 @@
     />
 
     <!--
-      Critical hero CSS — the fix for the mobile LCP bottleneck.
+      Critical hero CSS lives in src/index.css, NOT here.
 
-      Measured on the published site (Dec 2026): the prerendered HTML arrives
-      at 0.9s with the full hero markup, but the hosting layer strips every
-      `class` and `style` attribute from it (verified: 0 occurrences of either
-      in the 45KB response). The hero ridge photo is a CSS background, so it
-      could not paint until React downloaded, hydrated and re-applied the
-      classes — LCP 5.7s against a 0.9s FCP. The image itself was already
-      cached by then; the entire gap was element render delay.
+      The hosting layer strips inline <style> blocks along with every class and
+      style attribute (verified: the published HTML contains exactly one
+      <script>, the JSON-LD block — the inline GTM and integration bootstrap
+      scripts are stripped too). An inline critical-CSS block therefore never
+      reaches production, so the rules ship inside the render-blocking
+      /assets/index-*.css bundle instead, keyed to the stable ids
+      #hero-section, #hero-ridge and #hero-copy.
 
-      `id` attributes survive that stripping, so these rules style the hero
-      from HTML parse time. The image is preloaded above with
-      fetchpriority="high", so it paints as soon as it decodes.
-
-      Values are duplicated from HeroSection.tsx (id="hero-section" and
-      id="hero-ridge"). Id selectors outrank the Tailwind classes, so these
-      must stay identical to the component or the hero will drift.
+      See docs/website-transformation/CRITICAL-CSS-CONVENTION.md before moving
+      or renaming those ids.
     -->
-    <style>
-      #hero-section {
-        position: relative;
-        display: flex;
-        align-items: center;
-        overflow: hidden;
-        padding: 7rem 1.5rem 4rem;
-        background-color: #0b1d33;
-        color: #fff;
-        text-align: left;
-      }
-      #hero-ridge {
-        position: absolute;
-        inset: 0;
-        background-image: url("https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/68aa1b19aca9cd247f98e5e1.jpeg");
-        background-size: cover;
-        background-position: center;
-        opacity: 0.35;
-        filter: contrast(1.12) saturate(0.82) brightness(0.92);
-      }
-      @media (min-width: 768px) {
-        #hero-section {
-          padding: 8rem 1.5rem 5rem;
-        }
-        #hero-ridge {
-          opacity: 0.55;
-        }
-      }
-    </style>
 
     <!--
       Hero LCP image preload.

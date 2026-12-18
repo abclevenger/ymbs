@@ -368,3 +368,68 @@
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   CRITICAL HERO CSS — hosting attribute-strip bridge. Do not remove.
+
+   The hosting layer strips every `class` and `style` attribute from the
+   prerendered HTML before serving it (verified against the published
+   response). Ids survive. That means the hero is fully unstyled until React
+   downloads, hydrates and re-applies its classes — measured as a 5.7s mobile
+   LCP against a 0.9s FCP, where the entire gap was element render delay.
+
+   These rules ship inside the render-blocking /assets/index-*.css bundle, so
+   they apply at HTML parse time. They are intentionally OUTSIDE @layer so no
+   utility can override them, and id selectors outrank the component's
+   Tailwind classes, so the two must stay identical or the hero drifts.
+
+   An inline <style> block in index.html does NOT work — the hosting layer
+   strips it. Keep this here.
+
+   Values mirror src/components/home/HeroSection.tsx. Guarded by
+   src/test/hero-critical-css.test.ts.
+   ========================================================================== */
+#hero-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 7rem 1.5rem 4rem;
+  background-color: #0b1d33;
+  color: #fff;
+  text-align: left;
+}
+
+/* The ridge photo is a CSS background, so it cannot paint until its element
+   has a box. Absolute + inset keeps it filling the section once the parent
+   motion wrapper loses its own positioning classes. */
+#hero-ridge {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://assets.cdn.filesafe.space/Qox9LgP4rnP1Zvis428l/media/68aa1b19aca9cd247f98e5e1.jpeg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  filter: contrast(1.12) saturate(0.82) brightness(0.92);
+}
+
+/* #hero-ridge is absolutely positioned, so it would paint above the in-flow
+   hero copy once the copy's `relative z-10` classes are stripped. Lifting the
+   copy back into a positioned layer keeps the headline readable. */
+#hero-copy {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 768px) {
+  #hero-section {
+    padding: 8rem 1.5rem 5rem;
+  }
+  #hero-ridge {
+    opacity: 0.55;
+  }
+}

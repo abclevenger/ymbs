@@ -71,10 +71,10 @@ export default function HeroSection() {
             class and style attribute from the prerendered HTML, so this
             background could only paint after React hydrated and re-applied
             the classes — measured as a 5.7s mobile LCP against a 0.9s FCP.
-            The id survives that stripping, so index.html carries a matching
+            The id survives that stripping, so src/index.css carries a matching
             critical-CSS rule that paints this image at HTML parse time.
-            Keep the id, the URL and the opacity values in sync with
-            index.html. */}
+            Keep the id, the URL and the opacity values in sync with the
+            "CRITICAL HERO CSS" block in src/index.css. */}
         <div
           id="hero-ridge"
           className="absolute inset-0 bg-cover bg-center opacity-35 md:opacity-55 contrast-[1.12] saturate-[0.82] brightness-[0.92]"
@@ -100,8 +100,16 @@ export default function HeroSection() {
           and started the animation — the actual cause of the 7.7s mobile LCP
           against a 1.6s FCP. Painting it immediately makes the H1 the LCP
           element at first paint. The ridge background is not faded in, so it
-          cannot delay LCP either. */}
-      <div className="relative z-10 w-full max-w-[1280px] mx-auto text-white">
+          cannot delay LCP either.
+
+          id="hero-copy" is load-bearing: #hero-ridge is absolutely positioned,
+          so once the hosting layer strips these classes the ridge would paint
+          over the headline. The critical-CSS rule in src/index.css restores
+          position/z-index for this id. Keep the id. */}
+      <div
+        id="hero-copy"
+        className="relative z-10 w-full max-w-[1280px] mx-auto text-white"
+      >
         {/* fr units (not %) so the column gap is subtracted from the track
             space instead of being added on top of it — 58%+42%+gap overflowed
             the viewport by 32px at 1280. */}
