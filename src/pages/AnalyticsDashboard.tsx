@@ -341,7 +341,7 @@ export default function AnalyticsDashboard() {
           >
             Analytics Validation & Baseline Dashboard
           </h1>
-          <p className="text-lg text-zinc-400 max-w-2xl leading-relaxed">
+          <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
             Verification that the YMBS measurement system is accurate, complete,
             and useful. This page documents every configured event, pillar
             coverage, proof coverage, QA status, and the recommended 30-day
@@ -446,7 +446,7 @@ export default function AnalyticsDashboard() {
                   {ke.type === "Primary" ? (
                     <Target className="w-5 h-5 text-primary" />
                   ) : (
-                    <BarChart3 className="w-5 h-5 text-zinc-500" />
+                    <BarChart3 className="w-5 h-5 text-muted-foreground" />
                   )}
                 </div>
                 <div>
@@ -454,7 +454,7 @@ export default function AnalyticsDashboard() {
                     {ke.event}
                   </p>
                   <span
-                    className={`text-xs font-bold uppercase tracking-wider ${ke.type === "Primary" ? "text-primary" : "text-zinc-400"}`}
+                    className={`text-xs font-bold uppercase tracking-wider ${ke.type === "Primary" ? "text-primary" : "text-muted-foreground"}`}
                   >
                     {ke.type}
                   </span>
@@ -574,7 +574,7 @@ export default function AnalyticsDashboard() {
               >
                 <div>
                   <p className="font-bold text-[#1A2433]">{p.page}</p>
-                  <p className="text-sm text-zinc-500">
+                  <p className="text-sm text-muted-foreground">
                     {p.cards} proof cards · {p.pillar}
                   </p>
                 </div>
@@ -613,7 +613,7 @@ export default function AnalyticsDashboard() {
                   <p className="text-sm text-zinc-600">{s.description}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Metric
                   </p>
                   <p className="text-sm font-mono text-primary">{s.metric}</p>
@@ -822,7 +822,7 @@ export default function AnalyticsDashboard() {
           >
             Verify events in GA4 DebugView, then freeze changes for 30 days.
           </h2>
-          <p className="text-lg text-zinc-400 mb-10 max-w-xl mx-auto">
+          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
             One prioritized action: confirm all 15 events fire correctly in GA4
             DebugView using real user interactions. Then collect baseline data
             before optimizing.

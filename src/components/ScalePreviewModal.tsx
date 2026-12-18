@@ -60,7 +60,7 @@ export default function ScalePreviewModal({
           >
             Is your business ready for what comes next?
           </DialogTitle>
-          <DialogDescription className="text-zinc-400 text-sm">
+          <DialogDescription className="text-muted-foreground text-sm">
             Get a quick read across five pillars in under 10 minutes.
           </DialogDescription>
         </div>
@@ -112,7 +112,7 @@ export default function ScalePreviewModal({
           >
             Start the Assessment <ArrowRight className="w-4 h-4" />
           </button>
-          <p className="text-center text-xs text-zinc-400 mt-3">
+          <p className="text-center text-xs text-muted-foreground mt-3">
             No email required to see your scorecard.
           </p>
         </div>

@@ -138,7 +138,7 @@ export default function LawFirmPRSystem() {
 
           <motion.p
             variants={fadeUp}
-            className="text-lg text-zinc-400 font-medium"
+            className="text-lg text-muted-foreground font-medium"
           >
             Single engagement · No long-term retainer required · Built by
             Michelle Griffith
@@ -230,7 +230,7 @@ export default function LawFirmPRSystem() {
             <h2 className="text-4xl md:text-6xl font-bold mb-6 text-white tracking-tight">
               What's included
             </h2>
-            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Three phases. One engagement. Clear deliverables at each step.
             </p>
           </motion.div>
@@ -264,7 +264,7 @@ export default function LawFirmPRSystem() {
                       </p>
                     </div>
                     <div className="md:col-span-2">
-                      <p className="text-lg text-zinc-400 leading-relaxed mb-6">
+                      <p className="text-lg text-muted-foreground leading-relaxed mb-6">
                         {phase.desc}
                       </p>
                       <div className="grid sm:grid-cols-2 gap-3">
@@ -287,11 +287,11 @@ export default function LawFirmPRSystem() {
 
           <motion.div variants={fadeUp} className="mt-12 text-center">
             <div className="inline-block bg-primary/5 border border-primary/20 rounded-2xl px-8 py-6 mb-8">
-              <p className="text-sm text-zinc-400 font-medium mb-1">
+              <p className="text-sm text-muted-foreground font-medium mb-1">
                 Total engagement range
               </p>
               <p className="text-4xl font-bold text-white">$12,500 – $20,000</p>
-              <p className="text-sm text-zinc-500 mt-1">
+              <p className="text-sm text-muted-foreground mt-1">
                 Phases 1 + 2 combined · Quarterly tune-up optional
               </p>
             </div>
@@ -319,7 +319,7 @@ export default function LawFirmPRSystem() {
             <h2 className="text-4xl md:text-6xl font-bold mb-6 text-zinc-900 tracking-tight">
               What this produces
             </h2>
-            <p className="text-xl text-zinc-500 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Not press clippings. Measurable authority that compounds.
             </p>
           </motion.div>
@@ -384,7 +384,7 @@ export default function LawFirmPRSystem() {
           <h2 className="text-4xl md:text-6xl font-bold mb-8 text-white tracking-tight leading-tight">
             Your firm's authority isn't built by waiting for the phone to ring.
           </h2>
-          <p className="text-xl text-zinc-400 mb-14 text-balance leading-relaxed max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground mb-14 text-balance leading-relaxed max-w-2xl mx-auto">
             Get clarity. Michelle will assess your firm's positioning and tell
             you directly whether this engagement is the right fit.
           </p>

@@ -29,7 +29,7 @@ export default function ScaleLiabilityCallout() {
               <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
                 Liability & Governance Readiness — not legal review
               </h3>
-              <p className="text-lg text-zinc-400 leading-relaxed">
+              <p className="text-lg text-muted-foreground leading-relaxed">
                 The purpose of this pillar is to{" "}
                 <span className="text-white font-semibold">
                   identify potential business risk and determine whether
@@ -58,7 +58,7 @@ export default function ScaleLiabilityCallout() {
               </p>
               <ul className="space-y-3">
                 {doesNot.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-zinc-400">
+                  <li key={i} className="flex items-start gap-3 text-muted-foreground">
                     <span className="text-red-400/70 shrink-0 mt-0.5">✕</span>
                     <span className="leading-snug">{item}</span>
                   </li>

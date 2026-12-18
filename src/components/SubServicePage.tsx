@@ -276,7 +276,7 @@ export default function SubServicePage(props: SubServiceProps) {
                 >
                   {s.title}
                 </h3>
-                <p className="text-zinc-400 leading-relaxed">{s.desc}</p>
+                <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -416,7 +416,7 @@ export default function SubServicePage(props: SubServiceProps) {
               >
                 {props.expert.name}
               </h3>
-              <p className="text-sm text-zinc-500 mb-4">{props.expert.title}</p>
+              <p className="text-sm text-muted-foreground mb-4">{props.expert.title}</p>
               <Link
                 to={props.expert.path}
                 className="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all"
@@ -498,7 +498,7 @@ export default function SubServicePage(props: SubServiceProps) {
                     <p className="text-sm text-zinc-600 leading-relaxed mb-4 flex-grow line-clamp-3">
                       {article.excerpt}
                     </p>
-                    <div className="flex items-center justify-between text-xs text-zinc-500">
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
                       <span>{article.author}</span>
                       <span>{getPostReadTime(article)}</span>
                     </div>
@@ -525,7 +525,7 @@ export default function SubServicePage(props: SubServiceProps) {
           >
             Find out what this is costing you.
           </h2>
-          <p className="text-lg text-zinc-400 mb-10 max-w-xl mx-auto leading-relaxed">
+          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto leading-relaxed">
             In 30 minutes, we'll help identify what's actually holding your
             organization back and tell you what we'd do next.
           </p>

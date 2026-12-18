@@ -271,7 +271,7 @@ export default function PartnerNetwork() {
                       {p.providers}
                     </p>
                     {p.note && (
-                      <p className="text-xs text-zinc-500 italic mt-4 pt-4 border-t border-zinc-200">
+                      <p className="text-xs text-muted-foreground italic mt-4 pt-4 border-t border-zinc-200">
                         {p.note}
                       </p>
                     )}
@@ -387,7 +387,7 @@ export default function PartnerNetwork() {
                 Get Clarity <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
-            <p className="text-sm text-zinc-500 font-medium mt-6">
+            <p className="text-sm text-muted-foreground font-medium mt-6">
               No obligation. No hard pitch. Just clarity.
             </p>
           </motion.div>

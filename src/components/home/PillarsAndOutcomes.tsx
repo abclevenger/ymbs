@@ -137,7 +137,7 @@ export default function PillarsAndOutcomes() {
                     {pillar.desc}
                   </p>
                   <div className="mt-auto pt-4 border-t border-zinc-100">
-                    <p className="text-xs text-zinc-500 mb-1">Led by</p>
+                    <p className="text-xs text-muted-foreground mb-1">Led by</p>
                     <span className="text-sm font-bold text-[#1A2433] group-hover:text-primary transition-colors">
                       {pillar.partner}
                     </span>
@@ -151,7 +151,7 @@ export default function PillarsAndOutcomes() {
         {/* Shared foundation label */}
         <motion.p
           variants={fadeUp}
-          className="text-center mt-10 text-sm font-semibold uppercase tracking-[0.2em] text-primary/80"
+          className="text-center mt-10 text-sm font-semibold uppercase tracking-[0.2em] text-primary"
         >
           One integrated system — not four disconnected consultants
         </motion.p>

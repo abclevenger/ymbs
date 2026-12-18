@@ -188,7 +188,7 @@ export default function AssessmentResults() {
             {attributionDebug &&
               Object.values(attributionDebug).some((v) => v) && (
                 <div className="mt-8 pt-6 border-t border-zinc-200">
-                  <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-3">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">
                     Attribution Captured (QA)
                   </p>
                   <div className="bg-zinc-50 rounded-lg p-4 text-xs space-y-1 max-h-40 overflow-y-auto">
@@ -196,7 +196,7 @@ export default function AssessmentResults() {
                       .filter(([, v]) => v)
                       .map(([k, v]) => (
                         <div key={k} className="flex justify-between gap-2">
-                          <span className="text-zinc-500">
+                          <span className="text-muted-foreground">
                             {k.replace("contact.", "")}:
                           </span>
                           <span className="text-zinc-700 font-medium truncate">

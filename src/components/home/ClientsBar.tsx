@@ -110,11 +110,14 @@ export default function ClientsBar() {
       <div className="max-w-[1280px] mx-auto px-6">
         <p className="text-center text-xs text-[hsl(var(--muted-foreground))] mt-7 max-w-xl mx-auto">
           Representative experience from across the YMBS team.{" "}
+          {/* --primary-ink, not --primary: brand gold is 2.28:1 on the cream
+              section, so gold *text* here has to use the darker ink variant
+              (4.9:1 on #F5F3EF). The fill gold is unchanged everywhere else. */}
           <Link
             to="/client-results"
-            className="font-bold text-[hsl(var(--primary))] hover:underline"
+            className="font-bold text-[hsl(var(--primary-ink))] underline decoration-1 underline-offset-2 hover:decoration-2"
           >
-            View Experience & Deliverables
+            View Experience &amp; Deliverables
           </Link>
         </p>
       </div>

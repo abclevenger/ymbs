@@ -29,7 +29,7 @@ export function ProofCard({
       <div className="space-y-5">
         <div>
           <p
-            className={`text-xs font-bold uppercase tracking-wider mb-2 ${isDark ? "text-zinc-500" : "text-zinc-400"}`}
+            className={`text-xs font-bold uppercase tracking-wider mb-2 ${isDark ? "text-muted-foreground" : "text-muted-foreground"}`}
           >
             Problem
           </p>

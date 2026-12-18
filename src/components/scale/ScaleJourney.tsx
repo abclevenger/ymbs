@@ -68,7 +68,7 @@ export default function ScaleJourney() {
           <h2 className="text-4xl md:text-6xl font-bold mb-6 text-white tracking-tight">
             The Client Journey
           </h2>
-          <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             From first touch to sustained execution.
           </p>
         </motion.div>
@@ -85,7 +85,7 @@ export default function ScaleJourney() {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white mb-2">{s.title}</h3>
-                <p className="text-zinc-400 leading-relaxed">{s.desc}</p>
+                <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
               </div>
             </motion.div>
           ))}

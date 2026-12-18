@@ -146,7 +146,7 @@ export default function AssessmentsHub() {
           >
             Not sure which one to take?
           </h2>
-          <p className="text-lg text-zinc-400 mb-10 max-w-xl mx-auto">
+          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
             The SCALE&trade; Assessment is the place to start. It looks across
             all four disciplines and tells you where to focus first.
           </p>

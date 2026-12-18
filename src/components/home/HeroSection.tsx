@@ -138,11 +138,11 @@ export default function HeroSection() {
               </div>
               {/* CTA microcopy — each line sits directly beneath its button */}
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-4">
-                <p className="text-xs text-zinc-400 font-medium tracking-wide sm:flex-1 sm:max-w-[220px]">
+                <p className="text-xs text-muted-foreground font-medium tracking-wide sm:flex-1 sm:max-w-[220px]">
                   Request a 30-minute conversation. We’ll follow up to arrange
                   it.
                 </p>
-                <p className="text-xs text-zinc-400 font-medium tracking-wide sm:flex-1 sm:max-w-[260px]">
+                <p className="text-xs text-muted-foreground font-medium tracking-wide sm:flex-1 sm:max-w-[260px]">
                   A practical starting point to identify where the organization
                   may need attention.
                 </p>

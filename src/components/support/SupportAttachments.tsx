@@ -49,11 +49,11 @@ export function SupportAttachments({ attachments, onAdd, onRemove }: Props) {
         htmlFor="file-upload"
         className="border-2 border-dashed border-border rounded-xl p-8 text-center hover:bg-zinc-50 transition-colors cursor-pointer block"
       >
-        <UploadCloud className="w-8 h-8 text-zinc-400 mx-auto mb-3" />
+        <UploadCloud className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
         <p className="text-sm font-medium text-zinc-700">
           Drag & drop files here, or click to browse
         </p>
-        <p className="text-xs text-zinc-500 mt-1">
+        <p className="text-xs text-muted-foreground mt-1">
           Supports images, PDFs, videos (max 10 MB each, up to 5 files)
         </p>
       </label>
@@ -74,14 +74,14 @@ export function SupportAttachments({ attachments, onAdd, onRemove }: Props) {
                 <span className="text-sm text-zinc-700 truncate">
                   {att.name}
                 </span>
-                <span className="text-xs text-zinc-400 shrink-0">
+                <span className="text-xs text-muted-foreground shrink-0">
                   ({Math.round(att.size / 1024)} KB)
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => onRemove(i)}
-                className="text-zinc-400 hover:text-red-500 shrink-0"
+                className="text-muted-foreground hover:text-red-500 shrink-0"
                 aria-label="Remove attachment"
               >
                 <X className="w-4 h-4" />

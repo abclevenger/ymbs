@@ -210,7 +210,7 @@ export default function ExecutiveReadinessIntensive() {
 
           <motion.div
             variants={fadeUp}
-            className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm text-zinc-400 font-medium"
+            className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm text-muted-foreground font-medium"
           >
             <span className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-primary" /> Starting at
@@ -245,7 +245,7 @@ export default function ExecutiveReadinessIntensive() {
             <h2 className="text-4xl md:text-6xl font-bold mb-6 text-zinc-900 tracking-tight">
               Who this is for
             </h2>
-            <p className="text-xl text-zinc-500 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Leaders facing a specific moment where preparation is
               non-negotiable.
             </p>
@@ -312,7 +312,7 @@ export default function ExecutiveReadinessIntensive() {
             <h2 className="text-4xl md:text-6xl font-bold mb-6 text-white tracking-tight">
               The session structure
             </h2>
-            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Three phases. One outcome: you walk into the room ready.
             </p>
           </motion.div>
@@ -341,7 +341,7 @@ export default function ExecutiveReadinessIntensive() {
                           </h3>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 text-zinc-400">
+                      <div className="flex items-center gap-2 text-muted-foreground">
                         <Clock className="w-4 h-4" />
                         <span className="text-sm font-medium">
                           {phase.duration}
@@ -349,7 +349,7 @@ export default function ExecutiveReadinessIntensive() {
                       </div>
                     </div>
                     <div className="md:col-span-2">
-                      <p className="text-lg text-zinc-400 leading-relaxed mb-6">
+                      <p className="text-lg text-muted-foreground leading-relaxed mb-6">
                         {phase.desc}
                       </p>
                       <div className="grid sm:grid-cols-2 gap-3">
@@ -385,7 +385,7 @@ export default function ExecutiveReadinessIntensive() {
             <h2 className="text-4xl md:text-6xl font-bold mb-6 text-zinc-900 tracking-tight">
               Simple, transparent pricing
             </h2>
-            <p className="text-xl text-zinc-500 mb-12 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
               One engagement. No retainer. No surprise invoices.
             </p>
           </motion.div>
@@ -395,11 +395,11 @@ export default function ExecutiveReadinessIntensive() {
             className="card-light rounded-3xl p-10 md:p-14 max-w-2xl mx-auto"
           >
             <div className="text-center mb-8">
-              <p className="text-sm text-zinc-500 font-medium mb-2">
+              <p className="text-sm text-muted-foreground font-medium mb-2">
                 Starting at
               </p>
               <p className="text-6xl font-bold text-zinc-900 mb-2">$7,500</p>
-              <p className="text-lg text-zinc-500">
+              <p className="text-lg text-muted-foreground">
                 Single engagement · All three phases included
               </p>
             </div>
@@ -424,7 +424,7 @@ export default function ExecutiveReadinessIntensive() {
                 Book the Intensive <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </a>
-            <p className="text-sm text-zinc-400 mt-6">
+            <p className="text-sm text-muted-foreground mt-6">
               Complex scenarios or multi-executive prep may require a custom
               quote.
             </p>
@@ -449,7 +449,7 @@ export default function ExecutiveReadinessIntensive() {
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white tracking-tight">
               Book the Executive Readiness Intensive
             </h2>
-            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Tell Michelle about your scenario. She'll respond within 24 hours
               to schedule a discovery call.
             </p>
@@ -467,7 +467,7 @@ export default function ExecutiveReadinessIntensive() {
               <h3 className="text-2xl font-bold text-white mb-4">
                 Request received.
               </h3>
-              <p className="text-lg text-zinc-400 mb-8 max-w-md mx-auto">
+              <p className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
                 Michelle will personally review your scenario and respond within
                 24 hours to schedule your discovery call.
               </p>
@@ -488,7 +488,7 @@ export default function ExecutiveReadinessIntensive() {
             >
               {/* Progress bar */}
               <div className="mb-2">
-                <div className="flex justify-between text-sm text-zinc-400 mb-2">
+                <div className="flex justify-between text-sm text-muted-foreground mb-2">
                   <span>Form progress</span>
                   <span className="text-primary font-bold">{progress}%</span>
                 </div>
@@ -512,7 +512,7 @@ export default function ExecutiveReadinessIntensive() {
                     onChange={handleChange}
                     required
                     placeholder="Jane Smith"
-                    className="bg-white/5 border-white/10 text-white placeholder:text-zinc-500"
+                    className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground"
                   />
                 </div>
                 <div className="space-y-2">
@@ -526,7 +526,7 @@ export default function ExecutiveReadinessIntensive() {
                     onChange={handleChange}
                     required
                     placeholder="Acme Corp"
-                    className="bg-white/5 border-white/10 text-white placeholder:text-zinc-500"
+                    className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground"
                   />
                 </div>
               </div>
@@ -543,7 +543,7 @@ export default function ExecutiveReadinessIntensive() {
                     onChange={handleChange}
                     required
                     placeholder="jane@acme.com"
-                    className="bg-white/5 border-white/10 text-white placeholder:text-zinc-500"
+                    className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground"
                   />
                 </div>
                 <div className="space-y-2">
@@ -556,7 +556,7 @@ export default function ExecutiveReadinessIntensive() {
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="(555) 123-4567"
-                    className="bg-white/5 border-white/10 text-white placeholder:text-zinc-500"
+                    className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground"
                   />
                 </div>
               </div>
@@ -585,7 +585,7 @@ export default function ExecutiveReadinessIntensive() {
                   required
                   rows={5}
                   placeholder="What's the moment you're preparing for? Board presentation, media interview, crisis response, leadership transition..."
-                  className="bg-white/5 border-white/10 text-white placeholder:text-zinc-500 resize-none"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground resize-none"
                 />
               </div>
 
@@ -611,7 +611,7 @@ export default function ExecutiveReadinessIntensive() {
                   </>
                 )}
               </Button>
-              <p className="text-sm text-zinc-500 text-center">
+              <p className="text-sm text-muted-foreground text-center">
                 Michelle reviews every request personally. No automated
                 responses.
               </p>

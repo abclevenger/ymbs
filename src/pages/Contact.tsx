@@ -305,7 +305,7 @@ export default function Contact() {
                     </Button>
                   </Link>
                 </div>
-                <p className="text-sm text-zinc-400 mt-6">
+                <p className="text-sm text-muted-foreground mt-6">
                   We will contact you using the details you provided.
                 </p>
               </motion.div>

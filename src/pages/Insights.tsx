@@ -209,7 +209,7 @@ export default function Insights() {
                 <h3 className="text-lg font-bold text-white">
                   No articles match those filters
                 </h3>
-                <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
+                <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
                   Try a broader search term, or clear the filters to see the
                   full library.
                 </p>

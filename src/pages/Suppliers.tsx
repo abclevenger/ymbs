@@ -255,7 +255,7 @@ export default function Suppliers() {
       {/* Hero Section */}
       <section className="pt-32 pb-20 bg-brand-dark text-white px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-2 text-sm text-zinc-400 font-medium mb-6">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground font-medium mb-6">
             <a href="/" className="hover:text-primary transition-colors">
               Home
             </a>
@@ -273,7 +273,7 @@ export default function Suppliers() {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 font-serif">
             Yellow Mountain Solution Finder
           </h1>
-          <p className="text-xl text-zinc-400 max-w-3xl mb-10">
+          <p className="text-xl text-muted-foreground max-w-3xl mb-10">
             Search, filter by category or problem, and compare technology
             suppliers. We partner with best-in-class vendors to deliver
             integrated solutions across multiple platforms.
@@ -282,10 +282,10 @@ export default function Suppliers() {
           <div className="bg-white/10 p-6 rounded-xl border border-white/20 backdrop-blur-sm max-w-4xl">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="relative flex-grow">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
                   placeholder="Search vendor name or category..."
-                  className="bg-white/5 border-white/20 text-white placeholder:text-zinc-500 pl-12 h-12 text-lg focus-visible:ring-primary"
+                  className="bg-white/5 border-white/20 text-white placeholder:text-muted-foreground pl-12 h-12 text-lg focus-visible:ring-primary"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -350,7 +350,7 @@ export default function Suppliers() {
                     ? "All Suppliers"
                     : selectedCategory}
                 </h2>
-                <p className="text-zinc-500 font-medium">
+                <p className="text-muted-foreground font-medium">
                   Showing {filteredVendors.length} results
                 </p>
               </div>
@@ -358,7 +358,7 @@ export default function Suppliers() {
 
             {featuredVendors.length > 0 && (
               <div className="mb-12">
-                <h3 className="text-lg font-bold text-zinc-400 uppercase tracking-wider mb-6">
+                <h3 className="text-lg font-bold text-muted-foreground uppercase tracking-wider mb-6">
                   Featured Partners
                 </h3>
                 <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -371,7 +371,7 @@ export default function Suppliers() {
 
             {otherVendors.length > 0 && (
               <div>
-                <h3 className="text-lg font-bold text-zinc-400 uppercase tracking-wider mb-6">
+                <h3 className="text-lg font-bold text-muted-foreground uppercase tracking-wider mb-6">
                   Suppliers
                 </h3>
                 <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -387,7 +387,7 @@ export default function Suppliers() {
                 <p className="text-xl font-bold text-brand-dark mb-2">
                   No suppliers found
                 </p>
-                <p className="text-zinc-500">
+                <p className="text-muted-foreground">
                   Try adjusting your search or category filter.
                 </p>
                 <Button
@@ -440,7 +440,7 @@ export default function Suppliers() {
           </p>
 
           <h2>Vendor Relationship Disclaimer</h2>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-muted-foreground">
             The vendors and suppliers listed on this page are organizations
             whose products or services we may integrate, recommend, or utilize
             as part of the solutions we deliver to our clients. We operate as an
@@ -464,7 +464,7 @@ function VendorCard({ vendor }: { vendor: any }) {
       )}
 
       <div className="flex items-start gap-4 mb-4">
-        <div className="w-12 h-12 rounded-lg bg-zinc-100 flex items-center justify-center font-bold text-zinc-500 shrink-0 border border-zinc-200">
+        <div className="w-12 h-12 rounded-lg bg-zinc-100 flex items-center justify-center font-bold text-muted-foreground shrink-0 border border-zinc-200">
           {vendor.logo}
         </div>
         <div>
@@ -497,7 +497,7 @@ function VendorCard({ vendor }: { vendor: any }) {
         <Button
           variant="ghost"
           size="icon"
-          className="shrink-0 text-zinc-400 hover:text-primary hover:bg-primary/10"
+          className="shrink-0 text-muted-foreground hover:text-primary hover:bg-primary/10"
           aria-label="Save"
         >
           <Plus className="w-4 h-4" />

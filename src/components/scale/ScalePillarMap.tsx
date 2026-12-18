@@ -275,7 +275,7 @@ export default function ScalePillarMap() {
                         </ul>
                         <Link
                           to={p.partnerHref}
-                          className="text-xs text-zinc-500 hover:text-primary"
+                          className="text-xs text-muted-foreground hover:text-primary"
                         >
                           {p.partner}
                         </Link>

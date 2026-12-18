@@ -12,7 +12,7 @@ export default function ContactTrustBar() {
             <p className="text-sm font-bold text-zinc-900 mb-1">
               Yellow Mountain Business Solutions
             </p>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-muted-foreground">
               Veteran-Owned · Based in Florida
             </p>
           </div>
@@ -40,12 +40,12 @@ export default function ContactTrustBar() {
             <p className="text-sm font-bold text-zinc-900 mb-1">
               Response Time
             </p>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-muted-foreground">
               We follow up on submitted inquiries
             </p>
           </div>
         </div>
-        <p className="text-center mt-8 text-sm text-zinc-500">
+        <p className="text-center mt-8 text-sm text-muted-foreground">
           No obligation. No hard pitch. Your details are used to respond to your
           request.
         </p>

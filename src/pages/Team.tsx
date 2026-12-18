@@ -109,7 +109,7 @@ export default function Team() {
           <p className="text-xl text-primary font-bold mb-4 max-w-2xl mx-auto">
             Senior specialists. One coordinated team.
           </p>
-          <p className="text-xl text-zinc-400 max-w-2xl mx-auto font-medium text-balance">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-medium text-balance">
             Clients may enter through one discipline, but YMBS brings the right
             expertise together when the problem crosses departments. Operations
             + Technology + Communications + Leadership.
@@ -175,7 +175,7 @@ export default function Team() {
                       <p className="text-primary font-bold uppercase tracking-wider text-sm">
                         {member.role}
                       </p>
-                      <p className="text-xs text-zinc-500 uppercase tracking-wide mt-1 mb-1">
+                      <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1 mb-1">
                         {member.subtitle}
                       </p>
                     </div>
@@ -186,7 +186,7 @@ export default function Team() {
                       <p className="text-lg font-medium text-zinc-900 italic">
                         "{member.outcome}"
                       </p>
-                      <p className="text-base text-zinc-500 italic">
+                      <p className="text-base text-muted-foreground italic">
                         {member.emotional}
                       </p>
                     </div>
@@ -218,7 +218,7 @@ export default function Team() {
                       </Link>
                       <a
                         href="#"
-                        className="text-zinc-400 hover:text-primary transition-colors"
+                        className="text-muted-foreground hover:text-primary transition-colors"
                       >
                         <Linkedin className="w-5 h-5" />
                       </a>
@@ -287,7 +287,7 @@ export default function Team() {
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
               The Transition Partnership: Fractional COO + CCO
             </h2>
-            <p className="text-xl text-zinc-400 max-w-3xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               Thania determines{" "}
               <span className="text-white font-semibold">
                 what needs to happen operationally
@@ -319,7 +319,7 @@ export default function Team() {
                   </p>
                 </div>
               </div>
-              <p className="text-zinc-400 leading-relaxed mb-6">
+              <p className="text-muted-foreground leading-relaxed mb-6">
                 Redesigns workflows, diagnoses operational bottlenecks, and
                 restructures governance systems so the organization can execute
                 efficiently.
@@ -344,7 +344,7 @@ export default function Team() {
                   </p>
                 </div>
               </div>
-              <p className="text-zinc-400 leading-relaxed mb-6">
+              <p className="text-muted-foreground leading-relaxed mb-6">
                 Crafts the narrative around operational changes, prepares
                 leadership for high-stakes moments, and protects reputation
                 during transitions.
@@ -460,7 +460,7 @@ export default function Team() {
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
             Ready to recover the profit hiding inside your operation?
           </h2>
-          <p className="text-xl text-zinc-400 mb-10 text-balance">
+          <p className="text-xl text-muted-foreground mb-10 text-balance">
             Get clarity. We'll tell you directly what we'd recommend, and
             whether we're the right fit for your organization.
           </p>

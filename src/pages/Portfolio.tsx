@@ -200,7 +200,7 @@ export default function Portfolio() {
             Digital Experiences That{" "}
             <span className="text-gradient-primary">Drive Results.</span>
           </h1>
-          <p className="text-xl md:text-2xl text-zinc-400 mb-6 max-w-3xl mx-auto font-medium text-balance">
+          <p className="text-xl md:text-2xl text-muted-foreground mb-6 max-w-3xl mx-auto font-medium text-balance">
             Explore our recent projects for law firms, home services, and
             mission-driven organizations.
           </p>
@@ -316,7 +316,7 @@ export default function Portfolio() {
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
             Ready to elevate your digital presence?
           </h2>
-          <p className="text-xl text-zinc-400 mb-10 text-balance">
+          <p className="text-xl text-muted-foreground mb-10 text-balance">
             Let's build a scalable, high-converting platform for your
             organization.
           </p>

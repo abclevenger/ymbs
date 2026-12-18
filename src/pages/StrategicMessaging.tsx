@@ -168,7 +168,7 @@ export default function StrategicMessaging() {
             </motion.p>
             <motion.p
               variants={fadeUp}
-              className="text-base text-zinc-400 leading-relaxed mb-8"
+              className="text-base text-muted-foreground leading-relaxed mb-8"
             >
               Available as a standalone messaging project, or as part of a YMBS
               website rebuild.
@@ -198,7 +198,7 @@ export default function StrategicMessaging() {
             </motion.div>
             <motion.div
               variants={fadeUp}
-              className="flex items-center gap-3 text-sm text-zinc-400"
+              className="flex items-center gap-3 text-sm text-muted-foreground"
             >
               <BadgeCheck className="w-5 h-5 text-primary shrink-0" />
               <span>
@@ -414,7 +414,7 @@ export default function StrategicMessaging() {
                 interview, or a difficult announcement — and being prepared for
                 the hardest questions.
               </p>
-              <p className="text-[15px] text-zinc-400 leading-relaxed mb-8">
+              <p className="text-[15px] text-muted-foreground leading-relaxed mb-8">
                 Michelle helps leaders prepare for difficult announcements,
                 media interviews, and sensitive stakeholder conversations.
                 Crisis planning is available by appointment — it is preparation,
@@ -458,7 +458,7 @@ export default function StrategicMessaging() {
               </ul>
               <div className="mt-8 pt-6 border-t border-white/10 flex items-start gap-3">
                 <Mic className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <p className="text-sm text-zinc-400 leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   Includes executive and spokesperson coaching, message
                   frameworks, stakeholder communication plans, and difficult
                   Q&amp;A preparation.

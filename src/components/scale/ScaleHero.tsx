@@ -55,7 +55,7 @@ export default function ScaleHero() {
         </motion.p>
         <motion.p
           variants={fadeUp}
-          className="text-lg text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed"
+          className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed"
         >
           Scale follows structure. SCALE&trade; is the YMBS business-readiness
           methodology that identifies what&rsquo;s working, what&rsquo;s slowing

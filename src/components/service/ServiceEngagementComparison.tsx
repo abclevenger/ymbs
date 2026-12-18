@@ -78,7 +78,7 @@ export default function ServiceEngagementComparison() {
                 <p className="text-sm text-muted-foreground mb-4 flex-1">
                   {m.desc}
                 </p>
-                <p className="text-xs font-semibold text-primary/80 pt-3 border-t border-border">
+                <p className="text-xs font-semibold text-primary pt-3 border-t border-border">
                   {m.best}
                 </p>
               </div>

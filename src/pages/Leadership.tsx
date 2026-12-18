@@ -267,7 +267,7 @@ export default function Leadership() {
                 </div>
               ))}
             </div>
-            <p className="text-center text-sm text-zinc-500 italic mt-8">
+            <p className="text-center text-sm text-muted-foreground italic mt-8">
               Engagements are scoped to the organization's needs.
             </p>
           </div>
@@ -473,7 +473,7 @@ export default function Leadership() {
               actually turn into coordinated action.{" "}
               <Link
                 to="/scale"
-                className="text-primary hover:text-primary/80 underline underline-offset-4"
+                className="text-primary hover:text-primary underline underline-offset-4"
               >
                 Learn how SCALE™ works →
               </Link>
@@ -550,7 +550,7 @@ export default function Leadership() {
                 </div>
               ))}
             </div>
-            <p className="text-sm text-zinc-500 italic mt-6">
+            <p className="text-sm text-muted-foreground italic mt-6">
               Compass 16 gives leadership work a recognizable mechanism—not just
               coaching, but a system.
             </p>

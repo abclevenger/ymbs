@@ -32,7 +32,7 @@ export function ScaleLeadCapture({
           <h2 className="text-3xl font-bold text-zinc-900 mb-4">
             Your SCALE™ Scorecard is Ready
           </h2>
-          <p className="text-lg text-zinc-500 mb-8 max-w-md mx-auto">
+          <p className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
             Enter your details to unlock your full scorecard across all five
             pillars. We'll also send your results to your inbox.
           </p>

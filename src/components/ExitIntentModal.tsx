@@ -218,7 +218,7 @@ export default function ExitIntentModal() {
               ref={closeRef}
               onClick={close}
               aria-label="Close"
-              className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-700 transition-colors z-10 p-2 min-h-[44px] min-w-[44px]"
+              className="absolute top-4 right-4 text-muted-foreground hover:text-zinc-700 transition-colors z-10 p-2 min-h-[44px] min-w-[44px]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -263,7 +263,7 @@ export default function ExitIntentModal() {
               >
                 Get Clarity
               </Link>
-              <p className="text-center text-xs text-zinc-400 mt-4">
+              <p className="text-center text-xs text-muted-foreground mt-4">
                 Prefer to start on your own?{" "}
                 <Link
                   to="/assessments/system-health"

@@ -58,7 +58,7 @@ export default function InsightsFilters({
           </label>
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
           />
           <Input
             id="insights-search"
@@ -66,7 +66,7 @@ export default function InsightsFilters({
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder="Search articles, topics or authors"
-            className="h-11 rounded-full border-white/15 bg-white/5 pl-11 text-white placeholder:text-zinc-500 focus-visible:ring-primary"
+            className="h-11 rounded-full border-white/15 bg-white/5 pl-11 text-white placeholder:text-muted-foreground focus-visible:ring-primary"
           />
         </div>
 
@@ -198,7 +198,7 @@ export default function InsightsFilters({
         </div>
       </div>
 
-      <p aria-live="polite" className="text-sm text-zinc-400">
+      <p aria-live="polite" className="text-sm text-muted-foreground">
         {resultCount === totalCount
           ? `${totalCount} articles`
           : `${resultCount} of ${totalCount} articles`}

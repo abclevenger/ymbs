@@ -161,7 +161,7 @@ export default function MichelleGriffith() {
 
             <motion.p
               variants={fadeUp}
-              className="text-lg text-zinc-400 font-medium"
+              className="text-lg text-muted-foreground font-medium"
             >
               Part of Yellow Mountain Business Solutions · Available for
               fractional, project, and advisory engagements
@@ -324,13 +324,13 @@ export default function MichelleGriffith() {
                 your operational changes need a communications strategy, it's
                 already in the room.
               </p>
-              <p className="text-base text-zinc-400 leading-relaxed max-w-[680px] mx-auto mb-10">
+              <p className="text-base text-muted-foreground leading-relaxed max-w-[680px] mx-auto mb-10">
                 Michelle helps translate Culture, Alignment, and Execution into
                 clear, trustworthy communication—so that leadership decisions
                 are understood across the organization.{" "}
                 <Link
                   to="/scale"
-                  className="text-primary hover:text-primary/80 underline underline-offset-4"
+                  className="text-primary hover:text-primary underline underline-offset-4"
                 >
                   Learn how SCALE™ works →
                 </Link>

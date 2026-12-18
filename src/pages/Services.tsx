@@ -145,7 +145,7 @@ export default function Services() {
           >
             Operations, Technology, Communications & Leadership
           </h1>
-          <p className="text-xl text-zinc-400 mb-10 max-w-2xl mx-auto text-balance">
+          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto text-balance">
             One integrated advisory team helping organizations fix broken
             systems across four disciplines. We don't just hand you a
             strategy—we stay to implement.
@@ -231,7 +231,7 @@ export default function Services() {
                       {tier.label}
                     </p>
                     <p
-                      className={`text-xs ${tier.featured ? "text-zinc-400" : "text-zinc-500"}`}
+                      className={`text-xs ${tier.featured ? "text-muted-foreground" : "text-muted-foreground"}`}
                     >
                       Level {tier.level}
                     </p>
@@ -244,7 +244,7 @@ export default function Services() {
                   {tier.title}
                 </h3>
                 <p
-                  className={`text-base mb-8 leading-relaxed ${tier.featured ? "text-zinc-400" : "text-zinc-600"}`}
+                  className={`text-base mb-8 leading-relaxed ${tier.featured ? "text-muted-foreground" : "text-zinc-600"}`}
                 >
                   {tier.desc}
                 </p>
@@ -338,7 +338,7 @@ export default function Services() {
           >
             Not sure where to start?
           </h2>
-          <p className="text-xl text-zinc-400 mb-10">
+          <p className="text-xl text-muted-foreground mb-10">
             Book a General YMBS Discovery Call. We'll route the opportunity
             internally—you don't need to diagnose which consultant you need
             before scheduling.

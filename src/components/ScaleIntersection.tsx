@@ -67,7 +67,7 @@ export default function ScaleIntersection({
               {pillar} through the SCALE™ lens
             </h3>
             <p
-              className={`text-base leading-relaxed mb-4 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}
+              className={`text-base leading-relaxed mb-4 ${isDark ? "text-muted-foreground" : "text-zinc-600"}`}
             >
               {context}
             </p>

@@ -16,7 +16,7 @@ export default function MethodologySection() {
         >
           Explore our methodologies
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           The frameworks behind the advice — how YMBS assesses an organization,
           aligns its communications and keeps technology decisions grounded in
           what a business actually runs.

@@ -33,11 +33,11 @@ export function SupportFaqSection() {
           <h2 className="text-3xl font-bold mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-zinc-500 mb-6">
+          <p className="text-muted-foreground mb-6">
             Quick answers to common support queries.
           </p>
           <div className="relative max-w-xl mx-auto md:hidden">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 w-5 h-5" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
             <Input
               type="text"
               placeholder="Search FAQs..."
@@ -51,10 +51,10 @@ export function SupportFaqSection() {
         {filtered.length === 0 ? (
           <div className="text-center py-12 bg-white rounded-2xl border border-border">
             <Search className="w-10 h-10 text-zinc-300 mx-auto mb-4" />
-            <p className="text-zinc-500 font-medium">
+            <p className="text-muted-foreground font-medium">
               No FAQs match "{search}".
             </p>
-            <p className="text-zinc-400 text-sm mt-2">
+            <p className="text-muted-foreground text-sm mt-2">
               Try a different search or submit a ticket below.
             </p>
           </div>

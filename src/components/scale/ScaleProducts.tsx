@@ -29,7 +29,7 @@ export default function ScaleProducts() {
           <h2 className="text-4xl md:text-6xl font-bold mb-6 text-zinc-900 tracking-tight">
             The SCALE&trade; Product Suite
           </h2>
-          <p className="text-xl text-zinc-500 max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             A complete methodology from diagnosis to sustained execution.
           </p>
         </motion.div>

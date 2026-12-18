@@ -282,7 +282,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
                     </Link>
                     <Link
                       to={c.partnerHref}
-                      className="text-zinc-500 hover:text-primary"
+                      className="text-muted-foreground hover:text-primary"
                     >
                       Led by {c.partner}
                     </Link>
@@ -388,7 +388,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
           >
             Start with the diagnostic
           </h2>
-          <p className="text-lg text-zinc-400 mb-10 max-w-xl mx-auto">
+          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
             {data.startAssessment.label} finds where this problem actually lives
             across your organization.
           </p>

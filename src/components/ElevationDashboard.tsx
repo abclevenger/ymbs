@@ -77,11 +77,11 @@ const RECENT_ACTIVITY = [
 ];
 
 const STATUS_COLORS = {
-  Complete: "bg-zinc-100 text-zinc-700 dark:bg-zinc-900/30 dark:text-zinc-400",
+  Complete: "bg-zinc-100 text-zinc-700 dark:bg-zinc-900/30 dark:text-muted-foreground",
   "In Progress":
-    "bg-zinc-100 text-zinc-700 dark:bg-zinc-900/30 dark:text-zinc-400",
+    "bg-zinc-100 text-zinc-700 dark:bg-zinc-900/30 dark:text-muted-foreground",
   "High Priority":
-    "bg-zinc-100 text-zinc-700 dark:bg-zinc-900/30 dark:text-zinc-400",
+    "bg-zinc-100 text-zinc-700 dark:bg-zinc-900/30 dark:text-muted-foreground",
 };
 
 export function ElevationDashboard() {

@@ -59,7 +59,7 @@ export default function FinalCta() {
             Take the SCALE™ Assessment <ArrowRight className="ml-2 w-4 h-4" />
           </Button>
         </div>
-        <p className="text-sm text-zinc-400 font-medium tracking-wide mb-6">
+        <p className="text-sm text-muted-foreground font-medium tracking-wide mb-6">
           A fit conversation. No obligation. No hard pitch. Just clarity.
         </p>
 

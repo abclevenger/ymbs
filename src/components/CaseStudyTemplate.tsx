@@ -145,7 +145,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         <div className="max-w-4xl mx-auto relative z-10">
           <Link
             to="/client-results"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium mb-8 transition-colors"
+            className="inline-flex items-center gap-2 text-primary hover:text-primary font-medium mb-8 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> All Case Studies
           </Link>
@@ -215,7 +215,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       {/* CONTEXT NOTE — example vs. actual engagement */}
       <section className="py-6 bg-light-section border-y border-zinc-200">
         <div className="max-w-4xl mx-auto px-6">
-          <p className="text-sm text-zinc-500 leading-relaxed text-center">
+          <p className="text-sm text-muted-foreground leading-relaxed text-center">
             Representative engagement example. Details may be generalized to
             protect client confidentiality. Outcomes shown reflect the type of
             work YMBS performs and are not a guarantee of specific results.
@@ -285,7 +285,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             >
               What changed by discipline
             </h2>
-            <p className="text-center text-sm text-zinc-500 mb-8 max-w-xl mx-auto">
+            <p className="text-center text-sm text-muted-foreground mb-8 max-w-xl mx-auto">
               Only the disciplines that actually participated in this
               engagement.
             </p>
@@ -304,7 +304,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                   {c.partner && c.partnerHref && (
                     <Link
                       to={c.partnerHref}
-                      className="text-xs text-zinc-500 hover:text-primary inline-flex items-center gap-1"
+                      className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1"
                     >
                       Led by {c.partner} <ArrowRight className="w-3 h-3" />
                     </Link>
@@ -382,7 +382,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             </div>
           )}
 
-          <p className="text-center text-sm text-zinc-500 mb-8">
+          <p className="text-center text-sm text-muted-foreground mb-8">
             Diagnosed through the{" "}
             <Link
               to="/scale"
@@ -395,7 +395,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
 
           {data.relatedServices && data.relatedServices.length > 0 && (
             <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-              <span className="text-sm font-bold text-zinc-500 uppercase tracking-wider">
+              <span className="text-sm font-bold text-muted-foreground uppercase tracking-wider">
                 Related Services:
               </span>
               {data.relatedServices.map((s, i) => (

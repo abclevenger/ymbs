@@ -83,7 +83,7 @@ export default function AssessmentDashboard() {
       case "critical":
         return "text-red-500 bg-red-500/10";
       default:
-        return "text-zinc-500 bg-zinc-500/10";
+        return "text-muted-foreground bg-zinc-500/10";
     }
   };
 

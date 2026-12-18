@@ -109,7 +109,7 @@ export default function CredibilitySection() {
               onClick={() =>
                 track.discoveryCallClick("credibility_section_link")
               }
-              className="mt-7 inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-primary/80"
+              className="mt-7 inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-primary"
             >
               Explore our experience &amp; deliverables
               <ArrowRight className="h-4 w-4" />

@@ -42,7 +42,7 @@ export default function AssessmentCatalog() {
                 >
                   {group.category}
                 </h3>
-                <p className="text-sm text-zinc-500 leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   {group.blurb}
                 </p>
               </div>
@@ -59,7 +59,7 @@ export default function AssessmentCatalog() {
                         <CheckCircle2 className="w-3.5 h-3.5" /> Live
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-zinc-400">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                         Consultation
                       </span>
                     )}

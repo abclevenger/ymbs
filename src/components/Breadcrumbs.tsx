@@ -121,7 +121,7 @@ export function Breadcrumbs() {
                     <BreadcrumbLink asChild>
                       <Link
                         to={crumb.href}
-                        className="text-zinc-500 hover:text-primary transition-colors"
+                        className="text-muted-foreground hover:text-primary transition-colors"
                       >
                         {crumb.label}
                       </Link>

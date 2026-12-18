@@ -30,7 +30,7 @@ export default function ScaleTeam() {
           <h2 className="text-4xl md:text-6xl font-bold mb-6 text-white tracking-tight">
             One Team Across All Pillars
           </h2>
-          <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             The YMBS team works across the five pillars—not as four disconnected
             practices.
           </p>
@@ -52,7 +52,7 @@ export default function ScaleTeam() {
                 />
               </div>
               <h3 className="text-2xl font-bold text-white mb-3">{m.name}</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed">{m.areas}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{m.areas}</p>
             </motion.div>
           ))}
         </div>

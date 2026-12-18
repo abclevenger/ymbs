@@ -36,7 +36,7 @@ export default function ScalePartnerNetwork() {
           <h2 className="text-4xl md:text-6xl font-bold mb-6 text-zinc-900 tracking-tight">
             Professional Partner Network
           </h2>
-          <p className="text-xl text-zinc-500 max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             YMBS coordinates the solution. Licensed professionals handle
             regulated work independently.
           </p>

@@ -86,7 +86,7 @@ export default function BlogArticle() {
           >
             {post.title}
           </h1>
-          <div className="flex flex-wrap items-center gap-5 text-sm text-zinc-400">
+          <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
             <a
               href={mainSite(getPostAuthorLink(post))}
               className="text-primary font-medium hover:underline"
@@ -134,7 +134,7 @@ export default function BlogArticle() {
                 >
                   {getPostAuthor(post)}
                 </a>
-                <p className="text-sm text-zinc-500">
+                <p className="text-sm text-muted-foreground">
                   {post.authorApproved ? "YMBS Advisor" : "YMBS Editorial Team"}
                 </p>
               </div>
@@ -212,7 +212,7 @@ export default function BlogArticle() {
           >
             Want help applying this to your organization?
           </h2>
-          <p className="text-lg text-zinc-400 mb-10 max-w-xl mx-auto">
+          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
             Get clarity. We'll help identify what's broken and tell you what
             we'd do next.
           </p>

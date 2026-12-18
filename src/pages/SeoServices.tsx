@@ -33,7 +33,7 @@ export default function SeoServices() {
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-balance leading-tight font-serif text-white">
               Stop being the best-kept secret in your industry.
             </h1>
-            <p className="text-xl text-zinc-400 mb-10 leading-relaxed text-balance">
+            <p className="text-xl text-muted-foreground mb-10 leading-relaxed text-balance">
               Beautiful websites don't generate leads if no one can find them.
               We build data-driven SEO strategies that put your organization in
               front of the people actively searching for your services.

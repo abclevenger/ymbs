@@ -197,7 +197,7 @@ export default function Support() {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-balance leading-tight">
             How can we help <span className="text-primary">today?</span>
           </h1>
-          <p className="text-xl text-zinc-400 mb-10 max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
             Fast support for every Yellow Mountain service—all in one place.
           </p>
 
@@ -245,7 +245,7 @@ export default function Support() {
           </div>
 
           <div className="relative max-w-2xl mx-auto">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 w-5 h-5" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
             <Input
               type="text"
               placeholder="Search help articles, FAQs, tickets..."
@@ -282,7 +282,7 @@ export default function Support() {
                   <h2 className="text-3xl font-bold mb-4">
                     What do you need help with?
                   </h2>
-                  <p className="text-zinc-500">
+                  <p className="text-muted-foreground">
                     Select a category to route your ticket to the right
                     specialist.
                   </p>
@@ -330,7 +330,7 @@ export default function Support() {
               <div className="max-w-3xl mx-auto px-6" ref={formRef}>
                 <Button
                   variant="ghost"
-                  className="mb-6 -ml-4 text-zinc-500 hover:text-zinc-900"
+                  className="mb-6 -ml-4 text-muted-foreground hover:text-zinc-900"
                   onClick={() => setStep(1)}
                 >
                   <ArrowLeft className="w-4 h-4 mr-2" /> Back to Categories
@@ -345,7 +345,7 @@ export default function Support() {
                       <div className="h-2 rounded-full w-8 bg-primary transition-all" />
                       <div className="h-2 rounded-full w-4 bg-primary/50 transition-all" />
                     </div>
-                    <span className="text-sm font-bold text-zinc-400 tracking-wider uppercase">
+                    <span className="text-sm font-bold text-muted-foreground tracking-wider uppercase">
                       Step 2 of 2
                     </span>
                   </div>
@@ -355,7 +355,7 @@ export default function Support() {
                       <h2 className="text-3xl font-bold mb-2">
                         Submit a Ticket
                       </h2>
-                      <p className="text-zinc-500">
+                      <p className="text-muted-foreground">
                         Category:{" "}
                         <strong className="text-zinc-900">
                           {
@@ -567,7 +567,7 @@ export default function Support() {
                           <h3 className="text-2xl font-bold mb-2">
                             Ticket Submitted Successfully
                           </h3>
-                          <p className="text-zinc-500 mb-6">
+                          <p className="text-muted-foreground mb-6">
                             Your ticket has been routed to our support team.
                             We'll be in touch shortly.
                           </p>
@@ -618,7 +618,7 @@ export default function Support() {
                               "Submit Support Ticket"
                             )}
                           </Button>
-                          <p className="text-center text-xs text-zinc-500 mt-4">
+                          <p className="text-center text-xs text-muted-foreground mt-4">
                             By submitting this ticket, you agree to our Support
                             Terms of Service.
                           </p>

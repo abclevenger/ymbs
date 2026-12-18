@@ -136,7 +136,7 @@ export default function FourDisciplines() {
               </p>
 
               {/* Micro-transformation example — smallest, most subordinate */}
-              <p className="text-[13px] text-zinc-500 leading-relaxed italic flex-grow">
+              <p className="text-[13px] text-muted-foreground leading-relaxed italic flex-grow">
                 {d.transformation}
               </p>
 
@@ -151,7 +151,7 @@ export default function FourDisciplines() {
               {d.title === "Communications" && (
                 <Link
                   to="/scale#vital"
-                  className="text-xs font-semibold text-primary/80 hover:text-primary inline-flex items-center gap-1.5 hover:gap-2.5 transition-all mt-3"
+                  className="text-xs font-semibold text-primary hover:text-primary inline-flex items-center gap-1.5 hover:gap-2.5 transition-all mt-3"
                 >
                   See the V.I.T.A.L.™ methodology{" "}
                   <ArrowRight className="w-3 h-3" />

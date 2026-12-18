@@ -159,7 +159,7 @@ export default function StrategicPlanning() {
               >
                 The YMBS Approach
               </h2>
-              <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 Strategy + execution. Not one without the other.
               </p>
             </div>
@@ -182,7 +182,7 @@ export default function StrategicPlanning() {
                     >
                       {step.title}
                     </h3>
-                    <p className="text-zinc-400 leading-relaxed">{step.desc}</p>
+                    <p className="text-muted-foreground leading-relaxed">{step.desc}</p>
                   </div>
                 );
               })}
@@ -257,7 +257,7 @@ export default function StrategicPlanning() {
             >
               Stop planning. Start executing.
             </h2>
-            <p className="text-lg text-zinc-400 mb-12 max-w-xl mx-auto">
+            <p className="text-lg text-muted-foreground mb-12 max-w-xl mx-auto">
               In 30 minutes, we'll help identify what's holding your
               organization back and tell you what we'd do next.
             </p>
@@ -271,14 +271,14 @@ export default function StrategicPlanning() {
             </Link>
             <Link
               to="/scale/assessment"
-              className="mt-6 inline-block text-sm font-medium text-zinc-400 hover:text-white transition-colors"
+              className="mt-6 inline-block text-sm font-medium text-muted-foreground hover:text-white transition-colors"
               onClick={() =>
                 track.discoveryCallClick("sp_scale_cta", "StrategicPlanning")
               }
             >
               Take the SCALE™ Assessment →
             </Link>
-            <p className="mt-6 text-sm text-zinc-500">
+            <p className="mt-6 text-sm text-muted-foreground">
               No obligation. No hard pitch. Just clarity.
             </p>
           </div>

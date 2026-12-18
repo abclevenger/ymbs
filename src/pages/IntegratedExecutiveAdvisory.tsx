@@ -173,7 +173,7 @@ export default function IntegratedExecutiveAdvisory() {
               One organization. One roadmap. The right expertise at the right
               time.
             </p>
-            <p className="text-lg text-zinc-400 max-w-3xl mx-auto text-balance mb-10">
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto text-balance mb-10">
               Senior expertise across operations, technology, communications,
               and leadership—working from one coordinated plan. Not four
               unrelated consultants. One coordinated executive advisory team.
@@ -270,7 +270,7 @@ export default function IntegratedExecutiveAdvisory() {
               >
                 How the engagement works
               </h2>
-              <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 A structured, ongoing advisory relationship—not a one-time
                 project. The client should not pay for unnecessary involvement
                 from every expert every month. The value is access and
@@ -296,7 +296,7 @@ export default function IntegratedExecutiveAdvisory() {
                     >
                       {item.title}
                     </h3>
-                    <p className="text-zinc-400 leading-relaxed">{item.desc}</p>
+                    <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
                   </div>
                 );
               })}
@@ -561,7 +561,7 @@ export default function IntegratedExecutiveAdvisory() {
             >
               Senior leadership capacity. Without four executive salaries.
             </h2>
-            <p className="text-lg text-zinc-400 mb-12 max-w-xl mx-auto">
+            <p className="text-lg text-muted-foreground mb-12 max-w-xl mx-auto">
               Let's talk about whether Integrated Executive Advisory is the
               right fit for your organization.
             </p>

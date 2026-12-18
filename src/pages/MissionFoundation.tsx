@@ -87,7 +87,7 @@ export default function MissionFoundation() {
               leadership, communications, and technology—built for
               mission-driven organizations.
             </p>
-            <p className="text-lg text-zinc-400 max-w-2xl mx-auto mb-10">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
               Assess identifies the problem. Mission Foundation helps build the
               solution.
             </p>
@@ -164,7 +164,7 @@ export default function MissionFoundation() {
               >
                 Where Mission Foundation fits
               </h2>
-              <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 Mission Foundation sits within the BUILD layer of the YMBS
                 engagement model.
               </p>
@@ -205,7 +205,7 @@ export default function MissionFoundation() {
                   >
                     {s.title}
                   </h3>
-                  <p className="text-zinc-400 leading-relaxed mb-6 flex-grow">
+                  <p className="text-muted-foreground leading-relaxed mb-6 flex-grow">
                     {s.desc}
                   </p>
                   {s.link && (
@@ -234,7 +234,7 @@ export default function MissionFoundation() {
             >
               Not sure which framework you need?
             </h2>
-            <p className="text-lg text-zinc-400 mb-12 max-w-xl mx-auto">
+            <p className="text-lg text-muted-foreground mb-12 max-w-xl mx-auto">
               Get clarity. We'll help you identify the right starting point.
             </p>
             <Link to="/contact">
@@ -245,7 +245,7 @@ export default function MissionFoundation() {
                 Get Clarity
               </Button>
             </Link>
-            <p className="mt-6 text-sm text-zinc-500">
+            <p className="mt-6 text-sm text-muted-foreground">
               No obligation. No hard pitch. Just clarity.
             </p>
           </div>

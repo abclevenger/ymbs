@@ -62,7 +62,7 @@ export default function MichelleExperience() {
             >
               Problems Michelle helps solve
             </h2>
-            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               The moments that decide whether leadership earns trust—or loses
               it.
             </p>

@@ -81,7 +81,7 @@ export default function Blog() {
             ))}
           </div>
           <div className="relative w-full md:w-72 shrink-0">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
               placeholder="Search articles..."
               className="pl-9 bg-white"
@@ -133,7 +133,7 @@ export default function Blog() {
                       <span className="text-xs font-bold text-primary uppercase tracking-wider">
                         {post.category}
                       </span>
-                      <span className="text-xs text-zinc-500">{post.date}</span>
+                      <span className="text-xs text-muted-foreground">{post.date}</span>
                     </div>
                     <h3
                       className="text-xl font-bold mb-3 text-[#1A2433]"
@@ -151,7 +151,7 @@ export default function Blog() {
                     <p className="text-zinc-600 text-sm leading-relaxed mb-4 flex-grow">
                       {post.excerpt}
                     </p>
-                    <div className="flex items-center gap-3 text-xs text-zinc-400 mb-4">
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
                       <span>
                         By{" "}
                         <a
@@ -188,7 +188,7 @@ export default function Blog() {
               <h3 className="text-2xl font-bold mb-2 text-[#1A2433]">
                 No articles found
               </h3>
-              <p className="text-zinc-500">
+              <p className="text-muted-foreground">
                 Try adjusting your search or category filter.
               </p>
               <Button
@@ -215,7 +215,7 @@ export default function Blog() {
           >
             Ready to fix what's holding your organization back?
           </h2>
-          <p className="text-lg text-zinc-400 mb-10 max-w-xl mx-auto">
+          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
             Get clarity. We'll help identify what's broken and tell you what
             we'd do next.
           </p>

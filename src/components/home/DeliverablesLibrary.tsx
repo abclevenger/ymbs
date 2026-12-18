@@ -97,7 +97,7 @@ export default function DeliverablesLibrary() {
           </p>
           <Link
             to="/client-results"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-primary/80"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-primary"
           >
             See more deliverables
             <ArrowRight className="h-4 w-4" />

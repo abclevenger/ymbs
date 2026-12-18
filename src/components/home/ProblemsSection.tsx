@@ -144,7 +144,7 @@ export default function ProblemsSection() {
                 key={i}
                 className="card-light rounded-2xl p-8 flex flex-col"
               >
-                <p className="text-xs font-bold uppercase tracking-wider mb-2 text-zinc-400">
+                <p className="text-xs font-bold uppercase tracking-wider mb-2 text-muted-foreground">
                   Problem
                 </p>
                 <p className="text-[15px] text-zinc-600 mb-5 leading-relaxed">

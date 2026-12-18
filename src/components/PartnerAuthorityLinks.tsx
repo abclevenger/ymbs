@@ -81,7 +81,7 @@ export default function PartnerAuthorityLinks({
                       <ArrowRight className="w-3.5 h-3.5 text-primary shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
                       <span>
                         <span className="font-medium">{ins.title}</span>
-                        <span className="block text-xs text-zinc-400 mt-0.5">
+                        <span className="block text-xs text-muted-foreground mt-0.5">
                           {ins.category} · {getPostReadTime(ins)}
                         </span>
                       </span>

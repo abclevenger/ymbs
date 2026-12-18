@@ -395,7 +395,7 @@ export default function Communications() {
               understood across the organization.{" "}
               <Link
                 to="/scale"
-                className="text-primary hover:text-primary/80 underline underline-offset-4"
+                className="text-primary hover:text-primary underline underline-offset-4"
               >
                 Learn how SCALE™ works →
               </Link>

@@ -73,7 +73,7 @@ export function Testimonial({
           {data.organization ? ` · ${data.organization}` : ""}
         </p>
         {data.verified && (
-          <p className="text-xs text-zinc-400 mt-2 flex items-center gap-1">
+          <p className="text-xs text-muted-foreground mt-2 flex items-center gap-1">
             <CheckCircle2 className="w-3 h-3" /> Verified client testimonial
           </p>
         )}
@@ -357,7 +357,7 @@ export function BeforeAfter({
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider mb-2 text-zinc-400">
+          <p className="text-xs font-bold uppercase tracking-wider mb-2 text-muted-foreground">
             Before
           </p>
           <p
@@ -414,8 +414,10 @@ export function ProofStrip({
   const isDark = variant === "dark";
   return (
     <div
+      // zinc-500 (#71717a) on the cream band (#f4f3f0) measures 4.35:1, just
+      // under the 4.5:1 AA threshold for this text size. zinc-600 is 7.0:1.
       className={`flex flex-wrap items-center justify-center gap-x-6 gap-y-3 ${
-        isDark ? "text-white/60" : "text-zinc-500"
+        isDark ? "text-white/60" : "text-zinc-600"
       }`}
     >
       {items.map((item, i) => (

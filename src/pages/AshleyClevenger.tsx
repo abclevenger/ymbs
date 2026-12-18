@@ -105,7 +105,7 @@ export default function AshleyClevenger() {
             </motion.h1>
             <motion.p
               variants={fadeUp}
-              className="text-lg text-zinc-400 mb-6 max-w-3xl mx-auto leading-relaxed text-balance"
+              className="text-lg text-muted-foreground mb-6 max-w-3xl mx-auto leading-relaxed text-balance"
             >
               He connects business, technology, and sales operations—building
               CRM, automation, AI, and revenue systems that turn disconnected
@@ -150,7 +150,7 @@ export default function AshleyClevenger() {
             >
               Built in environments where systems cannot fail.
             </h2>
-            <div className="space-y-6 text-lg text-zinc-400 leading-relaxed">
+            <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
               <p>
                 Ashley brings 21+ years of experience across mission-critical
                 systems where downtime was not an option. His background
@@ -197,7 +197,7 @@ export default function AshleyClevenger() {
                   <p className="text-2xl font-bold text-primary mb-1">
                     {s.stat}
                   </p>
-                  <p className="text-sm text-zinc-400 font-medium">{s.label}</p>
+                  <p className="text-sm text-muted-foreground font-medium">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -261,7 +261,7 @@ export default function AshleyClevenger() {
                     <h3 className="text-xl font-bold mb-3 text-white">
                       {item.title}
                     </h3>
-                    <p className="text-zinc-400 leading-relaxed">{item.desc}</p>
+                    <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
                   </div>
                 );
               })}
@@ -286,7 +286,7 @@ export default function AshleyClevenger() {
                 <h3 className="text-xl font-bold mb-3 text-white">
                   Technology Strategy & Systems
                 </h3>
-                <p className="text-zinc-400 mb-4">
+                <p className="text-muted-foreground mb-4">
                   Assess, right-size, and implement your technology stack
                   without the vendor chaos.
                 </p>
@@ -301,7 +301,7 @@ export default function AshleyClevenger() {
                 <h3 className="text-xl font-bold mb-3 text-white">
                   Free Technology Assessment
                 </h3>
-                <p className="text-zinc-400 mb-4">
+                <p className="text-muted-foreground mb-4">
                   Get a clear inventory of what you have and what's slowing your
                   team down.
                 </p>
@@ -322,7 +322,7 @@ export default function AshleyClevenger() {
             >
               When to call Ashley
             </h2>
-            <p className="text-lg text-zinc-400 leading-relaxed">
+            <p className="text-lg text-muted-foreground leading-relaxed">
               Technology decisions are getting expensive, fragmented, risky, or
               difficult to implement.
             </p>

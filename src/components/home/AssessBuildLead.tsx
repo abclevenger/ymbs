@@ -87,7 +87,7 @@ export default function AssessBuildLead() {
             A clear path from understanding what's holding you back to
             implementing solutions and sustaining the gains.
           </p>
-          <p className="text-sm text-zinc-500 mt-3 max-w-xl mx-auto">
+          <p className="text-sm text-muted-foreground mt-3 max-w-xl mx-auto">
             The engagement models define how you work with us. Assess → Build →
             Lead defines how we approach your transformation.
           </p>
@@ -124,7 +124,7 @@ export default function AssessBuildLead() {
               </p>
 
               <div className="mt-auto pt-5 border-t border-zinc-200">
-                <p className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
                   What you receive
                 </p>
                 <ul className="space-y-2">
@@ -149,7 +149,7 @@ export default function AssessBuildLead() {
         </div>
 
         {/* Connecting note: engagement models vs Assess → Build → Lead */}
-        <p className="text-center text-sm text-zinc-500 mt-10 max-w-2xl mx-auto">
+        <p className="text-center text-sm text-muted-foreground mt-10 max-w-2xl mx-auto">
           The engagement models define how you work with us.{" "}
           <span className="text-[#1A2433] font-semibold">
             Assess → Build → Lead

@@ -365,7 +365,7 @@ export default function ProfessionalServices() {
                     {tier.title}
                   </h3>
                   <p
-                    className={`text-base mb-8 leading-relaxed flex-grow ${tier.featured ? "text-zinc-400" : "text-zinc-600"}`}
+                    className={`text-base mb-8 leading-relaxed flex-grow ${tier.featured ? "text-muted-foreground" : "text-zinc-600"}`}
                   >
                     {tier.desc}
                   </p>
@@ -443,7 +443,7 @@ export default function ProfessionalServices() {
             >
               Your next breakthrough may start with one conversation.
             </h2>
-            <p className="text-lg text-zinc-400 mb-10 max-w-xl mx-auto leading-relaxed">
+            <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto leading-relaxed">
               In 30 minutes, we'll help identify what's actually holding your
               firm back and tell you what we'd do next.
             </p>
@@ -456,7 +456,7 @@ export default function ProfessionalServices() {
                 Get Clarity
               </Button>
             </Link>
-            <p className="text-sm text-zinc-500 font-medium mt-6">
+            <p className="text-sm text-muted-foreground font-medium mt-6">
               No obligation. No hard pitch. Just clarity.
             </p>
           </motion.div>

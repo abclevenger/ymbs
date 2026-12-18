@@ -209,7 +209,7 @@ export default function LawFirmTechnology() {
                 </Button>
               </Link>
             </div>
-            <p className="mt-6 text-sm text-zinc-500">
+            <p className="mt-6 text-sm text-muted-foreground">
               Based in Florida. Serving law firms nationally.
             </p>
           </div>
@@ -217,7 +217,7 @@ export default function LawFirmTechnology() {
 
         {/* TRUST STRIP */}
         <section className="bg-white border-b border-zinc-200 py-8">
-          <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-bold uppercase tracking-widest text-zinc-500">
+          <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-bold uppercase tracking-widest text-muted-foreground">
             <span className="flex items-center gap-2">
               <Shield className="w-4 h-4 text-primary" /> Vendor-Neutral
             </span>
@@ -344,7 +344,7 @@ export default function LawFirmTechnology() {
               >
                 Vendor-neutral. Implementation-focused.
               </h2>
-              <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 We don't sell software. We don't get kickbacks. We evaluate what
                 actually fits your firm, implement it, and make sure your team
                 uses it.
@@ -365,7 +365,7 @@ export default function LawFirmTechnology() {
                   >
                     {step.title}
                   </h3>
-                  <p className="text-zinc-400 leading-relaxed">{step.desc}</p>
+                  <p className="text-muted-foreground leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>
@@ -395,7 +395,7 @@ export default function LawFirmTechnology() {
               </h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                     Problem
                   </p>
                   <p className="text-base text-zinc-600 leading-relaxed mb-4">
@@ -404,7 +404,7 @@ export default function LawFirmTechnology() {
                     and walk-ins. No unified CRM. No automated intake routing.
                     Staff manually entered data into three separate systems.
                   </p>
-                  <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                     YMBS Approach
                   </p>
                   <p className="text-base text-zinc-600 leading-relaxed">
@@ -528,7 +528,7 @@ export default function LawFirmTechnology() {
                 <h4 className="text-lg font-bold mb-2 text-[#1A2433]">
                   Law Firm Authority & PR System
                 </h4>
-                <p className="text-sm text-zinc-500 mb-4 flex-grow">
+                <p className="text-sm text-muted-foreground mb-4 flex-grow">
                   Build a messaging framework, media toolkit, and authority
                   content engine that positions your partners as industry
                   leaders.
@@ -544,7 +544,7 @@ export default function LawFirmTechnology() {
                 <h4 className="text-lg font-bold mb-2 text-[#1A2433]">
                   Executive Communications
                 </h4>
-                <p className="text-sm text-zinc-500 mb-4 flex-grow">
+                <p className="text-sm text-muted-foreground mb-4 flex-grow">
                   Prepare partners for media interviews, public statements, and
                   high-stakes stakeholder communication.
                 </p>
@@ -559,7 +559,7 @@ export default function LawFirmTechnology() {
                 <h4 className="text-lg font-bold mb-2 text-[#1A2433]">
                   Technology Systems Assessment
                 </h4>
-                <p className="text-sm text-zinc-500 mb-4 flex-grow">
+                <p className="text-sm text-muted-foreground mb-4 flex-grow">
                   Get a full audit of your current technology stack with a
                   prioritized implementation roadmap.
                 </p>
@@ -594,7 +594,7 @@ export default function LawFirmTechnology() {
             >
               Stop letting broken technology slow your firm down.
             </h2>
-            <p className="text-lg text-zinc-400 mb-12 max-w-xl mx-auto">
+            <p className="text-lg text-muted-foreground mb-12 max-w-xl mx-auto">
               In 30 minutes, we'll audit your current systems and tell you what
               we'd do next.
             </p>

@@ -220,7 +220,7 @@ export default function Technology() {
 
         {/* TRUST STRIP */}
         <section className="border-y border-white/10 bg-white/5 py-6 relative z-20">
-          <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-sm font-bold uppercase tracking-widest text-zinc-400">
+          <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-sm font-bold uppercase tracking-widest text-muted-foreground">
             <span>Trusted By Nonprofits</span>
             <span className="hidden md:inline">·</span>
             <span>Law Firms</span>
@@ -253,7 +253,7 @@ export default function Technology() {
                 <Button
                   onClick={() => navigate("/contact")}
                   variant="link"
-                  className="text-primary hover:text-primary/80 font-bold p-0 h-auto text-lg flex items-center gap-2"
+                  className="text-primary hover:text-primary font-bold p-0 h-auto text-lg flex items-center gap-2"
                 >
                   Let's fix your systems <ArrowRight className="w-5 h-5" />
                 </Button>
@@ -383,7 +383,7 @@ export default function Technology() {
                   >
                     Cybersecurity & Risk Protection
                   </h2>
-                  <p className="text-lg md:text-xl text-zinc-400 mb-8 leading-relaxed">
+                  <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
                     Strong technology requires strong security. We help
                     organizations identify vulnerabilities, implement layered
                     safeguards, and protect operations and data before an
@@ -538,18 +538,18 @@ export default function Technology() {
               </h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                     Problem
                   </p>
-                  <p className="text-base text-zinc-400 leading-relaxed mb-4">
+                  <p className="text-base text-muted-foreground leading-relaxed mb-4">
                     Leads entered through disconnected channels. Staff manually
                     copied data. Three software subscriptions didn't integrate.
                     Follow-up was sporadic.
                   </p>
-                  <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                     YMBS Approach
                   </p>
-                  <p className="text-base text-zinc-400 leading-relaxed">
+                  <p className="text-base text-muted-foreground leading-relaxed">
                     Mapped the entire intake process, consolidated the tech
                     stack into one platform, and built automated multi-channel
                     follow-up workflows.
@@ -637,7 +637,7 @@ export default function Technology() {
                 review, cybersecurity risk review, AI/automation opportunities,
                 vendor review, and a prioritized roadmap.
               </p>
-              <p className="text-sm text-zinc-500 mb-6 italic">
+              <p className="text-sm text-muted-foreground mb-6 italic">
                 Professional assessments are scoped based on organization size
                 and complexity.
               </p>
@@ -779,7 +779,7 @@ export default function Technology() {
               </div>
               <div className="grid md:grid-cols-3 gap-6">
                 <div>
-                  <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                     Problem
                   </p>
                   <p className="text-base text-[#526172] leading-relaxed">
@@ -820,7 +820,7 @@ export default function Technology() {
             >
               Ready to make your tech feel calm again?
             </h2>
-            <p className="text-xl text-zinc-400 mb-10 leading-relaxed">
+            <p className="text-xl text-muted-foreground mb-10 leading-relaxed">
               Schedule a discovery call to explore how technology strategy and
               digital transformation can support your mission.
             </p>
@@ -835,7 +835,7 @@ export default function Technology() {
               </Button>
             </div>
 
-            <p className="text-sm text-zinc-500 font-medium">
+            <p className="text-sm text-muted-foreground font-medium">
               No obligation. No pitch. 30 minutes.
             </p>
           </div>

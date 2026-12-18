@@ -160,7 +160,7 @@ export default function EngagementModels() {
               </ul>
 
               <div className="mt-auto pt-5 border-t border-zinc-200">
-                <p className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
                   Best fit
                 </p>
                 <p className="text-sm text-zinc-600 leading-relaxed mb-4">
@@ -171,7 +171,7 @@ export default function EngagementModels() {
                   onClick={() =>
                     track.discoveryCallClick(`engagement_${m.cta.pillar}`)
                   }
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary/80 transition-colors group"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary transition-colors group"
                 >
                   {m.cta.label}
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -184,7 +184,7 @@ export default function EngagementModels() {
         {/* Connecting note: engagement models vs Assess → Build → Lead */}
         <motion.p
           variants={fadeUp}
-          className="text-center text-sm text-zinc-500 mt-10 max-w-2xl mx-auto"
+          className="text-center text-sm text-muted-foreground mt-10 max-w-2xl mx-auto"
         >
           These engagement models define how you work with YMBS.{" "}
           <span className="text-[#1A2433] font-semibold">

@@ -121,7 +121,7 @@ export default function InsightsArticle() {
           >
             {post.title}
           </h1>
-          <div className="flex flex-wrap items-center gap-5 text-sm text-zinc-400">
+          <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
             <Link
               to={getPostAuthorLink(post)}
               onClick={() =>
@@ -234,7 +234,7 @@ export default function InsightsArticle() {
                 >
                   {getPostAuthor(post)}
                 </Link>
-                <p className="text-sm text-zinc-500">
+                <p className="text-sm text-muted-foreground">
                   {post.authorApproved ? "YMBS Advisor" : "YMBS Editorial Team"}
                 </p>
               </div>
@@ -253,7 +253,7 @@ export default function InsightsArticle() {
             <Link to="/assessments">
               <Button
                 variant="ghost"
-                className="font-semibold rounded-full text-zinc-500 hover:text-primary transition-all"
+                className="font-semibold rounded-full text-muted-foreground hover:text-primary transition-all"
               >
                 Find the real problem <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
@@ -321,7 +321,7 @@ export default function InsightsArticle() {
           >
             Want help applying this to your organization?
           </h2>
-          <p className="text-lg text-zinc-400 mb-10 max-w-xl mx-auto">
+          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
             Get clarity. We'll help identify what's broken and tell you what
             we'd do next.
           </p>

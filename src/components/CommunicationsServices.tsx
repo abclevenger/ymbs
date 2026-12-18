@@ -79,7 +79,7 @@ export default function CommunicationsServices() {
                   >
                     {svc.title}
                   </h3>
-                  <p className="text-sm text-zinc-500 mb-5 font-medium">
+                  <p className="text-sm text-muted-foreground mb-5 font-medium">
                     {svc.best}
                   </p>
                   <ul className="space-y-2 flex-grow">
@@ -97,7 +97,7 @@ export default function CommunicationsServices() {
               );
             })}
           </div>
-          <p className="text-center text-sm text-zinc-500 italic mt-8">
+          <p className="text-center text-sm text-muted-foreground italic mt-8">
             Engagements are scoped to the organization's needs.
           </p>
         </div>

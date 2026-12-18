@@ -293,7 +293,7 @@ export default function ScaleSection() {
                         >
                           {p.name}
                         </span>
-                        <span className="block text-sm text-zinc-400 leading-relaxed">
+                        <span className="block text-sm text-muted-foreground leading-relaxed">
                           {p.desc}
                         </span>
                       </span>
@@ -576,7 +576,7 @@ export default function ScaleSection() {
           transition={{ duration: 0.7, delay: 0.6 }}
           className="max-w-2xl mx-auto text-center border border-white/10 rounded-xl px-6 py-5 bg-white/[0.03] scroll-mt-28 mt-8"
         >
-          <p className="text-sm text-zinc-400 leading-relaxed">
+          <p className="text-sm text-muted-foreground leading-relaxed">
             For Communications, campaigns follow{" "}
             <span className="font-semibold text-zinc-200">
               V.I.T.A.L.&trade;
@@ -594,7 +594,7 @@ export default function ScaleSection() {
           transition={{ duration: 0.7, delay: 0.7 }}
           className="max-w-3xl mx-auto mt-8 border-t border-white/10 pt-6"
         >
-          <p className="text-[13px] md:text-sm text-zinc-400 leading-relaxed">
+          <p className="text-[13px] md:text-sm text-muted-foreground leading-relaxed">
             <span className="font-semibold text-zinc-200">
               Legal &amp; Governance Disclosure:
             </span>{" "}

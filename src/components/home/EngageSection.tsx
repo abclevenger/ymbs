@@ -158,7 +158,7 @@ export default function EngageSection() {
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
-            <p className="text-sm text-zinc-400 text-center sm:text-left max-w-xs">
+            <p className="text-sm text-muted-foreground text-center sm:text-left max-w-xs">
               Individual capabilities and specialists are available when deeper
               help is needed.
             </p>

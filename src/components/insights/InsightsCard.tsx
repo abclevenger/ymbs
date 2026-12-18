@@ -49,8 +49,8 @@ export default function InsightsCard({
           <span className="font-bold uppercase tracking-wider text-primary">
             {post.category}
           </span>
-          <span className="text-zinc-500">{dateLabel}</span>
-          <span className="flex items-center gap-1 text-zinc-500">
+          <span className="text-muted-foreground">{dateLabel}</span>
+          <span className="flex items-center gap-1 text-muted-foreground">
             <Clock aria-hidden="true" className="h-3 w-3" />
             {/* getPostReadTime already returns "N min read" — never append the unit. */}
             {getPostReadTime(post)}
@@ -66,7 +66,7 @@ export default function InsightsCard({
           </Link>
         </h3>
 
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
           {post.excerpt}
         </p>
 

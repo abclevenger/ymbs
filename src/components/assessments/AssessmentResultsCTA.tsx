@@ -130,7 +130,7 @@ export default function AssessmentResultsCTA({
         )}
       </div>
 
-      <p className="text-sm text-zinc-400 text-center">
+      <p className="text-sm text-muted-foreground text-center">
         30 minutes · No obligation · Leave with clearer priorities
       </p>
     </div>

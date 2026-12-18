@@ -72,7 +72,7 @@ export function Footer() {
 
           {/* Who We Help — same audience order as primary navigation */}
           <div>
-            <h4 className="font-bold mb-3 text-white text-sm">Who We Help</h4>
+            <h2 className="font-bold mb-3 text-white text-sm">Who We Help</h2>
             <ul className="space-y-1.5 text-xs text-white/60">
               <li>
                 <a
@@ -119,7 +119,7 @@ export function Footer() {
 
           {/* Capabilities */}
           <div>
-            <h4 className="font-bold mb-3 text-white text-sm">Capabilities</h4>
+            <h2 className="font-bold mb-3 text-white text-sm">Capabilities</h2>
             <ul className="space-y-1.5 text-xs text-white/60">
               <li>
                 <a
@@ -166,7 +166,7 @@ export function Footer() {
 
           {/* Get Started */}
           <div>
-            <h4 className="font-bold mb-3 text-white text-sm">Get Started</h4>
+            <h2 className="font-bold mb-3 text-white text-sm">Get Started</h2>
             <ul className="space-y-1.5 text-xs text-white/60">
               <li>
                 <a
@@ -214,7 +214,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-bold mb-3 text-white text-sm">Contact</h4>
+            <h2 className="font-bold mb-3 text-white text-sm">Contact</h2>
             <ul className="space-y-1.5 text-xs text-white/60">
               <li>
                 <a href="tel:+14077837496" className="hover:text-primary">

@@ -30,7 +30,7 @@ export default function ScaleStages() {
           <h2 className="text-4xl md:text-6xl font-bold mb-6 text-zinc-900 tracking-tight">
             The Five Pillars
           </h2>
-          <p className="text-xl text-zinc-500 max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             A complete view of your business readiness across five dimensions.
           </p>
         </motion.div>

@@ -101,7 +101,7 @@ export default function ClientResults() {
                 <Credential key={i} data={cred} variant="light" />
               ))}
             </div>
-            <p className="text-center text-sm text-zinc-500 italic mt-8">
+            <p className="text-center text-sm text-muted-foreground italic mt-8">
               Additional credentials will be added as they are verified.
             </p>
           </div>
@@ -249,7 +249,7 @@ export default function ClientResults() {
                 </div>
               ))}
             </div>
-            <p className="text-center text-sm text-zinc-500 italic mt-8 max-w-2xl mx-auto">
+            <p className="text-center text-sm text-muted-foreground italic mt-8 max-w-2xl mx-auto">
               Example work products shown for illustration. Actual deliverables
               depend on the organization, scope, and priorities of each
               engagement.

@@ -14,7 +14,7 @@ export default function WhatHappensSection() {
             <h3 className="font-bold text-[#1A2433] mb-2">
               30-minute conversation
             </h3>
-            <p className="text-sm text-zinc-500">Understand the situation.</p>
+            <p className="text-sm text-muted-foreground">Understand the situation.</p>
           </div>
           <div>
             <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
@@ -23,7 +23,7 @@ export default function WhatHappensSection() {
             <h3 className="font-bold text-[#1A2433] mb-2">
               Identify likely root cause
             </h3>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-muted-foreground">
               Determine which disciplines may be involved.
             </p>
           </div>
@@ -34,7 +34,7 @@ export default function WhatHappensSection() {
             <h3 className="font-bold text-[#1A2433] mb-2">
               Recommend the next step
             </h3>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-muted-foreground">
               Assessment, project, fractional support, or no engagement.
             </p>
           </div>
@@ -43,7 +43,7 @@ export default function WhatHappensSection() {
               <span className="text-primary font-bold text-lg">4</span>
             </div>
             <h3 className="font-bold text-[#1A2433] mb-2">No obligation</h3>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-muted-foreground">
               No unnecessary sales pressure.
             </p>
           </div>

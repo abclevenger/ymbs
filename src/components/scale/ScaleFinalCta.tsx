@@ -10,7 +10,7 @@ export default function ScaleFinalCta() {
         <h2 className="text-4xl md:text-6xl font-bold mb-8 text-white tracking-tight leading-tight">
           Find out if your business is ready for what comes next.
         </h2>
-        <p className="text-xl text-zinc-400 mb-14 max-w-2xl mx-auto">
+        <p className="text-xl text-muted-foreground mb-14 max-w-2xl mx-auto">
           Take the free SCALE&trade; Assessment and get your personalized
           scorecard in under 10 minutes.
         </p>

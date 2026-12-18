@@ -23,7 +23,7 @@ export default function BrowseByExpertise({
         >
           Browse by expertise
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Our advisors publish on the disciplines they work in every day. Read
           their guidance, then go straight to the person who handles that
           problem.
@@ -50,7 +50,7 @@ export default function BrowseByExpertise({
               <h3 className="mt-4 text-base font-bold text-white">
                 {expert.name}
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 {expert.title}
               </p>
 
@@ -76,7 +76,7 @@ export default function BrowseByExpertise({
                 {count > 0 ? (
                   <Link
                     to={`/insights?author=${encodeURIComponent(expert.name)}`}
-                    className="block text-xs text-zinc-400 hover:text-white"
+                    className="block text-xs text-muted-foreground hover:text-white"
                   >
                     {count} {count === 1 ? "article" : "articles"} by{" "}
                     {expert.name.split(" ")[0]}
@@ -84,7 +84,7 @@ export default function BrowseByExpertise({
                 ) : (
                   // No published articles yet — a filter link here would land
                   // the reader on an empty directory.
-                  <span className="block text-xs text-zinc-500">
+                  <span className="block text-xs text-muted-foreground">
                     Articles coming soon
                   </span>
                 )}

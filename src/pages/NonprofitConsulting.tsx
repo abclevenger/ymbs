@@ -192,7 +192,7 @@ export default function NonprofitConsulting() {
                 </Button>
               </Link>
             </div>
-            <p className="mt-6 text-sm text-zinc-500">
+            <p className="mt-6 text-sm text-muted-foreground">
               Based in Florida. Serving nonprofits nationally.
             </p>
           </div>
@@ -200,7 +200,7 @@ export default function NonprofitConsulting() {
 
         {/* TRUST STRIP */}
         <section className="bg-white border-b border-zinc-200 py-8">
-          <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-bold uppercase tracking-widest text-zinc-500">
+          <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-bold uppercase tracking-widest text-muted-foreground">
             <span className="flex items-center gap-2">
               <Shield className="w-4 h-4 text-primary" /> Veteran-Owned
             </span>
@@ -272,7 +272,7 @@ export default function NonprofitConsulting() {
               >
                 One team. Four disciplines. One mission moving forward.
               </h2>
-              <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 Most nonprofits hire separate consultants for each area. YMBS
                 brings them together.
               </p>
@@ -297,7 +297,7 @@ export default function NonprofitConsulting() {
                     >
                       {pillar.title}
                     </h3>
-                    <p className="text-zinc-400 leading-relaxed mb-6 flex-grow">
+                    <p className="text-muted-foreground leading-relaxed mb-6 flex-grow">
                       {pillar.desc}
                     </p>
                     <span className="text-primary font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
@@ -333,7 +333,7 @@ export default function NonprofitConsulting() {
               </h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                     Problem
                   </p>
                   <p className="text-base text-zinc-600 leading-relaxed mb-4">
@@ -343,7 +343,7 @@ export default function NonprofitConsulting() {
                     integrated. Staff spent hours manually moving data between
                     systems.
                   </p>
-                  <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                     YMBS Approach
                   </p>
                   <p className="text-base text-zinc-600 leading-relaxed">
@@ -499,7 +499,7 @@ export default function NonprofitConsulting() {
             >
               Your mission deserves systems that can keep up.
             </h2>
-            <p className="text-lg text-zinc-400 mb-12 max-w-xl mx-auto">
+            <p className="text-lg text-muted-foreground mb-12 max-w-xl mx-auto">
               In 30 minutes, we'll help identify what's holding your nonprofit
               back and tell you what we'd do next.
             </p>

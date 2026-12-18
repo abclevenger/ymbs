@@ -254,7 +254,7 @@ export default function ScaleAssessment() {
         <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">
           Is your business ready for what comes next?
         </h1>
-        <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
+        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
           Answer {totalQuestions} questions across five pillars. Get your SCALE™
           Score in under 10 minutes.
         </p>
@@ -332,7 +332,7 @@ export default function ScaleAssessment() {
                     {pillars[currentPillar].name}
                   </span>
                 </span>
-                <span className="text-sm font-medium text-zinc-500">
+                <span className="text-sm font-medium text-muted-foreground">
                   {Math.round(progress)}% complete
                 </span>
               </div>
@@ -357,7 +357,7 @@ export default function ScaleAssessment() {
                 >
                   {pillars[currentPillar].letter}
                 </div>
-                <span className="text-sm font-bold text-zinc-500 uppercase tracking-widest">
+                <span className="text-sm font-bold text-muted-foreground uppercase tracking-widest">
                   Question {currentQuestion + 1} of{" "}
                   {pillars[currentPillar].questions.length}
                 </span>
@@ -370,7 +370,7 @@ export default function ScaleAssessment() {
                 >
                   {pillars[currentPillar].questions[currentQuestion].text}
                 </legend>
-                <p className="text-sm text-zinc-500 mb-8">
+                <p className="text-sm text-muted-foreground mb-8">
                   Choose the option that fits best. You can review earlier
                   answers using the Back button.
                 </p>
@@ -455,7 +455,7 @@ export default function ScaleAssessment() {
               <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 tracking-tight mb-4">
                 Your SCALE™ Scorecard
               </h2>
-              <p className="text-lg text-zinc-500">
+              <p className="text-lg text-muted-foreground">
                 A complete view of your business readiness across five pillars.
               </p>
             </motion.div>
@@ -467,14 +467,14 @@ export default function ScaleAssessment() {
               variants={fadeUp}
               className="card-light rounded-3xl p-10 md:p-14 mb-8 text-center"
             >
-              <p className="text-sm font-bold text-zinc-500 uppercase tracking-widest mb-4">
+              <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-4">
                 Overall SCALE™ Score
               </p>
               <div className="relative inline-flex items-center justify-center mb-4">
                 <div className="text-7xl md:text-8xl font-bold text-primary">
                   {overallScore}
                 </div>
-                <span className="text-2xl text-zinc-400 font-bold absolute -right-8 bottom-2">
+                <span className="text-2xl text-muted-foreground font-bold absolute -right-8 bottom-2">
                   /100
                 </span>
               </div>
@@ -663,8 +663,8 @@ export default function ScaleAssessment() {
             {/* Scorecard Disclaimer */}
             <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-6">
               <div className="flex items-start gap-3">
-                <FileWarning className="w-5 h-5 text-zinc-400 shrink-0 mt-0.5" />
-                <p className="text-sm text-zinc-500 leading-relaxed">
+                <FileWarning className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   <span className="font-bold">Scorecard Disclaimer: </span>
                   This scorecard is a business-readiness diagnostic based on
                   self-reported answers. It is not legal, tax, accounting, or

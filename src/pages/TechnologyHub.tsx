@@ -326,7 +326,7 @@ export default function TechnologyHub() {
             </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="text-lg text-zinc-400 mb-12 max-w-2xl mx-auto text-center leading-relaxed"
+              className="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto text-center leading-relaxed"
             >
               Recommendations are based on what fits your organization—not
               commissions or partner kickbacks. We assess, select, implement,
@@ -352,7 +352,7 @@ export default function TechnologyHub() {
                   >
                     {step.title}
                   </h3>
-                  <p className="text-zinc-400 text-sm leading-relaxed">
+                  <p className="text-muted-foreground text-sm leading-relaxed">
                     {step.desc}
                   </p>
                 </motion.div>
@@ -536,7 +536,7 @@ export default function TechnologyHub() {
                 >
                   Ashley Clevenger
                 </h3>
-                <p className="text-sm text-zinc-500 mb-4">
+                <p className="text-sm text-muted-foreground mb-4">
                   Business Technology, Growth & Sales Operations
                 </p>
                 <p className="text-zinc-600 leading-relaxed mb-6">
@@ -653,11 +653,11 @@ export default function TechnologyHub() {
             >
               Ready to make your tech feel calm again?
             </h2>
-            <p className="text-lg text-zinc-400 mb-4 max-w-xl mx-auto leading-relaxed">
+            <p className="text-lg text-muted-foreground mb-4 max-w-xl mx-auto leading-relaxed">
               In 30 minutes, we'll help identify what's actually holding your
               organization back and tell you what we'd do next.
             </p>
-            <p className="text-sm text-zinc-500 mb-10">
+            <p className="text-sm text-muted-foreground mb-10">
               30 minutes • No obligation • Leave with clearer priorities
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">

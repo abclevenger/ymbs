@@ -114,7 +114,7 @@ export default function CompanyProfile() {
                     <Icon className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-zinc-400 uppercase tracking-wider mb-1">
+                    <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">
                       {item.label}
                     </p>
                     <p className="text-base font-medium text-[#1A2433]">
@@ -139,7 +139,7 @@ export default function CompanyProfile() {
             >
               The Four-Pillar Model
             </h2>
-            <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               One integrated advisory team across four disciplines.
             </p>
           </div>
@@ -271,7 +271,7 @@ export default function CompanyProfile() {
             >
               Engagement Model
             </h2>
-            <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Three levels of engagement, from diagnosis to ongoing executive
               support.
             </p>
@@ -311,7 +311,7 @@ export default function CompanyProfile() {
                 >
                   {tier.title}
                 </h3>
-                <p className="text-zinc-400 leading-relaxed mb-6 text-sm">
+                <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
                   {tier.desc}
                 </p>
                 <p className="text-lg font-bold text-primary">{tier.price}</p>
@@ -360,7 +360,7 @@ export default function CompanyProfile() {
               </div>
             ))}
           </div>
-          <p className="text-xs text-zinc-400 italic mt-8 max-w-2xl mx-auto text-center leading-relaxed">
+          <p className="text-xs text-muted-foreground italic mt-8 max-w-2xl mx-auto text-center leading-relaxed">
             YMBS is not a law firm and does not provide legal advice. Legal
             services are provided independently under separate engagements,
             including through Mission Impact Legal or other appropriate legal
@@ -433,7 +433,7 @@ export default function CompanyProfile() {
           >
             Ready to talk?
           </h2>
-          <p className="text-xl text-zinc-400 mb-10">
+          <p className="text-xl text-muted-foreground mb-10">
             Get clarity. We'll help identify what's holding your organization
             back.
           </p>

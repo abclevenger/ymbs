@@ -148,7 +148,7 @@ export default function AssessmentsSection() {
               Take the SCALE Assessment
             </Button>
           </div>
-          <p className="text-sm text-zinc-400 font-medium tracking-wide">
+          <p className="text-sm text-muted-foreground font-medium tracking-wide">
             A fit conversation. No obligation. No hard pitch. Just clarity.
           </p>
           <div className="mt-8">

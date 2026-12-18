@@ -170,7 +170,7 @@ export default function NestorOrtiz() {
                   <p className="text-3xl font-bold text-primary mb-1">
                     {s.stat}
                   </p>
-                  <p className="text-sm text-zinc-500 font-medium">{s.label}</p>
+                  <p className="text-sm text-muted-foreground font-medium">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -231,7 +231,7 @@ export default function NestorOrtiz() {
                     <h3 className="text-xl font-bold mb-3 text-white">
                       {item.title}
                     </h3>
-                    <p className="text-zinc-400 leading-relaxed">{item.desc}</p>
+                    <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
                   </div>
                 );
               })}

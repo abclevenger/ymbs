@@ -136,7 +136,7 @@ export default function Elevation() {
             Start building systems.
           </motion.h1>
           <FadeUp delay={0.3}>
-            <p className="body-enterprise text-zinc-400 mb-6 p-enterprise mx-auto text-balance">
+            <p className="body-enterprise text-muted-foreground mb-6 p-enterprise mx-auto text-balance">
               ELEVATION is the unified platform that replaces your fragmented
               marketing, sales, and operations stack—fully built, managed, and
               optimized by our team.
@@ -309,7 +309,7 @@ export default function Elevation() {
             <h2 className="h2-enterprise mb-6 text-white">
               See ELEVATION in Action
             </h2>
-            <p className="body-enterprise text-zinc-400 p-enterprise mx-auto mb-16">
+            <p className="body-enterprise text-muted-foreground p-enterprise mx-auto mb-16">
               Watch how our unified platform brings your CRM, marketing, and
               operations into one seamless system.
             </p>
@@ -398,7 +398,7 @@ export default function Elevation() {
                 <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-primary/20 transition-colors duration-500"></div>
 
                 <h3 className="h3-enterprise mb-6">The ELEVATION Solution</h3>
-                <p className="body-enterprise text-zinc-400 mb-8 p-enterprise">
+                <p className="body-enterprise text-muted-foreground mb-8 p-enterprise">
                   We replace the duct tape with a single, powerful engine. We
                   migrate your data, build your automations, and manage the
                   system so you can focus on your mission.
@@ -518,7 +518,7 @@ export default function Elevation() {
               <div className="max-w-5xl mx-auto bg-white rounded-[24px] border border-zinc-200 overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-x-auto">
                 <div className="min-w-[850px]">
                   {/* Table Header */}
-                  <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] items-stretch bg-zinc-50 border-b border-zinc-200 text-sm font-bold uppercase tracking-wider text-zinc-500">
+                  <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] items-stretch bg-zinc-50 border-b border-zinc-200 text-sm font-bold uppercase tracking-wider text-muted-foreground">
                     <div className="p-5 flex items-center">Metric</div>
                     <div className="p-5 flex items-center justify-center">
                       Human Agent
@@ -631,7 +631,7 @@ export default function Elevation() {
                       <div className="p-5 flex items-center text-zinc-700 font-medium body-enterprise">
                         {row.label}
                       </div>
-                      <div className="p-5 flex items-center justify-center text-zinc-500 font-medium body-enterprise">
+                      <div className="p-5 flex items-center justify-center text-muted-foreground font-medium body-enterprise">
                         {row.human}
                       </div>
                       <div className="p-5 flex items-center justify-center font-bold text-[#050505] body-enterprise">
@@ -644,7 +644,7 @@ export default function Elevation() {
                           {row.impact}
                         </span>
                       </div>
-                      <div className="p-5 flex items-center justify-center text-zinc-500 text-sm font-medium">
+                      <div className="p-5 flex items-center justify-center text-muted-foreground text-sm font-medium">
                         {row.estimate}
                       </div>
                     </motion.div>
@@ -744,7 +744,7 @@ export default function Elevation() {
               Built by <span className="text-primary">operators</span>. Not
               software resellers.
             </h2>
-            <p className="body-enterprise text-zinc-400 p-enterprise mx-auto">
+            <p className="body-enterprise text-muted-foreground p-enterprise mx-auto">
               Operations, technology, leadership, and communication deployed as
               one integrated system.
             </p>
@@ -763,11 +763,11 @@ export default function Elevation() {
             <h2 className="h2-enterprise mb-4 text-white">
               Choose your implementation path.
             </h2>
-            <p className="body-enterprise text-zinc-400 mb-6 p-enterprise mx-auto">
+            <p className="body-enterprise text-muted-foreground mb-6 p-enterprise mx-auto">
               Every deployment begins with a system audit and implementation
               roadmap.
             </p>
-            <p className="body-enterprise text-zinc-400 p-enterprise mx-auto">
+            <p className="body-enterprise text-muted-foreground p-enterprise mx-auto">
               Whether you need a foundational digital presence, aggressive
               search visibility, or a complete inbound lead machine, we have a
               system built for your exact stage of growth.
@@ -838,18 +838,18 @@ export default function Elevation() {
                   </div>
                 </div>
                 <div className="w-full lg:w-auto bg-black/50 backdrop-blur-md p-8 rounded-[24px] border border-white/10 text-center min-w-[320px]">
-                  <div className="text-zinc-400 small-enterprise font-bold uppercase tracking-wider mb-3">
+                  <div className="text-muted-foreground small-enterprise font-bold uppercase tracking-wider mb-3">
                     Custom Built For You
                   </div>
                   <div className="text-4xl font-bold text-white mb-2">
                     From $5,000{" "}
-                    <span className="text-xl text-zinc-500 font-normal">
+                    <span className="text-xl text-muted-foreground font-normal">
                       Setup
                     </span>
                   </div>
                   <div className="text-2xl font-bold text-primary mb-8">
                     + $1,297
-                    <span className="text-base text-zinc-500 font-normal">
+                    <span className="text-base text-muted-foreground font-normal">
                       /mo
                     </span>
                   </div>
@@ -868,7 +868,7 @@ export default function Elevation() {
             className="flex items-center justify-center gap-4 mb-16"
           >
             <div className="h-px bg-white/10 w-full max-w-[200px]"></div>
-            <span className="text-zinc-500 font-medium small-enterprise uppercase tracking-widest">
+            <span className="text-muted-foreground font-medium small-enterprise uppercase tracking-widest">
               Or choose a standalone service
             </span>
             <div className="h-px bg-white/10 w-full max-w-[200px]"></div>
@@ -879,22 +879,22 @@ export default function Elevation() {
             <FadeUp delay={0.5}>
               <div className="card-enterprise bg-[#050505] p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
                 <h3 className="h3-enterprise mb-3">Website Design & Build</h3>
-                <p className="text-zinc-400 small-enterprise mb-6 leading-relaxed flex-grow">
+                <p className="text-muted-foreground small-enterprise mb-6 leading-relaxed flex-grow">
                   Stop losing referrals to a dated digital brochure. We build
                   professional, fast-loading, and conversion-focused websites
                   structured perfectly for search engines.
                 </p>
                 <div className="bg-black/40 p-5 rounded-[24px] border border-white/5 text-center mb-6">
-                  <div className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-1">
+                  <div className="text-muted-foreground text-[10px] font-bold uppercase tracking-wider mb-1">
                     Transparent Pricing
                   </div>
                   <div className="text-2xl font-bold text-white mb-1">
                     $300
-                    <span className="text-sm text-zinc-500 font-normal">
+                    <span className="text-sm text-muted-foreground font-normal">
                       /page
                     </span>
                   </div>
-                  <div className="text-zinc-500 text-[10px]">
+                  <div className="text-muted-foreground text-[10px]">
                     10-page minimum engagement
                   </div>
                 </div>
@@ -926,22 +926,22 @@ export default function Elevation() {
                 <h3 className="h3-enterprise mb-3">
                   Search Engine Optimization
                 </h3>
-                <p className="text-zinc-400 small-enterprise mb-6 leading-relaxed flex-grow">
+                <p className="text-muted-foreground small-enterprise mb-6 leading-relaxed flex-grow">
                   A beautiful website doesn't matter if no one can find it. Turn
                   your website into a traffic engine with our ongoing visibility
                   campaigns.
                 </p>
                 <div className="bg-black/40 p-5 rounded-[24px] border border-white/5 text-center mb-6">
-                  <div className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-1">
+                  <div className="text-muted-foreground text-[10px] font-bold uppercase tracking-wider mb-1">
                     Monthly Retainers
                   </div>
                   <div className="text-2xl font-bold text-white mb-1">
                     From $850
-                    <span className="text-sm text-zinc-500 font-normal">
+                    <span className="text-sm text-muted-foreground font-normal">
                       /mo
                     </span>
                   </div>
-                  <div className="text-zinc-500 text-[10px]">
+                  <div className="text-muted-foreground text-[10px]">
                     Tiered packages available
                   </div>
                 </div>
@@ -971,18 +971,18 @@ export default function Elevation() {
             <FadeUp delay={0.7}>
               <div className="card-enterprise bg-[#050505] p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
                 <h3 className="h3-enterprise mb-3">Sales Funnel Build</h3>
-                <p className="text-zinc-400 small-enterprise mb-6 leading-relaxed flex-grow">
+                <p className="text-muted-foreground small-enterprise mb-6 leading-relaxed flex-grow">
                   A highly-targeted, conversion-optimized funnel designed to
                   guide prospects seamlessly from awareness to action.
                 </p>
                 <div className="bg-black/40 p-5 rounded-[24px] border border-white/5 text-center mb-6">
-                  <div className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-1">
+                  <div className="text-muted-foreground text-[10px] font-bold uppercase tracking-wider mb-1">
                     One-Time Build
                   </div>
                   <div className="text-2xl font-bold text-white mb-1">
                     From $1,500
                   </div>
-                  <div className="text-zinc-500 text-[10px]">
+                  <div className="text-muted-foreground text-[10px]">
                     Depending on complexity
                   </div>
                 </div>
@@ -1012,22 +1012,22 @@ export default function Elevation() {
             <FadeUp delay={0.8}>
               <div className="card-enterprise bg-[#050505] p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
                 <h3 className="h3-enterprise mb-3">Lead Magnet Creation</h3>
-                <p className="text-zinc-400 small-enterprise mb-6 leading-relaxed flex-grow">
+                <p className="text-muted-foreground small-enterprise mb-6 leading-relaxed flex-grow">
                   Irresistible, high-value assets (eBooks, checklists,
                   mini-courses) designed specifically to capture your ideal
                   client's contact info.
                 </p>
                 <div className="bg-black/40 p-5 rounded-[24px] border border-white/5 text-center mb-6">
-                  <div className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-1">
+                  <div className="text-muted-foreground text-[10px] font-bold uppercase tracking-wider mb-1">
                     Custom Asset
                   </div>
                   <div className="text-2xl font-bold text-white mb-1">
                     $750
-                    <span className="text-sm text-zinc-500 font-normal">
+                    <span className="text-sm text-muted-foreground font-normal">
                       /asset
                     </span>
                   </div>
-                  <div className="text-zinc-500 text-[10px]">
+                  <div className="text-muted-foreground text-[10px]">
                     Includes design & copywriting
                   </div>
                 </div>
@@ -1147,14 +1147,14 @@ export default function Elevation() {
                         </p>
                       </div>
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-zinc-200 flex items-center justify-center text-zinc-500 font-bold">
+                        <div className="w-10 h-10 rounded-full bg-zinc-200 flex items-center justify-center text-muted-foreground font-bold">
                           {testimonial.author.charAt(0)}
                         </div>
                         <div>
                           <p className="font-bold text-[#1E1E1E] small-enterprise leading-tight">
                             {testimonial.author}
                           </p>
-                          <p className="text-sm text-zinc-500">
+                          <p className="text-sm text-muted-foreground">
                             {testimonial.title}
                           </p>
                         </div>
@@ -1210,7 +1210,7 @@ export default function Elevation() {
               >
                 <summary className="flex items-center justify-between cursor-pointer px-8 h-[80px] font-bold body-enterprise text-[#1E1E1E]">
                   {faq.q}
-                  <span className="transition-transform duration-400 group-open:rotate-180 text-zinc-400">
+                  <span className="transition-transform duration-400 group-open:rotate-180 text-muted-foreground">
                     <ChevronDown className="w-5 h-5" />
                   </span>
                 </summary>

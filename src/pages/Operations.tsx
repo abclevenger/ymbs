@@ -267,7 +267,7 @@ export default function Operations() {
                 </div>
               ))}
             </div>
-            <p className="text-center text-sm text-zinc-500 italic mt-8">
+            <p className="text-center text-sm text-muted-foreground italic mt-8">
               Engagements are scoped to the organization's needs.
             </p>
           </div>
@@ -474,7 +474,7 @@ export default function Operations() {
               any single person.{" "}
               <Link
                 to="/scale"
-                className="text-primary hover:text-primary/80 underline underline-offset-4"
+                className="text-primary hover:text-primary underline underline-offset-4"
               >
                 Learn how SCALE™ works →
               </Link>
@@ -525,7 +525,7 @@ export default function Operations() {
         <section className="py-8 bg-light-section border-t border-zinc-100">
           <div className="max-w-4xl mx-auto px-6">
             <div className="border-t border-zinc-200 pt-6">
-              <p className="text-[13px] leading-relaxed text-zinc-500">
+              <p className="text-[13px] leading-relaxed text-muted-foreground">
                 <strong className="font-semibold text-zinc-600">
                   Legal & Governance Disclosure:
                 </strong>{" "}

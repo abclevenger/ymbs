@@ -195,7 +195,7 @@ export default function FractionalCOO() {
 
         {/* TRUST STRIP */}
         <section className="bg-white border-b border-zinc-200 py-8">
-          <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-bold uppercase tracking-widest text-zinc-500">
+          <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-bold uppercase tracking-widest text-muted-foreground">
             <span className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-primary" /> Executive-Level
               Operations
@@ -266,7 +266,7 @@ export default function FractionalCOO() {
               >
                 Engagement models
               </h2>
-              <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 Choose the level of operational support that fits where your
                 organization is right now.
               </p>
@@ -294,7 +294,7 @@ export default function FractionalCOO() {
                     >
                       {model.title}
                     </h3>
-                    <p className="text-zinc-400 mb-6 flex-grow leading-relaxed">
+                    <p className="text-muted-foreground mb-6 flex-grow leading-relaxed">
                       {model.desc}
                     </p>
                     <p className="text-sm text-primary font-medium pt-4 border-t border-white/10">
@@ -364,9 +364,9 @@ export default function FractionalCOO() {
               </div>
               <div className="bg-zinc-50 p-8 rounded-2xl border border-zinc-200">
                 <div className="flex items-center gap-3 mb-6">
-                  <Building2 className="w-8 h-8 text-zinc-400" />
+                  <Building2 className="w-8 h-8 text-muted-foreground" />
                   <h3
-                    className="text-xl font-bold text-zinc-500"
+                    className="text-xl font-bold text-muted-foreground"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     Full-Time COO
@@ -374,32 +374,32 @@ export default function FractionalCOO() {
                 </div>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-3">
-                    <span className="text-zinc-400 mt-0.5">✕</span>
-                    <span className="text-zinc-500">
+                    <span className="text-muted-foreground mt-0.5">✕</span>
+                    <span className="text-muted-foreground">
                       $150K–$300K+ annual salary plus benefits
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-zinc-400 mt-0.5">✕</span>
-                    <span className="text-zinc-500">
+                    <span className="text-muted-foreground mt-0.5">✕</span>
+                    <span className="text-muted-foreground">
                       Long hiring process—3–6 months to fill
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-zinc-400 mt-0.5">✕</span>
-                    <span className="text-zinc-500">
+                    <span className="text-muted-foreground mt-0.5">✕</span>
+                    <span className="text-muted-foreground">
                       Commitment to a full-time role you may not need yet
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-zinc-400 mt-0.5">✕</span>
-                    <span className="text-zinc-500">
+                    <span className="text-muted-foreground mt-0.5">✕</span>
+                    <span className="text-muted-foreground">
                       Benefits, equity, and overhead costs
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-zinc-400 mt-0.5">✕</span>
-                    <span className="text-zinc-500">
+                    <span className="text-muted-foreground mt-0.5">✕</span>
+                    <span className="text-muted-foreground">
                       Single discipline—no integrated team behind them
                     </span>
                   </li>
@@ -432,7 +432,7 @@ export default function FractionalCOO() {
               </h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                     Problem
                   </p>
                   <p className="text-base text-zinc-600 leading-relaxed mb-4">
@@ -440,7 +440,7 @@ export default function FractionalCOO() {
                     existed only in people's heads. Documentation was scattered,
                     incomplete, or non-existent.
                   </p>
-                  <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                     YMBS Approach
                   </p>
                   <p className="text-base text-zinc-600 leading-relaxed">
@@ -610,7 +610,7 @@ export default function FractionalCOO() {
             >
               Need executive operations support without the executive salary?
             </h2>
-            <p className="text-lg text-zinc-400 mb-12 max-w-xl mx-auto">
+            <p className="text-lg text-muted-foreground mb-12 max-w-xl mx-auto">
               Let's talk about whether a fractional COO is the right fit for
               where your organization is right now.
             </p>

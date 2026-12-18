@@ -48,7 +48,7 @@ export default function Deliverables() {
           ))}
         </div>
 
-        <p className="text-center text-[13px] text-zinc-500 mt-6 max-w-xl mx-auto">
+        <p className="text-center text-[13px] text-muted-foreground mt-6 max-w-xl mx-auto">
           Deliverables depend on the organization, priorities, and scope of
           engagement.
         </p>
