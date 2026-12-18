@@ -220,11 +220,63 @@
         0 8px 20px -8px rgba(11, 29, 51, 0.16);
     }
   }
+  /* Interactive card accent hooks.
+     Opt-in child classes that inherit the parent card's hover/focus state, so
+     any .card-interactive card can gain the same accent choreography without
+     duplicating CSS per component. The active state only swaps custom
+     properties, which keeps the transition list in one place. */
+  .card-interactive {
+    --card-icon-bg: hsl(var(--primary) / 0.1);
+    --card-icon-border: hsl(var(--primary) / 0.2);
+    --card-icon-fg: hsl(var(--primary-ink));
+    --card-step-fg: hsl(var(--primary) / 0.3);
+    --card-heading-fg: hsl(var(--brand-slate));
+  }
+  .card-interactive .card-icon {
+    background-color: var(--card-icon-bg);
+    border-color: var(--card-icon-border);
+    color: var(--card-icon-fg);
+  }
+  .card-interactive .card-step {
+    color: var(--card-step-fg);
+  }
+  .card-interactive .card-heading {
+    color: var(--card-heading-fg);
+  }
+  .card-interactive .card-icon,
+  .card-interactive .card-step,
+  .card-interactive .card-heading {
+    transition:
+      background-color 250ms ease-out,
+      border-color 250ms ease-out,
+      color 250ms ease-out;
+  }
+  .card-interactive:focus-within {
+    --card-icon-bg: hsl(var(--primary));
+    --card-icon-border: hsl(var(--primary));
+    --card-icon-fg: hsl(var(--brand-navy));
+    --card-step-fg: hsl(var(--primary-ink));
+    --card-heading-fg: hsl(var(--brand-navy));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-interactive:hover {
+      --card-icon-bg: hsl(var(--primary));
+      --card-icon-border: hsl(var(--primary));
+      --card-icon-fg: hsl(var(--brand-navy));
+      --card-step-fg: hsl(var(--primary-ink));
+      --card-heading-fg: hsl(var(--brand-navy));
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .card-interactive,
     .card-interactive:hover,
     .card-interactive:focus-within {
       transform: none;
+    }
+    .card-interactive .card-icon,
+    .card-interactive .card-step,
+    .card-interactive .card-heading {
+      transition: none;
     }
   }
 

@@ -30,11 +30,23 @@ const catalog = readFileSync(
   resolve(process.cwd(), "src/components/assessments/AssessmentCatalog.tsx"),
   "utf8",
 );
+const assessBuildLead = readFileSync(
+  resolve(process.cwd(), "src/components/home/AssessBuildLead.tsx"),
+  "utf8",
+);
 
 const start = css.indexOf(".card-interactive {");
 /** The `.card-interactive` rules, from the opening brace through the
- *  reduced-motion override. */
-const block = start === -1 ? "" : css.slice(start, start + 1600);
+ *  reduced-motion override. Sliced to the end of that media block rather than
+ *  a fixed character count, so adding accent hooks cannot push it out of view. */
+const reduceStart = css.indexOf(
+  "@media (prefers-reduced-motion: reduce)",
+  start,
+);
+const block =
+  start === -1
+    ? ""
+    : css.slice(start, reduceStart === -1 ? undefined : reduceStart + 320);
 
 describe("interactive card CSS", () => {
   it("defines the pattern", () => {
@@ -121,5 +133,38 @@ describe("interactive card wiring", () => {
 
   it("reuses the pattern on the actionable assessment cards", () => {
     expect(catalog).toContain("card-interactive group/card");
+  });
+});
+
+describe("Assess → Build → Lead cards", () => {
+  it("keeps the animated wrapper free of card styling", () => {
+    expect(assessBuildLead).toContain(
+      'variants={fadeUp} key={i} className="h-full"',
+    );
+  });
+
+  it("applies the shared pattern to the three stage cards", () => {
+    expect(assessBuildLead).toContain("card-light card-interactive");
+  });
+
+  it("wires the icon, step-number and heading accent hooks", () => {
+    for (const hook of ["card-icon", "card-step", "card-heading"]) {
+      expect(assessBuildLead).toContain(hook);
+    }
+  });
+
+  it("does not make the informational cards focusable or clickable", () => {
+    // No link/button/handler inside the stage cards: :focus-within can never
+    // fire, so keyboard users are not offered a non-existent action.
+    expect(assessBuildLead).not.toContain("onClick");
+    expect(assessBuildLead).not.toContain("tabIndex");
+    expect(assessBuildLead).not.toContain("<Link");
+  });
+
+  it("states the engagement-model distinction exactly once", () => {
+    const occurrences = assessBuildLead
+      .toLowerCase()
+      .split("engagement models define how you work with us").length - 1;
+    expect(occurrences).toBe(1);
   });
 });

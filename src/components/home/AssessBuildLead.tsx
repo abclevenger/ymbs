@@ -87,75 +87,64 @@ export default function AssessBuildLead() {
             A clear path from understanding what's holding you back to
             implementing solutions and sustaining the gains.
           </p>
-          <p className="text-sm text-muted-foreground mt-3 max-w-xl mx-auto">
-            The engagement models define how you work with us. Assess → Build →
-            Lead defines how we approach your transformation.
-          </p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {stages.map((s, i) => (
-            <motion.div
-              variants={fadeUp}
-              key={i}
-              className="card-light rounded-2xl p-8 md:p-9 flex flex-col h-full relative"
-            >
-              {/* Step number badge */}
-              <div className="flex items-center gap-4 mb-6">
-                <span className="flex items-center justify-center w-14 h-14 rounded-full bg-primary/10 border border-primary/20 flex-shrink-0">
-                  <s.icon className="w-7 h-7 text-primary" aria-hidden="true" />
-                </span>
-                <span
-                  className="text-4xl font-bold text-primary/30"
+            // The motion wrapper owns the entrance animation and writes an
+            // inline transform, which would beat the stylesheet's hover rule.
+            // The card therefore lives on an inner element.
+            <motion.div variants={fadeUp} key={i} className="h-full">
+              <div className="card-light card-interactive rounded-2xl p-8 md:p-9 flex flex-col h-full relative">
+                {/* Step number badge */}
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="card-icon flex items-center justify-center w-14 h-14 rounded-full border flex-shrink-0">
+                    <s.icon className="w-7 h-7" aria-hidden="true" />
+                  </span>
+                  <span
+                    className="card-step text-4xl font-bold"
+                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <h3
+                  className="card-heading text-[1.5rem] font-bold mb-3"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </div>
-
-              <h3
-                className="text-[1.5rem] font-bold mb-3 text-[#1A2433]"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              >
-                {s.title}
-              </h3>
-              <p className="text-[15px] text-zinc-600 leading-relaxed mb-6">
-                {s.desc}
-              </p>
-
-              <div className="mt-auto pt-5 border-t border-zinc-200">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-                  What you receive
+                  {s.title}
+                </h3>
+                <p className="text-[15px] text-zinc-600 leading-relaxed mb-6">
+                  {s.desc}
                 </p>
-                <ul className="space-y-2">
-                  {s.deliverables.map((d) => (
-                    <li
-                      key={d}
-                      className="flex items-start gap-2 text-sm text-[#1A2433]"
-                    >
-                      <span
-                        className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-[10px] mt-0.5"
-                        aria-hidden="true"
+
+                <div className="mt-auto pt-5 border-t border-zinc-200">
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+                    What you receive
+                  </p>
+                  <ul className="space-y-2">
+                    {s.deliverables.map((d) => (
+                      <li
+                        key={d}
+                        className="flex items-start gap-2 text-sm text-[#1A2433]"
                       >
-                        ✓
-                      </span>
-                      {d}
-                    </li>
-                  ))}
-                </ul>
+                        <span
+                          className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-[10px] mt-0.5"
+                          aria-hidden="true"
+                        >
+                          ✓
+                        </span>
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Connecting note: engagement models vs Assess → Build → Lead */}
-        <p className="text-center text-sm text-muted-foreground mt-10 max-w-2xl mx-auto">
-          The engagement models define how you work with us.{" "}
-          <span className="text-[#1A2433] font-semibold">
-            Assess → Build → Lead
-          </span>{" "}
-          defines how YMBS approaches your transformation.
-        </p>
       </motion.div>
     </section>
   );
