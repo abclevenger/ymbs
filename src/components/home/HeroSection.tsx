@@ -75,12 +75,14 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-[#08172A]/35 md:hidden" />
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-[1280px] mx-auto text-white"
-      >
+      {/* Hero copy is NOT gated on a JS animation.
+          It used to start at opacity:0 and fade in via framer-motion, which
+          meant the H1 could not paint until the bundle had parsed, hydrated
+          and started the animation — the actual cause of the 7.7s mobile LCP
+          against a 1.6s FCP. Painting it immediately makes the H1 the LCP
+          element at first paint. The decorative ridge background keeps its
+          own fade; it is not an LCP candidate. */}
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto text-white">
         {/* fr units (not %) so the column gap is subtracted from the track
             space instead of being added on top of it — 58%+42%+gap overflowed
             the viewport by 32px at 1280. */}
@@ -224,7 +226,7 @@ export default function HeroSection() {
             </ul>
           </div>
         </motion.div>
-      </motion.div>
+      </div>
 
       <ScalePreviewModal open={scaleOpen} onOpenChange={setScaleOpen} />
     </section>

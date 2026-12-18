@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { SiteLink as Link } from "./SiteLink";
 import { Button } from "@/components/ui/button";
@@ -35,26 +36,55 @@ const mobileItemVariants: Variants = {
   },
 };
 
+const NAV_PANEL_ID = "mobile-navigation";
+
 export function MobileNav() {
   const location = useLocation();
   const isActive = (href: string) =>
     location.pathname === href ? "text-primary font-medium" : "text-white/80";
 
+  // Controlled so the trigger can expose real state (aria-expanded) and so
+  // focus can be returned to it on close. Radix already handles Escape,
+  // focus trapping and scroll lock; this only adds the trigger semantics.
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  // Close on navigation so a tapped link doesn't leave the panel open behind
+  // the new page.
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
+
+  const handleOpenChange = useCallback((next: boolean) => {
+    setOpen(next);
+    if (!next) {
+      // Radix restores focus to the trigger on its own for pointer dismissal,
+      // but not consistently for Escape or programmatic close.
+      window.requestAnimationFrame(() => triggerRef.current?.focus());
+    }
+  }, []);
+
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetTrigger asChild>
-        {/* Icon-only trigger: without an accessible name this is the only
-            control a screen reader or agentic browser cannot identify, which
-            failed the mobile accessibility and agentic-browsing audits. */}
+        {/* Icon-only trigger. Without an accessible name this was the only
+            control a screen reader or agentic browser could not identify,
+            which failed the mobile accessibility and agentic-browsing audits.
+            The name now reflects state and the button is wired to the panel
+            via aria-expanded / aria-controls. */}
         <Button
+          ref={triggerRef}
           variant="ghost"
           size="icon"
-          aria-label="Open navigation menu"
-          className="lg:hidden text-white hover:bg-white/10"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls={NAV_PANEL_ID}
+          className="lg:hidden h-11 w-11 text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0"
         >
           <svg
             className="h-6 w-6"
             aria-hidden="true"
+            focusable="false"
             fill="none"
             stroke="currentColor"
             strokeWidth={2}
@@ -69,6 +99,7 @@ export function MobileNav() {
         </Button>
       </SheetTrigger>
       <SheetContent
+        id={NAV_PANEL_ID}
         side="right"
         className="bg-brand-dark text-white border-white/10 overflow-y-auto"
       >

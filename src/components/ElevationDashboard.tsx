@@ -156,11 +156,21 @@ export function ElevationDashboard() {
           </div>
 
           <div className="flex items-center gap-4">
-            <button className="p-2 rounded-full transition-colors hover:bg-muted text-muted-foreground hover:text-foreground">
-              <Search className="w-5 h-5" />
+            {/* Icon-only controls need an accessible name and a 44px target —
+                a bare icon inside a p-2 button is 36px and unnamed. */}
+            <button
+              type="button"
+              aria-label="Search"
+              className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full transition-colors hover:bg-muted text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              <Search className="w-5 h-5" aria-hidden="true" />
             </button>
-            <button className="p-2 rounded-full transition-colors hover:bg-muted text-muted-foreground hover:text-foreground">
-              <Bell className="w-5 h-5" />
+            <button
+              type="button"
+              aria-label="Notifications"
+              className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full transition-colors hover:bg-muted text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              <Bell className="w-5 h-5" aria-hidden="true" />
             </button>
             <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-primary/50 shadow-sm" />
           </div>
