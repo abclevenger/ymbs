@@ -31,10 +31,10 @@
     <!--
       Critical hero CSS lives in src/index.css, NOT here.
 
-      The hosting layer strips inline <style> blocks along with every class and
+      The hosting layer strips inline style blocks along with every class and
       style attribute (verified: the published HTML contains exactly one
-      <script>, the JSON-LD block — the inline GTM and integration bootstrap
-      scripts are stripped too). An inline critical-CSS block therefore never
+      script element, the JSON-LD block — the inline GTM and integration
+      bootstrap scripts are stripped too). An inline critical-CSS block never
       reaches production, so the rules ship inside the render-blocking
       /assets/index-*.css bundle instead, keyed to the stable ids
       #hero-section, #hero-ridge and #hero-copy.
