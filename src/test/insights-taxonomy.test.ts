@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { blogPosts, getPostAuthor } from "@/lib/blogPosts";
+import { blogPosts, DEFAULT_BLOG_AUTHOR, getPostAuthor } from "@/lib/blogPosts";
 import { validPageRoutes } from "@/lib/routes";
 import type { BlogPost } from "@/lib/blog/types";
 import {
@@ -137,6 +137,27 @@ describe("Insights taxonomy", () => {
 
     for (const method of methodologies) {
       expect(routes.has(method.link), method.link).toBe(true);
+    }
+  });
+
+  it("only credits bylines that resolve to a known expert or the editorial team", () => {
+    // The directory's author filter and the "Browse by Expertise" counts are
+    // both keyed on the rendered byline. A byline that matches neither an
+    // expert profile nor the editorial account would appear in the filter with
+    // no expert card behind it.
+    const known = new Set(insightExperts.map((expert) => expert.name));
+    const unknown = published
+      .map((post) => getPostAuthor(post))
+      .filter((name) => name !== DEFAULT_BLOG_AUTHOR && !known.has(name));
+
+    expect(Array.from(new Set(unknown))).toEqual([]);
+  });
+
+  it("gives every expert a discipline that exists", () => {
+    const ids = new Set(disciplines.map((discipline) => discipline.id));
+
+    for (const expert of insightExperts) {
+      expect(ids.has(expert.disciplineId), expert.name).toBe(true);
     }
   });
 });

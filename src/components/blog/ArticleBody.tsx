@@ -5,9 +5,13 @@ import {
   type ContentBlock,
   type InlineSegment,
 } from "@/lib/blog/contentBlocks";
+import { buildToc } from "@/lib/blog/toc";
 import { cn } from "@/lib/utils";
 
 const H2_STYLE = { fontFamily: "'Playfair Display', Georgia, serif" };
+
+/** Minimum number of H2s before a table of contents is worth rendering. */
+const TOC_MIN_HEADINGS = 3;
 
 const LINK_CLASS =
   "text-primary font-semibold underline decoration-primary/40 underline-offset-2 hover:decoration-primary";
@@ -88,15 +92,46 @@ export function ArticleBody({
   className?: string;
 }) {
   const blocks = parseContentBlocks(content);
+  const toc = buildToc(blocks);
+  const anchorByBlock = new Map(
+    toc.map((entry) => [entry.blockIndex, entry.id]),
+  );
 
   return (
     <div className={cn("space-y-6", className)}>
+      {toc.length >= TOC_MIN_HEADINGS && (
+        <nav
+          aria-labelledby="article-toc-heading"
+          className="rounded-xl border border-zinc-200 bg-zinc-50 px-5 py-4"
+        >
+          <h2
+            id="article-toc-heading"
+            className="text-xs font-bold uppercase tracking-[0.16em] text-[#1A2433]"
+          >
+            In this article
+          </h2>
+          <ol className="mt-3 space-y-1.5">
+            {toc.map((entry) => (
+              <li key={entry.id}>
+                <a
+                  href={`#${entry.id}`}
+                  className="text-sm text-zinc-600 underline-offset-2 hover:text-primary hover:underline"
+                >
+                  {entry.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
       {blocks.map((block, i) => {
         if (block.type === "h2") {
           return (
             <h2
               key={i}
-              className="text-2xl md:text-3xl font-bold text-[#1A2433] pt-6 tracking-tight"
+              id={anchorByBlock.get(i)}
+              className="scroll-mt-28 text-2xl md:text-3xl font-bold text-[#1A2433] pt-6 tracking-tight"
               style={H2_STYLE}
             >
               {block.text}

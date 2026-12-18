@@ -73,13 +73,21 @@ export default function BrowseByExpertise({
                   View profile
                   <ArrowRight aria-hidden="true" className="h-3 w-3" />
                 </Link>
-                <Link
-                  to={`/insights?author=${encodeURIComponent(expert.name)}`}
-                  className="block text-xs text-zinc-400 hover:text-white"
-                >
-                  {count} {count === 1 ? "article" : "articles"} by{" "}
-                  {expert.name.split(" ")[0]}
-                </Link>
+                {count > 0 ? (
+                  <Link
+                    to={`/insights?author=${encodeURIComponent(expert.name)}`}
+                    className="block text-xs text-zinc-400 hover:text-white"
+                  >
+                    {count} {count === 1 ? "article" : "articles"} by{" "}
+                    {expert.name.split(" ")[0]}
+                  </Link>
+                ) : (
+                  // No published articles yet — a filter link here would land
+                  // the reader on an empty directory.
+                  <span className="block text-xs text-zinc-500">
+                    Articles coming soon
+                  </span>
+                )}
               </div>
             </div>
           );

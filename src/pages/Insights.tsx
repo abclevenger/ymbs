@@ -8,7 +8,7 @@ import {
   getPostAuthor,
 } from "@/lib/blogPosts";
 import type { BlogPost } from "@/lib/blog/types";
-import { buildBlogIndexSchema } from "@/lib/seo";
+import { buildBlogIndexSchema, buildBreadcrumbSchema } from "@/lib/seo";
 import { insights } from "@/lib/analytics";
 import InsightsFilters from "@/components/insights/InsightsFilters";
 import FeaturedInsights from "@/components/insights/FeaturedInsights";
@@ -136,7 +136,13 @@ export default function Insights() {
         title="Business Insights & Expert Perspectives | YMBS"
         description="Explore expert guidance on business operations, technology, strategic communications and fractional leadership from Yellow Mountain Business Solutions."
         canonical="/insights"
-        schemaJson={buildBlogIndexSchema(published)}
+        schemaJson={[
+          buildBlogIndexSchema(published),
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Insights", path: "/insights" },
+          ]),
+        ]}
       />
 
       <section className="bg-dark-section px-6 pb-12 pt-28 text-white">

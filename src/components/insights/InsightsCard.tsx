@@ -3,6 +3,7 @@ import { ArrowRight, Clock } from "lucide-react";
 import type { BlogPost } from "@/lib/blog/types";
 import { getPostAuthor, getPostAuthorLink } from "@/lib/blogPosts";
 import { getPostReadTime } from "@/lib/blog/readTime";
+import { insightExperts } from "@/lib/insights/disciplines";
 
 interface InsightsCardProps {
   post: BlogPost;
@@ -26,6 +27,10 @@ export default function InsightsCard({
 }: InsightsCardProps) {
   const author = getPostAuthor(post);
   const dateLabel = post.updated ? `Updated ${post.updated}` : post.date;
+  // Only verified advisors have a photo; the editorial byline has none.
+  const authorPhoto = insightExperts.find(
+    (expert) => expert.name === author,
+  )?.photo;
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/5 transition-colors hover:border-primary/40">
@@ -68,8 +73,20 @@ export default function InsightsCard({
           <Link
             to={getPostAuthorLink(post)}
             onClick={onAuthorClick}
-            className="relative z-10 text-primary hover:underline"
+            className="relative z-10 flex items-center gap-2 text-primary hover:underline"
           >
+            {authorPhoto && (
+              <img
+                src={authorPhoto}
+                alt=""
+                aria-hidden="true"
+                width={24}
+                height={24}
+                loading="lazy"
+                decoding="async"
+                className="h-6 w-6 rounded-full object-cover"
+              />
+            )}
             {author}
           </Link>
           <Link
