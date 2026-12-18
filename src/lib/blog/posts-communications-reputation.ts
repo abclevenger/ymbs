@@ -395,7 +395,7 @@ export const communicationsReputationPosts: BlogPost[] = [
     },
     relatedSlugs: [
       "crisis-communications-readiness",
-      "local-seo-guide-for-small-businesses",
+      "local-seo-guide-small-businesses",
       "what-does-a-fractional-cco-do",
     ],
   },

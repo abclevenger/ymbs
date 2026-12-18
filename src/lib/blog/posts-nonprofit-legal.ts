@@ -70,13 +70,13 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
       link: "/nonprofit-consulting",
     },
     relatedSlugs: [
-      "crm-selection-for-nonprofits",
-      "nonprofit-audit-readiness",
+      "crm-selection-nonprofits-guide",
+      "nonprofit-audit-readiness-checklist",
       "small-business-technology-audit-checklist",
     ],
   },
   {
-    slug: "crm-selection-for-nonprofits",
+    slug: "crm-selection-nonprofits-guide",
     title: "CRM Selection for Nonprofits",
     seoTitle: "CRM Selection for Nonprofits | YMBS",
     metaDescription:
@@ -143,7 +143,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     ],
   },
   {
-    slug: "nonprofit-audit-readiness",
+    slug: "nonprofit-audit-readiness-checklist",
     title: "Nonprofit Audit Readiness: What Auditors Actually Ask For",
     seoTitle: "Nonprofit Audit Readiness | YMBS",
     metaDescription:
@@ -205,7 +205,7 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
     relatedSlugs: [
       "nonprofit-board-governance-essentials",
       "nonprofit-technology-modernization",
-      "crm-selection-for-nonprofits",
+      "crm-selection-nonprofits-guide",
     ],
   },
   {
@@ -264,13 +264,13 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
       link: "/services/operations/governance",
     },
     relatedSlugs: [
-      "nonprofit-audit-readiness",
+      "nonprofit-audit-readiness-checklist",
       "getting-your-board-to-make-decisions",
-      "nonprofit-succession-planning",
+      "nonprofit-succession-planning-guide",
     ],
   },
   {
-    slug: "law-firm-intake-automation",
+    slug: "law-firm-intake-automation-guide",
     title: "Law Firm Intake Automation: Where to Start",
     seoTitle: "Law Firm Intake Automation | YMBS",
     metaDescription:
@@ -325,13 +325,13 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
       link: "/law-firm-technology",
     },
     relatedSlugs: [
-      "choosing-legal-practice-management-software",
+      "evaluating-legal-practice-management-software",
       "law-firm-website-conversion-optimization",
-      "cybersecurity-requirements-for-law-firms",
+      "law-firm-cybersecurity-requirements",
     ],
   },
   {
-    slug: "choosing-legal-practice-management-software",
+    slug: "evaluating-legal-practice-management-software",
     title: "Choosing Legal Practice Management Software",
     seoTitle: "Choosing Legal Practice Management Software | YMBS",
     metaDescription:
@@ -386,8 +386,8 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
       link: "/law-firm-technology",
     },
     relatedSlugs: [
-      "law-firm-intake-automation",
-      "cybersecurity-requirements-for-law-firms",
+      "law-firm-intake-automation-guide",
+      "law-firm-cybersecurity-requirements",
       "law-firm-website-conversion-optimization",
     ],
   },
@@ -454,13 +454,13 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
       link: "/law-firm-technology",
     },
     relatedSlugs: [
-      "law-firm-intake-automation",
+      "law-firm-intake-automation-guide",
       "why-your-website-isnt-generating-leads",
-      "choosing-legal-practice-management-software",
+      "evaluating-legal-practice-management-software",
     ],
   },
   {
-    slug: "cybersecurity-requirements-for-law-firms",
+    slug: "law-firm-cybersecurity-requirements",
     title: "Cybersecurity Requirements for Law Firms",
     seoTitle: "Cybersecurity Requirements for Law Firms | YMBS",
     metaDescription:
@@ -517,9 +517,9 @@ export const nonprofitAndLegalPosts: BlogPost[] = [
       link: "/services/technology/cybersecurity",
     },
     relatedSlugs: [
-      "law-firm-intake-automation",
-      "cybersecurity-fundamentals-for-small-businesses",
-      "choosing-legal-practice-management-software",
+      "law-firm-intake-automation-guide",
+      "cybersecurity-basics-mission-driven-orgs",
+      "evaluating-legal-practice-management-software",
     ],
   },
 ];

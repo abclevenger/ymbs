@@ -6,6 +6,7 @@ import { communicationsReputationPosts } from "./blog/posts-communications-reput
 import { nonprofitAndLegalPosts } from "./blog/posts-nonprofit-legal";
 import { operationsAndLeadershipPosts } from "./blog/posts-operations-leadership";
 import { technologyAutomationPosts } from "./blog/posts-technology-automation";
+import { growthLeadershipPosts } from "./blog/posts-growth-leadership";
 import { websiteGrowthPosts } from "./blog/posts-website-growth";
 import { websiteAndTechPosts } from "./blog/posts-website-tech";
 
@@ -380,6 +381,7 @@ const basePosts: BlogPost[] = [
   ...nonprofitAndLegalPosts,
   ...operationsAndLeadershipPosts,
   ...technologyAutomationPosts,
+  ...growthLeadershipPosts,
   ...websiteGrowthPosts,
   ...websiteAndTechPosts,
 ];

@@ -66,7 +66,7 @@ export const operationsAndLeadershipPosts: BlogPost[] = [
       label: "Explore Fractional COO Services",
       link: "/fractional-coo",
     },
-    relatedSlugs: ["fractional-coo-cost-and-scope", "when-to-hire-a-fractional-coo"],
+    relatedSlugs: ["fractional-coo-cost-and-scope", "when-to-hire-fractional-coo"],
   },
   {
     slug: "creating-sops-employees-actually-use",
@@ -118,7 +118,7 @@ export const operationsAndLeadershipPosts: BlogPost[] = [
       label: "Explore Operations Services",
       link: "/operations",
     },
-    relatedSlugs: ["how-to-identify-operational-bottlenecks", "business-growth-readiness-checklist"],
+    relatedSlugs: ["how-to-identify-operational-bottlenecks", "how-to-scale-without-hiring-more-employees"],
   },
   {
     slug: "why-strategic-plans-fail",
@@ -173,7 +173,7 @@ export const operationsAndLeadershipPosts: BlogPost[] = [
       label: "Explore Leadership Services",
       link: "/leadership",
     },
-    relatedSlugs: ["building-leadership-accountability-systems", "fractional-executive-leadership-vs-full-time-hiring"],
+    relatedSlugs: ["building-leadership-accountability-systems", "fractional-coo-vs-full-time-coo"],
   },
   {
     slug: "what-does-a-fractional-cco-do",
@@ -279,6 +279,6 @@ export const operationsAndLeadershipPosts: BlogPost[] = [
       label: "Explore Nonprofit Services",
       link: "/nonprofit-consulting",
     },
-    relatedSlugs: ["crm-selection-for-nonprofits", "nonprofit-board-governance-essentials"],
+    relatedSlugs: ["crm-selection-nonprofits-guide", "nonprofit-board-governance-essentials"],
   },
 ];

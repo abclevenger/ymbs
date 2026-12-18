@@ -191,7 +191,7 @@ export const websiteAndTechPosts: BlogPost[] = [
       link: "/services/technology/website-seo",
     },
     relatedSlugs: [
-      "local-seo-guide-small-business",
+      "local-seo-guide-small-businesses",
       "why-your-website-isnt-generating-leads",
     ],
   },
