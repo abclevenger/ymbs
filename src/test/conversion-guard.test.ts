@@ -8,7 +8,12 @@ const source = (path: string) =>
 
 describe("YMBS homepage conversion guardrails", () => {
   it("keeps the core story, disciplines, deliverables, SCALE and final CTA", () => {
-    const home = source("src/pages/Index.tsx");
+    // Below-fold sections moved into a lazy chunk (HomeBelowFold) so the hero
+    // LCP image is not blocked by their parse/hydrate cost. The guardrail still
+    // asserts every section renders on the homepage — it just spans both files.
+    const home =
+      source("src/pages/Index.tsx") +
+      source("src/components/home/HomeBelowFold.tsx");
     for (const component of [
       "HeroSection",
       "BusinessTransformationStory",

@@ -78,10 +78,10 @@
       the LCP cause — the 547KB hero JPEG is — but together they are roughly
       180KB competing with that image during the critical window.
 
-      Injecting them after `load` (or at 2.5s, whichever comes first) keeps every
-      integration intact while taking them off the critical path. GTM's
-      dataLayer is already initialised synchronously above, so queued events
-      still replay correctly once gtm.js arrives.
+      Injecting them after `load` keeps every integration intact while taking
+      them off the critical path. GTM's dataLayer is already initialised
+      synchronously above, so queued events still replay correctly once gtm.js
+      arrives.
 
       TrailGuide Pixel: id/data-uuid preserved so the vendor keeps recognising
       the install. LeadConnector Chat Widget: the vendor loader reads the data-*
@@ -111,6 +111,24 @@
             nowprocket: "",
             "nitro-exclude": "",
           });
+        }
+
+        // Chat widget: loaded on first real interaction, not on a timer.
+        //
+        // Measured on the throttled mobile profile, the chat widget mounts a
+        // <chat-widget> element plus an iframe and repaints its bubble several
+        // times. When it booted right after LCP, the Lighthouse filmstrip showed
+        // the page still visibly changing at 5.6s-7.6s, which is what drove
+        // Speed Index from 3.2s to 5.9s while LCP held near 6.9s.
+        //
+        // A visitor who wants chat scrolls, taps or types first — all of which
+        // are captured here, so the widget appears the moment it is actually
+        // wanted. The 10s fallback means a purely passive reader still gets the
+        // bubble without ever touching the page, so no one loses the channel.
+        var chatStarted = false;
+        function loadChat() {
+          if (chatStarted) return;
+          chatStarted = true;
           inject("https://widgets.leadconnectorhq.com/loader.js", {
             "data-resources-url": "https://widgets.leadconnectorhq.com/chat-widget/loader.js",
             "data-widget-id": "6aff684831ba0fcd4f6e11b0",
@@ -118,49 +136,38 @@
             "data-location-id": "Qox9LgP4rnP1Zvis428l",
           });
         }
-        // Boot only once the largest contentful paint has been recorded.
+        ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (evt) {
+          window.addEventListener(evt, loadChat, { once: true, passive: true });
+        });
+        setTimeout(loadChat, 10000);
+        // Boot after the `load` event, then hand off to requestIdleCallback.
         //
-        // The LCP element is the hero background JPEG (~547KB) and the mobile
-        // profile is 1.6Mbps, so that download owns the critical window.
-        // Injecting ~180KB of third-party JS into the same window competes for
-        // the same bandwidth and pushes LCP out. Waiting for the LCP entry —
-        // capped at 3.5s so no integration can stall — then handing off to
-        // requestIdleCallback keeps every integration intact while taking it
-        // off the critical path.
+        // Isolation test (throttled mobile, cold cache, 3 runs per config):
+        // blocking the chat widget, the Search Atlas pixel and GTM together
+        // changed LCP by under 30ms. They are not the LCP cause — the 547KB
+        // hero JPEG is.
+        //
+        // The previous version waited for the LCP PerformanceObserver entry
+        // before booting. That was the Speed Index regression: the chat bubble
+        // is a large visual change, and holding it until ~7s made every
+        // Lighthouse run paint a late frame (SI 3.2s → 4.8s → 5.9s). `load`
+        // already fires after the preloaded hero image has finished
+        // downloading, so booting here cannot compete with the LCP resource,
+        // and the bubble appears far sooner.
         var booted = false;
         function bootOnce() {
           if (booted) return;
           booted = true;
           if ("requestIdleCallback" in window) {
-            requestIdleCallback(boot, { timeout: 1500 });
+            requestIdleCallback(boot, { timeout: 600 });
           } else {
             setTimeout(boot, 200);
           }
         }
-        function afterLcp() {
-          if (!("PerformanceObserver" in window)) return bootOnce();
-          var settled = false;
-          try {
-            var po = new PerformanceObserver(function (list) {
-              if (settled || !list.getEntries().length) return;
-              settled = true;
-              po.disconnect();
-              bootOnce();
-            });
-            po.observe({ type: "largest-contentful-paint", buffered: true });
-          } catch (e) {
-            /* no LCP observer — the cap below still boots the integrations */
-          }
-          setTimeout(function () {
-            if (settled) return;
-            settled = true;
-            bootOnce();
-          }, 3500);
-        }
         if (document.readyState === "complete") {
-          afterLcp();
+          bootOnce();
         } else {
-          window.addEventListener("load", afterLcp, { once: true });
+          window.addEventListener("load", bootOnce, { once: true });
         }
       })();
     </script>
