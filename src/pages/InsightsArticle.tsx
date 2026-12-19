@@ -9,6 +9,7 @@ import {
   categoryServiceLinks,
 } from "@/lib/blogPosts";
 import { ArticleBody } from "@/components/blog/ArticleBody";
+import { ArticleResource } from "@/components/blog/ArticleResource";
 import { getPostReadTime } from "@/lib/blog/readTime";
 import { highPriority } from "@/lib/imagePriority";
 import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo";
@@ -187,42 +188,7 @@ export default function InsightsArticle() {
           <ArticleBody content={post.content} />
 
           {/* Downloadable companion document */}
-          {post.resource && (
-            <div className="mt-12 rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8">
-              <div className="flex items-start gap-4">
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"
-                >
-                  <FileDown className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="eyebrow text-primary mb-2">
-                    Free worksheet
-                    {post.resource.format ? ` · ${post.resource.format}` : ""}
-                  </p>
-                  <h2
-                    className="text-xl md:text-2xl font-bold text-ink mb-2"
-                    style={H2_STYLE}
-                  >
-                    {post.resource.title}
-                  </h2>
-                  <p className="text-base text-zinc-700 leading-relaxed mb-5">
-                    {post.resource.description}
-                  </p>
-                  <a
-                    href={post.resource.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4 hover:text-primary transition-colors"
-                  >
-                    Download the worksheet
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          )}
+          {post.resource && <ArticleResource resource={post.resource} />}
 
           {/* In-article CTA + secondary link */}
           {(post.cta || post.secondaryLink) && (

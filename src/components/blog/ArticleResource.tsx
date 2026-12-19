@@ -25,6 +25,10 @@ interface ArticleResourceProps {
   resource: ArticleResourceData;
 }
 
+/**
+ * One resource per article, so the heading id is fixed. If a second resource
+ * is ever supported, derive the id from the title instead.
+ */
 export const ArticleResource = ({ resource }: ArticleResourceProps) => {
   const { title, description, href, format = "PDF", pages } = resource;
   const meta = pages ? `${format} · ${pages} pages` : format;
@@ -32,7 +36,7 @@ export const ArticleResource = ({ resource }: ArticleResourceProps) => {
   return (
     <aside
       aria-labelledby="article-resource-heading"
-      className="mt-12 rounded-2xl border border-primary/25 bg-white p-6 md:p-8 shadow-sm"
+      className="mt-12 rounded-2xl border border-primary/25 bg-card p-6 md:p-8 shadow-sm"
     >
       <p className="eyebrow text-primary mb-3">Companion resource</p>
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
@@ -49,10 +53,10 @@ export const ArticleResource = ({ resource }: ArticleResourceProps) => {
           >
             {title}
           </h2>
-          <p className="mt-2 text-base leading-relaxed text-zinc-700">
+          <p className="mt-2 text-base leading-relaxed text-muted-foreground">
             {description}
           </p>
-          <p className="mt-2 text-sm text-zinc-500">{meta}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{meta}</p>
           <a
             href={href}
             target="_blank"
@@ -61,10 +65,7 @@ export const ArticleResource = ({ resource }: ArticleResourceProps) => {
           >
             <Download aria-hidden="true" className="h-4 w-4" />
             Download the {format}
-            <span className="sr-only">
-              {" "}
-              — {title} (opens in a new tab)
-            </span>
+            <span className="sr-only"> — {title} (opens in a new tab)</span>
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </a>
         </div>
