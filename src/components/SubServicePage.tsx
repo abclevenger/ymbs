@@ -151,7 +151,7 @@ export default function SubServicePage(props: SubServiceProps) {
     .slice(0, 3);
 
   return (
-    <div className="min-h-screen selection:bg-primary selection:text-[#0B1D33]">
+    <div className="min-h-screen selection:bg-primary selection:text-navy">
       <SubServiceSeo opts={props} />
       <div className="bg-white border-b border-zinc-200">
         <div className="max-w-6xl mx-auto py-4">
@@ -159,7 +159,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </div>
       </div>
 
-      <section className="relative py-24 md:py-32 bg-[#0B1D33] overflow-hidden">
+      <section className="relative py-24 md:py-32 bg-navy overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-20" />
         <motion.div
           initial="hidden"
@@ -211,7 +211,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </motion.div>
       </section>
 
-      <section className="py-24 md:py-32 bg-[#F8F8F6]">
+      <section className="py-24 md:py-32 bg-paper">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -247,7 +247,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </motion.div>
       </section>
 
-      <section className="py-24 md:py-32 bg-[#0B1D33] text-white relative overflow-hidden">
+      <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -361,7 +361,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </section>
       )}
 
-      <section className="py-24 md:py-32 bg-[#F8F8F6]">
+      <section className="py-24 md:py-32 bg-paper">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -452,7 +452,7 @@ export default function SubServicePage(props: SubServiceProps) {
       </section>
 
       {relatedArticles.length > 0 && (
-        <section className="py-24 bg-[#F8F8F6] border-t border-zinc-200">
+        <section className="py-24 bg-paper border-t border-zinc-200">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -514,7 +514,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </section>
       )}
 
-      <section className="py-24 md:py-32 bg-[#0B1D33] text-white relative overflow-hidden text-center">
+      <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden text-center">
         <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-10" />
         <motion.div
           initial="hidden"

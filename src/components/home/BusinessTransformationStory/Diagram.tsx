@@ -557,7 +557,7 @@ export default function Diagram({ p, reduced, small }: DiagramProps) {
       >
         {activeDiscipline ? (
           <div
-            className="pointer-events-auto flex flex-col lg:flex-row lg:items-center gap-x-5 gap-y-2 rounded-2xl border border-primary/40 bg-[#0B1D33]/90 backdrop-blur-sm px-5 py-3 shadow-[0_0_30px_rgba(240,199,58,0.12)]"
+            className="pointer-events-auto flex flex-col lg:flex-row lg:items-center gap-x-5 gap-y-2 rounded-2xl border border-primary/40 bg-navy/90 backdrop-blur-sm px-5 py-3 shadow-[0_0_30px_rgba(240,199,58,0.12)]"
             aria-live="polite"
           >
             <p

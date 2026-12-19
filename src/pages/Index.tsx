@@ -16,7 +16,7 @@ export default function Index() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen selection:bg-primary selection:text-[#0B1D33]">
+    <div className="flex flex-col min-h-screen selection:bg-primary selection:text-navy">
       <SEOHead
         title="Fractional Operations, Technology, Communications & Leadership Advisory | YMBS"
         description="YMBS gives small and mid-sized businesses, nonprofits, and mission-driven organizations fractional access to senior specialists across operations, technology, communications, and leadership—without a full executive team."

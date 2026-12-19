@@ -87,7 +87,7 @@ export default function ClientResults() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
                 style={serif}
               >
                 Credentials
@@ -112,7 +112,7 @@ export default function ClientResults() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
                 style={serif}
               >
                 Frameworks & Methodologies
@@ -137,7 +137,7 @@ export default function ClientResults() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
                 style={serif}
               >
                 Industry Experience
@@ -160,7 +160,7 @@ export default function ClientResults() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
                 style={serif}
               >
                 What a YMBS Engagement Produces
@@ -263,7 +263,7 @@ export default function ClientResults() {
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
                 <h2
-                  className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+                  className="text-3xl md:text-4xl font-bold mb-4 text-ink"
                   style={serif}
                 >
                   The Kind of Change We Work Toward
@@ -290,7 +290,7 @@ export default function ClientResults() {
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
                 <h2
-                  className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+                  className="text-3xl md:text-4xl font-bold mb-4 text-ink"
                   style={serif}
                 >
                   Measurable Outcomes
@@ -315,7 +315,7 @@ export default function ClientResults() {
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
                 <h2
-                  className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+                  className="text-3xl md:text-4xl font-bold mb-4 text-ink"
                   style={serif}
                 >
                   What Clients Say

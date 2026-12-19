@@ -48,7 +48,7 @@ export default function PartnerAuthorityLinks({
       <div className="max-w-5xl mx-auto px-6">
         <motion.div variants={fadeUp} className="text-center mb-12">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-3 text-[#1A2433] tracking-tight"
+            className="text-2xl md:text-3xl font-bold mb-3 text-ink tracking-tight"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Explore {auth.name.split(" ")[0]}&rsquo;s work
@@ -69,7 +69,7 @@ export default function PartnerAuthorityLinks({
             >
               <div className="flex items-center gap-2 mb-5">
                 <BookOpen className="w-5 h-5 text-primary" />
-                <h3 className="font-bold text-[#1A2433]">Authored insights</h3>
+                <h3 className="font-bold text-ink">Authored insights</h3>
               </div>
               <ul className="space-y-3">
                 {insights.map((ins) => (
@@ -99,7 +99,7 @@ export default function PartnerAuthorityLinks({
           >
             <div className="flex items-center gap-2 mb-5">
               <Compass className="w-5 h-5 text-primary" />
-              <h3 className="font-bold text-[#1A2433]">
+              <h3 className="font-bold text-ink">
                 Solutions {auth.name.split(" ")[0]} contributes to
               </h3>
             </div>
@@ -125,7 +125,7 @@ export default function PartnerAuthorityLinks({
           >
             <div className="flex items-center gap-2 mb-5">
               <Layers className="w-5 h-5 text-primary" />
-              <h3 className="font-bold text-[#1A2433]">Pillar & assessments</h3>
+              <h3 className="font-bold text-ink">Pillar & assessments</h3>
             </div>
             <ul className="space-y-3">
               <li>
@@ -165,7 +165,7 @@ export default function PartnerAuthorityLinks({
           >
             <div className="flex items-center gap-2 mb-5">
               <FileText className="w-5 h-5 text-primary" />
-              <h3 className="font-bold text-[#1A2433]">Industries served</h3>
+              <h3 className="font-bold text-ink">Industries served</h3>
             </div>
             <ul className="space-y-3">
               {auth.industries.map((ind) => (

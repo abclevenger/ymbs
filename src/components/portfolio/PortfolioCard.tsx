@@ -26,7 +26,7 @@ function Monogram({ name }: { name: string }) {
 
   return (
     <div
-      className="relative aspect-[16/9] overflow-hidden bg-[#0B1D33]"
+      className="relative aspect-[16/9] overflow-hidden bg-navy"
       aria-hidden="true"
     >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_120%,rgba(212,160,23,0.22),transparent)]" />

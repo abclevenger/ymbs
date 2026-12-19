@@ -78,7 +78,7 @@ export default function AssessBuildLead() {
           </p>
           <h2
             id="assess-build-lead-heading"
-            className="text-3xl md:text-[2.5rem] font-bold text-[#1A2433] tracking-tight leading-[1.12]"
+            className="text-3xl md:text-[2.5rem] font-bold text-ink tracking-tight leading-[1.12]"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Assess. Build. Lead.
@@ -127,7 +127,7 @@ export default function AssessBuildLead() {
                     {s.deliverables.map((d) => (
                       <li
                         key={d}
-                        className="flex items-start gap-2 text-sm text-[#1A2433]"
+                        className="flex items-start gap-2 text-sm text-ink"
                       >
                         <span
                           className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-[10px] mt-0.5"
@@ -144,7 +144,6 @@ export default function AssessBuildLead() {
             </motion.div>
           ))}
         </div>
-
       </motion.div>
     </section>
   );

@@ -46,7 +46,7 @@ export default function FractionalModel() {
               The gap we close
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433] tracking-tight leading-[1.12]"
+              className="text-3xl md:text-4xl font-bold mb-6 text-ink tracking-tight leading-[1.12]"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Senior-level expertise, without the overhead of a full executive
@@ -67,7 +67,7 @@ export default function FractionalModel() {
             className="card-light rounded-2xl p-8 md:p-10 lg:p-12"
           >
             <p
-              className="text-xl md:text-2xl font-bold mb-7 text-[#1A2433] leading-tight"
+              className="text-xl md:text-2xl font-bold mb-7 text-ink leading-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Built from the ground up. Not theory — done it.
@@ -80,9 +80,7 @@ export default function FractionalModel() {
                   className="flex items-center gap-3"
                 >
                   <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0" />
-                  <span className="text-lg text-[#1A2433] font-medium">
-                    {area}
-                  </span>
+                  <span className="text-lg text-ink font-medium">{area}</span>
                 </motion.li>
               ))}
             </ul>

@@ -14,7 +14,7 @@ export default function CommunicationsServices() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+              className="text-3xl md:text-4xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Three ways to engage
@@ -74,7 +74,7 @@ export default function CommunicationsServices() {
                     <Icon className="w-6 h-6 text-primary" />
                   </div>
                   <h3
-                    className="text-xl font-bold mb-3 text-[#1A2433]"
+                    className="text-xl font-bold mb-3 text-ink"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {svc.title}
@@ -110,7 +110,7 @@ export default function CommunicationsServices() {
             <AlertTriangle className="w-7 h-7 text-primary" />
           </div>
           <h3
-            className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Crisis-readiness support

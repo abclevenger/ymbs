@@ -142,7 +142,7 @@ export default function AshleyClevenger() {
         </section>
 
         {/* CREDIBILITY BLOCK */}
-        <section className="py-20 bg-[#0A0A0C] border-t border-white/10">
+        <section className="py-20 bg-void border-t border-white/10">
           <div className="max-w-5xl mx-auto px-6">
             <h2
               className="text-3xl md:text-4xl font-bold mb-8 text-white"
@@ -274,7 +274,7 @@ export default function AshleyClevenger() {
         </section>
 
         {/* SERVICES */}
-        <section className="py-24 bg-[#0A0A0C] border-t border-white/10">
+        <section className="py-24 bg-void border-t border-white/10">
           <div className="max-w-5xl mx-auto px-6">
             <h2
               className="text-3xl font-bold mb-8 text-white"
@@ -318,7 +318,7 @@ export default function AshleyClevenger() {
         </section>
 
         {/* WHEN TO CALL */}
-        <section className="py-20 bg-[#0A0A0C] border-t border-white/10">
+        <section className="py-20 bg-void border-t border-white/10">
           <div className="max-w-3xl mx-auto px-6 text-center">
             <h2
               className="text-3xl font-bold mb-6 text-white"

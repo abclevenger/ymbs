@@ -138,7 +138,7 @@ export default function Blog() {
                       </span>
                     </div>
                     <h3
-                      className="text-xl font-bold mb-3 text-[#1A2433]"
+                      className="text-xl font-bold mb-3 text-ink"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                       }}
@@ -168,7 +168,7 @@ export default function Blog() {
                       </span>
                     </div>
                     <div className="flex items-center justify-between mt-auto pt-4 border-t border-zinc-100">
-                      <span className="text-[#0B1D33] font-bold text-sm flex items-center group-hover:text-primary transition-colors">
+                      <span className="text-navy font-bold text-sm flex items-center group-hover:text-primary transition-colors">
                         Read Article <ArrowRight className="ml-2 w-4 h-4" />
                       </span>
                       <a
@@ -187,7 +187,7 @@ export default function Blog() {
             </div>
           ) : (
             <div className="text-center py-24">
-              <h3 className="text-2xl font-bold mb-2 text-[#1A2433]">
+              <h3 className="text-2xl font-bold mb-2 text-ink">
                 No articles found
               </h3>
               <p className="text-muted-foreground">

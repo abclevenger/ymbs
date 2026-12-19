@@ -240,7 +240,7 @@ export default function Contact() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
             <a
               href="#contact-form"
-              className="rounded-full bg-primary text-[#0B1D33] px-7 py-3 font-bold hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="rounded-full bg-primary text-navy px-7 py-3 font-bold hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Request a conversation
             </a>

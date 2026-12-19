@@ -193,7 +193,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
         >
           <motion.div variants={fadeUp} className="mb-12">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-5 text-[#1A2433] tracking-tight"
+              className="text-3xl md:text-4xl font-bold mb-5 text-ink tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               The problem
@@ -207,7 +207,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
             className="bg-white rounded-2xl border border-zinc-200 p-8 md:p-10"
           >
             <h3
-              className="text-xl md:text-2xl font-bold mb-4 text-[#1A2433]"
+              className="text-xl md:text-2xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Why this is rarely one discipline
@@ -224,7 +224,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433] tracking-tight"
+              className="text-3xl md:text-4xl font-bold mb-4 text-ink tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               How the four disciplines work together
@@ -254,7 +254,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
                       <Icon className="w-5 h-5 text-primary" />
                     </div>
                     <h3
-                      className="text-xl font-bold text-[#1A2433]"
+                      className="text-xl font-bold text-ink"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                       }}
@@ -304,7 +304,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
             viewport={{ once: true }}
           >
             <h2
-              className="text-2xl md:text-3xl font-bold mb-5 text-[#1A2433] tracking-tight"
+              className="text-2xl md:text-3xl font-bold mb-5 text-ink tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What the engagement looks like
@@ -327,7 +327,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
             viewport={{ once: true }}
           >
             <h2
-              className="text-2xl md:text-3xl font-bold mb-5 text-[#1A2433] tracking-tight"
+              className="text-2xl md:text-3xl font-bold mb-5 text-ink tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What you can expect
@@ -349,7 +349,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
         <section className="py-16 bg-white border-t border-zinc-100">
           <div className="max-w-5xl mx-auto px-6">
             <h2
-              className="text-2xl font-bold mb-8 text-[#1A2433]"
+              className="text-2xl font-bold mb-8 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Related proof &amp; insights
@@ -359,7 +359,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
                 <Link
                   key={cs.slug}
                   to={`/case-studies/${cs.slug}`}
-                  className="px-4 py-2 bg-white border border-zinc-200 rounded-full text-sm font-medium text-[#1A2433] hover:border-primary/40 hover:text-primary transition-all"
+                  className="px-4 py-2 bg-white border border-zinc-200 rounded-full text-sm font-medium text-ink hover:border-primary/40 hover:text-primary transition-all"
                 >
                   {cs.title}
                 </Link>
@@ -368,7 +368,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
                 <Link
                   key={ins.slug}
                   to={`/insights/${ins.slug}`}
-                  className="px-4 py-2 bg-white border border-zinc-200 rounded-full text-sm font-medium text-[#1A2433] hover:border-primary/40 hover:text-primary transition-all"
+                  className="px-4 py-2 bg-white border border-zinc-200 rounded-full text-sm font-medium text-ink hover:border-primary/40 hover:text-primary transition-all"
                 >
                   {ins.title}
                 </Link>

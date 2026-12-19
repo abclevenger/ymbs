@@ -22,7 +22,7 @@ export default function Deliverables() {
             What the work can produce
           </p>
           <h2
-            className="text-2xl md:text-[1.75rem] font-bold text-[#1A2433] tracking-tight leading-[1.15]"
+            className="text-2xl md:text-[1.75rem] font-bold text-ink tracking-tight leading-[1.15]"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Practical outputs. Not just recommendations.
@@ -41,7 +41,7 @@ export default function Deliverables() {
               >
                 ✓
               </span>
-              <span className="text-[15px] font-semibold text-[#1A2433] leading-snug">
+              <span className="text-[15px] font-semibold text-ink leading-snug">
                 {d}
               </span>
             </div>

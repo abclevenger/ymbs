@@ -16,7 +16,7 @@ export default function WhoWeServe() {
           </p>
           <h2
             id="who-we-serve-heading"
-            className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433] tracking-tight leading-[1.1]"
+            className="text-3xl md:text-4xl font-bold mb-4 text-ink tracking-tight leading-[1.1]"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Built for the organizations that keep America moving.
@@ -35,7 +35,7 @@ export default function WhoWeServe() {
               className="group card-light rounded-2xl p-6 flex flex-col h-full border border-zinc-200 hover:border-primary/50 hover:shadow-md transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <h3
-                className="text-lg font-bold mb-3 text-[#1A2433] leading-tight"
+                className="text-lg font-bold mb-3 text-ink leading-tight"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 {audience.title}

@@ -56,14 +56,14 @@ export function Testimonial({
       />
       <blockquote
         className={`text-lg leading-relaxed mb-6 italic ${
-          isDark ? "text-white/90" : "text-[#1A2433]"
+          isDark ? "text-white/90" : "text-ink"
         }`}
       >
         {data.quote}
       </blockquote>
       <figcaption className="pt-4 border-t border-zinc-200/50">
         <p
-          className={`font-bold ${isDark ? "text-white" : "text-[#1A2433]"}`}
+          className={`font-bold ${isDark ? "text-white" : "text-ink"}`}
           style={serif}
         >
           {data.author}
@@ -115,9 +115,7 @@ export function OutcomeSnapshot({
           {data.metric}
         </p>
       )}
-      <p
-        className={`font-bold mb-1 ${isDark ? "text-white" : "text-[#1A2433]"}`}
-      >
+      <p className={`font-bold mb-1 ${isDark ? "text-white" : "text-ink"}`}>
         {data.label}
       </p>
       {data.context && (
@@ -181,7 +179,7 @@ export function Credential({
       </div>
       <div>
         <p
-          className={`font-bold ${isDark ? "text-white" : "text-[#1A2433]"}`}
+          className={`font-bold ${isDark ? "text-white" : "text-ink"}`}
           style={serif}
         >
           {data.name}
@@ -242,7 +240,7 @@ export function FrameworkProof({
       <div className="flex items-center gap-3 mb-3">
         <Layers className="w-5 h-5 text-primary" aria-hidden="true" />
         <h3
-          className={`text-lg font-bold ${isDark ? "text-white" : "text-[#1A2433]"}`}
+          className={`text-lg font-bold ${isDark ? "text-white" : "text-ink"}`}
           style={serif}
         >
           {data.name}
@@ -301,7 +299,7 @@ export function IndustryExperience({
     >
       <h3
         className={`text-lg font-bold mb-2 ${
-          isDark ? "text-white" : "text-[#1A2433]"
+          isDark ? "text-white" : "text-ink"
         }`}
         style={serif}
       >
@@ -374,7 +372,7 @@ export function BeforeAfter({
           </p>
           <p
             className={`text-sm font-medium leading-relaxed ${
-              isDark ? "text-white" : "text-[#1A2433]"
+              isDark ? "text-white" : "text-ink"
             }`}
           >
             {data.after}

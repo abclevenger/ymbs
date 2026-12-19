@@ -121,7 +121,7 @@ export default function AssessmentsHub() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433] tracking-tight"
+              className="text-3xl md:text-4xl font-bold mb-4 text-ink tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Assessments by discipline

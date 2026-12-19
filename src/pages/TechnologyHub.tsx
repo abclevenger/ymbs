@@ -181,9 +181,9 @@ export default function TechnologyHub() {
           },
         ]}
       />
-      <div className="min-h-screen selection:bg-primary selection:text-[#0B1D33]">
+      <div className="min-h-screen selection:bg-primary selection:text-navy">
         {/* Hero */}
-        <section className="relative py-24 md:py-32 bg-[#0B1D33] overflow-hidden">
+        <section className="relative py-24 md:py-32 bg-navy overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(252,223,2,0.12),transparent_60%)]" />
           <motion.div
             initial="hidden"
@@ -240,7 +240,7 @@ export default function TechnologyHub() {
         </section>
 
         {/* Category Grid */}
-        <section className="py-24 md:py-32 bg-[#F8F8F6]">
+        <section className="py-24 md:py-32 bg-paper">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -308,7 +308,7 @@ export default function TechnologyHub() {
         </section>
 
         {/* Why vendor-neutral */}
-        <section className="py-24 md:py-32 bg-[#0B1D33] text-white relative overflow-hidden">
+        <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.1),transparent)]" />
           <motion.div
             initial="hidden"
@@ -362,7 +362,7 @@ export default function TechnologyHub() {
         </section>
 
         {/* Living Technology Record */}
-        <section className="py-24 md:py-32 bg-[#F8F8F6] border-t border-zinc-100">
+        <section className="py-24 md:py-32 bg-paper border-t border-zinc-100">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -444,7 +444,7 @@ export default function TechnologyHub() {
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="bg-[#F8F8F6] rounded-xl p-5 border border-zinc-200 flex items-start gap-3"
+                  className="bg-paper rounded-xl p-5 border border-zinc-200 flex items-start gap-3"
                 >
                   <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <span className="text-sm font-medium text-zinc-700 leading-snug">
@@ -457,7 +457,7 @@ export default function TechnologyHub() {
         </section>
 
         {/* How engagement works */}
-        <section className="py-20 bg-[#F8F8F6] border-t border-zinc-200">
+        <section className="py-20 bg-paper border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               How you can work with us
@@ -581,7 +581,7 @@ export default function TechnologyHub() {
         </section>
 
         {/* FAQ */}
-        <section className="py-20 bg-[#F8F8F6] border-t border-zinc-200">
+        <section className="py-20 bg-paper border-t border-zinc-200">
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
@@ -638,7 +638,7 @@ export default function TechnologyHub() {
         <CrossDisciplineSection current="Technology" />
 
         {/* Final CTA */}
-        <section className="py-24 md:py-32 bg-[#0B1D33] text-white relative overflow-hidden text-center">
+        <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden text-center">
           <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-10" />
           <motion.div
             initial="hidden"

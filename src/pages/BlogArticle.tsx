@@ -130,7 +130,7 @@ export default function BlogArticle() {
               <div>
                 <a
                   href={mainSite(getPostAuthorLink(post))}
-                  className="text-[#1A2433] font-bold hover:text-primary transition-colors"
+                  className="text-ink font-bold hover:text-primary transition-colors"
                 >
                   {getPostAuthor(post)}
                 </a>
@@ -159,7 +159,7 @@ export default function BlogArticle() {
         <section className="py-16 bg-white border-t border-zinc-200">
           <div className="max-w-7xl mx-auto px-6">
             <h2
-              className="text-2xl md:text-3xl font-bold mb-10 text-[#1A2433] text-center"
+              className="text-2xl md:text-3xl font-bold mb-10 text-ink text-center"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Related articles
@@ -184,7 +184,7 @@ export default function BlogArticle() {
                       {rp.category}
                     </span>
                     <h3
-                      className="text-lg font-bold mb-2 group-hover:text-primary transition-colors text-[#1A2433]"
+                      className="text-lg font-bold mb-2 group-hover:text-primary transition-colors text-ink"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                       }}

@@ -194,7 +194,7 @@ export default function MichelleGriffith() {
 
               <motion.div variants={fadeUp}>
                 <h2
-                  className="text-3xl md:text-5xl font-bold mb-8 text-[#1A2433] tracking-tight leading-tight"
+                  className="text-3xl md:text-5xl font-bold mb-8 text-ink tracking-tight leading-tight"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Michelle Griffith, APR
@@ -240,7 +240,7 @@ export default function MichelleGriffith() {
           >
             <motion.div variants={fadeUp} className="text-center mb-16">
               <h2
-                className="text-3xl md:text-5xl font-bold mb-6 text-[#1A2433] tracking-tight"
+                className="text-3xl md:text-5xl font-bold mb-6 text-ink tracking-tight"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Approach and areas of expertise
@@ -266,7 +266,7 @@ export default function MichelleGriffith() {
                     </div>
                     <div className="flex-grow">
                       <h3
-                        className="text-lg font-bold text-[#1A2433] mb-1"
+                        className="text-lg font-bold text-ink mb-1"
                         style={{
                           fontFamily: "'Playfair Display', Georgia, serif",
                         }}
@@ -369,7 +369,7 @@ export default function MichelleGriffith() {
             className="max-w-4xl mx-auto px-6 text-center relative z-10"
           >
             <h2
-              className="text-3xl md:text-5xl font-bold mb-8 text-[#1A2433] tracking-tight leading-tight"
+              className="text-3xl md:text-5xl font-bold mb-8 text-ink tracking-tight leading-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Make sure your message is as ready as your organization.

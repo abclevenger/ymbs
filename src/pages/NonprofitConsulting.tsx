@@ -222,7 +222,7 @@ export default function NonprofitConsulting() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Where nonprofits quietly lose momentum
@@ -244,7 +244,7 @@ export default function NonprofitConsulting() {
                       <Icon className="w-6 h-6 text-primary" />
                     </div>
                     <h3
-                      className="text-xl font-bold mb-3 text-[#1A2433]"
+                      className="text-xl font-bold mb-3 text-ink"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                       }}
@@ -315,7 +315,7 @@ export default function NonprofitConsulting() {
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-zinc-50 rounded-2xl p-8 border border-zinc-200">
               <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span className="px-3 py-1 bg-[#1A2433] text-white rounded-full text-sm font-bold tracking-wider uppercase">
+                <span className="px-3 py-1 bg-ink text-white rounded-full text-sm font-bold tracking-wider uppercase">
                   Nonprofit
                 </span>
                 <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-bold tracking-wider uppercase">
@@ -326,7 +326,7 @@ export default function NonprofitConsulting() {
                 </span>
               </div>
               <h3
-                className="text-2xl font-bold mb-4 text-[#1A2433]"
+                className="text-2xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Nonprofit Technology Consolidation & Operations
@@ -357,19 +357,19 @@ export default function NonprofitConsulting() {
                     Result
                   </p>
                   <ul className="space-y-2">
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Eliminated 4 redundant software subscriptions
                     </li>
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Unified donor data in one system
                     </li>
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Documented workflows for all core processes
                     </li>
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Staff trained and adopting new systems
                     </li>
@@ -395,7 +395,7 @@ export default function NonprofitConsulting() {
               Nonprofit Fractional COO
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Executive-level operations without an executive-level salary.
@@ -424,7 +424,7 @@ export default function NonprofitConsulting() {
               SCALE™ Business Readiness
             </p>
             <h2
-              className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+              className="text-2xl md:text-3xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Is your nonprofit ready for what comes next?
@@ -443,11 +443,11 @@ export default function NonprofitConsulting() {
         </section>
 
         {/* FAQ */}
-        <section className="py-24 bg-light-section border-t border-[#0B1D33]/10">
+        <section className="py-24 bg-light-section border-t border-navy/10">
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Frequently asked questions
@@ -460,7 +460,7 @@ export default function NonprofitConsulting() {
                   className="group bg-white rounded-2xl border border-zinc-200 overflow-hidden"
                 >
                   <summary
-                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-[#1A2433] text-lg list-none"
+                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-ink text-lg list-none"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {faq.q}

@@ -194,7 +194,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                       <Icon className={`w-5 h-5 ${section.color}`} />
                     </div>
                     <h2
-                      className="text-xl font-bold text-[#1A2433]"
+                      className="text-xl font-bold text-ink"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                       }}
@@ -233,7 +233,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
           className="max-w-4xl mx-auto px-6"
         >
           <h2
-            className="text-2xl md:text-3xl font-bold mb-8 text-[#1A2433] text-center"
+            className="text-2xl md:text-3xl font-bold mb-8 text-ink text-center"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             {showMetrics ? "Results" : "What This Engagement Produces"}
@@ -246,7 +246,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                   className="flex items-start gap-3 p-6 rounded-xl bg-zinc-50 border border-zinc-200"
                 >
                   <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
-                  <span className="text-base text-[#1A2433] font-medium leading-relaxed">
+                  <span className="text-base text-ink font-medium leading-relaxed">
                     {result}
                   </span>
                 </div>
@@ -264,7 +264,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                 {data.disciplines.map((d) => (
                   <span
                     key={d}
-                    className="px-4 py-2 bg-zinc-50 border border-zinc-200 rounded-full text-sm font-medium text-[#1A2433]"
+                    className="px-4 py-2 bg-zinc-50 border border-zinc-200 rounded-full text-sm font-medium text-ink"
                   >
                     {d}
                   </span>
@@ -280,7 +280,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         <section className="py-20 bg-white border-y border-zinc-200">
           <div className="max-w-4xl mx-auto px-6">
             <h2
-              className="text-2xl md:text-3xl font-bold mb-3 text-[#1A2433] text-center"
+              className="text-2xl md:text-3xl font-bold mb-3 text-ink text-center"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What changed by discipline
@@ -298,7 +298,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                   <h3 className="font-bold text-primary text-sm uppercase tracking-wider mb-3">
                     {c.discipline}
                   </h3>
-                  <p className="text-base text-[#1A2433] leading-relaxed mb-3">
+                  <p className="text-base text-ink leading-relaxed mb-3">
                     {c.changes}
                   </p>
                   {c.partner && c.partnerHref && (
@@ -356,7 +356,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         <div className="max-w-4xl mx-auto px-6">
           <div className="flex items-center gap-3 mb-6 justify-center flex-wrap">
             <Building2 className="w-5 h-5 text-primary" />
-            <span className="font-bold text-[#1A2433]">
+            <span className="font-bold text-ink">
               YMBS Disciplines Involved:
             </span>
             {data.disciplines.map((d, i) => (
@@ -370,9 +370,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
           {data.scaleDimensions && data.scaleDimensions.length > 0 && (
             <div className="flex items-center gap-3 mb-6 justify-center flex-wrap">
               <Scale className="w-4 h-4 text-primary" />
-              <span className="font-bold text-[#1A2433]">
-                SCALE™ Dimensions:
-              </span>
+              <span className="font-bold text-ink">SCALE™ Dimensions:</span>
               {data.scaleDimensions.map((d, i) => (
                 <span key={i} className="text-primary font-medium">
                   {d}
@@ -402,7 +400,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                 <Link
                   key={i}
                   to={s.href}
-                  className="px-4 py-2 bg-white border border-zinc-200 rounded-full text-sm font-medium text-[#1A2433] hover:border-primary/40 hover:text-primary transition-all"
+                  className="px-4 py-2 bg-white border border-zinc-200 rounded-full text-sm font-medium text-ink hover:border-primary/40 hover:text-primary transition-all"
                 >
                   {s.label}
                 </Link>

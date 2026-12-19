@@ -74,7 +74,7 @@ export default function FeaturedInsights({
                 <h3 className="mt-3 text-xl font-bold leading-snug text-white">
                   <Link
                     to={`/insights/${post.slug}`}
-                    className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F1A2B]"
+                    className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
                   >
                     {post.title}
                   </Link>

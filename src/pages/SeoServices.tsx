@@ -20,7 +20,7 @@ export default function SeoServices() {
         canonical="/services/seo"
       />
       {/* Hero Section */}
-      <section className="relative pt-32 pb-32 flex items-center justify-center text-left px-6 overflow-hidden bg-[#09090B]">
+      <section className="relative pt-32 pb-32 flex items-center justify-center text-left px-6 overflow-hidden bg-void">
         {/* Premium Dark Grid & Glow */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(252,223,2,0.15),transparent)]"></div>

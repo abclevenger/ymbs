@@ -27,7 +27,7 @@ export default function SymptomRouter() {
     <motion.div variants={fadeUp} className="max-w-4xl mx-auto px-6">
       <div className="text-center mb-10">
         <h2
-          className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433] tracking-tight"
+          className="text-3xl md:text-4xl font-bold mb-4 text-ink tracking-tight"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
           What are you experiencing?
@@ -46,7 +46,7 @@ export default function SymptomRouter() {
             className={`px-5 py-3 rounded-full text-sm font-semibold border transition-all ${
               activeSymptom === s.id
                 ? "bg-primary text-black border-primary shadow-md"
-                : "bg-white text-[#1A2433] border-zinc-200 hover:border-primary/40 hover:text-primary"
+                : "bg-white text-ink border-zinc-200 hover:border-primary/40 hover:text-primary"
             }`}
           >
             {s.label}

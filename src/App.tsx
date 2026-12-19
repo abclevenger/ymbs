@@ -185,7 +185,7 @@ function LegacyRedirectHandler() {
       };
     }, []);
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0B1D33] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-navy text-white">
         <p className="text-white/60">Redirecting…</p>
       </div>
     );
@@ -205,7 +205,7 @@ function BlogRedirect({ to }: { to: string }) {
     window.location.replace(to);
   }, [to]);
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0B1D33] text-white">
+    <div className="min-h-screen flex items-center justify-center bg-navy text-white">
       <p className="text-white/60">Redirecting…</p>
     </div>
   );
@@ -219,7 +219,7 @@ function BlogSlugRedirect() {
     window.location.replace(dest);
   }, [dest]);
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0B1D33] text-white">
+    <div className="min-h-screen flex items-center justify-center bg-navy text-white">
       <p className="text-white/60">Redirecting…</p>
     </div>
   );

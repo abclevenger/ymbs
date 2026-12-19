@@ -200,7 +200,7 @@ export default function Portfolio() {
         <section className="py-20 bg-white border-t border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433] text-center"
+              className="text-3xl md:text-4xl font-bold mb-4 text-ink text-center"
               style={serif}
             >
               Prefer the detail behind the work?

@@ -389,7 +389,7 @@ export default function SeoAssessment() {
                     value={analyzerUrl}
                     onChange={(e) => setAnalyzerUrl(e.target.value)}
                     placeholder="Enter a website URL"
-                    className="bg-white text-black border-[#B0B0B0] h-12"
+                    className="bg-white text-black border-hairline h-12"
                   />
                   <Button
                     onClick={handleAnalyze}
@@ -487,7 +487,7 @@ export default function SeoAssessment() {
                 value={analyzerUrl}
                 onChange={(e) => setAnalyzerUrl(e.target.value)}
                 placeholder="Enter a website URL (e.g. yourdomain.com)"
-                className="bg-white text-black border-[#B0B0B0] h-12"
+                className="bg-white text-black border-hairline h-12"
               />
               <Button
                 onClick={handleAnalyze}

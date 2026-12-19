@@ -246,7 +246,7 @@ export default function Suppliers() {
   const otherVendors = filteredVendors.filter((v) => !v.featured);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-paper">
       <SEOHead
         title="Technology Solution Finder | YMBS"
         description="Search, filter, and compare best-in-class technology suppliers. YMBS partners with leading vendors to deliver integrated solutions across multiple platforms."

@@ -234,17 +234,17 @@ export default function Technology() {
         </section>
 
         {/* 2. PROBLEMS WE SOLVE */}
-        <section className="py-24 md:py-32 bg-[#EDF3F8] relative">
+        <section className="py-24 md:py-32 bg-mist relative">
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
                 <h2
-                  className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-[#132238] leading-tight"
+                  className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-ink leading-tight"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Technology shouldn't feel like a liability.
                 </h2>
-                <p className="text-lg md:text-xl text-[#526172] mb-8 leading-relaxed">
+                <p className="text-lg md:text-xl text-ink-muted mb-8 leading-relaxed">
                   Most technology problems don't start with a single
                   failure—they build up over time. Disconnected systems,
                   unfinished projects, and outdated tools quietly drain time and
@@ -269,12 +269,12 @@ export default function Technology() {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-4 p-5 rounded-xl bg-white border border-[#DCE3EA] shadow-sm hover:shadow-md transition-all"
+                    className="flex items-start gap-4 p-5 rounded-xl bg-white border border-hairline shadow-sm hover:shadow-md transition-all"
                   >
                     <div className="mt-0.5 bg-primary/20 p-1.5 rounded-full shrink-0">
                       <div className="w-2 h-2 bg-primary rounded-full"></div>
                     </div>
-                    <span className="text-[#526172] text-lg leading-relaxed">
+                    <span className="text-ink-muted text-lg leading-relaxed">
                       {item}
                     </span>
                   </div>
@@ -285,16 +285,16 @@ export default function Technology() {
         </section>
 
         {/* 3. CORE SERVICES */}
-        <section className="py-24 md:py-32 bg-[#F7F8FA] border-t border-[#DCE3EA] relative">
+        <section className="py-24 md:py-32 bg-mist border-t border-hairline relative">
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="text-center max-w-3xl mx-auto mb-20">
               <h2
-                className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-[#132238]"
+                className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Our Core Capabilities
               </h2>
-              <p className="text-lg md:text-xl text-[#526172] leading-relaxed">
+              <p className="text-lg md:text-xl text-ink-muted leading-relaxed">
                 We support organizations across the entire technology
                 lifecycle—from strategy and infrastructure to custom development
                 and automation.
@@ -308,16 +308,16 @@ export default function Technology() {
                   className={`rounded-2xl p-8 flex flex-col h-full transition-all duration-300 ${
                     service.featured
                       ? "bg-white border border-primary/30 shadow-[0_0_30px_rgba(201,151,24,0.08)] hover:border-primary/50 hover:shadow-lg"
-                      : "bg-white border border-[#DCE3EA] shadow-sm hover:shadow-md hover:border-primary/20"
+                      : "bg-white border border-hairline shadow-sm hover:shadow-md hover:border-primary/20"
                   }`}
                 >
-                  <div className="mb-6 bg-primary/10 w-14 h-14 rounded-xl flex items-center justify-center border border-[#DCE3EA]">
+                  <div className="mb-6 bg-primary/10 w-14 h-14 rounded-xl flex items-center justify-center border border-hairline">
                     {service.icon}
                   </div>
-                  <h3 className="text-2xl font-bold mb-4 text-[#132238]">
+                  <h3 className="text-2xl font-bold mb-4 text-ink">
                     {service.title}
                   </h3>
-                  <p className="text-[#526172] mb-8 flex-grow leading-relaxed text-lg">
+                  <p className="text-ink-muted mb-8 flex-grow leading-relaxed text-lg">
                     {service.desc}
                   </p>
 
@@ -325,7 +325,7 @@ export default function Technology() {
                     {service.bullets.map((bullet, j) => (
                       <li
                         key={j}
-                        className="flex items-start gap-3 text-[#526172]"
+                        className="flex items-start gap-3 text-ink-muted"
                       >
                         <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                         <span className="text-base">{bullet}</span>
@@ -333,7 +333,7 @@ export default function Technology() {
                     ))}
                   </ul>
 
-                  <div className="mt-auto pt-6 border-t border-[#DCE3EA]">
+                  <div className="mt-auto pt-6 border-t border-hairline">
                     <button
                       onClick={() => navigate("/contact")}
                       className="text-primary font-bold hover:text-primary/70 transition-colors flex items-center gap-2 group"
@@ -425,16 +425,16 @@ export default function Technology() {
         </section>
 
         {/* 5. PLATFORMS & ECOSYSTEMS */}
-        <section className="py-24 md:py-32 bg-[#F3F1EB] border-t border-[#DCE3EA]">
+        <section className="py-24 md:py-32 bg-cream border-t border-hairline">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center max-w-3xl mx-auto mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#132238]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Platforms We Support
               </h2>
-              <p className="text-lg text-[#526172] leading-relaxed">
+              <p className="text-lg text-ink-muted leading-relaxed">
                 We design systems to work together, not in silos. Here is a
                 structured view of the capabilities we support across
                 infrastructure, software, and growth.
@@ -445,16 +445,16 @@ export default function Technology() {
               {platforms.map((eco, i) => (
                 <div
                   key={i}
-                  className="bg-white border border-[#DCE3EA] p-8 rounded-2xl shadow-sm hover:shadow-md transition-all"
+                  className="bg-white border border-hairline p-8 rounded-2xl shadow-sm hover:shadow-md transition-all"
                 >
-                  <h3 className="text-xl font-bold mb-6 text-[#132238] border-b border-[#DCE3EA] pb-4">
+                  <h3 className="text-xl font-bold mb-6 text-ink border-b border-hairline pb-4">
                     {eco.category}
                   </h3>
                   <ul className="space-y-4">
                     {eco.items.map((item, j) => (
                       <li
                         key={j}
-                        className="flex items-center gap-3 text-[#526172]"
+                        className="flex items-center gap-3 text-ink-muted"
                       >
                         <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></div>
                         <span className="text-lg">{item}</span>
@@ -516,7 +516,7 @@ export default function Technology() {
         </section>
 
         {/* Proof — Technology Case Study */}
-        <section className="py-16 bg-white border-t border-[#DCE3EA]">
+        <section className="py-16 bg-white border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-[#0D2038] rounded-2xl p-8 border border-white/10 shadow-lg">
               <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -592,18 +592,18 @@ export default function Technology() {
         </section>
 
         {/* Cross-link to Operations */}
-        <section className="py-16 bg-[#EDF3F8] border-t border-[#DCE3EA]">
+        <section className="py-16 bg-mist border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               Technology + Operations
             </p>
             <h3
-              className="text-2xl font-bold mb-4 text-[#132238]"
+              className="text-2xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               System implementation works best when operations are ready.
             </h3>
-            <p className="text-lg text-[#526172] mb-6 max-w-2xl mx-auto">
+            <p className="text-lg text-ink-muted mb-6 max-w-2xl mx-auto">
               Our technology and operations teams work together so new systems
               land cleanly with documented workflows and trained teams.
             </p>
@@ -618,7 +618,7 @@ export default function Technology() {
           </div>
         </section>
         {/* Entry Assessment — Technology */}
-        <section className="py-16 bg-[#F7F8FA] border-t border-[#DCE3EA]">
+        <section className="py-16 bg-mist border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-[#0D2038] rounded-2xl p-8 border-2 border-primary/30 text-center shadow-lg">
               <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
@@ -653,18 +653,18 @@ export default function Technology() {
         </section>
 
         {/* Cross-Pillar Triggers */}
-        <section className="py-16 bg-white border-t border-[#DCE3EA]">
+        <section className="py-16 bg-white border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               The problem may not be where it appears
             </p>
             <h3
-              className="text-2xl font-bold mb-4 text-[#132238]"
+              className="text-2xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Technology problems often cross departments.
             </h3>
-            <p className="text-lg text-[#526172] mb-8 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg text-ink-muted mb-8 max-w-2xl mx-auto leading-relaxed">
               A technology problem may actually be a workflow problem. A
               software implementation fails because of adoption—an operations
               and leadership issue. YMBS looks across the organization before
@@ -712,21 +712,21 @@ export default function Technology() {
         />
 
         {/* Best Next Step */}
-        <section className="py-16 bg-[#EDF3F8] border-t border-[#DCE3EA]">
+        <section className="py-16 bg-mist border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6">
             <h3
-              className="text-2xl font-bold mb-8 text-center text-[#132238]"
+              className="text-2xl font-bold mb-8 text-center text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What should you do next?
             </h3>
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-white rounded-2xl p-8 border border-[#DCE3EA] shadow-sm flex flex-col">
-                <p className="text-base text-[#526172] mb-2 font-medium">
+              <div className="bg-white rounded-2xl p-8 border border-hairline shadow-sm flex flex-col">
+                <p className="text-base text-ink-muted mb-2 font-medium">
                   If you're not sure what the problem is:
                 </p>
                 <p
-                  className="text-lg font-bold text-[#132238] mb-6 flex-grow"
+                  className="text-lg font-bold text-ink mb-6 flex-grow"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Start with an assessment.
@@ -739,12 +739,12 @@ export default function Technology() {
                   Start an Assessment
                 </Button>
               </div>
-              <div className="bg-white rounded-2xl p-8 border border-[#DCE3EA] shadow-sm flex flex-col">
-                <p className="text-base text-[#526172] mb-2 font-medium">
+              <div className="bg-white rounded-2xl p-8 border border-hairline shadow-sm flex flex-col">
+                <p className="text-base text-ink-muted mb-2 font-medium">
                   If you need ongoing senior support:
                 </p>
                 <p
-                  className="text-lg font-bold text-[#132238] mb-6 flex-grow"
+                  className="text-lg font-bold text-ink mb-6 flex-grow"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Explore Technology Advisory.
@@ -763,11 +763,11 @@ export default function Technology() {
         </section>
 
         {/* Proof Before Final CTA */}
-        <section className="py-16 bg-[#F3F1EB] border-t border-[#DCE3EA]">
+        <section className="py-16 bg-cream border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6">
-            <div className="bg-white rounded-2xl p-8 border border-[#DCE3EA] shadow-sm">
+            <div className="bg-white rounded-2xl p-8 border border-hairline shadow-sm">
               <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span className="px-3 py-1 bg-[#132238] text-white rounded-full text-sm font-bold tracking-wider uppercase">
+                <span className="px-3 py-1 bg-ink text-white rounded-full text-sm font-bold tracking-wider uppercase">
                   Florida Law Firm
                 </span>
                 <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-bold tracking-wider uppercase">
@@ -782,7 +782,7 @@ export default function Technology() {
                   <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                     Problem
                   </p>
-                  <p className="text-base text-[#526172] leading-relaxed">
+                  <p className="text-base text-ink-muted leading-relaxed">
                     Five disconnected systems, manual intake, and no clear
                     technology roadmap.
                   </p>
@@ -791,7 +791,7 @@ export default function Technology() {
                   <p className="text-xs font-bold text-primary uppercase tracking-wider mb-2">
                     YMBS Intervention
                   </p>
-                  <p className="text-base text-[#526172] leading-relaxed">
+                  <p className="text-base text-ink-muted leading-relaxed">
                     Consolidated tech stack, automated intake workflow, and
                     built a prioritized technology roadmap.
                   </p>
@@ -800,7 +800,7 @@ export default function Technology() {
                   <p className="text-xs font-bold text-primary uppercase tracking-wider mb-2">
                     Result
                   </p>
-                  <p className="text-base font-medium text-[#132238] leading-relaxed">
+                  <p className="text-base font-medium text-ink leading-relaxed">
                     One unified system, automated follow-up, and hours recovered
                     per week.
                   </p>
@@ -811,7 +811,7 @@ export default function Technology() {
         </section>
 
         {/* 8. Final CTA */}
-        <section className="py-32 bg-[#08172A] relative overflow-hidden border-t border-white/10 text-center">
+        <section className="py-32 bg-navy relative overflow-hidden border-t border-white/10 text-center">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,151,24,0.08),transparent_60%)]"></div>
           <div className="max-w-3xl mx-auto px-6 relative z-10">
             <h2
@@ -845,12 +845,12 @@ export default function Technology() {
         <section className="py-16 bg-white border-t border-zinc-200">
           <div className="max-w-6xl mx-auto px-6">
             <h3
-              className="text-2xl font-bold mb-3 text-center text-[#132238]"
+              className="text-2xl font-bold mb-3 text-center text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Technology focus areas
             </h3>
-            <p className="text-center text-[#526172] mb-10 max-w-xl mx-auto">
+            <p className="text-center text-ink-muted mb-10 max-w-xl mx-auto">
               Explore the specific technology disciplines YMBS deploys across
               operations, security, and growth.
             </p>
@@ -896,9 +896,9 @@ export default function Technology() {
                 <Link
                   key={i}
                   to={area.path}
-                  className="bg-zinc-50 rounded-xl p-5 border border-[#DCE3EA] hover:border-primary hover:shadow-md transition-all text-center"
+                  className="bg-zinc-50 rounded-xl p-5 border border-hairline hover:border-primary hover:shadow-md transition-all text-center"
                 >
-                  <span className="text-sm font-bold text-[#132238] hover:text-primary transition-colors">
+                  <span className="text-sm font-bold text-ink hover:text-primary transition-colors">
                     {area.label}
                   </span>
                 </Link>
@@ -911,7 +911,7 @@ export default function Technology() {
         <section className="py-16 bg-light-section border-t border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <h3
-              className="text-2xl font-bold mb-8 text-center text-[#132238]"
+              className="text-2xl font-bold mb-8 text-center text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Related services
@@ -919,12 +919,12 @@ export default function Technology() {
             <div className="grid md:grid-cols-3 gap-6">
               <Link
                 to="/services/seo"
-                className="bg-white rounded-2xl p-6 border border-[#DCE3EA] hover:border-primary hover:shadow-md transition-all flex flex-col"
+                className="bg-white rounded-2xl p-6 border border-hairline hover:border-primary hover:shadow-md transition-all flex flex-col"
               >
-                <h4 className="text-lg font-bold mb-2 text-[#132238]">
+                <h4 className="text-lg font-bold mb-2 text-ink">
                   SEO & Website Strategy
                 </h4>
-                <p className="text-sm text-[#526172] mb-4 flex-grow">
+                <p className="text-sm text-ink-muted mb-4 flex-grow">
                   Data-driven SEO strategies that put your organization in front
                   of people actively searching for your services.
                 </p>
@@ -934,12 +934,12 @@ export default function Technology() {
               </Link>
               <Link
                 to="/elevation"
-                className="bg-white rounded-2xl p-6 border border-[#DCE3EA] hover:border-primary hover:shadow-md transition-all flex flex-col"
+                className="bg-white rounded-2xl p-6 border border-hairline hover:border-primary hover:shadow-md transition-all flex flex-col"
               >
-                <h4 className="text-lg font-bold mb-2 text-[#132238]">
+                <h4 className="text-lg font-bold mb-2 text-ink">
                   ELEVATION Platform
                 </h4>
-                <p className="text-sm text-[#526172] mb-4 flex-grow">
+                <p className="text-sm text-ink-muted mb-4 flex-grow">
                   A unified CRM, automation, and communications platform—fully
                   built, managed, and optimized by our team.
                 </p>
@@ -949,12 +949,12 @@ export default function Technology() {
               </Link>
               <Link
                 to="/assessments/technology"
-                className="bg-white rounded-2xl p-6 border border-[#DCE3EA] hover:border-primary hover:shadow-md transition-all flex flex-col"
+                className="bg-white rounded-2xl p-6 border border-hairline hover:border-primary hover:shadow-md transition-all flex flex-col"
               >
-                <h4 className="text-lg font-bold mb-2 text-[#132238]">
+                <h4 className="text-lg font-bold mb-2 text-ink">
                   Technology Systems Assessment
                 </h4>
-                <p className="text-sm text-[#526172] mb-4 flex-grow">
+                <p className="text-sm text-ink-muted mb-4 flex-grow">
                   Get a full audit of your current technology stack with a
                   prioritized implementation roadmap.
                 </p>

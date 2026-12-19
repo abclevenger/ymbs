@@ -57,7 +57,7 @@ export default function EngageSection() {
             className="text-center mb-14 max-w-2xl mx-auto"
           >
             <h2
-              className="text-3xl md:text-4xl font-bold mb-5 text-[#1A2433] tracking-tight leading-[1.1]"
+              className="text-3xl md:text-4xl font-bold mb-5 text-ink tracking-tight leading-[1.1]"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What working with YMBS looks like
@@ -79,7 +79,7 @@ export default function EngageSection() {
                   {s.step}
                 </span>
                 <h3
-                  className="text-lg font-bold text-[#1A2433] mb-2"
+                  className="text-lg font-bold text-ink mb-2"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   {s.title}

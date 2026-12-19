@@ -236,7 +236,7 @@ export default function PortfolioProject({ slug }: { slug: string }) {
               Measurements
             </p>
             <h2
-              className="text-2xl md:text-3xl font-bold text-[#1A2433] mb-4"
+              className="text-2xl md:text-3xl font-bold text-ink mb-4"
               style={serif}
             >
               What was measured, and how

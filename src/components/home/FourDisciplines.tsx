@@ -92,7 +92,7 @@ export default function FourDisciplines() {
             One integrated team
           </p>
           <h2
-            className="text-3xl md:text-[2.5rem] font-bold text-[#1A2433] tracking-tight leading-[1.12]"
+            className="text-3xl md:text-[2.5rem] font-bold text-ink tracking-tight leading-[1.12]"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             One strategic partner. Four integrated disciplines.
@@ -113,7 +113,7 @@ export default function FourDisciplines() {
                 {d.num}
               </span>
               <h3
-                className="text-[1.35rem] font-bold mb-3.5 text-[#1A2433]"
+                className="text-[1.35rem] font-bold mb-3.5 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 {d.title}
@@ -131,7 +131,7 @@ export default function FourDisciplines() {
               </Link>
 
               {/* Outcome signal — concise, visually subordinate */}
-              <p className="text-[15px] font-semibold text-[#1A2433] leading-snug mb-2.5">
+              <p className="text-[15px] font-semibold text-ink leading-snug mb-2.5">
                 {d.outcome}
               </p>
 

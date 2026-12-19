@@ -10,7 +10,7 @@ export default function InsightsConversion() {
   return (
     <section
       aria-labelledby="insights-conversion-heading"
-      className="rounded-2xl border border-primary/25 bg-gradient-to-br from-[#16233A] to-[#0F1A2B] p-8 md:p-10"
+      className="rounded-2xl border border-primary/25 bg-gradient-to-br from-ink to-navy p-8 md:p-10"
     >
       <h2
         id="insights-conversion-heading"

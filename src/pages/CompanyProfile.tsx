@@ -53,7 +53,7 @@ export default function CompanyProfile() {
       <section className="py-24 bg-light-section">
         <div className="max-w-4xl mx-auto px-6">
           <h2
-            className="text-3xl md:text-4xl font-bold mb-8 text-[#1A2433]"
+            className="text-3xl md:text-4xl font-bold mb-8 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Company Overview
@@ -76,9 +76,7 @@ export default function CompanyProfile() {
             </p>
             <p>
               The YMBS model is built on a simple principle:{" "}
-              <strong className="text-[#1A2433]">
-                scale follows structure.
-              </strong>{" "}
+              <strong className="text-ink">scale follows structure.</strong>{" "}
               Organizations that grow faster than their operational foundation
               eventually hit a wall. YMBS helps them fix the systems behind the
               chaos.
@@ -117,7 +115,7 @@ export default function CompanyProfile() {
                     <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">
                       {item.label}
                     </p>
-                    <p className="text-base font-medium text-[#1A2433]">
+                    <p className="text-base font-medium text-ink">
                       {item.value}
                     </p>
                   </div>
@@ -171,7 +169,7 @@ export default function CompanyProfile() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+              className="text-3xl md:text-4xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Leadership Team
@@ -189,7 +187,7 @@ export default function CompanyProfile() {
                 className="bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm hover:border-primary/30 transition-all block"
               >
                 <h3
-                  className="text-xl font-bold mb-1 text-[#1A2433]"
+                  className="text-xl font-bold mb-1 text-ink"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   {member.name}
@@ -232,7 +230,7 @@ export default function CompanyProfile() {
       <section className="py-24 bg-white border-y border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-3xl font-bold mb-8 text-[#1A2433] text-center"
+            className="text-3xl font-bold mb-8 text-ink text-center"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Industries Served
@@ -326,7 +324,7 @@ export default function CompanyProfile() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2
-              className="text-3xl font-bold mb-4 text-[#1A2433]"
+              className="text-3xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Partner Ecosystem
@@ -373,7 +371,7 @@ export default function CompanyProfile() {
       <section className="py-20 bg-white border-y border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-3xl font-bold mb-10 text-[#1A2433] text-center"
+            className="text-3xl font-bold mb-10 text-ink text-center"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Credentials & Recognition

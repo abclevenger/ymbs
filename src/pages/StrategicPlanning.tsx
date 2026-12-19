@@ -128,7 +128,7 @@ export default function StrategicPlanning() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Why most strategic plans don't survive the quarter
@@ -197,7 +197,7 @@ export default function StrategicPlanning() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Why strategic planning needs all four disciplines
@@ -220,7 +220,7 @@ export default function StrategicPlanning() {
                       <Icon className="w-6 h-6 text-primary" />
                     </div>
                     <h3
-                      className="text-xl font-bold mb-3 text-[#1A2433]"
+                      className="text-xl font-bold mb-3 text-ink"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                       }}

@@ -28,7 +28,7 @@ interface InsightsFiltersProps {
 }
 
 const selectClass =
-  "h-11 rounded-full border border-white/15 bg-white/5 px-4 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F1A2B]";
+  "h-11 rounded-full border border-white/15 bg-white/5 px-4 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-navy";
 
 export default function InsightsFilters({
   query,

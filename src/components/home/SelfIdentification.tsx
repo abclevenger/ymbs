@@ -30,7 +30,7 @@ export default function SelfIdentification() {
               >
                 ✓
               </span>
-              <p className="text-[16px] text-[#1A2433] leading-relaxed font-medium">
+              <p className="text-[16px] text-ink leading-relaxed font-medium">
                 {s}
               </p>
             </div>

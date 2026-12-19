@@ -258,7 +258,7 @@ export default function ScalePillarMap() {
                       >
                         <div className="flex items-center gap-2 mb-3">
                           <Icon className="w-4 h-4 text-primary" />
-                          <span className="font-bold text-sm text-[#1A2433]">
+                          <span className="font-bold text-sm text-ink">
                             {p.name}
                           </span>
                         </div>

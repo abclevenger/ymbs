@@ -136,7 +136,7 @@ export default function ThaniaClevenger() {
         <section className="py-24 bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-8 text-[#1A2433]"
+              className="text-3xl md:text-4xl font-bold mb-8 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Who Thania Advises
@@ -249,7 +249,7 @@ export default function ThaniaClevenger() {
         <section className="py-24 bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <h2
-              className="text-3xl font-bold mb-8 text-[#1A2433]"
+              className="text-3xl font-bold mb-8 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Engage With Thania
@@ -259,7 +259,7 @@ export default function ThaniaClevenger() {
                 to="/fractional-coo"
                 className="bg-white p-8 rounded-2xl border border-zinc-200 hover:border-primary/30 transition-all group"
               >
-                <h3 className="text-xl font-bold mb-3 text-[#1A2433]">
+                <h3 className="text-xl font-bold mb-3 text-ink">
                   Fractional COO
                 </h3>
                 <p className="text-zinc-600 mb-4">
@@ -274,7 +274,7 @@ export default function ThaniaClevenger() {
                 to="/services/operations"
                 className="bg-white p-8 rounded-2xl border border-zinc-200 hover:border-primary/30 transition-all group"
               >
-                <h3 className="text-xl font-bold mb-3 text-[#1A2433]">
+                <h3 className="text-xl font-bold mb-3 text-ink">
                   Operations & Governance
                 </h3>
                 <p className="text-zinc-600 mb-4">
@@ -293,7 +293,7 @@ export default function ThaniaClevenger() {
         <section className="py-20 bg-light-section">
           <div className="max-w-3xl mx-auto px-6 text-center">
             <h2
-              className="text-3xl font-bold mb-6 text-[#1A2433]"
+              className="text-3xl font-bold mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               When to call Thania

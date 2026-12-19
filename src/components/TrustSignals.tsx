@@ -22,7 +22,7 @@ export function TrustSignals({
     <div className={className}>
       {showRating && (
         <div
-          className={`flex items-center justify-center gap-2 ${compact ? "mb-3" : "mb-5"} ${isDark ? "text-white" : "text-[#1A2433]"}`}
+          className={`flex items-center justify-center gap-2 ${compact ? "mb-3" : "mb-5"} ${isDark ? "text-white" : "text-ink"}`}
         >
           {/* zinc-500 on the cream background is 4.35:1 — under AA. zinc-600 is 7.0:1. */}
           <span

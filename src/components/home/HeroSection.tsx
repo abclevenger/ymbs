@@ -501,50 +501,41 @@ export default function HeroSection() {
         </section>
       </div>
 
-      {/* Proof strip — answers "what do I actually get?" before the fold ends. */}
+      {/* Proof strip — answers "what do I actually get?" before the fold ends.
+          Laid out as an editorial rule-separated row rather than a four-column
+          card grid: only the first point carries an elaboration, so a grid left
+          three ragged empty cells. Here the four claims sit on one baseline and
+          the single detail reads as a deliberate footnote to the row. */}
       <section className="bg-dark-section border-t border-white/10">
-        <div className="max-w-[1280px] mx-auto px-6 py-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-4 text-center lg:text-left">
-            What you get
-          </p>
+        <div className="max-w-[1280px] mx-auto px-6 py-7">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10">
+            <p className="eyebrow shrink-0 text-primary">What you get</p>
 
-          <ul className="hidden lg:grid grid-cols-4 gap-x-6 gap-y-4">
-            {proofPoints.map(({ icon: Icon, label, detail }) => (
-              <li key={label} className="flex gap-2.5 text-sm text-white/85">
-                <Icon
-                  className="w-4 h-4 mt-0.5 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="font-semibold text-white">{label}</p>
-                  {detail && (
-                    <p className="mt-0.5 text-white/70 leading-snug">
-                      {detail}
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-3.5 sm:grid-cols-2 lg:flex lg:flex-1 lg:items-center lg:gap-0">
+              {proofPoints.map(({ icon: Icon, label }, i) => (
+                <li
+                  key={label}
+                  className={`flex items-center gap-2.5 text-sm text-white/85 lg:flex-1 ${
+                    i > 0 ? "lg:border-l lg:border-white/15 lg:pl-7" : "lg:pr-7"
+                  }`}
+                >
+                  <Icon
+                    className="w-4 h-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  <span className="font-semibold leading-snug text-white">
+                    {label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-4 lg:hidden">
-            {proofPoints.map(({ icon: Icon, label, detail }) => (
-              <li key={label} className="flex gap-2.5 text-sm text-white/85">
-                <Icon
-                  className="w-4 h-4 mt-0.5 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="font-semibold text-white">{label}</p>
-                  {detail && (
-                    <p className="mt-0.5 text-white/70 leading-snug">
-                      {detail}
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
+          {proofPoints[0].detail && (
+            <p className="mt-3.5 max-w-3xl text-sm leading-relaxed text-white/60 lg:mt-4 lg:pl-[calc(9.5rem+2.5rem)]">
+              {proofPoints[0].detail}
+            </p>
+          )}
         </div>
       </section>
     </>

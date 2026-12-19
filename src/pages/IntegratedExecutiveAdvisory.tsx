@@ -215,7 +215,7 @@ export default function IntegratedExecutiveAdvisory() {
         <section className="py-24 bg-light-section">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Most organizational problems do not stay inside one department.
@@ -233,7 +233,7 @@ export default function IntegratedExecutiveAdvisory() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Built for organizations facing significant change
@@ -311,7 +311,7 @@ export default function IntegratedExecutiveAdvisory() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+                className="text-2xl md:text-3xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 When multiple disciplines work together
@@ -376,7 +376,7 @@ export default function IntegratedExecutiveAdvisory() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 The team behind the advisory
@@ -394,7 +394,7 @@ export default function IntegratedExecutiveAdvisory() {
                   className="bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm hover:border-primary/30 transition-all duration-300 flex flex-col group"
                 >
                   <h3
-                    className="text-xl font-bold mb-2 text-[#1A2433]"
+                    className="text-xl font-bold mb-2 text-ink"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {role.title}
@@ -423,7 +423,7 @@ export default function IntegratedExecutiveAdvisory() {
               </div>
               <div className="flex-grow">
                 <h3
-                  className="text-xl font-bold text-[#1A2433] mb-2"
+                  className="text-xl font-bold text-ink mb-2"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   One coordinated team. Trusted specialists when you need them.
@@ -452,7 +452,7 @@ export default function IntegratedExecutiveAdvisory() {
         <section className="py-20 bg-white border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <h2
-              className="text-3xl font-bold mb-6 text-[#1A2433]"
+              className="text-3xl font-bold mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Investment
@@ -502,7 +502,7 @@ export default function IntegratedExecutiveAdvisory() {
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Which engagement is right for you?
@@ -515,7 +515,7 @@ export default function IntegratedExecutiveAdvisory() {
                   className="group bg-white rounded-2xl border border-zinc-200 overflow-hidden"
                 >
                   <summary
-                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-[#1A2433] text-lg list-none"
+                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-ink text-lg list-none"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {item.q}

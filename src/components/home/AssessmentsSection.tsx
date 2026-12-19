@@ -63,7 +63,7 @@ export default function AssessmentsSection() {
             className="text-center mb-14 max-w-2xl mx-auto"
           >
             <h2
-              className="text-3xl md:text-4xl font-bold mb-5 text-[#1A2433] tracking-tight leading-[1.1]"
+              className="text-3xl md:text-4xl font-bold mb-5 text-ink tracking-tight leading-[1.1]"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Not sure where the real problem is?
@@ -87,7 +87,7 @@ export default function AssessmentsSection() {
                 }`}
               >
                 <h3
-                  className={`text-lg font-bold mb-3 ${assessment.featured ? "text-white" : "text-[#1A2433]"}`}
+                  className={`text-lg font-bold mb-3 ${assessment.featured ? "text-white" : "text-ink"}`}
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   {assessment.title}

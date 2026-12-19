@@ -618,7 +618,7 @@ export default function ScaleSection() {
         >
           <Link
             to="/scale/assessment"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-[#0B1D33] px-6 py-3 text-sm font-bold transition-colors hover:bg-[#FFE08A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-navy px-6 py-3 text-sm font-bold transition-colors hover:bg-[#FFE08A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Take the SCALE&trade; Assessment
             <ArrowRight className="w-4 h-4" />

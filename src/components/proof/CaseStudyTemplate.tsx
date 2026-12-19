@@ -247,13 +247,13 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             <div className="max-w-3xl mx-auto px-6">
               <figure className="rounded-2xl p-8 bg-white border border-zinc-200 shadow-sm">
                 <blockquote
-                  className="text-lg leading-relaxed mb-6 italic text-[#1A2433]"
+                  className="text-lg leading-relaxed mb-6 italic text-ink"
                   style={serif}
                 >
                   "{data.clientQuote.quote}"
                 </blockquote>
                 <figcaption className="pt-4 border-t border-zinc-200">
-                  <p className="font-bold text-[#1A2433]" style={serif}>
+                  <p className="font-bold text-ink" style={serif}>
                     {data.clientQuote.author}
                   </p>
                   <p className="text-sm text-primary font-medium mt-0.5">

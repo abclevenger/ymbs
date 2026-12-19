@@ -78,7 +78,7 @@ export default function ScalePreviewModal({
                 >
                   {p.letter}
                 </span>
-                <span className="text-[10px] font-bold text-[#1A2433] uppercase tracking-wide leading-tight">
+                <span className="text-[10px] font-bold text-ink uppercase tracking-wide leading-tight">
                   {p.name}
                 </span>
               </div>

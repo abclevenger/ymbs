@@ -112,7 +112,7 @@ export default function Elevation() {
         canonical="/elevation"
       />
       {/* Hero Section (DARK) */}
-      <section className="relative section-spacing flex items-center justify-center text-center px-6 overflow-hidden bg-[#050505]">
+      <section className="relative section-spacing flex items-center justify-center text-center px-6 overflow-hidden bg-void">
         {/* Premium Dark Grid & Glow */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="absolute inset-0 dark-glow"></div>
@@ -154,7 +154,7 @@ export default function Elevation() {
               <Link to="/contact">
                 <Button
                   size="lg"
-                  className="w-full sm:w-auto bg-primary text-[#050505] hover:bg-primary hover:scale-[1.03] font-bold small-enterprise px-8 h-[60px] rounded-full shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300"
+                  className="w-full sm:w-auto bg-primary text-void hover:bg-primary hover:scale-[1.03] font-bold small-enterprise px-8 h-[60px] rounded-full shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300"
                 >
                   Get Clarity
                 </Button>
@@ -177,7 +177,7 @@ export default function Elevation() {
           delay={0.7}
           className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-full max-w-5xl opacity-30 pointer-events-none mask-image-b"
         >
-          <div className="h-48 bg-gradient-to-t from-[#050505] to-transparent absolute inset-0 z-10"></div>
+          <div className="h-48 bg-gradient-to-t from-void to-transparent absolute inset-0 z-10"></div>
           <div className="bg-zinc-900 border border-white/10 rounded-t-[24px] h-64 w-full shadow-[0_30px_120px_rgba(0,0,0,0.45)]"></div>
         </FadeUp>
       </section>
@@ -187,18 +187,17 @@ export default function Elevation() {
         <div className="container-enterprise">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <FadeUp delay={0.1}>
-              <div className="inline-flex items-center gap-2 bg-primary/20 text-[#1E1E1E] font-bold small-enterprise px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 border border-primary/30">
-                <Sparkles className="w-4 h-4 text-[#1E1E1E]" /> AI-Powered
-                Platform
+              <div className="inline-flex items-center gap-2 bg-primary/20 text-ink font-bold small-enterprise px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 border border-primary/30">
+                <Sparkles className="w-4 h-4 text-ink" /> AI-Powered Platform
               </div>
-              <h2 className="h2-enterprise mb-6 text-[#1E1E1E]">
+              <h2 className="h2-enterprise mb-6 text-ink">
                 Your Business is{" "}
                 <span className="text-primary drop-shadow-[0_0_15px_rgba(252,223,2,0.6)]">
                   Losing
                 </span>{" "}
                 Customers Every Day
               </h2>
-              <p className="body-enterprise text-[#4A4A4A] mb-8 p-enterprise">
+              <p className="body-enterprise text-ink-soft mb-8 p-enterprise">
                 Right now, you're missing{" "}
                 <strong className="text-primary">
                   62% of your after-hours calls
@@ -214,7 +213,7 @@ export default function Elevation() {
               <Link to="/contact">
                 <Button
                   size="lg"
-                  className="bg-[#050505] text-white hover:bg-[#050505] hover:scale-[1.03] font-bold rounded-full px-8 h-[60px] small-enterprise shadow-[0_10px_30px_rgba(0,0,0,0.2)] transition-all duration-300"
+                  className="bg-void text-white hover:bg-void hover:scale-[1.03] font-bold rounded-full px-8 h-[60px] small-enterprise shadow-[0_10px_30px_rgba(0,0,0,0.2)] transition-all duration-300"
                 >
                   Deploy AI Agents
                 </Button>
@@ -241,7 +240,7 @@ export default function Elevation() {
                 <div className="text-[56px] font-[800] text-primary mb-2">
                   <CountUp end={14.7} suffix="M+" />
                 </div>
-                <div className="text-[18px] text-[#4A4A4A] uppercase tracking-wider font-bold">
+                <div className="text-[18px] text-ink-soft uppercase tracking-wider font-bold">
                   Calls Handled
                 </div>
               </div>
@@ -249,7 +248,7 @@ export default function Elevation() {
                 <div className="text-[56px] font-[800] text-primary mb-2">
                   <CountUp end={860} suffix="K+" />
                 </div>
-                <div className="text-[18px] text-[#4A4A4A] uppercase tracking-wider font-bold">
+                <div className="text-[18px] text-ink-soft uppercase tracking-wider font-bold">
                   Appointments Booked
                 </div>
               </div>
@@ -257,7 +256,7 @@ export default function Elevation() {
                 <div className="text-[56px] font-[800] text-primary mb-2">
                   <CountUp end={64} suffix=",000+" />
                 </div>
-                <div className="text-[18px] text-[#4A4A4A] uppercase tracking-wider font-bold">
+                <div className="text-[18px] text-ink-soft uppercase tracking-wider font-bold">
                   Hours Saved
                 </div>
               </div>
@@ -265,7 +264,7 @@ export default function Elevation() {
                 <div className="text-[56px] font-[800] text-primary mb-2">
                   <CountUp end={18.7} suffix="M+" />
                 </div>
-                <div className="text-[18px] text-[#4A4A4A] uppercase tracking-wider font-bold">
+                <div className="text-[18px] text-ink-soft uppercase tracking-wider font-bold">
                   Messages Sent
                 </div>
               </div>
@@ -278,10 +277,10 @@ export default function Elevation() {
       <section className="section-spacing bg-light-section relative">
         <div className="container-enterprise">
           <FadeUp delay={0.1} className="text-center mb-16">
-            <h2 className="h2-enterprise mb-4 text-[#1E1E1E]">
+            <h2 className="h2-enterprise mb-4 text-ink">
               How much revenue slips through disconnected systems?
             </h2>
-            <p className="body-enterprise text-[#4A4A4A] p-enterprise mx-auto">
+            <p className="body-enterprise text-ink-soft p-enterprise mx-auto">
               No more logging into six different tools to figure out what's
               happening. ELEVATION brings your CRM, pipelines, and analytics
               into a single source of truth.
@@ -360,10 +359,10 @@ export default function Elevation() {
         <div className="container-enterprise">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <FadeUp delay={0.1}>
-              <h2 className="h2-enterprise mb-6 text-[#1E1E1E]">
+              <h2 className="h2-enterprise mb-6 text-ink">
                 The Fragmented Stack is costing you time and money.
               </h2>
-              <p className="body-enterprise text-[#4A4A4A] mb-8 p-enterprise">
+              <p className="body-enterprise text-ink-soft mb-8 p-enterprise">
                 Most organizations try to scale by duct-taping tools together.
                 You buy a CRM, an email marketing tool, a scheduling app, and a
                 pipeline manager. Then you spend hours trying to make them talk
@@ -383,7 +382,7 @@ export default function Elevation() {
                         ✕
                       </span>
                     </div>
-                    <span className="text-[#4A4A4A] font-medium body-enterprise">
+                    <span className="text-ink-soft font-medium body-enterprise">
                       {item}
                     </span>
                   </li>
@@ -393,7 +392,7 @@ export default function Elevation() {
 
             {/* Dark Glass Card */}
             <FadeUp delay={0.3}>
-              <div className="card-enterprise bg-[#050505] text-white overflow-hidden group">
+              <div className="card-enterprise bg-void text-white overflow-hidden group">
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/25 to-transparent"></div>
                 <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-primary/20 transition-colors duration-500"></div>
 
@@ -428,10 +427,10 @@ export default function Elevation() {
       <section className="section-spacing bg-light-section">
         <div className="container-enterprise">
           <FadeUp delay={0.1} className="text-center mb-16">
-            <h2 className="h2-enterprise mb-4 text-[#1E1E1E]">
+            <h2 className="h2-enterprise mb-4 text-ink">
               Calculate Your Automation ROI
             </h2>
-            <p className="body-enterprise text-[#4A4A4A] p-enterprise mx-auto">
+            <p className="body-enterprise text-ink-soft p-enterprise mx-auto">
               See exactly how much time and money your organization is losing to
               manual tasks—and what you could save by implementing ELEVATION.
             </p>
@@ -447,10 +446,10 @@ export default function Elevation() {
       <section className="section-spacing bg-light-section">
         <div className="container-enterprise">
           <FadeUp delay={0.1} className="text-center mb-16">
-            <h2 className="h2-enterprise mb-4 text-[#1E1E1E]">
+            <h2 className="h2-enterprise mb-4 text-ink">
               Everything you need to scale, built for you.
             </h2>
-            <p className="body-enterprise text-[#4A4A4A] p-enterprise mx-auto">
+            <p className="body-enterprise text-ink-soft p-enterprise mx-auto">
               We don't just hand you a login. We build the infrastructure.
             </p>
           </FadeUp>
@@ -485,12 +484,12 @@ export default function Elevation() {
               <FadeUp key={i} delay={0.1 + i * 0.1}>
                 <div className="bg-white border border-zinc-100 rounded-[24px] p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:border-primary/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)] hover:-translate-y-2 transition-all duration-400 h-full">
                   <div className="w-12 h-12 bg-zinc-50 rounded-xl border border-zinc-100 flex items-center justify-center mb-6">
-                    <CheckCircle2 className="w-6 h-6 text-[#050505]" />
+                    <CheckCircle2 className="w-6 h-6 text-void" />
                   </div>
-                  <h3 className="h3-enterprise mb-3 text-[#1E1E1E]">
+                  <h3 className="h3-enterprise mb-3 text-ink">
                     {feature.title}
                   </h3>
-                  <p className="body-enterprise text-[#4A4A4A]">
+                  <p className="body-enterprise text-ink-soft">
                     {feature.desc}
                   </p>
                 </div>
@@ -506,10 +505,8 @@ export default function Elevation() {
           {/* Comparison Table */}
           <div className="mb-32">
             <FadeUp delay={0.1} className="text-center mb-12">
-              <h3 className="h2-enterprise mb-4 text-[#1E1E1E]">
-                Numbers don't lie
-              </h3>
-              <p className="body-enterprise text-[#4A4A4A] p-enterprise mx-auto">
+              <h3 className="h2-enterprise mb-4 text-ink">Numbers don't lie</h3>
+              <p className="body-enterprise text-ink-soft p-enterprise mx-auto">
                 80% of leads are lost in the first 5 minutes. Respond instantly,
                 beat your competition.
               </p>
@@ -523,10 +520,10 @@ export default function Elevation() {
                     <div className="p-5 flex items-center justify-center">
                       Human Agent
                     </div>
-                    <div className="p-5 flex items-center justify-center text-[#050505] gap-2">
+                    <div className="p-5 flex items-center justify-center text-void gap-2">
                       <Sparkles className="w-4 h-4 text-primary" /> AI Agent
                     </div>
-                    <div className="p-5 flex items-center justify-center text-[#050505] bg-zinc-100 border-x border-zinc-200">
+                    <div className="p-5 flex items-center justify-center text-void bg-zinc-100 border-x border-zinc-200">
                       Revenue Impact
                     </div>
                     <div className="p-5 flex items-center justify-center">
@@ -634,7 +631,7 @@ export default function Elevation() {
                       <div className="p-5 flex items-center justify-center text-muted-foreground font-medium body-enterprise">
                         {row.human}
                       </div>
-                      <div className="p-5 flex items-center justify-center font-bold text-[#050505] body-enterprise">
+                      <div className="p-5 flex items-center justify-center font-bold text-void body-enterprise">
                         {row.ai}
                       </div>
                       <div className="p-5 flex items-center justify-center bg-zinc-50/50 border-x border-zinc-100/50">
@@ -658,17 +655,17 @@ export default function Elevation() {
             <FadeUp delay={0.1}>
               <div className="bg-white border border-zinc-200 rounded-[24px] p-10 hover:border-primary/30 hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] transition-all duration-400 group h-full hover:-translate-y-2">
                 <div className="w-14 h-14 bg-zinc-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  <Phone className="w-7 h-7 text-[#050505]" />
+                  <Phone className="w-7 h-7 text-void" />
                 </div>
-                <h4 className="h3-enterprise mb-4 text-[#1E1E1E]">
+                <h4 className="h3-enterprise mb-4 text-ink">
                   Never miss a call, ever again
                 </h4>
-                <p className="body-enterprise text-[#4A4A4A] mb-8">
+                <p className="body-enterprise text-ink-soft mb-8">
                   Your Voice Agent picks up every call 24x7—handling bookings,
                   answering questions, and managing waitlists in natural
                   conversation.
                 </p>
-                <div className="small-enterprise text-[#1E1E1E] font-bold flex items-center gap-2">
+                <div className="small-enterprise text-ink font-bold flex items-center gap-2">
                   Voice Agent <ArrowRight className="w-4 h-4 text-primary" />
                 </div>
               </div>
@@ -677,17 +674,17 @@ export default function Elevation() {
             <FadeUp delay={0.2}>
               <div className="bg-white border border-zinc-200 rounded-[24px] p-10 hover:border-primary/30 hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] transition-all duration-400 group h-full hover:-translate-y-2">
                 <div className="w-14 h-14 bg-zinc-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  <MessageSquare className="w-7 h-7 text-[#050505]" />
+                  <MessageSquare className="w-7 h-7 text-void" />
                 </div>
-                <h4 className="h3-enterprise mb-4 text-[#1E1E1E]">
+                <h4 className="h3-enterprise mb-4 text-ink">
                   Turn leads into revenue, on autopilot
                 </h4>
-                <p className="body-enterprise text-[#4A4A4A] mb-8">
+                <p className="body-enterprise text-ink-soft mb-8">
                   Turn leads from any channel into more sales or appointments
                   around the clock, with a goal-oriented AI Employee
                   personalized to your business.
                 </p>
-                <div className="small-enterprise text-[#1E1E1E] font-bold flex items-center gap-2">
+                <div className="small-enterprise text-ink font-bold flex items-center gap-2">
                   Sales Agent <ArrowRight className="w-4 h-4 text-primary" />
                 </div>
               </div>
@@ -696,16 +693,16 @@ export default function Elevation() {
             <FadeUp delay={0.3}>
               <div className="bg-white border border-zinc-200 rounded-[24px] p-10 hover:border-primary/30 hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] transition-all duration-400 group h-full hover:-translate-y-2">
                 <div className="w-14 h-14 bg-zinc-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  <Calendar className="w-7 h-7 text-[#050505]" />
+                  <Calendar className="w-7 h-7 text-void" />
                 </div>
-                <h4 className="h3-enterprise mb-4 text-[#1E1E1E]">
+                <h4 className="h3-enterprise mb-4 text-ink">
                   Book more appointments, automatically
                 </h4>
-                <p className="body-enterprise text-[#4A4A4A] mb-8">
+                <p className="body-enterprise text-ink-soft mb-8">
                   Turn leads into new business around the clock by automatically
                   collecting appointment details and driving more bookings.
                 </p>
-                <div className="small-enterprise text-[#1E1E1E] font-bold flex items-center gap-2">
+                <div className="small-enterprise text-ink font-bold flex items-center gap-2">
                   Appointment Scheduler{" "}
                   <ArrowRight className="w-4 h-4 text-primary" />
                 </div>
@@ -715,17 +712,17 @@ export default function Elevation() {
             <FadeUp delay={0.4}>
               <div className="bg-white border border-zinc-200 rounded-[24px] p-10 hover:border-primary/30 hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)] transition-all duration-400 group h-full hover:-translate-y-2">
                 <div className="w-14 h-14 bg-zinc-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  <Star className="w-7 h-7 text-[#050505]" />
+                  <Star className="w-7 h-7 text-void" />
                 </div>
-                <h4 className="h3-enterprise mb-4 text-[#1E1E1E]">
+                <h4 className="h3-enterprise mb-4 text-ink">
                   Build a 5-star reputation on autopilot
                 </h4>
-                <p className="body-enterprise text-[#4A4A4A] mb-8">
+                <p className="body-enterprise text-ink-soft mb-8">
                   Show up higher on Google by automatically responding to
                   reviews with personalized replies, while retaining full
                   control.
                 </p>
-                <div className="small-enterprise text-[#1E1E1E] font-bold flex items-center gap-2">
+                <div className="small-enterprise text-ink font-bold flex items-center gap-2">
                   Reputation Manager{" "}
                   <ArrowRight className="w-4 h-4 text-primary" />
                 </div>
@@ -736,7 +733,7 @@ export default function Elevation() {
       </section>
 
       {/* Trust Strip (DARK) */}
-      <section className="py-20 bg-[#050505] text-white relative z-20 overflow-hidden">
+      <section className="py-20 bg-void text-white relative z-20 overflow-hidden">
         <div className="absolute inset-0 dark-glow"></div>
         <div className="container-enterprise text-center relative z-10">
           <FadeUp delay={0.1}>
@@ -753,7 +750,7 @@ export default function Elevation() {
       </section>
 
       {/* Pricing Tiers / Offers (DARK) */}
-      <section className="section-spacing bg-[#050505] text-white relative overflow-hidden">
+      <section className="section-spacing bg-void text-white relative overflow-hidden">
         {/* Premium Dark Grid */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="absolute inset-0 dark-glow"></div>
@@ -782,7 +779,7 @@ export default function Elevation() {
               style={{ animationDuration: "8s" }}
             ></div>
 
-            <div className="card-enterprise bg-[#050505] p-8 md:p-12 relative overflow-hidden z-20 scale-[1.02] md:scale-[1.08] shadow-[0_40px_160px_rgba(0,0,0,0.6)]">
+            <div className="card-enterprise bg-void p-8 md:p-12 relative overflow-hidden z-20 scale-[1.02] md:scale-[1.08] shadow-[0_40px_160px_rgba(0,0,0,0.6)]">
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent"></div>
 
               <div className="relative z-10 flex flex-col lg:flex-row gap-12 items-center">
@@ -854,7 +851,7 @@ export default function Elevation() {
                     </span>
                   </div>
                   <Link to="/contact">
-                    <Button className="w-full bg-primary text-[#050505] hover:bg-primary hover:scale-[1.03] font-bold h-[60px] small-enterprise rounded-full shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
+                    <Button className="w-full bg-primary text-void hover:bg-primary hover:scale-[1.03] font-bold h-[60px] small-enterprise rounded-full shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
                       Get Clarity
                     </Button>
                   </Link>
@@ -877,7 +874,7 @@ export default function Elevation() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {/* Offer 1: Website Only */}
             <FadeUp delay={0.5}>
-              <div className="card-enterprise bg-[#050505] p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
+              <div className="card-enterprise bg-void p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
                 <h3 className="h3-enterprise mb-3">Website Design & Build</h3>
                 <p className="text-muted-foreground small-enterprise mb-6 leading-relaxed flex-grow">
                   Stop losing referrals to a dated digital brochure. We build
@@ -913,7 +910,7 @@ export default function Elevation() {
                   </li>
                 </ul>
                 <Link to="/contact" className="mt-auto">
-                  <Button className="w-full bg-primary text-[#050505] hover:bg-primary hover:scale-[1.03] font-bold rounded-full small-enterprise h-[60px] shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
+                  <Button className="w-full bg-primary text-void hover:bg-primary hover:scale-[1.03] font-bold rounded-full small-enterprise h-[60px] shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
                     Start Your Build
                   </Button>
                 </Link>
@@ -922,7 +919,7 @@ export default function Elevation() {
 
             {/* Offer 2: SEO Packages */}
             <FadeUp delay={0.6}>
-              <div className="card-enterprise bg-[#050505] p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
+              <div className="card-enterprise bg-void p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
                 <h3 className="h3-enterprise mb-3">
                   Search Engine Optimization
                 </h3>
@@ -960,7 +957,7 @@ export default function Elevation() {
                   </li>
                 </ul>
                 <Link to="/contact" className="mt-auto">
-                  <Button className="w-full bg-primary text-[#050505] hover:bg-primary hover:scale-[1.03] font-bold rounded-full small-enterprise h-[60px] shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
+                  <Button className="w-full bg-primary text-void hover:bg-primary hover:scale-[1.03] font-bold rounded-full small-enterprise h-[60px] shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
                     Explore SEO Options
                   </Button>
                 </Link>
@@ -969,7 +966,7 @@ export default function Elevation() {
 
             {/* Offer 3: Sales Funnel Build */}
             <FadeUp delay={0.7}>
-              <div className="card-enterprise bg-[#050505] p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
+              <div className="card-enterprise bg-void p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
                 <h3 className="h3-enterprise mb-3">Sales Funnel Build</h3>
                 <p className="text-muted-foreground small-enterprise mb-6 leading-relaxed flex-grow">
                   A highly-targeted, conversion-optimized funnel designed to
@@ -1001,7 +998,7 @@ export default function Elevation() {
                   </li>
                 </ul>
                 <Link to="/contact" className="mt-auto">
-                  <Button className="w-full bg-primary text-[#050505] hover:bg-primary hover:scale-[1.03] font-bold rounded-full small-enterprise h-[60px] shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
+                  <Button className="w-full bg-primary text-void hover:bg-primary hover:scale-[1.03] font-bold rounded-full small-enterprise h-[60px] shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
                     Build My Funnel
                   </Button>
                 </Link>
@@ -1010,7 +1007,7 @@ export default function Elevation() {
 
             {/* Offer 4: Lead Magnet Creation */}
             <FadeUp delay={0.8}>
-              <div className="card-enterprise bg-[#050505] p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
+              <div className="card-enterprise bg-void p-8 flex flex-col opacity-80 hover:opacity-100 h-full">
                 <h3 className="h3-enterprise mb-3">Lead Magnet Creation</h3>
                 <p className="text-muted-foreground small-enterprise mb-6 leading-relaxed flex-grow">
                   Irresistible, high-value assets (eBooks, checklists,
@@ -1046,7 +1043,7 @@ export default function Elevation() {
                   </li>
                 </ul>
                 <Link to="/contact" className="mt-auto">
-                  <Button className="w-full bg-primary text-[#050505] hover:bg-primary hover:scale-[1.03] font-bold rounded-full small-enterprise h-[60px] shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
+                  <Button className="w-full bg-primary text-void hover:bg-primary hover:scale-[1.03] font-bold rounded-full small-enterprise h-[60px] shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300">
                     Create Lead Magnet
                   </Button>
                 </Link>
@@ -1060,10 +1057,10 @@ export default function Elevation() {
       <section className="section-spacing bg-light-section">
         <div className="container-enterprise text-center">
           <FadeUp delay={0.1} className="max-w-3xl mx-auto">
-            <h2 className="h2-enterprise mb-6 text-[#1E1E1E]">
+            <h2 className="h2-enterprise mb-6 text-ink">
               Websites built to perform
             </h2>
-            <p className="body-enterprise text-[#4A4A4A] mb-10 p-enterprise mx-auto">
+            <p className="body-enterprise text-ink-soft mb-10 p-enterprise mx-auto">
               We don't just build digital brochures. We build high-performance,
               SEO-driven assets designed to capture leads, engage audiences, and
               integrate seamlessly with your operations.
@@ -1071,7 +1068,7 @@ export default function Elevation() {
             <Link to="/portfolio">
               <Button
                 size="lg"
-                className="bg-[#050505] text-white hover:bg-[#050505] hover:scale-[1.03] font-bold px-8 h-[60px] small-enterprise rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.2)] transition-all duration-300"
+                className="bg-void text-white hover:bg-void hover:scale-[1.03] font-bold px-8 h-[60px] small-enterprise rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.2)] transition-all duration-300"
               >
                 VIEW OUR PORTFOLIO <ExternalLink className="ml-2 w-5 h-5" />
               </Button>
@@ -1084,10 +1081,10 @@ export default function Elevation() {
       <section className="section-spacing bg-light-section border-t border-zinc-200">
         <div className="container-enterprise">
           <FadeUp delay={0.1} className="text-center mb-16">
-            <h2 className="h2-enterprise mb-4 text-[#1E1E1E]">
+            <h2 className="h2-enterprise mb-4 text-ink">
               What our clients say
             </h2>
-            <p className="body-enterprise text-[#4A4A4A] p-enterprise mx-auto">
+            <p className="body-enterprise text-ink-soft p-enterprise mx-auto">
               Real results from organizations that implemented the ELEVATION
               system.
             </p>
@@ -1135,14 +1132,14 @@ export default function Elevation() {
                           <Star key={star} className="w-4 h-4 fill-current" />
                         ))}
                       </div>
-                      <p className="body-enterprise text-[#4A4A4A] mb-8 flex-grow italic">
+                      <p className="body-enterprise text-ink-soft mb-8 flex-grow italic">
                         "{testimonial.quote}"
                       </p>
                       <div className="bg-zinc-50 p-4 rounded-xl border border-zinc-100 mb-6">
-                        <p className="small-enterprise font-bold text-[#1E1E1E] mb-1">
+                        <p className="small-enterprise font-bold text-ink mb-1">
                           Result:
                         </p>
-                        <p className="small-enterprise text-[#4A4A4A]">
+                        <p className="small-enterprise text-ink-soft">
                           {testimonial.result}
                         </p>
                       </div>
@@ -1151,7 +1148,7 @@ export default function Elevation() {
                           {testimonial.author.charAt(0)}
                         </div>
                         <div>
-                          <p className="font-bold text-[#1E1E1E] small-enterprise leading-tight">
+                          <p className="font-bold text-ink small-enterprise leading-tight">
                             {testimonial.author}
                           </p>
                           <p className="text-sm text-muted-foreground">
@@ -1176,7 +1173,7 @@ export default function Elevation() {
       <section className="section-spacing bg-light-section">
         <div className="container-enterprise max-w-4xl">
           <FadeUp delay={0.1} className="text-center mb-16">
-            <h2 className="h2-enterprise mb-4 text-[#1E1E1E]">
+            <h2 className="h2-enterprise mb-4 text-ink">
               Frequently Asked Questions
             </h2>
           </FadeUp>
@@ -1206,16 +1203,16 @@ export default function Elevation() {
             ].map((faq, i) => (
               <details
                 key={i}
-                className="group border border-[#EAEAEA] rounded-[24px] bg-white/40 backdrop-blur-md [&_summary::-webkit-details-marker]:hidden hover:border-zinc-300 transition-all duration-400 overflow-hidden open:border-l-[4px] open:border-l-primary shadow-sm hover:shadow-md"
+                className="group border border-hairline rounded-[24px] bg-white/40 backdrop-blur-md [&_summary::-webkit-details-marker]:hidden hover:border-zinc-300 transition-all duration-400 overflow-hidden open:border-l-[4px] open:border-l-primary shadow-sm hover:shadow-md"
               >
-                <summary className="flex items-center justify-between cursor-pointer px-8 h-[80px] font-bold body-enterprise text-[#1E1E1E]">
+                <summary className="flex items-center justify-between cursor-pointer px-8 h-[80px] font-bold body-enterprise text-ink">
                   {faq.q}
                   <span className="transition-transform duration-400 group-open:rotate-180 text-muted-foreground">
                     <ChevronDown className="w-5 h-5" />
                   </span>
                 </summary>
-                <div className="px-8 pb-8 body-enterprise text-[#4A4A4A] p-enterprise">
-                  <div className="pt-4 border-t border-[#EAEAEA]">{faq.a}</div>
+                <div className="px-8 pb-8 body-enterprise text-ink-soft p-enterprise">
+                  <div className="pt-4 border-t border-hairline">{faq.a}</div>
                 </div>
               </details>
             ))}
@@ -1227,10 +1224,10 @@ export default function Elevation() {
       <section className="section-spacing bg-light-section border-t border-zinc-200">
         <div className="container-enterprise max-w-4xl text-center">
           <FadeUp delay={0.1}>
-            <h2 className="h2-enterprise mb-6 text-[#1E1E1E]">
+            <h2 className="h2-enterprise mb-6 text-ink">
               Ready to consolidate your tech stack?
             </h2>
-            <p className="body-enterprise text-[#4A4A4A] mb-10 text-balance p-enterprise mx-auto">
+            <p className="body-enterprise text-ink-soft mb-10 text-balance p-enterprise mx-auto">
               Stop paying for tools you don't use and processes that don't work.
               Let's build a system that scales with you.
             </p>
@@ -1242,7 +1239,7 @@ export default function Elevation() {
             <Link to="/contact">
               <Button
                 size="lg"
-                className="bg-primary text-[#050505] hover:bg-primary hover:scale-[1.03] font-bold px-8 h-[60px] small-enterprise w-full sm:w-auto rounded-full shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300"
+                className="bg-primary text-void hover:bg-primary hover:scale-[1.03] font-bold px-8 h-[60px] small-enterprise w-full sm:w-auto rounded-full shadow-[0_0_20px_rgba(255,212,0,0.25)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] transition-all duration-300"
               >
                 Get Clarity
               </Button>

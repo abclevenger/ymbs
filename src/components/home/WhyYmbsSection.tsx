@@ -44,7 +44,7 @@ export default function WhyYmbsSection() {
             The integrated advisory difference
           </p>
           <h2
-            className="text-3xl md:text-4xl font-bold mb-5 text-[#1A2433] tracking-tight leading-[1.1]"
+            className="text-3xl md:text-4xl font-bold mb-5 text-ink tracking-tight leading-[1.1]"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Most organizations end up managing consultants who don&rsquo;t talk
@@ -71,7 +71,7 @@ export default function WhyYmbsSection() {
               The SCALE&trade; methodology
             </p>
             <h3
-              className="text-xl md:text-2xl font-bold mb-3 text-[#1A2433]"
+              className="text-xl md:text-2xl font-bold mb-3 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               The framework that connects all four disciplines

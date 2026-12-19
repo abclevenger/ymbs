@@ -354,7 +354,7 @@ export default function AnalyticsDashboard() {
       <section className="py-20 bg-white border-b border-zinc-200">
         <div className="max-w-6xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             GA4 Event Validation Checklist
@@ -367,14 +367,10 @@ export default function AnalyticsDashboard() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b-2 border-zinc-300">
-                  <th className="py-3 pr-4 font-bold text-[#1A2433]">
-                    Event Name
-                  </th>
-                  <th className="py-3 pr-4 font-bold text-[#1A2433]">
-                    Category
-                  </th>
-                  <th className="py-3 pr-4 font-bold text-[#1A2433]">Status</th>
-                  <th className="py-3 font-bold text-[#1A2433]">Description</th>
+                  <th className="py-3 pr-4 font-bold text-ink">Event Name</th>
+                  <th className="py-3 pr-4 font-bold text-ink">Category</th>
+                  <th className="py-3 pr-4 font-bold text-ink">Status</th>
+                  <th className="py-3 font-bold text-ink">Description</th>
                 </tr>
               </thead>
               <tbody>
@@ -419,7 +415,7 @@ export default function AnalyticsDashboard() {
       <section className="py-20 bg-light-section border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             GA4 Key Events (Conversions)
@@ -450,7 +446,7 @@ export default function AnalyticsDashboard() {
                   )}
                 </div>
                 <div>
-                  <p className="font-mono text-sm font-bold text-[#1A2433]">
+                  <p className="font-mono text-sm font-bold text-ink">
                     {ke.event}
                   </p>
                   <span
@@ -470,7 +466,7 @@ export default function AnalyticsDashboard() {
       <section className="py-20 bg-white border-b border-zinc-200">
         <div className="max-w-6xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Pillar Tracking Coverage
@@ -487,7 +483,7 @@ export default function AnalyticsDashboard() {
               >
                 <div className="flex items-center justify-between mb-4">
                   <h3
-                    className="text-lg font-bold text-[#1A2433]"
+                    className="text-lg font-bold text-ink"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {p.name}
@@ -525,7 +521,7 @@ export default function AnalyticsDashboard() {
       <section className="py-20 bg-light-section border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             ProofCard Coverage
@@ -573,7 +569,7 @@ export default function AnalyticsDashboard() {
                 className="bg-white rounded-xl p-5 border border-zinc-200 flex items-center justify-between"
               >
                 <div>
-                  <p className="font-bold text-[#1A2433]">{p.page}</p>
+                  <p className="font-bold text-ink">{p.page}</p>
                   <p className="text-sm text-muted-foreground">
                     {p.cards} proof cards · {p.pillar}
                   </p>
@@ -589,7 +585,7 @@ export default function AnalyticsDashboard() {
       <section className="py-20 bg-white border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Conversion Funnel Stages
@@ -609,7 +605,7 @@ export default function AnalyticsDashboard() {
                   </span>
                 </div>
                 <div className="flex-grow">
-                  <p className="font-bold text-[#1A2433]">{s.stage}</p>
+                  <p className="font-bold text-ink">{s.stage}</p>
                   <p className="text-sm text-zinc-600">{s.description}</p>
                 </div>
                 <div className="text-right shrink-0">
@@ -628,7 +624,7 @@ export default function AnalyticsDashboard() {
       <section className="py-20 bg-light-section border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Data Quality & QA Checklist
@@ -653,7 +649,7 @@ export default function AnalyticsDashboard() {
                   <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 )}
                 <div>
-                  <p className="font-bold text-[#1A2433]">{q.check}</p>
+                  <p className="font-bold text-ink">{q.check}</p>
                   <p className="text-sm text-zinc-600 mt-1">{q.detail}</p>
                   {!q.status && (
                     <span className="inline-block mt-2 px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full text-xs font-bold uppercase tracking-wider">
@@ -671,7 +667,7 @@ export default function AnalyticsDashboard() {
       <section className="py-20 bg-white border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             30-Day Baseline Plan
@@ -721,7 +717,7 @@ export default function AnalyticsDashboard() {
                   {phase.phase}
                 </p>
                 <h3
-                  className="text-xl font-bold mb-4 text-[#1A2433]"
+                  className="text-xl font-bold mb-4 text-ink"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   {phase.title}
@@ -747,14 +743,14 @@ export default function AnalyticsDashboard() {
       <section className="py-20 bg-light-section border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Baseline Metrics to Record
           </h2>
           <div className="grid md:grid-cols-2 gap-6 mt-8">
             <div className="bg-white rounded-2xl p-6 border border-zinc-200">
-              <h3 className="font-bold text-[#1A2433] mb-4">Website</h3>
+              <h3 className="font-bold text-ink mb-4">Website</h3>
               <ul className="space-y-2 text-sm text-zinc-600">
                 <li>Homepage CTA click rate</li>
                 <li>Discovery bookings</li>
@@ -765,7 +761,7 @@ export default function AnalyticsDashboard() {
               </ul>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-zinc-200">
-              <h3 className="font-bold text-[#1A2433] mb-4">CRM</h3>
+              <h3 className="font-bold text-ink mb-4">CRM</h3>
               <ul className="space-y-2 text-sm text-zinc-600">
                 <li>Lead-to-qualified rate</li>
                 <li>Qualified-to-proposal rate</li>
@@ -783,7 +779,7 @@ export default function AnalyticsDashboard() {
       <section className="py-20 bg-white border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Known Limitations

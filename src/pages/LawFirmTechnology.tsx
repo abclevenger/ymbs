@@ -239,7 +239,7 @@ export default function LawFirmTechnology() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Most law firms don't have a technology problem. They have a
@@ -275,7 +275,7 @@ export default function LawFirmTechnology() {
                     <AlertCircle className="w-5 h-5 text-red-500" />
                   </div>
                   <h3
-                    className="text-lg font-bold mb-2 text-[#1A2433]"
+                    className="text-lg font-bold mb-2 text-ink"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {item.title}
@@ -294,7 +294,7 @@ export default function LawFirmTechnology() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 What we help law firms with
@@ -316,7 +316,7 @@ export default function LawFirmTechnology() {
                       <Icon className="w-6 h-6 text-primary" />
                     </div>
                     <h3
-                      className="text-lg font-bold mb-2 text-[#1A2433]"
+                      className="text-lg font-bold mb-2 text-ink"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                       }}
@@ -379,7 +379,7 @@ export default function LawFirmTechnology() {
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-zinc-50 rounded-2xl p-8 border border-zinc-200">
               <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span className="px-3 py-1 bg-[#1A2433] text-white rounded-full text-sm font-bold tracking-wider uppercase">
+                <span className="px-3 py-1 bg-ink text-white rounded-full text-sm font-bold tracking-wider uppercase">
                   Law Firm
                 </span>
                 <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-bold tracking-wider uppercase">
@@ -390,7 +390,7 @@ export default function LawFirmTechnology() {
                 </span>
               </div>
               <h3
-                className="text-2xl font-bold mb-4 text-[#1A2433]"
+                className="text-2xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Law Firm Intake & Technology Consolidation
@@ -421,19 +421,19 @@ export default function LawFirmTechnology() {
                     Result
                   </p>
                   <ul className="space-y-2">
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Unified intake process with automated lead routing
                     </li>
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Eliminated 3 redundant software subscriptions
                     </li>
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Clear lead ownership across the firm
                     </li>
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Faster response times on new inquiries
                     </li>
@@ -453,13 +453,13 @@ export default function LawFirmTechnology() {
         </section>
 
         {/* CROSS-LINK TO OPERATIONS */}
-        <section className="py-20 bg-light-section border-t border-[#0B1D33]/10">
+        <section className="py-20 bg-light-section border-t border-navy/10">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               Technology + Operations
             </p>
             <h3
-              className="text-2xl font-bold mb-4 text-[#1A2433]"
+              className="text-2xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Software implementation fails without operational readiness.
@@ -485,7 +485,7 @@ export default function LawFirmTechnology() {
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Frequently asked questions
@@ -498,7 +498,7 @@ export default function LawFirmTechnology() {
                   className="group bg-zinc-50 rounded-2xl border border-zinc-200 overflow-hidden"
                 >
                   <summary
-                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-[#1A2433] text-lg list-none"
+                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-ink text-lg list-none"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {faq.q}
@@ -517,7 +517,7 @@ export default function LawFirmTechnology() {
         <section className="py-16 bg-light-section border-t border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <h3
-              className="text-2xl font-bold mb-8 text-center text-[#1A2433]"
+              className="text-2xl font-bold mb-8 text-center text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Related services for law firms
@@ -527,7 +527,7 @@ export default function LawFirmTechnology() {
                 to="/law-firm-pr-system"
                 className="bg-white rounded-2xl p-6 border border-zinc-200 hover:border-primary hover:shadow-md transition-all flex flex-col"
               >
-                <h4 className="text-lg font-bold mb-2 text-[#1A2433]">
+                <h4 className="text-lg font-bold mb-2 text-ink">
                   Law Firm Authority & PR System
                 </h4>
                 <p className="text-sm text-muted-foreground mb-4 flex-grow">
@@ -543,7 +543,7 @@ export default function LawFirmTechnology() {
                 to="/services/communications"
                 className="bg-white rounded-2xl p-6 border border-zinc-200 hover:border-primary hover:shadow-md transition-all flex flex-col"
               >
-                <h4 className="text-lg font-bold mb-2 text-[#1A2433]">
+                <h4 className="text-lg font-bold mb-2 text-ink">
                   Executive Communications
                 </h4>
                 <p className="text-sm text-muted-foreground mb-4 flex-grow">
@@ -558,7 +558,7 @@ export default function LawFirmTechnology() {
                 to="/assessments/technology"
                 className="bg-white rounded-2xl p-6 border border-zinc-200 hover:border-primary hover:shadow-md transition-all flex flex-col"
               >
-                <h4 className="text-lg font-bold mb-2 text-[#1A2433]">
+                <h4 className="text-lg font-bold mb-2 text-ink">
                   Technology Systems Assessment
                 </h4>
                 <p className="text-sm text-muted-foreground mb-4 flex-grow">

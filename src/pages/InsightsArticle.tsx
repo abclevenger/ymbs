@@ -49,7 +49,7 @@ export default function InsightsArticle() {
   // Renamed article — render a noindex redirect screen instead of a soft 404.
   if (renamedSlug) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0B1D33] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-navy text-white">
         <p className="text-white/60">Redirecting…</p>
       </div>
     );
@@ -211,7 +211,7 @@ export default function InsightsArticle() {
                 {post.secondaryLink && (
                   <Link
                     to={post.secondaryLink.link}
-                    className="text-[#1A2433] font-semibold inline-flex items-center gap-2 hover:text-primary hover:gap-3 transition-all"
+                    className="text-ink font-semibold inline-flex items-center gap-2 hover:text-primary hover:gap-3 transition-all"
                   >
                     {post.secondaryLink.label}
                     <ArrowRight className="w-4 h-4" />
@@ -230,7 +230,7 @@ export default function InsightsArticle() {
               <div>
                 <Link
                   to={getPostAuthorLink(post)}
-                  className="text-[#1A2433] font-bold hover:text-primary transition-colors"
+                  className="text-ink font-bold hover:text-primary transition-colors"
                 >
                   {getPostAuthor(post)}
                 </Link>
@@ -267,7 +267,7 @@ export default function InsightsArticle() {
         <section className="py-16 bg-white border-t border-zinc-200">
           <div className="max-w-7xl mx-auto px-6">
             <h2
-              className="text-2xl md:text-3xl font-bold mb-10 text-[#1A2433] text-center"
+              className="text-2xl md:text-3xl font-bold mb-10 text-ink text-center"
               style={H2_STYLE}
             >
               Related articles
@@ -295,7 +295,7 @@ export default function InsightsArticle() {
                       {rp.category}
                     </span>
                     <h3
-                      className="text-lg font-bold mb-2 group-hover:text-primary transition-colors text-[#1A2433]"
+                      className="text-lg font-bold mb-2 group-hover:text-primary transition-colors text-ink"
                       style={H2_STYLE}
                     >
                       {rp.title}

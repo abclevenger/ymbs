@@ -85,7 +85,7 @@ export default function StickyCTA() {
           aria-label="Get clarity"
           style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         >
-          <div className="bg-[#0B1D33]/95 backdrop-blur-md border-t border-primary/20 px-4 py-3 flex items-center gap-3 shadow-[0_-10px_40px_rgba(0,0,0,0.3)]">
+          <div className="bg-navy/95 backdrop-blur-md border-t border-primary/20 px-4 py-3 flex items-center gap-3 shadow-[0_-10px_40px_rgba(0,0,0,0.3)]">
             <Link
               to="/contact"
               onClick={() => track.discoveryCallClick("sticky_mobile")}

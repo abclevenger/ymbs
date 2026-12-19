@@ -162,9 +162,10 @@ describe("Assess → Build → Lead cards", () => {
   });
 
   it("states the engagement-model distinction exactly once", () => {
-    const occurrences = assessBuildLead
-      .toLowerCase()
-      .split("engagement models define how you work with us").length - 1;
+    const occurrences =
+      assessBuildLead
+        .toLowerCase()
+        .split("engagement models define how you work with us").length - 1;
     expect(occurrences).toBe(1);
   });
 });

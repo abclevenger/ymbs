@@ -182,7 +182,7 @@ export default function Communications() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 When the message, reputation, or organization is on the line
@@ -199,7 +199,7 @@ export default function Communications() {
                   className="bg-white rounded-2xl p-6 border border-zinc-200 shadow-sm"
                 >
                   <h3
-                    className="text-lg font-bold mb-2 text-[#1A2433]"
+                    className="text-lg font-bold mb-2 text-ink"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {scenario.title}
@@ -221,7 +221,7 @@ export default function Communications() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-10">
               <h2
-                className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+                className="text-2xl md:text-3xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Practical outputs. Not just recommendations.
@@ -254,7 +254,7 @@ export default function Communications() {
               How you can work with us
             </p>
             <h2
-              className="text-2xl md:text-3xl font-bold mb-6 text-[#1A2433]"
+              className="text-2xl md:text-3xl font-bold mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Bring us in where you need us
@@ -283,7 +283,7 @@ export default function Communications() {
                   className="bg-white rounded-2xl p-6 border border-zinc-200 text-left"
                 >
                   <h3
-                    className="text-base font-bold mb-2 text-[#1A2433]"
+                    className="text-base font-bold mb-2 text-ink"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {mode.title}
@@ -302,7 +302,7 @@ export default function Communications() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-10">
               <h2
-                className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+                className="text-2xl md:text-3xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 What changes when the message is prepared
@@ -370,7 +370,7 @@ export default function Communications() {
               The problem may not be where it appears
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Communications within the integrated YMBS model
@@ -439,7 +439,7 @@ export default function Communications() {
               Led by
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+              className="text-3xl md:text-4xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Michelle Griffith, APR
@@ -466,7 +466,7 @@ export default function Communications() {
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Frequently asked questions
@@ -479,7 +479,7 @@ export default function Communications() {
                   className="group bg-white rounded-2xl border border-zinc-200 overflow-hidden"
                 >
                   <summary
-                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-[#1A2433] text-lg list-none"
+                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-ink text-lg list-none"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {faq.q}

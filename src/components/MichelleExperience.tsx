@@ -100,7 +100,7 @@ export default function MichelleExperience() {
         >
           <motion.div variants={fadeUp} className="text-center mb-16">
             <h2
-              className="text-3xl md:text-5xl font-bold mb-6 text-[#1A2433] tracking-tight"
+              className="text-3xl md:text-5xl font-bold mb-6 text-ink tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Selected experience
@@ -123,7 +123,7 @@ export default function MichelleExperience() {
                     <Icon className="w-6 h-6 text-primary" />
                   </div>
                   <h3
-                    className="text-lg font-bold text-[#1A2433] leading-snug"
+                    className="text-lg font-bold text-ink leading-snug"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {item.title}

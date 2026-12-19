@@ -218,7 +218,7 @@ export default function FractionalCOO() {
           <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16">
             <div>
               <h2
-                className="text-3xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 What does a Fractional COO actually do?
@@ -238,7 +238,7 @@ export default function FractionalCOO() {
             </div>
             <div className="bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm">
               <h3
-                className="text-2xl font-bold mb-6 text-[#1A2433]"
+                className="text-2xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 What We Deliver
@@ -312,7 +312,7 @@ export default function FractionalCOO() {
           <div className="max-w-4xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Fractional COO vs. Full-Time COO
@@ -323,7 +323,7 @@ export default function FractionalCOO() {
                 <div className="flex items-center gap-3 mb-6">
                   <DollarSign className="w-8 h-8 text-primary" />
                   <h3
-                    className="text-xl font-bold text-[#1A2433]"
+                    className="text-xl font-bold text-ink"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     Fractional COO
@@ -414,7 +414,7 @@ export default function FractionalCOO() {
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-zinc-50 rounded-2xl p-8 border border-zinc-200">
               <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span className="px-3 py-1 bg-[#1A2433] text-white rounded-full text-sm font-bold tracking-wider uppercase">
+                <span className="px-3 py-1 bg-ink text-white rounded-full text-sm font-bold tracking-wider uppercase">
                   Nonprofit
                 </span>
                 <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-bold tracking-wider uppercase">
@@ -425,7 +425,7 @@ export default function FractionalCOO() {
                 </span>
               </div>
               <h3
-                className="text-2xl font-bold mb-4 text-[#1A2433]"
+                className="text-2xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Nonprofit Governance & Operations
@@ -453,19 +453,19 @@ export default function FractionalCOO() {
                     Result
                   </p>
                   <ul className="space-y-2">
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Clear board roles and decision rights documented
                     </li>
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Core processes extracted into SOPs
                     </li>
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Audit-ready documentation framework
                     </li>
-                    <li className="flex items-start gap-2 text-base text-[#1A2433] font-medium">
+                    <li className="flex items-start gap-2 text-base text-ink font-medium">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />{" "}
                       Board reporting structure implemented
                     </li>
@@ -493,7 +493,7 @@ export default function FractionalCOO() {
                   Operations + Communications
                 </p>
                 <h3
-                  className="text-xl font-bold mb-3 text-[#1A2433]"
+                  className="text-xl font-bold mb-3 text-ink"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Decisions and communication move together.
@@ -517,7 +517,7 @@ export default function FractionalCOO() {
                   Operations + Technology
                 </p>
                 <h3
-                  className="text-xl font-bold mb-3 text-[#1A2433]"
+                  className="text-xl font-bold mb-3 text-ink"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   System implementation needs operational readiness.
@@ -544,7 +544,7 @@ export default function FractionalCOO() {
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Frequently asked questions
@@ -557,7 +557,7 @@ export default function FractionalCOO() {
                   className="group bg-zinc-50 rounded-2xl border border-zinc-200 overflow-hidden"
                 >
                   <summary
-                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-[#1A2433] text-lg list-none"
+                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-ink text-lg list-none"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {faq.q}

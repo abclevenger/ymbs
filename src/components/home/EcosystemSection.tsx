@@ -82,7 +82,7 @@ export default function EcosystemSection() {
           </p>
           <h2
             id="ecosystem-heading"
-            className="text-3xl md:text-[2.5rem] font-bold text-[#1A2433] tracking-tight leading-[1.12]"
+            className="text-3xl md:text-[2.5rem] font-bold text-ink tracking-tight leading-[1.12]"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Connected capabilities. One coordinated approach.
@@ -101,13 +101,13 @@ export default function EcosystemSection() {
               key={item.name}
               className={`rounded-2xl p-7 md:p-8 flex flex-col h-full transition-all ${
                 item.featured
-                  ? "bg-[#1A2433] text-white border border-primary/30 lg:row-span-1 lg:col-span-1"
+                  ? "bg-ink text-white border border-primary/30 lg:row-span-1 lg:col-span-1"
                   : "card-light border border-zinc-200"
               }`}
             >
               <h3
                 className={`text-xl font-bold mb-2 ${
-                  item.featured ? "text-white" : "text-[#1A2433]"
+                  item.featured ? "text-white" : "text-ink"
                 }`}
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >

@@ -37,7 +37,7 @@ export default function CommunicationsStrategicLayer() {
               A shared layer, not a separate silo
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+              className="text-3xl md:text-4xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Communications strengthens every SCALE™ pillar
@@ -64,9 +64,7 @@ export default function CommunicationsStrategicLayer() {
                   <span className="w-9 h-9 rounded-lg bg-primary text-black flex items-center justify-center font-bold text-base shrink-0">
                     {p.letter}
                   </span>
-                  <h3 className="text-base font-bold text-[#1A2433]">
-                    {p.pillar}
-                  </h3>
+                  <h3 className="text-base font-bold text-ink">{p.pillar}</h3>
                 </div>
                 <p className="text-sm text-zinc-600 leading-relaxed">
                   {p.adds}
@@ -88,7 +86,7 @@ export default function CommunicationsStrategicLayer() {
               </p>
             </div>
             <h2
-              className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+              className="text-2xl md:text-3xl font-bold mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               How the communications method connects to the work
@@ -114,7 +112,7 @@ export default function CommunicationsStrategicLayer() {
                 className="bg-white rounded-2xl border border-zinc-200 p-6"
               >
                 <h3
-                  className="text-base font-bold mb-2 text-[#1A2433]"
+                  className="text-base font-bold mb-2 text-ink"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   {v.method}
@@ -139,7 +137,7 @@ export default function CommunicationsStrategicLayer() {
               </p>
             </div>
             <h2
-              className="text-2xl md:text-3xl font-bold text-[#1A2433]"
+              className="text-2xl md:text-3xl font-bold text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Five places senior communications counsel earns its keep
@@ -154,7 +152,7 @@ export default function CommunicationsStrategicLayer() {
               >
                 <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-base font-bold text-[#1A2433] mb-1">
+                  <h3 className="text-base font-bold text-ink mb-1">
                     {o.title}
                   </h3>
                   <p className="text-sm text-zinc-600 leading-relaxed">

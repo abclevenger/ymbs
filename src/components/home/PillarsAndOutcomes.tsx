@@ -69,7 +69,7 @@ export default function PillarsAndOutcomes() {
           className="text-center mb-14 max-w-2xl mx-auto"
         >
           <h2
-            className="text-3xl md:text-4xl font-bold mb-5 text-[#1A2433] tracking-tight leading-[1.1]"
+            className="text-3xl md:text-4xl font-bold mb-5 text-ink tracking-tight leading-[1.1]"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             One fractional leadership team. Four connected capabilities.
@@ -100,19 +100,19 @@ export default function PillarsAndOutcomes() {
               <motion.div variants={fadeUp} key={i} className="relative">
                 {/* Connector node on the ribbon */}
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 -top-[14px] hidden md:flex h-7 w-7 rounded-full ribbon-gold items-center justify-center shadow-md ring-4 ring-[#F5F3EF] z-10"
+                  className="absolute left-1/2 -translate-x-1/2 -top-[14px] hidden md:flex h-7 w-7 rounded-full ribbon-gold items-center justify-center shadow-md ring-4 ring-cream z-10"
                   aria-hidden="true"
                 >
-                  <span className="text-[10px] font-bold text-[#0B1D33]">
+                  <span className="text-[10px] font-bold text-navy">
                     {i + 1}
                   </span>
                 </div>
                 {/* Mobile connector node */}
                 <div
-                  className="md:hidden absolute left-[-33px] top-6 h-6 w-6 rounded-full ribbon-gold flex items-center justify-center shadow-md ring-4 ring-[#F5F3EF] z-10"
+                  className="md:hidden absolute left-[-33px] top-6 h-6 w-6 rounded-full ribbon-gold flex items-center justify-center shadow-md ring-4 ring-cream z-10"
                   aria-hidden="true"
                 >
-                  <span className="text-[9px] font-bold text-[#0B1D33]">
+                  <span className="text-[9px] font-bold text-navy">
                     {i + 1}
                   </span>
                 </div>
@@ -128,7 +128,7 @@ export default function PillarsAndOutcomes() {
                     {pillar.label}
                   </span>
                   <h3
-                    className="text-lg font-bold mb-3 text-[#1A2433] leading-tight"
+                    className="text-lg font-bold mb-3 text-ink leading-tight"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {pillar.title}
@@ -138,7 +138,7 @@ export default function PillarsAndOutcomes() {
                   </p>
                   <div className="mt-auto pt-4 border-t border-zinc-100">
                     <p className="text-xs text-muted-foreground mb-1">Led by</p>
-                    <span className="text-sm font-bold text-[#1A2433] group-hover:text-primary transition-colors">
+                    <span className="text-sm font-bold text-ink group-hover:text-primary transition-colors">
                       {pillar.partner}
                     </span>
                   </div>

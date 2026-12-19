@@ -37,7 +37,7 @@ export default function AssessmentCatalog() {
               </div>
               <div>
                 <h3
-                  className="text-xl font-bold text-[#1A2433]"
+                  className="text-xl font-bold text-ink"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   {group.category}
@@ -64,7 +64,7 @@ export default function AssessmentCatalog() {
                       </span>
                     )}
                   </div>
-                  <h4 className="text-base font-bold text-[#1A2433] mb-2">
+                  <h4 className="text-base font-bold text-ink mb-2">
                     {item.name}
                   </h4>
                   <p className="text-sm text-zinc-600 leading-relaxed mb-5 flex-grow">
@@ -87,7 +87,7 @@ export default function AssessmentCatalog() {
                     <Link to="/contact">
                       <Button
                         variant="outline"
-                        className="w-full font-bold rounded-full border-zinc-300 text-[#1A2433] hover:border-primary/40 hover:text-primary transition-all"
+                        className="w-full font-bold rounded-full border-zinc-300 text-ink hover:border-primary/40 hover:text-primary transition-all"
                       >
                         {item.cta}{" "}
                         <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-[250ms] ease-out group-hover/card:translate-x-1 group-focus-within/card:translate-x-1" />

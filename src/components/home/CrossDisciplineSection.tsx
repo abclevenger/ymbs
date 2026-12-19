@@ -49,7 +49,7 @@ export default function CrossDisciplineSection({
       >
         <motion.h2
           variants={fadeUp}
-          className="text-2xl md:text-3xl font-bold mb-5 text-[#1A2433] tracking-tight leading-[1.15] text-balance"
+          className="text-2xl md:text-3xl font-bold mb-5 text-ink tracking-tight leading-[1.15] text-balance"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
           One problem rarely lives in one department.
@@ -76,7 +76,7 @@ export default function CrossDisciplineSection({
             <Link
               key={d.title}
               to={d.href}
-              className="inline-flex items-center gap-2 bg-white rounded-full border border-zinc-200 px-6 h-12 text-sm font-bold text-[#1A2433] hover:border-primary hover:text-primary transition-all"
+              className="inline-flex items-center gap-2 bg-white rounded-full border border-zinc-200 px-6 h-12 text-sm font-bold text-ink hover:border-primary hover:text-primary transition-all"
             >
               {d.title} <ArrowRight className="w-4 h-4" />
             </Link>

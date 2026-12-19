@@ -11,9 +11,7 @@ export default function WhatHappensSection() {
             <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
               <span className="text-primary font-bold text-lg">1</span>
             </div>
-            <h3 className="font-bold text-[#1A2433] mb-2">
-              30-minute conversation
-            </h3>
+            <h3 className="font-bold text-ink mb-2">30-minute conversation</h3>
             <p className="text-sm text-muted-foreground">
               Understand the situation.
             </p>
@@ -22,7 +20,7 @@ export default function WhatHappensSection() {
             <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
               <span className="text-primary font-bold text-lg">2</span>
             </div>
-            <h3 className="font-bold text-[#1A2433] mb-2">
+            <h3 className="font-bold text-ink mb-2">
               Identify likely root cause
             </h3>
             <p className="text-sm text-muted-foreground">
@@ -33,9 +31,7 @@ export default function WhatHappensSection() {
             <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
               <span className="text-primary font-bold text-lg">3</span>
             </div>
-            <h3 className="font-bold text-[#1A2433] mb-2">
-              Recommend the next step
-            </h3>
+            <h3 className="font-bold text-ink mb-2">Recommend the next step</h3>
             <p className="text-sm text-muted-foreground">
               Assessment, project, fractional support, or no engagement.
             </p>
@@ -44,7 +40,7 @@ export default function WhatHappensSection() {
             <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
               <span className="text-primary font-bold text-lg">4</span>
             </div>
-            <h3 className="font-bold text-[#1A2433] mb-2">No obligation</h3>
+            <h3 className="font-bold text-ink mb-2">No obligation</h3>
             <p className="text-sm text-muted-foreground">
               No unnecessary sales pressure.
             </p>

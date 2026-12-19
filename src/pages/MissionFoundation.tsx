@@ -107,7 +107,7 @@ export default function MissionFoundation() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Identify your challenge
@@ -130,7 +130,7 @@ export default function MissionFoundation() {
                       <Icon className="w-6 h-6 text-primary" />
                     </div>
                     <h3
-                      className="text-lg font-bold mb-1 text-[#1A2433]"
+                      className="text-lg font-bold mb-1 text-ink"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                       }}

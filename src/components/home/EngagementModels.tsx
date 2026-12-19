@@ -113,7 +113,7 @@ export default function EngagementModels() {
           </p>
           <h2
             id="engagement-models-heading"
-            className="text-3xl md:text-[2.5rem] font-bold text-[#1A2433] tracking-tight leading-[1.12]"
+            className="text-3xl md:text-[2.5rem] font-bold text-ink tracking-tight leading-[1.12]"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             The right expertise. The right level of engagement.
@@ -133,7 +133,7 @@ export default function EngagementModels() {
             <motion.div variants={fadeUp} key={i} className="h-full">
               <div className="card-light card-interactive group/card rounded-2xl p-7 md:p-8 flex flex-col h-full">
                 <h3
-                  className="text-[1.35rem] font-bold mb-3 text-[#1A2433]"
+                  className="text-[1.35rem] font-bold mb-3 text-ink"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   {m.title}
@@ -146,7 +146,7 @@ export default function EngagementModels() {
                   {m.benefits.map((b) => (
                     <li
                       key={b}
-                      className="flex items-start gap-2 text-sm text-[#1A2433]"
+                      className="flex items-start gap-2 text-sm text-ink"
                     >
                       <span
                         className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5"
@@ -188,9 +188,7 @@ export default function EngagementModels() {
           className="text-center text-sm text-muted-foreground mt-10 max-w-2xl mx-auto"
         >
           These engagement models define how you work with YMBS.{" "}
-          <span className="text-[#1A2433] font-semibold">
-            Assess → Build → Lead
-          </span>{" "}
+          <span className="text-ink font-semibold">Assess → Build → Lead</span>{" "}
           defines how YMBS approaches your transformation.
         </motion.p>
       </motion.div>

@@ -61,7 +61,7 @@ export default function ScaleIntersection({
               The SCALE™ Framework
             </p>
             <h3
-              className={`text-xl font-bold mb-3 ${isDark ? "text-white" : "text-[#1A2433]"}`}
+              className={`text-xl font-bold mb-3 ${isDark ? "text-white" : "text-ink"}`}
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               {pillar} through the SCALE™ lens

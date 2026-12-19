@@ -57,7 +57,7 @@ function Table({ block }: { block: Extract<ContentBlock, { type: "table" }> }) {
               <th
                 key={i}
                 scope="col"
-                className="px-3 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#1A2433]"
+                className="px-3 py-3 text-xs font-bold uppercase tracking-[0.12em] text-ink"
               >
                 <Inline text={cell} />
               </th>
@@ -106,7 +106,7 @@ export function ArticleBody({
         >
           <h2
             id="article-toc-heading"
-            className="text-xs font-bold uppercase tracking-[0.16em] text-[#1A2433]"
+            className="text-xs font-bold uppercase tracking-[0.16em] text-ink"
           >
             In this article
           </h2>
@@ -131,7 +131,7 @@ export function ArticleBody({
             <h2
               key={i}
               id={anchorByBlock.get(i)}
-              className="scroll-mt-28 text-2xl md:text-3xl font-bold text-[#1A2433] pt-6 tracking-tight"
+              className="scroll-mt-28 text-2xl md:text-3xl font-bold text-ink pt-6 tracking-tight"
               style={H2_STYLE}
             >
               {block.text}
@@ -143,7 +143,7 @@ export function ArticleBody({
           return (
             <h3
               key={i}
-              className="text-xl font-bold text-[#1A2433] pt-2"
+              className="text-xl font-bold text-ink pt-2"
               style={H2_STYLE}
             >
               {block.text}
@@ -199,7 +199,7 @@ export function ArticleBody({
           return (
             <aside
               key={i}
-              className="rounded-xl border-l-4 border-primary bg-primary/5 px-5 py-4 text-base text-[#1A2433] leading-relaxed"
+              className="rounded-xl border-l-4 border-primary bg-primary/5 px-5 py-4 text-base text-ink leading-relaxed"
             >
               <Inline text={block.text} />
             </aside>

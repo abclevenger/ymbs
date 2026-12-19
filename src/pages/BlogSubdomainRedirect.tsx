@@ -40,7 +40,7 @@ export default function BlogSubdomainRedirect() {
   if (destination) {
     window.location.replace(destination);
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0B1D33] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-navy text-white">
         <SEOHead
           title="Redirecting… | YMBS"
           description="Redirecting you to the correct page."

@@ -54,7 +54,7 @@ export function ProofCard({
             Result
           </p>
           <p
-            className={`text-base font-medium leading-relaxed ${isDark ? "text-white" : "text-[#1A2433]"}`}
+            className={`text-base font-medium leading-relaxed ${isDark ? "text-white" : "text-ink"}`}
           >
             {data.result}
           </p>

@@ -178,7 +178,7 @@ export default function Operations() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 When the systems behind the work start breaking down
@@ -195,7 +195,7 @@ export default function Operations() {
                   className="bg-white rounded-2xl p-6 border border-zinc-200 shadow-sm"
                 >
                   <h3
-                    className="text-lg font-bold mb-2 text-[#1A2433]"
+                    className="text-lg font-bold mb-2 text-ink"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {scenario.title}
@@ -214,7 +214,7 @@ export default function Operations() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Where operations support makes the difference
@@ -256,7 +256,7 @@ export default function Operations() {
                   className="bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm hover:border-primary/30 transition-all duration-300 flex flex-col"
                 >
                   <h3
-                    className="text-xl font-bold mb-3 text-[#1A2433]"
+                    className="text-xl font-bold mb-3 text-ink"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {area.title}
@@ -278,7 +278,7 @@ export default function Operations() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-10">
               <h2
-                className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+                className="text-2xl md:text-3xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Practical outputs. Not just recommendations.
@@ -309,7 +309,7 @@ export default function Operations() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-10">
               <h2
-                className="text-2xl md:text-3xl font-bold mb-4 text-[#1A2433]"
+                className="text-2xl md:text-3xl font-bold mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 What changes when operations are documented
@@ -377,7 +377,7 @@ export default function Operations() {
               How you can work with us
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Bring us in where you need us
@@ -411,7 +411,7 @@ export default function Operations() {
                   className="bg-white rounded-2xl p-6 border border-zinc-200 text-left"
                 >
                   <h3
-                    className="text-base font-bold mb-2 text-[#1A2433]"
+                    className="text-base font-bold mb-2 text-ink"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {mode.title}
@@ -456,7 +456,7 @@ export default function Operations() {
               The problem may not be where it appears
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Operations within the integrated YMBS model
@@ -550,7 +550,7 @@ export default function Operations() {
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-[#1A2433]"
+                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Frequently asked questions
@@ -563,7 +563,7 @@ export default function Operations() {
                   className="group bg-white rounded-2xl border border-zinc-200 overflow-hidden"
                 >
                   <summary
-                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-[#1A2433] text-lg list-none"
+                    className="flex items-center justify-between cursor-pointer p-6 font-bold text-ink text-lg list-none"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {faq.q}

@@ -223,7 +223,7 @@ export default function ExitIntentModal() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="bg-[#0B1D33] px-8 py-10 text-center">
+            <div className="bg-navy px-8 py-10 text-center">
               <div className="w-14 h-14 rounded-full bg-primary/15 flex items-center justify-center mx-auto mb-5">
                 <Calendar className="w-7 h-7 text-primary" />
               </div>

@@ -127,7 +127,7 @@ export default function ProblemsSection() {
             className="text-center mb-14 max-w-2xl mx-auto"
           >
             <h2
-              className="text-3xl md:text-4xl font-bold mb-5 text-[#1A2433] tracking-tight leading-[1.1]"
+              className="text-3xl md:text-4xl font-bold mb-5 text-ink tracking-tight leading-[1.1]"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What changes when YMBS gets involved
@@ -159,7 +159,7 @@ export default function ProblemsSection() {
                 <p className="text-xs font-bold uppercase tracking-wider mb-2 text-primary">
                   Result
                 </p>
-                <p className="text-[15px] font-medium text-[#1A2433] mb-6 leading-relaxed flex-grow">
+                <p className="text-[15px] font-medium text-ink mb-6 leading-relaxed flex-grow">
                   {card.result}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-4 border-t border-zinc-200">

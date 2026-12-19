@@ -2,7 +2,7 @@ import { mainSiteHref } from "./SiteLink";
 
 export function Footer() {
   return (
-    <footer className="bg-[#0B1D33] pt-10 pb-6 border-t border-[#D4A017]/20 text-white">
+    <footer className="bg-navy pt-10 pb-6 border-t border-[#D4A017]/20 text-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-8">
           {/* Brand Col */}
