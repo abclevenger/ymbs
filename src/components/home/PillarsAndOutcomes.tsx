@@ -56,7 +56,7 @@ const capabilities = [
 
 export default function PillarsAndOutcomes() {
   return (
-    <section className="py-20 md:py-28 bg-light-section relative overflow-hidden">
+    <section className="section-y bg-light-section relative overflow-hidden">
       <motion.div
         initial="visible"
         animate="visible"

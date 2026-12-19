@@ -6,7 +6,7 @@ import { whoWeHelp } from "@/components/layout/navData";
 export default function WhoWeServe() {
   return (
     <section
-      className="py-14 md:py-20 bg-light-section"
+      className="section-y-sm bg-light-section"
       aria-labelledby="who-we-serve-heading"
     >
       <div className="max-w-[1280px] mx-auto px-6">

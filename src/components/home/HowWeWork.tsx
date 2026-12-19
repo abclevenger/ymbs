@@ -30,7 +30,7 @@ export default function HowWeWork() {
   return (
     <section
       id="how-we-work"
-      className="py-20 md:py-24 bg-dark-section relative overflow-hidden scroll-mt-24"
+      className="section-y bg-dark-section relative overflow-hidden scroll-mt-24"
     >
       <div className="absolute top-0 left-0 w-[700px] h-[700px] bg-primary/5 rounded-full blur-[140px] -translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
       <div className="max-w-[1280px] mx-auto px-6 relative z-10">

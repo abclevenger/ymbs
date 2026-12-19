@@ -223,7 +223,7 @@
   /* Editorial eyebrow — the small uppercase label above a section heading.
      One definition so tracking and weight never drift between sections. */
   .eyebrow {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.2em;
@@ -278,6 +278,16 @@
      feel arbitrary from one block to the next. */
   .section-y {
     padding-block: clamp(4rem, 2.9rem + 4.2vw, 7rem);
+  }
+  /* Compact variant for strips that should not breathe as much as a full
+     content section — logo bars, secondary identification blocks. */
+  .section-y-sm {
+    padding-block: clamp(2.75rem, 2.2rem + 2.2vw, 4rem);
+  }
+  /* Signature variant for the page's closing moment and the dark SCALE™
+     block, which are meant to feel like a pause rather than a section. */
+  .section-y-lg {
+    padding-block: clamp(5rem, 3.6rem + 5.6vw, 9rem);
   }
 
   /* Light Cards (Warm neutral sections).

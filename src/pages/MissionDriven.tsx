@@ -224,7 +224,7 @@ export default function MissionDriven() {
           >
             <motion.div variants={fadeUp} className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                className="h-section mb-6 text-zinc-900"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 One team. Four disciplines.
@@ -274,7 +274,7 @@ export default function MissionDriven() {
           >
             <motion.div variants={fadeUp} className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-white tracking-tight"
+                className="h-section mb-6 text-white"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Does any of this sound familiar?
@@ -318,7 +318,7 @@ export default function MissionDriven() {
           >
             <motion.div variants={fadeUp} className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                className="h-section mb-6 text-zinc-900"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Start where you are. Build what you need.
@@ -401,7 +401,7 @@ export default function MissionDriven() {
           >
             <motion.h2
               variants={fadeUp}
-              className="text-3xl md:text-4xl font-bold mb-12 text-center text-zinc-900 tracking-tight"
+              className="h-section mb-12 text-center text-zinc-900"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Common questions
@@ -445,7 +445,7 @@ export default function MissionDriven() {
             className="max-w-3xl mx-auto px-6 relative z-10"
           >
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-white tracking-tight"
+              className="h-section mb-6 text-white"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Your next breakthrough may start with one conversation.

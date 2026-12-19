@@ -59,7 +59,7 @@ const stages = [
 export default function AssessBuildLead() {
   return (
     <section
-      className="py-16 md:py-24 bg-alt-section"
+      className="section-y bg-alt-section"
       aria-labelledby="assess-build-lead-heading"
     >
       <motion.div

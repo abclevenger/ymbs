@@ -194,7 +194,7 @@ export default function ScaleSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-dark-section relative overflow-hidden py-16 md:py-28"
+      className="bg-dark-section relative overflow-hidden section-y"
       aria-labelledby="scale-heading"
     >
       {/* ambient glow */}

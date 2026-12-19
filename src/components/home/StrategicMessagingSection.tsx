@@ -12,7 +12,7 @@ export default function StrategicMessagingSection() {
     <section
       id="strategic-messaging"
       aria-labelledby="strategic-messaging-heading"
-      className="py-16 md:py-24 bg-background"
+      className="section-y bg-background"
     >
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-start">

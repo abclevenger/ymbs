@@ -215,7 +215,7 @@ export default function IntegratedExecutiveAdvisory() {
         <section className="py-24 bg-light-section">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+              className="h-section mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Most organizational problems do not stay inside one department.
@@ -233,7 +233,7 @@ export default function IntegratedExecutiveAdvisory() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Built for organizations facing significant change
@@ -265,7 +265,7 @@ export default function IntegratedExecutiveAdvisory() {
           <div className="max-w-6xl mx-auto px-6 relative z-10">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-white"
+                className="h-section mb-6 text-white"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 How the engagement works
@@ -376,7 +376,7 @@ export default function IntegratedExecutiveAdvisory() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 The team behind the advisory
@@ -502,7 +502,7 @@ export default function IntegratedExecutiveAdvisory() {
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Which engagement is right for you?

@@ -28,7 +28,7 @@ const staggerContainer: Variants = {
  */
 export default function WhyYmbsSection() {
   return (
-    <section className="py-20 md:py-28 bg-light-section">
+    <section className="section-y bg-light-section">
       <motion.div
         initial="hidden"
         whileInView="visible"

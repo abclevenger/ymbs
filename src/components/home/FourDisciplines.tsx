@@ -76,7 +76,7 @@ const disciplines = [
  */
 export default function FourDisciplines() {
   return (
-    <section className="py-16 md:py-24 bg-alt-section">
+    <section className="section-y bg-alt-section">
       <motion.div
         initial="hidden"
         whileInView="visible"

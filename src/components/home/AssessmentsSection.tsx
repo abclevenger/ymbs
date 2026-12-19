@@ -50,7 +50,7 @@ export default function AssessmentsSection() {
   return (
     <>
       {/* Assessments — consolidated, secondary entry points */}
-      <section className="py-20 md:py-28 bg-white border-t border-zinc-200">
+      <section className="section-y bg-white border-t border-zinc-200">
         <motion.div
           initial="visible"
           animate="visible"
@@ -111,7 +111,7 @@ export default function AssessmentsSection() {
       </section>
 
       {/* Final CTA — concise, strong */}
-      <section className="py-28 md:py-36 bg-dark-section relative overflow-hidden">
+      <section className="section-y-lg bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.18),transparent)]"></div>
         <motion.div
           initial="visible"

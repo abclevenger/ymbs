@@ -15,7 +15,7 @@ const fadeUp: Variants = {
  */
 export default function CoreStatement() {
   return (
-    <section className="py-16 md:py-20 bg-light-section relative overflow-hidden">
+    <section className="section-y bg-light-section relative overflow-hidden">
       <motion.div
         initial="hidden"
         whileInView="visible"

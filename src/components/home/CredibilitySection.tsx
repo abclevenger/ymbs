@@ -51,7 +51,7 @@ export default function CredibilitySection() {
   return (
     <section
       aria-labelledby="credibility-heading"
-      className="bg-background py-20 lg:py-24"
+      className="bg-background section-y"
     >
       <motion.div
         initial="hidden"

@@ -39,7 +39,7 @@ export default function CrossDisciplineSection({
   const others = ALL_DISCIPLINES.filter((d) => d.title !== current);
 
   return (
-    <section className="py-20 md:py-24 bg-light-section border-t border-zinc-200">
+    <section className="section-y bg-light-section border-t border-zinc-200">
       <motion.div
         initial="hidden"
         whileInView="visible"

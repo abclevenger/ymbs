@@ -21,7 +21,7 @@ export default function FinalCta() {
   const navigate = useNavigate();
 
   return (
-    <section className="py-16 md:py-20 bg-dark-section relative overflow-hidden">
+    <section className="section-y-lg bg-dark-section relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.18),transparent)]"></div>
       <motion.div
         initial="hidden"

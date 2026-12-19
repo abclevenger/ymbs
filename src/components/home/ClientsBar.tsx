@@ -65,7 +65,7 @@ export default function ClientsBar() {
   const loop = [...CLIENTS, ...CLIENTS];
   return (
     <section
-      className="py-12 md:py-16 bg-[hsl(var(--brand-warm))]"
+      className="section-y-sm bg-[hsl(var(--brand-warm))]"
       aria-label="Organizations we have supported"
       aria-labelledby="clients-bar-heading"
     >

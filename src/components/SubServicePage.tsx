@@ -221,7 +221,7 @@ export default function SubServicePage(props: SubServiceProps) {
         >
           <motion.div variants={fadeUp} className="text-center mb-16">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+              className="h-section mb-6 text-zinc-900"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Where this breaks down
@@ -257,7 +257,7 @@ export default function SubServicePage(props: SubServiceProps) {
         >
           <motion.div variants={fadeUp} className="text-center mb-16">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-white tracking-tight"
+              className="h-section mb-6 text-white"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               How YMBS approaches it
@@ -295,7 +295,7 @@ export default function SubServicePage(props: SubServiceProps) {
         >
           <motion.div variants={fadeUp} className="text-center mb-16">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+              className="h-section mb-6 text-zinc-900"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What changes
@@ -332,7 +332,7 @@ export default function SubServicePage(props: SubServiceProps) {
           >
             <motion.div variants={fadeUp} className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                className="h-section mb-6 text-zinc-900"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 What You'll Receive
@@ -371,7 +371,7 @@ export default function SubServicePage(props: SubServiceProps) {
         >
           <motion.h2
             variants={fadeUp}
-            className="text-3xl md:text-4xl font-bold mb-12 text-center text-zinc-900 tracking-tight"
+            className="h-section mb-12 text-center text-zinc-900"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Common questions
@@ -462,7 +462,7 @@ export default function SubServicePage(props: SubServiceProps) {
           >
             <motion.h2
               variants={fadeUp}
-              className="text-3xl md:text-4xl font-bold mb-12 text-center text-zinc-900 tracking-tight"
+              className="h-section mb-12 text-center text-zinc-900"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Related insights
@@ -524,7 +524,7 @@ export default function SubServicePage(props: SubServiceProps) {
           className="max-w-3xl mx-auto px-6 relative z-10"
         >
           <h2
-            className="text-3xl md:text-4xl font-bold mb-6 text-white tracking-tight"
+            className="h-section mb-6 text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Find out what this is costing you.

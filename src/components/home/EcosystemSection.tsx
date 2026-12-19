@@ -63,7 +63,7 @@ const ecosystemItems = [
 export default function EcosystemSection() {
   return (
     <section
-      className="py-16 md:py-24 bg-alt-section"
+      className="section-y bg-alt-section"
       aria-labelledby="ecosystem-heading"
     >
       <motion.div

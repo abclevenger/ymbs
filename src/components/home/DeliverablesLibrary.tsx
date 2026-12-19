@@ -30,7 +30,7 @@ export default function DeliverablesLibrary() {
   return (
     <section
       aria-labelledby="deliverables-heading"
-      className="bg-muted/30 py-20 lg:py-24"
+      className="bg-muted/30 section-y"
     >
       <motion.div
         initial="hidden"

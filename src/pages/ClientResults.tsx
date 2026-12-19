@@ -87,7 +87,7 @@ export default function ClientResults() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+                className="h-section mb-4 text-ink"
                 style={serif}
               >
                 Credentials
@@ -112,7 +112,7 @@ export default function ClientResults() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+                className="h-section mb-4 text-ink"
                 style={serif}
               >
                 Frameworks & Methodologies
@@ -137,7 +137,7 @@ export default function ClientResults() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+                className="h-section mb-4 text-ink"
                 style={serif}
               >
                 Industry Experience
@@ -160,7 +160,7 @@ export default function ClientResults() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+                className="h-section mb-4 text-ink"
                 style={serif}
               >
                 What a YMBS Engagement Produces
@@ -263,7 +263,7 @@ export default function ClientResults() {
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
                 <h2
-                  className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+                  className="h-section mb-4 text-ink"
                   style={serif}
                 >
                   The Kind of Change We Work Toward
@@ -290,7 +290,7 @@ export default function ClientResults() {
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
                 <h2
-                  className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+                  className="h-section mb-4 text-ink"
                   style={serif}
                 >
                   Measurable Outcomes
@@ -315,7 +315,7 @@ export default function ClientResults() {
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
                 <h2
-                  className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+                  className="h-section mb-4 text-ink"
                   style={serif}
                 >
                   What Clients Say
@@ -338,7 +338,7 @@ export default function ClientResults() {
         <section className="py-24 bg-dark-section text-white text-center px-6 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
           <div className="max-w-3xl mx-auto relative z-10">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6" style={serif}>
+            <h2 className="h-section mb-6" style={serif}>
               See what YMBS can do for your organization.
             </h2>
             <p className="text-xl text-white/70 mb-4 text-balance">

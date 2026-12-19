@@ -193,7 +193,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
         >
           <motion.div variants={fadeUp} className="mb-12">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-5 text-ink tracking-tight"
+              className="h-section mb-5 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               The problem
@@ -224,7 +224,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-ink tracking-tight"
+              className="h-section mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               How the four disciplines work together
@@ -383,7 +383,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(252,223,2,0.15),transparent)]"></div>
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <h2
-            className="text-3xl md:text-4xl font-bold mb-6 text-white"
+            className="h-section mb-6 text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Start with the diagnostic

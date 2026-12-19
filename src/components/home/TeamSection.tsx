@@ -68,7 +68,7 @@ const team = [
  */
 export default function TeamSection() {
   return (
-    <section className="py-16 md:py-24 bg-light-section">
+    <section className="section-y bg-light-section">
       <motion.div
         initial="hidden"
         whileInView="visible"

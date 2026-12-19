@@ -69,7 +69,7 @@ export default function ProblemDiscovery() {
     <section
       id="whats-holding-you-back"
       aria-labelledby="problem-discovery-heading"
-      className="py-16 md:py-24 bg-background"
+      className="section-y bg-background"
     >
       <motion.div
         initial="hidden"

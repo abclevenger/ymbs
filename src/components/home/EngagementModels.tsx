@@ -94,7 +94,7 @@ const modes: EngagementMode[] = [
 export default function EngagementModels() {
   return (
     <section
-      className="py-16 md:py-24 bg-light-section border-t border-zinc-100"
+      className="section-y bg-light-section border-t border-zinc-100"
       aria-labelledby="engagement-models-heading"
     >
       <motion.div

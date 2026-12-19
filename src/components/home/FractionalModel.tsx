@@ -29,7 +29,7 @@ const proofAreas = [
  */
 export default function FractionalModel() {
   return (
-    <section className="py-16 md:py-24 bg-light-section">
+    <section className="section-y bg-light-section">
       <motion.div
         initial="hidden"
         whileInView="visible"

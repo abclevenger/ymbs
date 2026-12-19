@@ -15,7 +15,7 @@ const deliverables = [
  */
 export default function Deliverables() {
   return (
-    <section className="py-16 md:py-20 bg-alt-section">
+    <section className="section-y bg-alt-section">
       <div className="max-w-[1280px] mx-auto px-6">
         <div className="text-center mb-9 max-w-2xl mx-auto">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary mb-4">
