@@ -1,7 +1,13 @@
 import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowLeft, Clock, Calendar } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowLeft,
+  Clock,
+  Calendar,
+  FileDown,
+} from "lucide-react";
 import {
   blogPosts,
   getPostAuthor,
@@ -120,6 +126,31 @@ export default function BlogArticle() {
       <article className="section-y bg-light-section">
         <div className="max-w-3xl mx-auto px-6">
           <ArticleBody content={post.content} />
+
+          {/* Downloadable companion document */}
+          {post.resource && (
+            <div className="mt-12 rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8">
+              <p className="eyebrow text-primary mb-2">
+                Free worksheet
+                {post.resource.format ? ` · ${post.resource.format}` : ""}
+              </p>
+              <h2 className="text-xl md:text-2xl font-bold text-ink mb-2">
+                {post.resource.title}
+              </h2>
+              <p className="text-base text-zinc-700 leading-relaxed mb-5">
+                {post.resource.description}
+              </p>
+              <a
+                href={post.resource.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4 hover:text-primary transition-colors"
+              >
+                Download the worksheet
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          )}
 
           {/* Author + service CTA */}
           <div className="mt-16 pt-8 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-6">

@@ -77,4 +77,16 @@ export interface BlogPost {
   secondaryLink?: { label: string; link: string };
   /** Curated related article slugs. Falls back to same-category posts. */
   relatedSlugs?: string[];
+  /**
+   * Downloadable companion document (worksheet, checklist, guide) rendered
+   * between the body copy and the next-step CTA. Only set when the file is
+   * actually published — never link to a document that does not exist.
+   */
+  resource?: {
+    title: string;
+    description: string;
+    href: string;
+    format?: string;
+    pages?: number;
+  };
 }
