@@ -23,6 +23,7 @@ import { contentExpansions } from "./blog/expansions";
 import { contentExpansionsAdvisory } from "./blog/expansions-advisory";
 import { contentExpansionsIndustry } from "./blog/expansions-industry";
 import { contentExpansionsDepth } from "./blog/expansions-depth";
+import { scheduledDateFor, toDisplayDate } from "./blog/publishSchedule";
 
 export type { BlogPost };
 
@@ -105,6 +106,38 @@ const basePosts: BlogPost[] = [
  * WITHHELD_DUPLICATE_SLUGS. Declaration order is preserved so the newest-first
  * sort used by the index pages is unaffected.
  */
+/**
+ * Dates the library was originally stamped with when it was written in one
+ * burst. They are not real publication history, so a rescheduled article must
+ * not keep one as its "Updated" date — that would just move the cluster from
+ * `datePublished` to `dateModified`.
+ */
+const BULK_WRITING_DATES = new Set([
+  "Dec 17, 2026",
+  "Dec 18, 2026",
+  "Dec 19, 2026",
+]);
+
+/**
+ * Applies the editorial calendar in `blog/publishSchedule.ts`.
+ *
+ * Articles on the calendar get their scheduled publication date; articles with
+ * genuine historical dates (the 2025 library) are returned untouched. A bulk
+ * "Updated" stamp is cleared so `dateModified` falls back to `datePublished`
+ * rather than inventing a second cluster of revision dates.
+ */
+function applyPublishSchedule(post: BlogPost): BlogPost {
+  const iso = scheduledDateFor(post.slug);
+  if (!iso) return post;
+
+  const next: BlogPost = { ...post, date: toDisplayDate(iso) };
+  if (next.updated && BULK_WRITING_DATES.has(next.updated)) delete next.updated;
+  if (next.lastReviewed && BULK_WRITING_DATES.has(next.lastReviewed)) {
+    delete next.lastReviewed;
+  }
+  return next;
+}
+
 export const blogPosts: BlogPost[] = (() => {
   const seen = new Set<string>();
   return basePosts
@@ -116,8 +149,11 @@ export const blogPosts: BlogPost[] = (() => {
     })
     .map((post) => {
       const extra = allExpansions[post.slug];
-      if (!extra || extra.length === 0) return post;
-      return { ...post, content: [...post.content, ...extra] };
+      const assembled =
+        !extra || extra.length === 0
+          ? post
+          : { ...post, content: [...post.content, ...extra] };
+      return applyPublishSchedule(assembled);
     });
 })();
 

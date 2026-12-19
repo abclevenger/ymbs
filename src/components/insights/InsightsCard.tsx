@@ -26,7 +26,10 @@ export default function InsightsCard({
   onServiceClick,
 }: InsightsCardProps) {
   const author = getPostAuthor(post);
-  const dateLabel = post.updated ? `Updated ${post.updated}` : post.date;
+  // Cards show the publication date so the directory reads as a real editorial
+  // history. The "Updated" date is a revision signal and belongs on the article
+  // page, not on every card in the grid.
+  const dateLabel = post.date;
   // Only verified advisors have a photo; the editorial byline has none.
   const authorPhoto = insightExperts.find(
     (expert) => expert.name === author,
