@@ -13,7 +13,8 @@ const IMG_AI_READINESS =
 export const aiReadinessPosts: BlogPost[] = [
   {
     slug: "ai-readiness-checklist",
-    title: "Is Your Business Actually Ready for AI? A Practical Readiness Check",
+    title:
+      "Is Your Business Actually Ready for AI? A Practical Readiness Check",
     seoTitle: "Is Your Business Ready for AI? A 12-Point Readiness Check",
     metaDescription:
       "Before you invest in AI, check your readiness. A practical guide to the 12 areas small businesses should cover, plus a simple 30-day starter plan.",
@@ -127,7 +128,7 @@ export const aiReadinessPosts: BlogPost[] = [
       title: "AI Readiness Checklist",
       description:
         "The full 12-section readiness checklist to work through with your team. Use it to find where AI would genuinely help, and where a simpler fix would do the job.",
-      href: "https://files.leadconnectorhq.com/file/6b26d67b0fa10ffa2cd47a8a/is-your-business-actually-ready-for-ai-a-practical-readiness-check.pdf",
+      href: "https://files.leadconnectorhq.com/file/6b26dc472bf66533594e8989/ai-readiness-checklist.pdf",
       format: "PDF",
     },
   },

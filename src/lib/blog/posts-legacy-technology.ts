@@ -289,7 +289,7 @@ export const legacyTechnologyPosts: BlogPost[] = [
       title: "Is Your Business Actually Ready for AI?",
       description:
         "A practical readiness check to complete before you buy anything. Work through it with your team to find where AI would genuinely help, and where a simpler fix would do the job.",
-      href: "https://files.leadconnectorhq.com/file/6b26d67b0fa10ffa2cd47a8a/is-your-business-actually-ready-for-ai-a-practical-readiness-check.pdf",
+      href: "https://files.leadconnectorhq.com/file/6b26dc472bf66533594e8989/ai-readiness-checklist.pdf",
       format: "PDF",
     },
   },
