@@ -33,7 +33,7 @@ export default function InsightsCard({
   )?.photo;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/5 transition-colors hover:border-primary/40">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#E3DFD4] bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
       <div className="h-44 overflow-hidden">
         <img
           src={post.image}
@@ -57,10 +57,10 @@ export default function InsightsCard({
           </span>
         </div>
 
-        <h3 className="mt-3 text-lg font-bold leading-snug text-white">
+        <h3 className="mt-3 text-lg font-bold leading-snug text-[#0B1D33]">
           <Link
             to={`/insights/${post.slug}`}
-            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white"
           >
             {post.title}
           </Link>

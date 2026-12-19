@@ -19,7 +19,7 @@ export default function BrowseByExpertise({
       <div className="max-w-2xl">
         <h2
           id="browse-expertise-heading"
-          className="text-2xl font-bold text-white md:text-3xl"
+          className="text-2xl font-bold text-[#0B1D33] md:text-3xl"
         >
           Browse by expertise
         </h2>
@@ -36,7 +36,7 @@ export default function BrowseByExpertise({
           return (
             <div
               key={expert.name}
-              className="flex flex-col rounded-xl border border-white/10 bg-white/5 p-5"
+              className="flex flex-col rounded-xl border border-[#E3DFD4] bg-white shadow-sm p-5"
             >
               <img
                 src={expert.photo}
@@ -47,7 +47,7 @@ export default function BrowseByExpertise({
                 decoding="async"
                 className="h-14 w-14 rounded-full object-cover"
               />
-              <h3 className="mt-4 text-base font-bold text-white">
+              <h3 className="mt-4 text-base font-bold text-[#0B1D33]">
                 {expert.name}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -58,7 +58,7 @@ export default function BrowseByExpertise({
                 {expert.expertise.map((area) => (
                   <li
                     key={area}
-                    className="rounded-full border border-white/10 px-2 py-0.5 text-[11px] text-zinc-300"
+                    className="rounded-full border border-[#E3DFD4] bg-[#F5F3EF] px-2 py-0.5 text-[11px] text-[#3D4757]"
                   >
                     {area}
                   </li>
@@ -76,7 +76,7 @@ export default function BrowseByExpertise({
                 {count > 0 ? (
                   <Link
                     to={`/insights?author=${encodeURIComponent(expert.name)}`}
-                    className="block text-xs text-muted-foreground hover:text-white"
+                    className="block text-xs text-muted-foreground hover:text-[#0B1D33]"
                   >
                     {count} {count === 1 ? "article" : "articles"} by{" "}
                     {expert.name.split(" ")[0]}

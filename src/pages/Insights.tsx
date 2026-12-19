@@ -159,7 +159,7 @@ export default function Insights() {
         </div>
       </section>
 
-      <div className="bg-dark-section px-6 pb-20 text-white">
+      <div className="bg-light-section px-6 pb-20 pt-12">
         <div className="mx-auto max-w-6xl space-y-12">
           {featured.length > 0 && (
             <FeaturedInsights
@@ -203,8 +203,8 @@ export default function Insights() {
             />
 
             {gridPosts.length === 0 ? (
-              <div className="rounded-xl border border-white/10 bg-white/5 p-10 text-center">
-                <h3 className="text-lg font-bold text-white">
+              <div className="rounded-xl border border-[#E3DFD4] bg-white shadow-sm p-10 text-center">
+                <h3 className="text-lg font-bold text-[#0B1D33]">
                   No articles match those filters
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">

@@ -46,7 +46,7 @@ export default function FeaturedInsights({
           return (
             <article
               key={post.slug}
-              className="group relative flex flex-col overflow-hidden rounded-xl border border-primary/25 bg-white/[0.06] transition-colors hover:border-primary/60"
+              className="group relative flex flex-col overflow-hidden rounded-xl border border-primary/40 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/70 hover:shadow-md"
             >
               <div className="h-52 overflow-hidden">
                 <img
@@ -71,10 +71,10 @@ export default function FeaturedInsights({
                   </span>
                 </div>
 
-                <h3 className="mt-3 text-xl font-bold leading-snug text-white">
+                <h3 className="mt-3 text-xl font-bold leading-snug text-[#0B1D33]">
                   <Link
                     to={`/insights/${post.slug}`}
-                    className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+                    className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                   >
                     {post.title}
                   </Link>

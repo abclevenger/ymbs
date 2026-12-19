@@ -12,7 +12,7 @@ export default function MethodologySection() {
       <div className="max-w-2xl">
         <h2
           id="methodologies-heading"
-          className="text-2xl font-bold text-white md:text-3xl"
+          className="text-2xl font-bold text-[#0B1D33] md:text-3xl"
         >
           Explore our methodologies
         </h2>
@@ -27,10 +27,10 @@ export default function MethodologySection() {
         {methodologies.map((method) => (
           <div
             key={method.name}
-            className="flex flex-col rounded-xl border border-white/10 bg-white/5 p-5"
+            className="flex flex-col rounded-xl border border-[#E3DFD4] bg-white shadow-sm p-5"
           >
             <h3 className="text-base font-bold text-primary">{method.name}</h3>
-            <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-300">
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-[#3D4757]">
               {method.description}
             </p>
             <Link
