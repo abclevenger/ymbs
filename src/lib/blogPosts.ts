@@ -16,6 +16,7 @@ import { websiteAndTechPosts } from "./blog/posts-website-tech";
 import { legacyTechnologyPosts } from "./blog/posts-legacy-technology";
 import { legacyOperationsPosts } from "./blog/posts-legacy-operations";
 import { legacyLeadershipPosts } from "./blog/posts-legacy-leadership";
+import { phoneSystemPosts } from "./blog/posts-phone-systems";
 import { contentExpansions } from "./blog/expansions";
 import { contentExpansionsAdvisory } from "./blog/expansions-advisory";
 import { contentExpansionsIndustry } from "./blog/expansions-industry";
@@ -88,6 +89,8 @@ const basePosts: BlogPost[] = [
   ...growthLeadershipPosts,
   ...websiteGrowthPosts,
   ...websiteAndTechPosts,
+  // Newest additions (Dec 19, 2026).
+  ...phoneSystemPosts,
 ];
 
 /**
