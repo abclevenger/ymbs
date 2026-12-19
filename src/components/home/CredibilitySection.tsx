@@ -66,7 +66,7 @@ export default function CredibilitySection() {
           </p>
           <h2
             id="credibility-heading"
-            className="text-3xl font-bold text-foreground sm:text-4xl lg:text-[2.75rem]"
+            className="h-section text-foreground"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Experience that translates into execution.

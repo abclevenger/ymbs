@@ -31,7 +31,7 @@ export default function FinalCta() {
         className="max-w-3xl mx-auto px-6 text-center relative z-10"
       >
         <h2
-          className="text-3xl md:text-[2.75rem] font-bold mb-5 text-white tracking-tight leading-[1.1] text-balance"
+          className="h-section-lg mb-5 text-white"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
           You don't need another vendor. You need a partner who understands the

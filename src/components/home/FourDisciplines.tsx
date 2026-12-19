@@ -92,7 +92,7 @@ export default function FourDisciplines() {
             One integrated team
           </p>
           <h2
-            className="text-3xl md:text-[2.5rem] font-bold text-ink tracking-tight leading-[1.12]"
+            className="h-section text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             One strategic partner. Four integrated disciplines.

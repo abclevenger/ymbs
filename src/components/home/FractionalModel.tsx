@@ -46,7 +46,7 @@ export default function FractionalModel() {
               The gap we close
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-ink tracking-tight leading-[1.12]"
+              className="h-section mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Senior-level expertise, without the overhead of a full executive

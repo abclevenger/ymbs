@@ -82,7 +82,7 @@ export default function EcosystemSection() {
           </p>
           <h2
             id="ecosystem-heading"
-            className="text-3xl md:text-[2.5rem] font-bold text-ink tracking-tight leading-[1.12]"
+            className="h-section text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Connected capabilities. One coordinated approach.

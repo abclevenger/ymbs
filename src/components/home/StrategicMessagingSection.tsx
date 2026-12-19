@@ -22,7 +22,7 @@ export default function StrategicMessagingSection() {
             </p>
             <h2
               id="strategic-messaging-heading"
-              className="font-serif text-3xl md:text-4xl lg:text-[2.6rem] leading-[1.15] text-foreground mb-6"
+              className="font-serif h-section text-foreground mb-6"
             >
               Strategic Messaging &amp; Communications
             </h2>

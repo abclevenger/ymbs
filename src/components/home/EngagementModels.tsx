@@ -113,7 +113,7 @@ export default function EngagementModels() {
           </p>
           <h2
             id="engagement-models-heading"
-            className="text-3xl md:text-[2.5rem] font-bold text-ink tracking-tight leading-[1.12]"
+            className="h-section text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             The right expertise. The right level of engagement.

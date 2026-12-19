@@ -46,6 +46,7 @@
     --brand-warm: 40 15% 95%; /* #F5F3EF */
     --brand-gray: 215 18% 86%; /* #D9DDE2 */
     --brand-slate: 215 33% 15%; /* #1A2433 */
+    --brand-mist: 210 25% 96%; /* #F1F4F7 — cool tinted section background */
 
     /* Gold text tokens. The brand fill gold (#D4A017) only reaches 2.1:1 on
        white and cream, so gold *text* needs two variants:
@@ -115,6 +116,66 @@
     text-wrap: balance;
   }
 
+  /* ── Brand colour utilities ───────────────────────────────────────────────
+     These names are used throughout the components (`text-ink`, `bg-navy`,
+     `border-hairline`, …) but were never registered in tailwind.config.ts,
+     so Tailwind emitted no rule for them.
+
+     Most of them degrade quietly — an undefined text colour simply inherits
+     the parent, which is why the site mostly looked correct. An undefined
+     *background* is transparent, though, and that is not quiet: the footer
+     is `bg-navy … text-white`, so it rendered white text on the cream page
+     background and became unreadable.
+
+     They live here rather than in the config because the config is managed
+     separately; every value still references the brand variables above, so
+     there remains a single source of truth for the palette. */
+  .text-ink {
+    color: hsl(var(--brand-slate));
+  }
+  .bg-ink {
+    background-color: hsl(var(--brand-slate));
+  }
+  .text-navy {
+    color: hsl(var(--brand-navy));
+  }
+  .bg-navy {
+    background-color: hsl(var(--brand-navy));
+  }
+  .bg-navy\/90 {
+    background-color: hsl(var(--brand-navy) / 0.9);
+  }
+  .bg-navy\/95 {
+    background-color: hsl(var(--brand-navy) / 0.95);
+  }
+  .bg-cream,
+  .bg-cream-section {
+    background-color: hsl(var(--brand-warm));
+  }
+  .bg-mist {
+    background-color: hsl(var(--brand-mist));
+  }
+  .border-hairline {
+    border-color: hsl(var(--brand-gray));
+  }
+  .border-navy\/10 {
+    border-color: hsl(var(--brand-navy) / 0.1);
+  }
+  .ring-cream {
+    --tw-ring-color: hsl(var(--brand-warm));
+  }
+
+  /* Gradient stops for `bg-gradient-to-br from-ink to-navy`. */
+  .from-ink {
+    --tw-gradient-from: hsl(var(--brand-slate)) var(--tw-gradient-from-position);
+    --tw-gradient-to: hsl(var(--brand-slate) / 0)
+      var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+  }
+  .to-navy {
+    --tw-gradient-to: hsl(var(--brand-navy)) var(--tw-gradient-to-position);
+  }
+
   /* Section Backgrounds */
   .bg-dark-section {
     @apply bg-[#0B1D33] text-white;
@@ -167,6 +228,56 @@
     line-height: 1.2;
     letter-spacing: 0.2em;
     text-transform: uppercase;
+  }
+
+  /* ------------------------------------------------------------------
+     Type scale.
+
+     Section headings previously drifted across six different sizes for
+     the same visual role — text-3xl md:text-4xl, md:text-[2.5rem],
+     md:text-[2.75rem], md:text-5xl, lg:text-[2.75rem] and
+     text-4xl md:text-5xl. That inconsistency is what reads as
+     "template" rather than "designed": the eye can't lock onto a
+     hierarchy because there isn't one.
+
+     Two steps now cover every section heading on the site:
+       .h-section     standard section heading
+       .h-section-lg  the page's signature moment (hero-adjacent,
+                      final CTA, SCALE™)
+
+     Sizes are fluid (clamp) so they scale continuously with the
+     viewport instead of jumping at breakpoints. Font families stay
+     where they already are — inline Playfair/serif styles are
+     untouched, so this changes scale only, never voice.
+     ------------------------------------------------------------------ */
+  .h-section {
+    font-size: clamp(1.75rem, 1.15rem + 1.7vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.021em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .h-section-lg {
+    font-size: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.026em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  /* Body copy that introduces a section. Slightly larger than default
+     body text and set on a generous measure, so the lede reads as a
+     distinct voice from the paragraphs beneath it. */
+  .lede {
+    font-size: clamp(1rem, 0.94rem + 0.28vw, 1.125rem);
+    line-height: 1.65;
+  }
+
+  /* Canonical vertical rhythm for a page section. Replaces the mix of
+     py-16 / py-20 / py-24 / py-28 / py-36 that made section spacing
+     feel arbitrary from one block to the next. */
+  .section-y {
+    padding-block: clamp(4rem, 2.9rem + 4.2vw, 7rem);
   }
 
   /* Light Cards (Warm neutral sections).

@@ -31,7 +31,7 @@ export default function CoreStatement() {
           <span className="h-px w-10 bg-primary/50" />
         </div>
         <h2
-          className="text-2xl md:text-[2.1rem] font-bold mb-5 text-ink tracking-tight leading-[1.18] text-balance"
+          className="h-section mb-5 text-ink"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
           Most organizations hire based on what they can afford — not what would

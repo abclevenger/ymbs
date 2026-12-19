@@ -39,7 +39,7 @@ export default function HowWeWork() {
             How we work
           </p>
           <h2
-            className="text-3xl md:text-4xl font-bold text-white tracking-tight leading-[1.1]"
+            className="h-section text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             The right resources. The right tools. The right time.

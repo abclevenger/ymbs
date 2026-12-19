@@ -84,7 +84,7 @@ export default function TeamSection() {
             The team
           </p>
           <h2
-            className="text-3xl md:text-4xl font-bold text-ink tracking-tight leading-[1.1]"
+            className="h-section text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Senior specialists. One coordinated team.

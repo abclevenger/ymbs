@@ -218,7 +218,7 @@ export default function ScaleSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.05 }}
-              className="text-4xl md:text-5xl font-bold mb-3 text-white tracking-tight leading-[1.05]"
+              className="h-section-lg mb-3 text-white"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               SCALE&trade;

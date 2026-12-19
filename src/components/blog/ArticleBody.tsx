@@ -221,7 +221,7 @@ export function ArticleBody({
                 ? {
                     fontFamily: "'Playfair Display', Georgia, serif",
                     fontSize: "1.35rem",
-                    color: "#1A2433",
+                    color: "hsl(var(--brand-slate))",
                   }
                 : undefined
             }

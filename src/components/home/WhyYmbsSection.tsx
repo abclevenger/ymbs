@@ -44,7 +44,7 @@ export default function WhyYmbsSection() {
             The integrated advisory difference
           </p>
           <h2
-            className="text-3xl md:text-4xl font-bold mb-5 text-ink tracking-tight leading-[1.1]"
+            className="h-section mb-5 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Most organizations end up managing consultants who don&rsquo;t talk

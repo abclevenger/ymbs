@@ -57,7 +57,7 @@ export default function EngageSection() {
             className="text-center mb-14 max-w-2xl mx-auto"
           >
             <h2
-              className="text-3xl md:text-4xl font-bold mb-5 text-ink tracking-tight leading-[1.1]"
+              className="h-section mb-5 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What working with YMBS looks like
@@ -111,7 +111,7 @@ export default function EngageSection() {
               The primary way to work with YMBS
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-5 text-white tracking-tight leading-[1.1]"
+              className="h-section mb-5 text-white"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Integrated Fractional Leadership Support

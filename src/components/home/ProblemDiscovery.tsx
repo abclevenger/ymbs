@@ -83,7 +83,7 @@ export default function ProblemDiscovery() {
             Start with the problem
           </p>
           <h2
-            className="text-3xl md:text-[2.5rem] font-bold mb-4 tracking-tight leading-[1.1] text-balance text-foreground"
+            className="h-section mb-4 text-foreground"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             id="problem-discovery-heading"
           >

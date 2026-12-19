@@ -63,7 +63,7 @@ export default function AssessmentsSection() {
             className="text-center mb-14 max-w-2xl mx-auto"
           >
             <h2
-              className="text-3xl md:text-4xl font-bold mb-5 text-ink tracking-tight leading-[1.1]"
+              className="h-section mb-5 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Not sure where the real problem is?
@@ -121,7 +121,7 @@ export default function AssessmentsSection() {
           className="max-w-3xl mx-auto px-6 text-center relative z-10"
         >
           <h2
-            className="text-3xl md:text-5xl font-bold mb-6 text-white tracking-tight leading-[1.1]"
+            className="h-section-lg mb-6 text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Your next breakthrough may start with one conversation.
