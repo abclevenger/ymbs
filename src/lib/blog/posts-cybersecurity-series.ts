@@ -308,7 +308,7 @@ export const cybersecuritySeriesPosts: BlogPost[] = [
     authorApproved: true,
     date: "Dec 19, 2026",
     excerpt:
-      "\"We should get a security assessment\" is good instinct. But assessments aren't all the same, and picking the wrong one leaves you with a thick report that answers the wrong question.",
+      '"We should get a security assessment" is good instinct. But assessments aren\'t all the same, and picking the wrong one leaves you with a thick report that answers the wrong question.',
     image: IMG_ASSESS,
     imageAlt:
       "Security engineer reviewing network traffic analysis on dual monitors in a dark office",

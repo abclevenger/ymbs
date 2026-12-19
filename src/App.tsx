@@ -16,6 +16,7 @@ import { resolveLegacyRedirect, resolveBlogRedirect } from "@/lib/redirects";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Layout from "./components/layout/Layout";
+import ChatWidgetAccent from "@/components/ChatWidgetAccent";
 
 const Operations = lazy(() => import("./pages/Operations"));
 const Leadership = lazy(() => import("./pages/Leadership"));
@@ -231,6 +232,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <ChatWidgetAccent />
         <MotionConfig reducedMotion="user">
           <BrowserRouter>
             {onBlogHost ? (
