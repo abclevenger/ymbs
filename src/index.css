@@ -264,6 +264,26 @@
     font-weight: 700;
     text-wrap: balance;
   }
+  /* The H1 of an interior page. Distinct from .h-section-lg because an
+     interior hero carries the page's identity, not a moment within it —
+     it needs to sit above the section headings that follow without
+     competing with the homepage hero. */
+  .h-page {
+    font-size: clamp(2.25rem, 1.45rem + 2.9vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  /* Card titles and sub-section headings — the third step that was
+     previously expressed as text-2xl md:text-3xl in 41 places. */
+  .h-sub {
+    font-size: clamp(1.25rem, 1.08rem + 0.75vw, 1.625rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
 
   /* Body copy that introduces a section. Slightly larger than default
      body text and set on a generous measure, so the lede reads as a

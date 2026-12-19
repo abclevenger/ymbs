@@ -73,7 +73,7 @@ export default function AssessmentResults() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center py-20 px-6 bg-muted/30">
+      <div className="min-h-[80vh] flex flex-col items-center justify-center section-y px-6 bg-muted/30">
         <div className="max-w-xl w-full text-center">
           <Card className="border-border shadow-lg">
             <CardContent className="pt-12 pb-12 px-8 flex flex-col items-center">
@@ -97,7 +97,7 @@ export default function AssessmentResults() {
   }
 
   return (
-    <div className="min-h-[80vh] flex flex-col items-center py-20 px-6 bg-muted/30">
+    <div className="min-h-[80vh] flex flex-col items-center section-y px-6 bg-muted/30">
       <SEOHead
         title="Assessment Results | YMBS"
         description="Your YMBS assessment results and recommended next steps."
@@ -107,7 +107,7 @@ export default function AssessmentResults() {
       <div className="max-w-2xl w-full">
         <div className="text-center mb-12">
           <h1
-            className="text-4xl md:text-5xl font-bold mb-4"
+            className="h-section mb-4"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Your Assessment Results Are Ready

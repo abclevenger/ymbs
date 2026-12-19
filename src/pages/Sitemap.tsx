@@ -234,7 +234,7 @@ export default function Sitemap() {
         canonical="/sitemap"
       />
       <h1
-        className="text-4xl md:text-5xl font-bold mb-4 text-brand-dark"
+        className="h-section mb-4 text-brand-dark"
         style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
       >
         Sitemap

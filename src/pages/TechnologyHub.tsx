@@ -183,7 +183,7 @@ export default function TechnologyHub() {
       />
       <div className="min-h-screen selection:bg-primary selection:text-navy">
         {/* Hero */}
-        <section className="relative py-24 md:py-32 bg-navy overflow-hidden">
+        <section className="relative section-y md:section-y bg-navy overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(252,223,2,0.12),transparent_60%)]" />
           <motion.div
             initial="hidden"
@@ -199,7 +199,7 @@ export default function TechnologyHub() {
             </motion.p>
             <motion.h1
               variants={fadeUp}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white tracking-tight leading-tight"
+              className="h-section mb-6 text-white tracking-tight leading-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Technology Strategy That Fits the Way Your Organization Actually
@@ -240,7 +240,7 @@ export default function TechnologyHub() {
         </section>
 
         {/* Category Grid */}
-        <section className="py-24 md:py-32 bg-paper">
+        <section className="section-y md:section-y bg-paper">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -250,7 +250,7 @@ export default function TechnologyHub() {
           >
             <motion.div variants={fadeUp} className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                className="h-section mb-6 text-zinc-900 tracking-tight"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Explore technology focus areas
@@ -308,7 +308,7 @@ export default function TechnologyHub() {
         </section>
 
         {/* Why vendor-neutral */}
-        <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden">
+        <section className="section-y md:section-y bg-navy text-white relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.1),transparent)]" />
           <motion.div
             initial="hidden"
@@ -319,7 +319,7 @@ export default function TechnologyHub() {
           >
             <motion.h2
               variants={fadeUp}
-              className="text-3xl md:text-4xl font-bold mb-6 text-center text-white tracking-tight"
+              className="h-section mb-6 text-center text-white tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               We don't recommend software and leave.
@@ -362,7 +362,7 @@ export default function TechnologyHub() {
         </section>
 
         {/* Living Technology Record */}
-        <section className="py-24 md:py-32 bg-paper border-t border-zinc-100">
+        <section className="section-y md:section-y bg-paper border-t border-zinc-100">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -378,7 +378,7 @@ export default function TechnologyHub() {
                 The Living Technology Record
               </p>
               <h2
-                className="text-3xl md:text-4xl font-bold mb-5 text-zinc-900 tracking-tight"
+                className="h-section mb-5 text-zinc-900 tracking-tight"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Your technology, documented and kept current
@@ -417,11 +417,11 @@ export default function TechnologyHub() {
         </section>
 
         {/* What the work may produce */}
-        <section className="py-16 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-10">
               <h2
-                className="text-2xl md:text-3xl font-bold mb-4 text-zinc-900"
+                className="h-sub mb-4 text-zinc-900"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Practical outputs. Not just recommendations.
@@ -457,13 +457,13 @@ export default function TechnologyHub() {
         </section>
 
         {/* How engagement works */}
-        <section className="py-20 bg-paper border-t border-zinc-200">
+        <section className="section-y bg-paper border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               How you can work with us
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900"
+              className="h-section mb-6 text-zinc-900"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Bring us in where you need us
@@ -523,7 +523,7 @@ export default function TechnologyHub() {
         />
 
         {/* Expert */}
-        <section className="py-24 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div className="rounded-2xl bg-zinc-50 border border-zinc-200 p-8 shadow-sm">
@@ -581,11 +581,11 @@ export default function TechnologyHub() {
         </section>
 
         {/* FAQ */}
-        <section className="py-20 bg-paper border-t border-zinc-200">
+        <section className="section-y bg-paper border-t border-zinc-200">
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900"
+                className="h-section mb-6 text-zinc-900"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Frequently asked questions
@@ -638,7 +638,7 @@ export default function TechnologyHub() {
         <CrossDisciplineSection current="Technology" />
 
         {/* Final CTA */}
-        <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden text-center">
+        <section className="section-y md:section-y bg-navy text-white relative overflow-hidden text-center">
           <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-10" />
           <motion.div
             initial="hidden"
@@ -648,7 +648,7 @@ export default function TechnologyHub() {
             className="max-w-3xl mx-auto px-6 relative z-10"
           >
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-white tracking-tight"
+              className="h-section mb-6 text-white tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Ready to make your tech feel calm again?

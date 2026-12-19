@@ -115,7 +115,7 @@ export default function Portfolio() {
         </section>
 
         {/* GRID */}
-        <section className="py-20 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-7xl mx-auto px-6">
             {/* Filters */}
             <div className="mb-12 space-y-4">
@@ -197,10 +197,10 @@ export default function Portfolio() {
         </section>
 
         {/* WHERE TO GO NEXT */}
-        <section className="py-20 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-ink text-center"
+              className="h-section mb-4 text-ink text-center"
               style={serif}
             >
               Prefer the detail behind the work?
@@ -258,11 +258,11 @@ export default function Portfolio() {
         </section>
 
         {/* CTA */}
-        <section className="py-24 bg-dark-section relative overflow-hidden">
+        <section className="section-y bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(212,160,23,0.1),transparent)]" />
           <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-white"
+              className="h-section mb-6 text-white"
               style={serif}
             >
               Ready to modernize your own site?

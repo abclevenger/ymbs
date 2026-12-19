@@ -200,7 +200,7 @@ const pillarIcons = {
  */
 export default function ScalePillarMap() {
   return (
-    <section className="py-24 bg-light-section border-t border-zinc-100">
+    <section className="section-y bg-light-section border-t border-zinc-100">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-14">
           <h2

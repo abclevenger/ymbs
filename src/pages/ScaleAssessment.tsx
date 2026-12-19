@@ -256,7 +256,7 @@ export default function ScaleAssessment() {
         <p className="text-primary font-bold tracking-wider uppercase text-sm mb-4">
           SCALE™ Business Readiness Assessment
         </p>
-        <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">
+        <h1 className="h-section text-white tracking-tight mb-4">
           Is your business ready for what comes next?
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -267,7 +267,7 @@ export default function ScaleAssessment() {
 
       {/* Intro Stage */}
       {stage === "intro" && (
-        <section className="py-20 px-6 bg-light-section flex-1">
+        <section className="section-y px-6 bg-light-section flex-1">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -326,7 +326,7 @@ export default function ScaleAssessment() {
 
       {/* Quiz Stage */}
       {stage === "quiz" && (
-        <section className="py-16 px-6 bg-light-section flex-1">
+        <section className="section-y px-6 bg-light-section flex-1">
           <div className="max-w-3xl mx-auto">
             {/* Progress */}
             <div className="mb-12">
@@ -371,7 +371,7 @@ export default function ScaleAssessment() {
               <fieldset>
                 <legend
                   id={`scale-q-${currentPillar}-${currentQuestion}`}
-                  className="text-2xl md:text-3xl font-bold text-zinc-900 mb-3 leading-tight"
+                  className="h-sub text-zinc-900 mb-3 leading-tight"
                 >
                   {pillars[currentPillar].questions[currentQuestion].text}
                 </legend>
@@ -440,7 +440,7 @@ export default function ScaleAssessment() {
 
       {/* Results Stage */}
       {stage === "results" && (
-        <section className="py-16 px-6 bg-light-section flex-1">
+        <section className="section-y px-6 bg-light-section flex-1">
           <div className="max-w-5xl mx-auto">
             <motion.div
               initial="hidden"
@@ -448,7 +448,7 @@ export default function ScaleAssessment() {
               variants={fadeUp}
               className="text-center mb-12"
             >
-              <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 tracking-tight mb-4">
+              <h2 className="h-section text-zinc-900 tracking-tight mb-4">
                 Your SCALE™ Scorecard
               </h2>
               <p className="text-lg text-muted-foreground">

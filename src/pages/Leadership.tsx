@@ -174,7 +174,7 @@ export default function Leadership() {
         </section>
 
         {/* 2. SITUATIONS THAT SIGNAL A LEADERSHIP NEED */}
-        <section className="py-20 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
@@ -210,7 +210,7 @@ export default function Leadership() {
         </section>
 
         {/* 3. AREAS OF SUPPORT */}
-        <section className="py-20 bg-white border-y border-zinc-200">
+        <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
@@ -274,11 +274,11 @@ export default function Leadership() {
         </section>
 
         {/* 4. WHAT THE WORK MAY PRODUCE */}
-        <section className="py-16 bg-light-section border-t border-zinc-200">
+        <section className="section-y bg-light-section border-t border-zinc-200">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-10">
               <h2
-                className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+                className="h-sub mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Practical outputs. Not just recommendations.
@@ -305,11 +305,11 @@ export default function Leadership() {
         </section>
 
         {/* 5. REPRESENTATIVE OUTCOME */}
-        <section className="py-16 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-10">
               <h2
-                className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+                className="h-sub mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 What changes when leadership aligns
@@ -371,7 +371,7 @@ export default function Leadership() {
         </section>
 
         {/* 6. HOW ENGAGEMENT WORKS */}
-        <section className="py-20 bg-light-section border-t border-zinc-200">
+        <section className="section-y bg-light-section border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               How you can work with us
@@ -450,7 +450,7 @@ export default function Leadership() {
         </section>
 
         {/* 7. LEADERSHIP WITHIN THE INTEGRATED YMBS MODEL */}
-        <section className="py-20 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               The problem may not be where it appears
@@ -508,7 +508,7 @@ export default function Leadership() {
         </section>
 
         {/* COMPASS 16 METHODOLOGY */}
-        <section className="py-20 bg-light-section border-t border-zinc-200">
+        <section className="section-y bg-light-section border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               The Leadership Methodology
@@ -569,7 +569,7 @@ export default function Leadership() {
         <CrossDisciplineSection current="Leadership" />
 
         {/* FAQ */}
-        <section className="py-20 bg-light-section border-t border-zinc-200">
+        <section className="section-y bg-light-section border-t border-zinc-200">
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
@@ -602,7 +602,7 @@ export default function Leadership() {
         </section>
 
         {/* CLOSING CTA */}
-        <section className="py-24 bg-dark-section text-white text-center px-6 relative overflow-hidden">
+        <section className="section-y bg-dark-section text-white text-center px-6 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
           <div className="max-w-3xl mx-auto relative z-10">
             <h2

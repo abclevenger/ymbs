@@ -16,9 +16,9 @@ export default function ScaleOverview() {
   return (
     <>
       {/* Elevator Pitch */}
-      <section className="py-24 bg-alt-section border-b border-zinc-100">
+      <section className="section-y bg-alt-section border-b border-zinc-100">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight">
+          <h2 className="h-section mb-6 text-zinc-900 tracking-tight">
             The one-sentence pitch
           </h2>
           <p className="text-xl md:text-2xl text-zinc-700 leading-relaxed font-medium text-balance">
@@ -30,7 +30,7 @@ export default function ScaleOverview() {
       </section>
 
       {/* What SCALE Is — Plain English */}
-      <section className="py-24 bg-white border-b border-zinc-100">
+      <section className="section-y bg-white border-b border-zinc-100">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 text-zinc-900 tracking-tight">
@@ -66,7 +66,7 @@ export default function ScaleOverview() {
       </section>
 
       {/* Organizations Don't Experience Problems in Silos */}
-      <section className="py-24 bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(252,223,2,0.05),transparent_70%)] pointer-events-none"></div>
         <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
           <h2 className="text-3xl md:text-5xl font-bold mb-8 text-white tracking-tight leading-tight">
@@ -91,7 +91,7 @@ export default function ScaleOverview() {
       </section>
 
       {/* Organizational DNA */}
-      <section className="py-24 bg-light-section border-b border-zinc-100">
+      <section className="section-y bg-light-section border-b border-zinc-100">
         <div className="max-w-5xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-start gap-10">
             <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">

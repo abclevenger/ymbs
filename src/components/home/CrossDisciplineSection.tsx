@@ -49,7 +49,7 @@ export default function CrossDisciplineSection({
       >
         <motion.h2
           variants={fadeUp}
-          className="text-2xl md:text-3xl font-bold mb-5 text-ink tracking-tight leading-[1.15] text-balance"
+          className="h-sub mb-5 text-ink tracking-tight leading-[1.15] text-balance"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
           One problem rarely lives in one department.

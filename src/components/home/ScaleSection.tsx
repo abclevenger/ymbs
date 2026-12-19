@@ -245,7 +245,7 @@ export default function ScaleSection() {
               where friction builds, and what may need attention first.
             </motion.p>
 
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary/90 mb-3">
+            <p className="eyebrow text-primary/90 mb-3">
               Select a pillar to explore it in the DNA model
             </p>
 

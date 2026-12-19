@@ -117,7 +117,7 @@ export default function BlogArticle() {
       </div>
 
       {/* Article body */}
-      <article className="py-16 bg-light-section">
+      <article className="section-y bg-light-section">
         <div className="max-w-3xl mx-auto px-6">
           <ArticleBody content={post.content} />
 
@@ -156,10 +156,10 @@ export default function BlogArticle() {
 
       {/* Related articles */}
       {relatedPosts.length > 0 && (
-        <section className="py-16 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-7xl mx-auto px-6">
             <h2
-              className="text-2xl md:text-3xl font-bold mb-10 text-ink text-center"
+              className="h-sub mb-10 text-ink text-center"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Related articles
@@ -203,11 +203,11 @@ export default function BlogArticle() {
       )}
 
       {/* CTA */}
-      <section className="py-24 bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <h2
-            className="text-3xl md:text-4xl font-bold mb-6 text-white"
+            className="h-section mb-6 text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Want help applying this to your organization?

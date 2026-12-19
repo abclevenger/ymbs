@@ -17,7 +17,7 @@ export default function StrategicMessagingSection() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-start">
           <div>
-            <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-primary mb-4">
+            <p className="text-xs md:eyebrow text-primary mb-4">
               Messaging &amp; Communications
             </p>
             <h2

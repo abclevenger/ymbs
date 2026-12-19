@@ -10,11 +10,11 @@ export default function CommunicationsServices() {
   return (
     <>
       {/* THREE PRIMARY SERVICES */}
-      <section className="py-20 bg-white border-y border-zinc-200">
+      <section className="section-y bg-white border-y border-zinc-200">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+              className="h-section mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Three ways to engage
@@ -104,13 +104,13 @@ export default function CommunicationsServices() {
       </section>
 
       {/* CRISIS READINESS */}
-      <section className="py-16 bg-light-section">
+      <section className="section-y bg-light-section">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 mx-auto">
             <AlertTriangle className="w-7 h-7 text-primary" />
           </div>
           <h3
-            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+            className="h-sub mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Crisis-readiness support

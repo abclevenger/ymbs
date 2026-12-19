@@ -183,7 +183,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
       </section>
 
       {/* The problem + why it crosses disciplines */}
-      <section className="py-20 md:py-24 bg-light-section">
+      <section className="section-y md:section-y bg-light-section">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -220,7 +220,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
       </section>
 
       {/* Four-pillar contribution section */}
-      <section className="py-20 md:py-24 bg-white border-t border-zinc-100">
+      <section className="section-y md:section-y bg-white border-t border-zinc-100">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <h2
@@ -295,7 +295,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
       </section>
 
       {/* Engagement + outcomes */}
-      <section className="py-20 md:py-24 bg-light-section">
+      <section className="section-y md:section-y bg-light-section">
         <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-10">
           <motion.div
             variants={fadeUp}
@@ -304,7 +304,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
             viewport={{ once: true }}
           >
             <h2
-              className="text-2xl md:text-3xl font-bold mb-5 text-ink tracking-tight"
+              className="h-sub mb-5 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What the engagement looks like
@@ -327,7 +327,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
             viewport={{ once: true }}
           >
             <h2
-              className="text-2xl md:text-3xl font-bold mb-5 text-ink tracking-tight"
+              className="h-sub mb-5 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What you can expect
@@ -346,7 +346,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
 
       {/* Related insights + case studies */}
       {data.relatedInsights?.length || data.relatedCaseStudies?.length ? (
-        <section className="py-16 bg-white border-t border-zinc-100">
+        <section className="section-y bg-white border-t border-zinc-100">
           <div className="max-w-5xl mx-auto px-6">
             <h2
               className="text-2xl font-bold mb-8 text-ink"
@@ -379,7 +379,7 @@ export default function SolutionPage({ data }: { data: SolutionData }) {
       ) : null}
 
       {/* Closing CTA */}
-      <section className="py-24 bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(252,223,2,0.15),transparent)]"></div>
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <h2

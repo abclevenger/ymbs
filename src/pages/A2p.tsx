@@ -8,7 +8,7 @@ export default function A2p() {
         description="How Yellow Mountain Business Solutions uses A2P (Application-to-Person) messaging, including opt-in consent, opt-out procedures, and data privacy."
         canonical="/a2p"
       />
-      <h1 className="text-4xl md:text-5xl font-bold mb-8">
+      <h1 className="h-section mb-8">
         A2P 10DLC Compliance
       </h1>
       <div className="prose prose-slate max-w-none text-muted-foreground">

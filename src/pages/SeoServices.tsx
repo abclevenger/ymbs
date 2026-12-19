@@ -62,11 +62,11 @@ export default function SeoServices() {
       </section>
 
       {/* Core Philosophy */}
-      <section className="py-24 bg-background">
+      <section className="section-y bg-background">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-brand-dark">
+              <h2 className="h-section mb-6 text-brand-dark">
                 SEO isn't magic. It's structure, relevance, and authority.
               </h2>
               <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
@@ -136,10 +136,10 @@ export default function SeoServices() {
       </section>
 
       {/* Calculator Section */}
-      <section className="py-24 bg-white border-y border-border">
+      <section className="section-y bg-white border-y border-border">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-brand-dark">
+            <h2 className="h-section mb-4 text-brand-dark">
               See the Value of SEO
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -152,10 +152,10 @@ export default function SeoServices() {
       </section>
 
       {/* Pricing Tiers */}
-      <section className="py-24 bg-muted/30 border-b border-border">
+      <section className="section-y bg-muted/30 border-b border-border">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-brand-dark">
+            <h2 className="h-section mb-4 text-brand-dark">
               SEO Growth Packages
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -295,10 +295,10 @@ export default function SeoServices() {
         </div>
       </section>
       {/* Testimonials Section */}
-      <section className="py-24 bg-white">
+      <section className="section-y bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-brand-dark">
+            <h2 className="h-section mb-4 text-brand-dark">
               What our clients say
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -357,7 +357,7 @@ export default function SeoServices() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-brand-dark text-white text-center border-t border-white/10">
+      <section className="section-y bg-brand-dark text-white text-center border-t border-white/10">
         <div className="max-w-3xl mx-auto px-6">
           <h2 className="text-4xl font-bold mb-6">Ready to stop hiding?</h2>
           <p className="text-xl text-white/80 mb-10">

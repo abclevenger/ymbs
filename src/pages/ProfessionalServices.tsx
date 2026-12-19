@@ -147,7 +147,7 @@ export default function ProfessionalServices() {
 
       <div className="min-h-screen selection:bg-primary selection:text-navy">
         {/* Hero */}
-        <section className="relative py-24 md:py-32 bg-navy overflow-hidden">
+        <section className="relative section-y md:section-y bg-navy overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-20" />
           <motion.div
             initial="hidden"
@@ -166,7 +166,7 @@ export default function ProfessionalServices() {
             </motion.div>
             <motion.h1
               variants={fadeUp}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white tracking-tight leading-tight"
+              className="h-section mb-6 text-white tracking-tight leading-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Consulting That Fixes the Systems Behind Your Practice
@@ -206,7 +206,7 @@ export default function ProfessionalServices() {
         </section>
 
         {/* Four Pillars */}
-        <section className="py-24 md:py-32 bg-paper">
+        <section className="section-y md:section-y bg-paper">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -216,7 +216,7 @@ export default function ProfessionalServices() {
           >
             <motion.div variants={fadeUp} className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                className="h-section mb-6 text-zinc-900 tracking-tight"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 One team. Four disciplines.
@@ -255,7 +255,7 @@ export default function ProfessionalServices() {
         </section>
 
         {/* Problems */}
-        <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden">
+        <section className="section-y md:section-y bg-navy text-white relative overflow-hidden">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -265,7 +265,7 @@ export default function ProfessionalServices() {
           >
             <motion.div variants={fadeUp} className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-white tracking-tight"
+                className="h-section mb-6 text-white tracking-tight"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Does any of this sound familiar?
@@ -301,7 +301,7 @@ export default function ProfessionalServices() {
         </section>
 
         {/* How we engage */}
-        <section className="py-24 md:py-32 bg-paper">
+        <section className="section-y md:section-y bg-paper">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -311,7 +311,7 @@ export default function ProfessionalServices() {
           >
             <motion.div variants={fadeUp} className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                className="h-section mb-6 text-zinc-900 tracking-tight"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Start where you are. Build what you need.
@@ -384,7 +384,7 @@ export default function ProfessionalServices() {
         </section>
 
         {/* FAQ */}
-        <section className="py-24 md:py-32 bg-white">
+        <section className="section-y md:section-y bg-white">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -394,7 +394,7 @@ export default function ProfessionalServices() {
           >
             <motion.h2
               variants={fadeUp}
-              className="text-3xl md:text-4xl font-bold mb-12 text-center text-zinc-900 tracking-tight"
+              className="h-section mb-12 text-center text-zinc-900 tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Common questions
@@ -428,7 +428,7 @@ export default function ProfessionalServices() {
         />
 
         {/* Final CTA */}
-        <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden text-center">
+        <section className="section-y md:section-y bg-navy text-white relative overflow-hidden text-center">
           <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-10" />
           <motion.div
             initial="hidden"
@@ -438,7 +438,7 @@ export default function ProfessionalServices() {
             className="max-w-3xl mx-auto px-6 relative z-10"
           >
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-white tracking-tight"
+              className="h-section mb-6 text-white tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Your next breakthrough may start with one conversation.

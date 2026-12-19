@@ -25,7 +25,7 @@ export default function CoreStatement() {
       >
         <div className="flex items-center justify-center gap-3 mb-6">
           <span className="h-px w-10 bg-primary/50" />
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
+          <span className="eyebrow text-primary">
             The reality
           </span>
           <span className="h-px w-10 bg-primary/50" />

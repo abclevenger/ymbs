@@ -57,7 +57,7 @@ function Table({ block }: { block: Extract<ContentBlock, { type: "table" }> }) {
               <th
                 key={i}
                 scope="col"
-                className="px-3 py-3 text-xs font-bold uppercase tracking-[0.12em] text-ink"
+                className="px-3 py-3 eyebrow text-ink"
               >
                 <Inline text={cell} />
               </th>
@@ -106,7 +106,7 @@ export function ArticleBody({
         >
           <h2
             id="article-toc-heading"
-            className="text-xs font-bold uppercase tracking-[0.16em] text-ink"
+            className="eyebrow text-ink"
           >
             In this article
           </h2>
@@ -131,7 +131,7 @@ export function ArticleBody({
             <h2
               key={i}
               id={anchorByBlock.get(i)}
-              className="scroll-mt-28 text-2xl md:text-3xl font-bold text-ink pt-6 tracking-tight"
+              className="scroll-mt-28 h-sub text-ink pt-6 tracking-tight"
               style={H2_STYLE}
             >
               {block.text}

@@ -159,7 +159,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </div>
       </div>
 
-      <section className="relative py-24 md:py-32 bg-navy overflow-hidden">
+      <section className="relative section-y md:section-y bg-navy overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-20" />
         <motion.div
           initial="hidden"
@@ -175,7 +175,7 @@ export default function SubServicePage(props: SubServiceProps) {
           </motion.p>
           <motion.h1
             variants={fadeUp}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white tracking-tight leading-tight"
+            className="h-page mb-6 text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             {props.title}
@@ -211,7 +211,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </motion.div>
       </section>
 
-      <section className="py-24 md:py-32 bg-paper">
+      <section className="section-y md:section-y bg-paper">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -247,7 +247,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </motion.div>
       </section>
 
-      <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden">
+      <section className="section-y md:section-y bg-navy text-white relative overflow-hidden">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -285,7 +285,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </motion.div>
       </section>
 
-      <section className="py-24 md:py-32 bg-white">
+      <section className="section-y md:section-y bg-white">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -309,7 +309,7 @@ export default function SubServicePage(props: SubServiceProps) {
                 className="text-center p-6 rounded-2xl bg-zinc-50 border border-zinc-200"
               >
                 <p
-                  className="text-3xl md:text-4xl font-bold text-primary mb-2"
+                  className="h-section text-primary mb-2"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   {o.metric}
@@ -322,7 +322,7 @@ export default function SubServicePage(props: SubServiceProps) {
       </section>
 
       {props.deliverables && props.deliverables.length > 0 && (
-        <section className="py-24 md:py-32 bg-white">
+        <section className="section-y md:section-y bg-white">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -361,7 +361,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </section>
       )}
 
-      <section className="py-24 md:py-32 bg-paper">
+      <section className="section-y md:section-y bg-paper">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -405,7 +405,7 @@ export default function SubServicePage(props: SubServiceProps) {
         />
       )}
 
-      <section className="py-24 bg-white border-t border-zinc-200">
+      <section className="section-y bg-white border-t border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-8">
             <div className="rounded-2xl bg-zinc-50 border border-zinc-200 p-8 shadow-sm">
@@ -452,7 +452,7 @@ export default function SubServicePage(props: SubServiceProps) {
       </section>
 
       {relatedArticles.length > 0 && (
-        <section className="py-24 bg-paper border-t border-zinc-200">
+        <section className="section-y bg-paper border-t border-zinc-200">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -514,7 +514,7 @@ export default function SubServicePage(props: SubServiceProps) {
         </section>
       )}
 
-      <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden text-center">
+      <section className="section-y md:section-y bg-navy text-white relative overflow-hidden text-center">
         <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-10" />
         <motion.div
           initial="hidden"

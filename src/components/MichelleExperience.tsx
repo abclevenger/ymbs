@@ -46,7 +46,7 @@ export default function MichelleExperience() {
   return (
     <>
       {/* PROBLEMS MICHELLE HELPS SOLVE */}
-      <section className="py-24 md:py-32 bg-dark-section relative overflow-hidden">
+      <section className="section-y md:section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,160,23,0.05),transparent_70%)] pointer-events-none"></div>
         <motion.div
           variants={staggerContainer}
@@ -90,7 +90,7 @@ export default function MichelleExperience() {
       </section>
 
       {/* SELECTED CATEGORY-LEVEL EXPERIENCE */}
-      <section className="py-24 md:py-32 bg-alt-section">
+      <section className="section-y md:section-y bg-alt-section">
         <motion.div
           variants={staggerContainer}
           initial="hidden"

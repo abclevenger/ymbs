@@ -30,16 +30,16 @@ export default function CommunicationsPillarLayer() {
   return (
     <section
       aria-labelledby="communications-layer-heading"
-      className="py-20 md:py-24 bg-background border-t border-border"
+      className="section-y md:section-y bg-background border-t border-border"
     >
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-3xl mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-4">
+          <p className="eyebrow text-primary mb-4">
             Communications layer
           </p>
           <h2
             id="communications-layer-heading"
-            className="text-3xl md:text-4xl font-bold text-foreground mb-5 leading-tight"
+            className="h-section text-foreground mb-5 leading-tight"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Communications strengthens every pillar

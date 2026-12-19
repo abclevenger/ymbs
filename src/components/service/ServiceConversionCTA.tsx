@@ -25,7 +25,7 @@ export default function ServiceConversionCTA({
   sourcePage,
 }: ServiceConversionCTAProps) {
   return (
-    <section className="py-20 md:py-24 bg-dark-section text-white">
+    <section className="section-y md:section-y bg-dark-section text-white">
       <div className="max-w-3xl mx-auto px-6 text-center">
         <h2
           className="text-3xl md:text-5xl font-bold mb-6 text-balance leading-tight"

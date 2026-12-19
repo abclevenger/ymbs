@@ -17,7 +17,7 @@ const doesNot = [
 
 export default function ScaleLiabilityCallout() {
   return (
-    <section className="py-24 bg-dark-section relative overflow-hidden">
+    <section className="section-y bg-dark-section relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(252,223,2,0.05),transparent_70%)] pointer-events-none"></div>
       <div className="max-w-5xl mx-auto px-6 relative z-10">
         <div className="card-dark rounded-3xl p-10 md:p-14">
@@ -26,7 +26,7 @@ export default function ScaleLiabilityCallout() {
               <Shield className="w-7 h-7 text-primary" />
             </div>
             <div>
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
+              <h3 className="h-sub text-white mb-3">
                 Liability & Governance Readiness — not legal review
               </h3>
               <p className="text-lg text-muted-foreground leading-relaxed">

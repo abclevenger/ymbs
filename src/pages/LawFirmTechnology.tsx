@@ -235,11 +235,11 @@ export default function LawFirmTechnology() {
         </section>
 
         {/* PROBLEM SECTION */}
-        <section className="py-24 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Most law firms don't have a technology problem. They have a
@@ -290,11 +290,11 @@ export default function LawFirmTechnology() {
         </section>
 
         {/* SERVICES */}
-        <section className="py-24 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 What we help law firms with
@@ -334,12 +334,12 @@ export default function LawFirmTechnology() {
         </section>
 
         {/* VENDOR-NEUTRAL MODEL */}
-        <section className="py-24 bg-dark-section text-white relative overflow-hidden">
+        <section className="section-y bg-dark-section text-white relative overflow-hidden">
           <div className="absolute top-0 left-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] -translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
           <div className="max-w-6xl mx-auto px-6 relative z-10">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-white"
+                className="h-section mb-6 text-white"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Vendor-neutral. Implementation-focused.
@@ -375,7 +375,7 @@ export default function LawFirmTechnology() {
         </section>
 
         {/* PROOF — Case Study */}
-        <section className="py-16 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-zinc-50 rounded-2xl p-8 border border-zinc-200">
               <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -453,7 +453,7 @@ export default function LawFirmTechnology() {
         </section>
 
         {/* CROSS-LINK TO OPERATIONS */}
-        <section className="py-20 bg-light-section border-t border-navy/10">
+        <section className="section-y bg-light-section border-t border-navy/10">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               Technology + Operations
@@ -481,11 +481,11 @@ export default function LawFirmTechnology() {
         </section>
 
         {/* FAQ */}
-        <section className="py-24 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Frequently asked questions
@@ -514,7 +514,7 @@ export default function LawFirmTechnology() {
         </section>
 
         {/* RELATED SERVICES */}
-        <section className="py-16 bg-light-section border-t border-zinc-200">
+        <section className="section-y bg-light-section border-t border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <h3
               className="text-2xl font-bold mb-8 text-center text-ink"
@@ -587,7 +587,7 @@ export default function LawFirmTechnology() {
         />
 
         {/* FINAL CTA */}
-        <section className="py-32 bg-dark-section relative overflow-hidden">
+        <section className="section-y bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
           <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
             <h2

@@ -4,7 +4,7 @@ import SEOHead from "@/components/SEOHead";
 
 export default function LlmKnowledge() {
   return (
-    <div className="bg-white text-zinc-900 min-h-screen py-24 px-6 md:px-12 font-sans leading-relaxed">
+    <div className="bg-white text-zinc-900 min-h-screen section-y px-6 md:px-12 font-sans leading-relaxed">
       <SEOHead
         title="YMBS — AI & LLM Knowledge Base | Yellow Mountain Business Solutions"
         description="Structured, factual reference about Yellow Mountain Business Solutions (YMBS) for search engines, AI systems, and knowledge retrieval tools."

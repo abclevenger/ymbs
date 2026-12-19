@@ -83,7 +83,7 @@ export default function ClientResults() {
         </section>
 
         {/* CREDENTIALS */}
-        <section className="py-20 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
@@ -108,7 +108,7 @@ export default function ClientResults() {
         </section>
 
         {/* FRAMEWORKS */}
-        <section className="py-20 bg-white border-y border-zinc-200">
+        <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
@@ -133,7 +133,7 @@ export default function ClientResults() {
         </section>
 
         {/* INDUSTRY EXPERIENCE */}
-        <section className="py-20 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
@@ -156,7 +156,7 @@ export default function ClientResults() {
         </section>
 
         {/* ILLUSTRATIVE DELIVERABLES — methods & example work products */}
-        <section className="py-20 bg-white border-y border-zinc-200">
+        <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
@@ -259,7 +259,7 @@ export default function ClientResults() {
 
         {/* TRANSFORMATIONS (shown only when verified examples exist) */}
         {VERIFIED_TRANSFORMATIONS.some((t) => t.verified) && (
-          <section className="py-20 bg-white border-y border-zinc-200">
+          <section className="section-y bg-white border-y border-zinc-200">
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
                 <h2
@@ -286,7 +286,7 @@ export default function ClientResults() {
 
         {/* OUTCOMES (empty until verified) */}
         {VERIFIED_OUTCOMES.length > 0 && (
-          <section className="py-20 bg-light-section">
+          <section className="section-y bg-light-section">
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
                 <h2
@@ -311,7 +311,7 @@ export default function ClientResults() {
 
         {/* TESTIMONIALS (shown only when verified testimonials exist) */}
         {VERIFIED_TESTIMONIALS.some((t) => t.verified) && (
-          <section className="py-20 bg-white border-y border-zinc-200">
+          <section className="section-y bg-white border-y border-zinc-200">
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
                 <h2
@@ -335,7 +335,7 @@ export default function ClientResults() {
         )}
 
         {/* CTA */}
-        <section className="py-24 bg-dark-section text-white text-center px-6 relative overflow-hidden">
+        <section className="section-y bg-dark-section text-white text-center px-6 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
           <div className="max-w-3xl mx-auto relative z-10">
             <h2 className="h-section mb-6" style={serif}>

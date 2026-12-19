@@ -50,10 +50,10 @@ export default function CompanyProfile() {
       </section>
 
       {/* COMPANY OVERVIEW */}
-      <section className="py-24 bg-light-section">
+      <section className="section-y bg-light-section">
         <div className="max-w-4xl mx-auto px-6">
           <h2
-            className="text-3xl md:text-4xl font-bold mb-8 text-ink"
+            className="h-section mb-8 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Company Overview
@@ -127,12 +127,12 @@ export default function CompanyProfile() {
       </section>
 
       {/* FOUR-PILLAR MODEL */}
-      <section className="py-24 bg-dark-section text-white relative overflow-hidden">
+      <section className="section-y bg-dark-section text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="text-center mb-16">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4"
+              className="h-section mb-4"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               The Four-Pillar Model
@@ -165,11 +165,11 @@ export default function CompanyProfile() {
       </section>
 
       {/* LEADERSHIP TEAM */}
-      <section className="py-24 bg-light-section">
+      <section className="section-y bg-light-section">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+              className="h-section mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Leadership Team
@@ -227,7 +227,7 @@ export default function CompanyProfile() {
       </section>
 
       {/* INDUSTRIES SERVED */}
-      <section className="py-24 bg-white border-y border-zinc-200">
+      <section className="section-y bg-white border-y border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
             className="text-3xl font-bold mb-8 text-ink text-center"
@@ -259,12 +259,12 @@ export default function CompanyProfile() {
       </section>
 
       {/* ENGAGEMENT MODEL */}
-      <section className="py-24 bg-dark-section text-white relative overflow-hidden">
+      <section className="section-y bg-dark-section text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.12),transparent)]"></div>
         <div className="max-w-5xl mx-auto px-6 relative z-10">
           <div className="text-center mb-16">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4"
+              className="h-section mb-4"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Engagement Model
@@ -320,7 +320,7 @@ export default function CompanyProfile() {
       </section>
 
       {/* PARTNER ECOSYSTEM */}
-      <section className="py-24 bg-light-section">
+      <section className="section-y bg-light-section">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2
@@ -368,7 +368,7 @@ export default function CompanyProfile() {
       </section>
 
       {/* CREDENTIALS */}
-      <section className="py-20 bg-white border-y border-zinc-200">
+      <section className="section-y bg-white border-y border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
             className="text-3xl font-bold mb-10 text-ink text-center"
@@ -422,11 +422,11 @@ export default function CompanyProfile() {
       />
 
       {/* CTA */}
-      <section className="py-24 bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <h2
-            className="text-3xl md:text-4xl font-bold mb-6 text-white"
+            className="h-section mb-6 text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Ready to talk?

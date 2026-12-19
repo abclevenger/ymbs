@@ -124,11 +124,11 @@ export default function StrategicPlanning() {
         </section>
 
         {/* PROBLEM */}
-        <section className="py-24 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Why most strategic plans don't survive the quarter
@@ -149,12 +149,12 @@ export default function StrategicPlanning() {
         </section>
 
         {/* YMBS APPROACH */}
-        <section className="py-24 bg-dark-section text-white relative overflow-hidden">
+        <section className="section-y bg-dark-section text-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
           <div className="max-w-6xl mx-auto px-6 relative z-10">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-white"
+                className="h-section mb-6 text-white"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 The YMBS Approach
@@ -193,11 +193,11 @@ export default function StrategicPlanning() {
         </section>
 
         {/* WHY YMBS — INTEGRATED MODEL */}
-        <section className="py-24 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Why strategic planning needs all four disciplines
@@ -250,7 +250,7 @@ export default function StrategicPlanning() {
         <ServiceEngagementComparison />
 
         {/* CTA */}
-        <section className="py-32 bg-dark-section relative overflow-hidden">
+        <section className="section-y bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
           <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
             <h2

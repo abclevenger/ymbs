@@ -8,7 +8,7 @@ export default function Accessibility() {
         description="Yellow Mountain Business Solutions is committed to digital accessibility for people with disabilities and continually improves the user experience for everyone."
         canonical="/accessibility"
       />
-      <h1 className="text-4xl md:text-5xl font-bold mb-8">
+      <h1 className="h-section mb-8">
         Accessibility Statement
       </h1>
       <div className="prose prose-slate max-w-none text-muted-foreground">

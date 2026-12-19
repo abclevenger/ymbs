@@ -17,7 +17,7 @@ const staggerContainer: Variants = {
 
 export default function ScaleProducts() {
   return (
-    <section className="py-32 bg-light-section">
+    <section className="section-y bg-light-section">
       <motion.div
         variants={staggerContainer}
         initial="hidden"

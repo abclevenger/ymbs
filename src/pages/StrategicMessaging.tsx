@@ -210,7 +210,7 @@ export default function StrategicMessaging() {
       </section>
 
       {/* WHAT MICHELLE HELPS YOU SETTLE */}
-      <section className="py-20 md:py-28 bg-light-section">
+      <section className="section-y md:section-y bg-light-section">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -219,7 +219,7 @@ export default function StrategicMessaging() {
           className="max-w-7xl mx-auto px-6"
         >
           <motion.div variants={fadeUp} className="max-w-3xl mb-14">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-4">
+            <p className="eyebrow text-primary mb-4">
               The work
             </p>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-5">
@@ -255,7 +255,7 @@ export default function StrategicMessaging() {
       </section>
 
       {/* TWO WAYS TO WORK WITH MICHELLE */}
-      <section className="py-20 md:py-28 bg-alt-section border-y border-border">
+      <section className="section-y md:section-y bg-alt-section border-y border-border">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -264,7 +264,7 @@ export default function StrategicMessaging() {
           className="max-w-7xl mx-auto px-6"
         >
           <motion.div variants={fadeUp} className="max-w-3xl mb-14">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-4">
+            <p className="eyebrow text-primary mb-4">
               Two ways to engage
             </p>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-5">
@@ -279,7 +279,7 @@ export default function StrategicMessaging() {
 
           <div className="grid lg:grid-cols-2 gap-6">
             <motion.div variants={fadeUp} className="card-light p-8 md:p-10">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-3">
+              <p className="eyebrow text-primary mb-3">
                 Option one
               </p>
               <h3 className="text-2xl font-bold text-foreground mb-4">
@@ -307,7 +307,7 @@ export default function StrategicMessaging() {
             </motion.div>
 
             <motion.div variants={fadeUp} className="card-light p-8 md:p-10">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-3">
+              <p className="eyebrow text-primary mb-3">
                 Option two
               </p>
               <h3 className="text-2xl font-bold text-foreground mb-4">
@@ -339,7 +339,7 @@ export default function StrategicMessaging() {
       </section>
 
       {/* HOW SHE WORKS WITH THE WEBSITE TEAM */}
-      <section className="py-20 md:py-28 bg-light-section">
+      <section className="section-y md:section-y bg-light-section">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -348,7 +348,7 @@ export default function StrategicMessaging() {
           className="max-w-7xl mx-auto px-6"
         >
           <motion.div variants={fadeUp} className="max-w-3xl mb-14">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-4">
+            <p className="eyebrow text-primary mb-4">
               Working together
             </p>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-5">
@@ -374,7 +374,7 @@ export default function StrategicMessaging() {
                   <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                     <step.icon className="w-4 h-4 text-primary" />
                   </div>
-                  <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary">
+                  <span className="eyebrow text-primary">
                     Step {step.step}
                   </span>
                 </div>
@@ -391,7 +391,7 @@ export default function StrategicMessaging() {
       </section>
 
       {/* EXECUTIVE + CRISIS COMMUNICATIONS */}
-      <section className="py-20 md:py-28 bg-dark-section relative overflow-hidden">
+      <section className="section-y md:section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,160,23,0.06),transparent_70%)] pointer-events-none" />
         <motion.div
           variants={staggerContainer}
@@ -402,7 +402,7 @@ export default function StrategicMessaging() {
         >
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <motion.div variants={fadeUp}>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-4">
+              <p className="eyebrow text-primary mb-4">
                 Executive &amp; crisis communications
               </p>
               <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight mb-5">
@@ -470,7 +470,7 @@ export default function StrategicMessaging() {
       </section>
 
       {/* BACKGROUND + RELATED */}
-      <section className="py-20 md:py-28 bg-light-section">
+      <section className="section-y md:section-y bg-light-section">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -480,10 +480,10 @@ export default function StrategicMessaging() {
         >
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
             <motion.div variants={fadeUp}>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-4">
+              <p className="eyebrow text-primary mb-4">
                 Background
               </p>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-5">
+              <h2 className="h-section text-foreground tracking-tight mb-5">
                 Who you would be working with
               </h2>
               <p className="text-[15px] text-muted-foreground leading-relaxed mb-6">
@@ -514,10 +514,10 @@ export default function StrategicMessaging() {
             </motion.div>
 
             <motion.div variants={fadeUp}>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-4">
+              <p className="eyebrow text-primary mb-4">
                 Related
               </p>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-6">
+              <h2 className="h-section text-foreground tracking-tight mb-6">
                 Where this fits in the rest of YMBS
               </h2>
               <div className="space-y-3">
@@ -573,7 +573,7 @@ export default function StrategicMessaging() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-20 md:py-28 bg-dark-section relative overflow-hidden">
+      <section className="section-y md:section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,160,23,0.08),transparent_70%)] pointer-events-none" />
         <motion.div
           variants={staggerContainer}

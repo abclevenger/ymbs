@@ -43,12 +43,12 @@ export default function PartnerAuthorityLinks({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
-      className="py-20 bg-light-section border-t border-zinc-100"
+      className="section-y bg-light-section border-t border-zinc-100"
     >
       <div className="max-w-5xl mx-auto px-6">
         <motion.div variants={fadeUp} className="text-center mb-12">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-3 text-ink tracking-tight"
+            className="h-sub mb-3 text-ink tracking-tight"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Explore {auth.name.split(" ")[0]}&rsquo;s work

@@ -2,7 +2,7 @@ import { FileWarning } from "lucide-react";
 
 export default function ScaleDisclaimer() {
   return (
-    <section className="py-20 bg-alt-section border-t border-zinc-200">
+    <section className="section-y bg-alt-section border-t border-zinc-200">
       <div className="max-w-4xl mx-auto px-6">
         <div className="bg-white rounded-2xl border border-zinc-200 p-8">
           <div className="flex items-start gap-4">

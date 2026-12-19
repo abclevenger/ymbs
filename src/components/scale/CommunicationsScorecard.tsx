@@ -20,16 +20,16 @@ export default function CommunicationsScorecard() {
   return (
     <section
       aria-labelledby="communications-scorecard-heading"
-      className="py-20 md:py-24 bg-light-section border-t border-border"
+      className="section-y md:section-y bg-light-section border-t border-border"
     >
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-3xl mb-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-4">
+          <p className="eyebrow text-primary mb-4">
             Measurement
           </p>
           <h2
             id="communications-scorecard-heading"
-            className="text-3xl md:text-4xl font-bold text-foreground mb-5 leading-tight"
+            className="h-section text-foreground mb-5 leading-tight"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Brand Voice and Messaging Scorecard
@@ -57,7 +57,7 @@ export default function CommunicationsScorecard() {
                 owner.
               </caption>
               <thead>
-                <tr className="bg-muted/60 text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                <tr className="bg-muted/60 eyebrow text-muted-foreground">
                   <th scope="col" className="w-12 px-4 py-3 font-semibold">
                     #
                   </th>

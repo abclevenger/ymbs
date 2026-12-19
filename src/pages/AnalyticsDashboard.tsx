@@ -336,7 +336,7 @@ export default function AnalyticsDashboard() {
             </span>
           </div>
           <h1
-            className="text-4xl md:text-5xl font-bold mb-6 leading-tight"
+            className="h-section mb-6 leading-tight"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Analytics Validation & Baseline Dashboard
@@ -351,10 +351,10 @@ export default function AnalyticsDashboard() {
       </section>
 
       {/* GA4 EVENT VALIDATION */}
-      <section className="py-20 bg-white border-b border-zinc-200">
+      <section className="section-y bg-white border-b border-zinc-200">
         <div className="max-w-6xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+            className="h-sub mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             GA4 Event Validation Checklist
@@ -412,10 +412,10 @@ export default function AnalyticsDashboard() {
       </section>
 
       {/* KEY EVENTS */}
-      <section className="py-20 bg-light-section border-b border-zinc-200">
+      <section className="section-y bg-light-section border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+            className="h-sub mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             GA4 Key Events (Conversions)
@@ -463,10 +463,10 @@ export default function AnalyticsDashboard() {
       </section>
 
       {/* PILLAR COVERAGE */}
-      <section className="py-20 bg-white border-b border-zinc-200">
+      <section className="section-y bg-white border-b border-zinc-200">
         <div className="max-w-6xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+            className="h-sub mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Pillar Tracking Coverage
@@ -518,10 +518,10 @@ export default function AnalyticsDashboard() {
       </section>
 
       {/* PROOF COVERAGE */}
-      <section className="py-20 bg-light-section border-b border-zinc-200">
+      <section className="section-y bg-light-section border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+            className="h-sub mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             ProofCard Coverage
@@ -582,10 +582,10 @@ export default function AnalyticsDashboard() {
       </section>
 
       {/* FUNNEL */}
-      <section className="py-20 bg-white border-b border-zinc-200">
+      <section className="section-y bg-white border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+            className="h-sub mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Conversion Funnel Stages
@@ -621,10 +621,10 @@ export default function AnalyticsDashboard() {
       </section>
 
       {/* QA CHECKLIST */}
-      <section className="py-20 bg-light-section border-b border-zinc-200">
+      <section className="section-y bg-light-section border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+            className="h-sub mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Data Quality & QA Checklist
@@ -664,10 +664,10 @@ export default function AnalyticsDashboard() {
       </section>
 
       {/* BASELINE PLAN */}
-      <section className="py-20 bg-white border-b border-zinc-200">
+      <section className="section-y bg-white border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+            className="h-sub mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             30-Day Baseline Plan
@@ -740,10 +740,10 @@ export default function AnalyticsDashboard() {
       </section>
 
       {/* BASELINE METRICS TO RECORD */}
-      <section className="py-20 bg-light-section border-b border-zinc-200">
+      <section className="section-y bg-light-section border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+            className="h-sub mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Baseline Metrics to Record
@@ -776,10 +776,10 @@ export default function AnalyticsDashboard() {
       </section>
 
       {/* KNOWN LIMITATIONS */}
-      <section className="py-20 bg-white border-b border-zinc-200">
+      <section className="section-y bg-white border-b border-zinc-200">
         <div className="max-w-5xl mx-auto px-6">
           <h2
-            className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+            className="h-sub mb-4 text-ink"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Known Limitations
@@ -806,14 +806,14 @@ export default function AnalyticsDashboard() {
       </section>
 
       {/* RECOMMENDED NEXT STEP */}
-      <section className="py-24 bg-dark-section text-center px-6 relative overflow-hidden">
+      <section className="section-y bg-dark-section text-center px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
         <div className="max-w-3xl mx-auto relative z-10">
           <p className="text-primary font-bold tracking-wider uppercase text-sm mb-4">
             Recommended Next Step
           </p>
           <h2
-            className="text-3xl md:text-4xl font-bold mb-6 text-white"
+            className="h-section mb-6 text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Verify events in GA4 DebugView, then freeze changes for 30 days.

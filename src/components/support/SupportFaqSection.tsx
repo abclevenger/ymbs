@@ -26,7 +26,7 @@ export function SupportFaqSection() {
   return (
     <section
       id="faq-section"
-      className="py-20 bg-light-section border-t border-border"
+      className="section-y bg-light-section border-t border-border"
     >
       <div className="max-w-3xl mx-auto px-6">
         <div className="text-center mb-12">

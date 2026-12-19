@@ -147,7 +147,7 @@ export default function Insights() {
 
       <section className="bg-dark-section px-6 pb-12 pt-28 text-white">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+          <p className="eyebrow text-primary">
             YMBS Knowledge Center
           </p>
           <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight md:text-4xl">

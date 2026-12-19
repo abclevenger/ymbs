@@ -151,7 +151,7 @@ export default function PillarsAndOutcomes() {
         {/* Shared foundation label */}
         <motion.p
           variants={fadeUp}
-          className="text-center mt-10 text-sm font-semibold uppercase tracking-[0.2em] text-primary"
+          className="text-center mt-10 eyebrow text-primary"
         >
           One integrated system — not four disconnected consultants
         </motion.p>

@@ -133,10 +133,10 @@ export default function ThaniaClevenger() {
         </section>
 
         {/* AUTHORITY */}
-        <section className="py-24 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-8 text-ink"
+              className="h-section mb-8 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Who Thania Advises
@@ -182,12 +182,12 @@ export default function ThaniaClevenger() {
         </section>
 
         {/* PROBLEMS SOLVED */}
-        <section className="py-24 bg-dark-section relative overflow-hidden">
+        <section className="section-y bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,160,23,0.05),transparent_70%)] pointer-events-none"></div>
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-white"
+                className="h-section mb-4 text-white"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 What Thania Fixes
@@ -246,7 +246,7 @@ export default function ThaniaClevenger() {
         </section>
 
         {/* SERVICES */}
-        <section className="py-24 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <h2
               className="text-3xl font-bold mb-8 text-ink"
@@ -290,7 +290,7 @@ export default function ThaniaClevenger() {
         </section>
 
         {/* WHEN TO CALL */}
-        <section className="py-20 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-3xl mx-auto px-6 text-center">
             <h2
               className="text-3xl font-bold mb-6 text-ink"
@@ -321,11 +321,11 @@ export default function ThaniaClevenger() {
         <PartnerAuthorityLinks slug="thania-clevenger" />
 
         {/* CTA */}
-        <section className="py-24 bg-dark-section relative overflow-hidden">
+        <section className="section-y bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
           <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-white"
+              className="h-section mb-6 text-white"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Ready to build an operation that scales?

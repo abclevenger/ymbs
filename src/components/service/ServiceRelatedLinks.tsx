@@ -43,10 +43,10 @@ export default function ServiceRelatedLinks({
   if (assessments.length === 0 && related.length === 0) return null;
 
   return (
-    <section className="py-16 md:py-20 bg-light-section">
+    <section className="section-y md:section-y bg-light-section">
       <div className="max-w-6xl mx-auto px-6">
         <h2
-          className="text-2xl md:text-3xl font-bold mb-3 text-foreground"
+          className="h-sub mb-3 text-foreground"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
           {heading}

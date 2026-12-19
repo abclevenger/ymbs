@@ -17,7 +17,7 @@ const staggerContainer: Variants = {
 
 export default function ScaleTeam() {
   return (
-    <section className="py-32 bg-dark-section relative overflow-hidden">
+    <section className="section-y bg-dark-section relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(252,223,2,0.05),transparent_70%)]"></div>
       <motion.div
         variants={staggerContainer}

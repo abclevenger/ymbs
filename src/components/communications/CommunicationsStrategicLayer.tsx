@@ -30,14 +30,14 @@ export default function CommunicationsStrategicLayer() {
   return (
     <>
       {/* Pillar contribution */}
-      <section className="py-20 bg-white border-t border-zinc-200">
+      <section className="section-y bg-white border-t border-zinc-200">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mb-12">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               A shared layer, not a separate silo
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+              className="h-section mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Communications strengthens every SCALE™ pillar
@@ -76,7 +76,7 @@ export default function CommunicationsStrategicLayer() {
       </section>
 
       {/* V.I.T.A.L. connections */}
-      <section className="py-20 bg-light-section border-t border-zinc-200">
+      <section className="section-y bg-light-section border-t border-zinc-200">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mb-10">
             <div className="flex items-center gap-3 mb-4">
@@ -86,7 +86,7 @@ export default function CommunicationsStrategicLayer() {
               </p>
             </div>
             <h2
-              className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+              className="h-sub mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               How the communications method connects to the work
@@ -127,7 +127,7 @@ export default function CommunicationsStrategicLayer() {
       </section>
 
       {/* Leadership opportunities */}
-      <section className="py-20 bg-white border-t border-zinc-200">
+      <section className="section-y bg-white border-t border-zinc-200">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mb-10">
             <div className="flex items-center gap-3 mb-4">
@@ -137,7 +137,7 @@ export default function CommunicationsStrategicLayer() {
               </p>
             </div>
             <h2
-              className="text-2xl md:text-3xl font-bold text-ink"
+              className="h-sub text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Five places senior communications counsel earns its keep

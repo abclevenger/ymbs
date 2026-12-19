@@ -135,7 +135,7 @@ export default function PortfolioProject({ slug }: { slug: string }) {
               {project.industry}
             </p>
             <h1
-              className="text-4xl md:text-5xl font-bold mb-6 text-balance leading-tight"
+              className="h-section mb-6 text-balance leading-tight"
               style={serif}
             >
               {project.name}
@@ -167,7 +167,7 @@ export default function PortfolioProject({ slug }: { slug: string }) {
         </section>
 
         {/* CHALLENGE */}
-        <section className="py-16 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-3xl mx-auto px-6">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               The challenge
@@ -179,7 +179,7 @@ export default function PortfolioProject({ slug }: { slug: string }) {
         </section>
 
         {/* SCOPE */}
-        <section className="py-16 bg-white border-y border-zinc-200">
+        <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-3xl mx-auto px-6">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               What YMBS did
@@ -191,7 +191,7 @@ export default function PortfolioProject({ slug }: { slug: string }) {
         </section>
 
         {/* DELIVERABLES + TECHNOLOGIES */}
-        <section className="py-16 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-4xl mx-auto px-6 grid md:grid-cols-2 gap-10">
             <div>
               <p className="text-primary font-bold text-sm tracking-widest uppercase mb-6">
@@ -230,13 +230,13 @@ export default function PortfolioProject({ slug }: { slug: string }) {
         </section>
 
         {/* MEASUREMENTS */}
-        <section className="py-16 bg-white border-y border-zinc-200">
+        <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-4xl mx-auto px-6">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               Measurements
             </p>
             <h2
-              className="text-2xl md:text-3xl font-bold text-ink mb-4"
+              className="h-sub text-ink mb-4"
               style={serif}
             >
               What was measured, and how
@@ -331,7 +331,7 @@ export default function PortfolioProject({ slug }: { slug: string }) {
         </section>
 
         {/* RELATED */}
-        <section className="py-16 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-4xl mx-auto px-6">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-6">
               Related services
@@ -359,10 +359,10 @@ export default function PortfolioProject({ slug }: { slug: string }) {
         </section>
 
         {/* CTA */}
-        <section className="py-24 bg-dark-section text-white text-center px-6 relative overflow-hidden">
+        <section className="section-y bg-dark-section text-white text-center px-6 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]" />
           <div className="max-w-3xl mx-auto relative z-10">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6" style={serif}>
+            <h2 className="h-section mb-6" style={serif}>
               Facing the same problem?
             </h2>
             <p className="text-xl text-white/70 mb-10 text-balance">

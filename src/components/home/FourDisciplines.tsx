@@ -118,7 +118,9 @@ export default function FourDisciplines() {
               >
                 {d.title}
               </h3>
-              <p className="text-[15px] text-zinc-600 leading-relaxed mb-5">
+              {/* min-h keeps the "Led by" rule on the same baseline across all
+                  four cards, since descriptions wrap to different line counts */}
+              <p className="text-[15px] text-zinc-600 leading-relaxed mb-5 min-h-[4.5rem]">
                 {d.desc}
               </p>
 
@@ -136,27 +138,32 @@ export default function FourDisciplines() {
               </p>
 
               {/* Micro-transformation example — smallest, most subordinate */}
-              <p className="text-[13px] text-muted-foreground leading-relaxed italic flex-grow">
+              <p className="text-[13px] text-muted-foreground leading-relaxed italic">
                 {d.transformation}
               </p>
 
-              <Link
-                to={d.link}
-                className="text-sm font-bold flex items-center gap-2 hover:gap-3 transition-all text-primary mt-6"
-              >
-                {d.cta} <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              {/* Communications card: quick-jump link to V.I.T.A.L. methodology */}
-              {d.title === "Communications" && (
+              {/* CTA row is pinned to the card bottom with a reserved height, so
+                  all four calls to action sit on the same baseline even though
+                  the Communications card carries a second link. */}
+              <div className="mt-auto pt-6 min-h-[4.75rem]">
                 <Link
-                  to="/scale#vital"
-                  className="text-xs font-semibold text-primary hover:text-primary inline-flex items-center gap-1.5 hover:gap-2.5 transition-all mt-3"
+                  to={d.link}
+                  className="text-sm font-bold flex items-center gap-2 hover:gap-3 transition-all text-primary"
                 >
-                  See the V.I.T.A.L.™ methodology{" "}
-                  <ArrowRight className="w-3 h-3" />
+                  {d.cta} <ArrowRight className="w-4 h-4" />
                 </Link>
-              )}
+
+                {/* Communications card: quick-jump link to V.I.T.A.L. methodology */}
+                {d.title === "Communications" && (
+                  <Link
+                    to="/scale#vital"
+                    className="text-xs font-semibold text-primary hover:text-primary inline-flex items-center gap-1.5 hover:gap-2.5 transition-all mt-3"
+                  >
+                    See the V.I.T.A.L.™ methodology{" "}
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                )}
+              </div>
             </motion.div>
           ))}
         </div>

@@ -154,11 +154,11 @@ export default function Services() {
       </section>
 
       {/* Four Pillars */}
-      <section className="py-24 bg-light-section">
+      <section className="section-y bg-light-section">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+              className="h-section mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Four disciplines. One team.
@@ -195,11 +195,11 @@ export default function Services() {
       </section>
 
       {/* Offer Ladder */}
-      <section className="py-24 bg-white border-t border-border">
+      <section className="section-y bg-white border-t border-border">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+              className="h-section mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Three ways to engage
@@ -274,11 +274,11 @@ export default function Services() {
       </section>
 
       {/* Who We Help */}
-      <section className="py-24 bg-light-section border-t border-border">
+      <section className="section-y bg-light-section border-t border-border">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+              className="h-section mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Who We Help
@@ -329,7 +329,7 @@ export default function Services() {
       />
 
       {/* CTA */}
-      <section className="py-24 bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
         <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
           <h2

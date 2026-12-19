@@ -8,7 +8,7 @@ export default function Policy() {
         description="How Yellow Mountain Business Solutions collects, uses, and protects your personal information when you use our website and services."
         canonical="/policy"
       />
-      <h1 className="text-4xl md:text-5xl font-bold mb-8">Privacy Policy</h1>
+      <h1 className="h-section mb-8">Privacy Policy</h1>
       <div className="prose prose-slate max-w-none text-muted-foreground">
         <p className="mb-4">Last updated: April 2026</p>
 

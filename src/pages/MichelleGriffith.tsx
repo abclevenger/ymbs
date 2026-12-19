@@ -170,7 +170,7 @@ export default function MichelleGriffith() {
         </section>
 
         {/* 2. CONCISE BIOGRAPHY */}
-        <section className="py-24 md:py-32 bg-light-section border-b border-zinc-100">
+        <section className="section-y md:section-y bg-light-section border-b border-zinc-100">
           <motion.div
             variants={staggerContainer}
             initial="hidden"
@@ -230,7 +230,7 @@ export default function MichelleGriffith() {
         <MichelleExperience />
 
         {/* 4. APPROACH & AREAS OF EXPERTISE (compact services) */}
-        <section className="py-24 md:py-32 bg-light-section">
+        <section className="section-y md:section-y bg-light-section">
           <motion.div
             variants={staggerContainer}
             initial="hidden"
@@ -297,7 +297,7 @@ export default function MichelleGriffith() {
         </section>
 
         {/* 6. MICHELLE'S ROLE WITHIN THE INTEGRATED TEAM */}
-        <section className="py-24 md:py-32 bg-dark-section relative overflow-hidden">
+        <section className="section-y md:section-y bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.1),transparent)]"></div>
           <motion.div
             variants={staggerContainer}
@@ -360,7 +360,7 @@ export default function MichelleGriffith() {
         <PartnerAuthorityLinks slug="michelle-griffith" />
 
         {/* 7. CLOSING CTA */}
-        <section className="py-32 md:py-40 bg-light-section relative overflow-hidden">
+        <section className="section-y md:py-40 bg-light-section relative overflow-hidden">
           <motion.div
             variants={fadeUp}
             initial="hidden"

@@ -229,7 +229,7 @@ export default function ExitIntentModal() {
               </div>
               <h2
                 id="exit-intent-title"
-                className="text-2xl md:text-3xl font-bold text-white mb-3"
+                className="h-sub text-white mb-3"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Before you go—find what's holding you back.

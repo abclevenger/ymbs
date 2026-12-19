@@ -106,7 +106,7 @@ export default function PartnerNetwork() {
 
       <div className="min-h-screen selection:bg-primary selection:text-navy">
         {/* Hero */}
-        <section className="relative py-24 md:py-32 bg-navy overflow-hidden">
+        <section className="relative section-y md:section-y bg-navy overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-20" />
           <motion.div
             initial="hidden"
@@ -125,7 +125,7 @@ export default function PartnerNetwork() {
             </motion.div>
             <motion.h1
               variants={fadeUp}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white tracking-tight leading-tight"
+              className="h-section mb-6 text-white tracking-tight leading-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               YMBS coordinates the solution. Specialists handle the rest.
@@ -167,7 +167,7 @@ export default function PartnerNetwork() {
         </section>
 
         {/* How it works */}
-        <section className="py-24 md:py-28 bg-paper">
+        <section className="section-y md:section-y bg-paper">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -177,7 +177,7 @@ export default function PartnerNetwork() {
           >
             <motion.div variants={fadeUp} className="text-center mb-14">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                className="h-section mb-6 text-zinc-900 tracking-tight"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 How the partner model works
@@ -228,7 +228,7 @@ export default function PartnerNetwork() {
         </section>
 
         {/* Partner categories */}
-        <section className="py-24 md:py-28 bg-white border-t border-zinc-200">
+        <section className="section-y md:section-y bg-white border-t border-zinc-200">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -238,7 +238,7 @@ export default function PartnerNetwork() {
           >
             <motion.div variants={fadeUp} className="text-center mb-14">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                className="h-section mb-6 text-zinc-900 tracking-tight"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Specialist categories
@@ -303,7 +303,7 @@ export default function PartnerNetwork() {
         </section>
 
         {/* MILA / BizLaw integration */}
-        <section className="py-24 md:py-28 bg-navy text-white relative overflow-hidden">
+        <section className="section-y md:section-y bg-navy text-white relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-10" />
           <motion.div
             initial="hidden"
@@ -314,7 +314,7 @@ export default function PartnerNetwork() {
           >
             <motion.div variants={fadeUp} className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-white tracking-tight"
+                className="h-section mb-6 text-white tracking-tight"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Legal & governance intersections
@@ -363,7 +363,7 @@ export default function PartnerNetwork() {
         {/* Referral partner inquiry — roadmap item B6 */}
         <section
           id="referral-partner"
-          className="py-24 md:py-28 bg-white border-t border-zinc-200"
+          className="section-y md:section-y bg-white border-t border-zinc-200"
         >
           <motion.div
             initial="hidden"
@@ -375,7 +375,7 @@ export default function PartnerNetwork() {
             <div className="grid lg:grid-cols-[1fr_1.15fr] gap-12 items-start">
               <motion.div variants={fadeUp}>
                 <h2
-                  className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+                  className="h-section mb-6 text-zinc-900 tracking-tight"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Refer a client. Stay the specialist.
@@ -429,7 +429,7 @@ export default function PartnerNetwork() {
         </section>
 
         {/* Final CTA */}
-        <section className="py-24 md:py-28 bg-paper border-t border-zinc-200 text-center">
+        <section className="section-y md:section-y bg-paper border-t border-zinc-200 text-center">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -438,7 +438,7 @@ export default function PartnerNetwork() {
             className="max-w-3xl mx-auto px-6"
           >
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-zinc-900 tracking-tight"
+              className="h-section mb-6 text-zinc-900 tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               One coordinated team. The right specialists when you need them.

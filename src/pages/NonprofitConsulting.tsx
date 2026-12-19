@@ -218,11 +218,11 @@ export default function NonprofitConsulting() {
         </section>
 
         {/* PAIN POINTS */}
-        <section className="py-24 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Where nonprofits quietly lose momentum
@@ -262,12 +262,12 @@ export default function NonprofitConsulting() {
         </section>
 
         {/* FOUR PILLARS */}
-        <section className="py-24 bg-dark-section text-white relative overflow-hidden">
+        <section className="section-y bg-dark-section text-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
           <div className="max-w-6xl mx-auto px-6 relative z-10">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-white"
+                className="h-section mb-6 text-white"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 One team. Four disciplines. One mission moving forward.
@@ -311,7 +311,7 @@ export default function NonprofitConsulting() {
         </section>
 
         {/* PROOF — Case Study */}
-        <section className="py-16 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-zinc-50 rounded-2xl p-8 border border-zinc-200">
               <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -389,13 +389,13 @@ export default function NonprofitConsulting() {
         </section>
 
         {/* FRACTIONAL COO CALLOUT */}
-        <section className="py-24 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               Nonprofit Fractional COO
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+              className="h-section mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Executive-level operations without an executive-level salary.
@@ -418,13 +418,13 @@ export default function NonprofitConsulting() {
         </section>
 
         {/* SCALE FRAMEWORK CALLOUT */}
-        <section className="py-20 bg-white border-y border-zinc-200">
+        <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               SCALE™ Business Readiness
             </p>
             <h2
-              className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+              className="h-sub mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Is your nonprofit ready for what comes next?
@@ -443,11 +443,11 @@ export default function NonprofitConsulting() {
         </section>
 
         {/* FAQ */}
-        <section className="py-24 bg-light-section border-t border-navy/10">
+        <section className="section-y bg-light-section border-t border-navy/10">
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Frequently asked questions
@@ -490,7 +490,7 @@ export default function NonprofitConsulting() {
         />
 
         {/* FINAL CTA */}
-        <section className="py-32 bg-dark-section relative overflow-hidden">
+        <section className="section-y bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
           <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
             <h2

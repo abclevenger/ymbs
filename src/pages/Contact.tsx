@@ -262,7 +262,7 @@ export default function Contact() {
 
       <section
         id="contact-form"
-        className="py-16 md:py-20 bg-muted/20 scroll-mt-28"
+        className="section-y md:section-y bg-muted/20 scroll-mt-28"
       >
         <div className="max-w-3xl mx-auto px-6">
           <div className="text-center mb-6">

@@ -163,11 +163,11 @@ export default function InsightsArticle() {
       </div>
 
       {/* Article body */}
-      <article className="py-16 bg-light-section">
+      <article className="section-y bg-light-section">
         <div className="max-w-3xl mx-auto px-6">
           {post.keyTakeaways && post.keyTakeaways.length > 0 && (
             <div className="mb-10 rounded-2xl border border-primary/25 bg-white p-6 md:p-8 shadow-sm">
-              <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-4">
+              <h2 className="eyebrow text-primary mb-4">
                 Key takeaways
               </h2>
               <ul className="space-y-3">
@@ -191,7 +191,7 @@ export default function InsightsArticle() {
           {/* In-article CTA + secondary link */}
           {(post.cta || post.secondaryLink) && (
             <div className="mt-12 rounded-2xl border border-primary/25 bg-white p-8 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-3">
+              <p className="eyebrow text-primary mb-3">
                 Next step
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -264,10 +264,10 @@ export default function InsightsArticle() {
 
       {/* Related articles */}
       {relatedPosts.length > 0 && (
-        <section className="py-16 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-7xl mx-auto px-6">
             <h2
-              className="text-2xl md:text-3xl font-bold mb-10 text-ink text-center"
+              className="h-sub mb-10 text-ink text-center"
               style={H2_STYLE}
             >
               Related articles
@@ -312,11 +312,11 @@ export default function InsightsArticle() {
       )}
 
       {/* CTA */}
-      <section className="py-24 bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <h2
-            className="text-3xl md:text-4xl font-bold mb-6 text-white"
+            className="h-section mb-6 text-white"
             style={H2_STYLE}
           >
             Want help applying this to your organization?

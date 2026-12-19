@@ -38,7 +38,7 @@ export function ScaleLeadCapture({
   executiveName,
 }: ScaleLeadCaptureProps) {
   return (
-    <section className="py-16 px-6 bg-light-section">
+    <section className="section-y px-6 bg-light-section">
       <div className="max-w-2xl mx-auto">
         <motion.div
           initial="hidden"
@@ -50,7 +50,7 @@ export function ScaleLeadCapture({
             <Mail className="w-7 h-7 text-primary" />
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-bold text-zinc-900 mb-3">
+          <h2 className="h-sub text-zinc-900 mb-3">
             Want a copy of your scorecard?
           </h2>
           <p className="text-zinc-600 leading-relaxed mb-2">

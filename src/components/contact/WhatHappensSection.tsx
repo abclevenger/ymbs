@@ -4,7 +4,7 @@
  */
 export default function WhatHappensSection() {
   return (
-    <section className="py-16 bg-zinc-50 border-b border-zinc-200">
+    <section className="section-y bg-zinc-50 border-b border-zinc-200">
       <div className="max-w-4xl mx-auto px-6">
         <div className="grid md:grid-cols-4 gap-6 text-center">
           <div>

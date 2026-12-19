@@ -8,7 +8,7 @@ export default function Terms() {
         description="The terms and conditions governing use of YMBS's website and services, including use license, disclaimers, and limitations."
         canonical="/terms"
       />
-      <h1 className="text-4xl md:text-5xl font-bold mb-8">
+      <h1 className="h-section mb-8">
         Terms and Conditions
       </h1>
       <div className="prose prose-slate max-w-none text-muted-foreground">

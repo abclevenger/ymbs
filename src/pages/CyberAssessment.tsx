@@ -311,7 +311,7 @@ export default function CyberAssessment() {
 
   if (isComplete && !isLeadCaptured) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center py-20 px-6 bg-muted/30">
+      <div className="min-h-[80vh] flex flex-col items-center justify-center section-y px-6 bg-muted/30">
         <SEOHead
           title="Cyber Readiness Assessment | YMBS"
           description="Free cybersecurity readiness assessment from YMBS. Evaluate your passwords, backups, training, device management, and vendor security posture."
@@ -382,7 +382,7 @@ export default function CyberAssessment() {
     const result = getResultContent(percentage);
 
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center py-20 px-6 bg-muted/30">
+      <div className="min-h-[80vh] flex flex-col items-center justify-center section-y px-6 bg-muted/30">
         <SEOHead
           title="Cyber Readiness Assessment | YMBS"
           description="Free cybersecurity readiness assessment from YMBS. Evaluate your passwords, backups, training, device management, and vendor security posture."
@@ -494,7 +494,7 @@ export default function CyberAssessment() {
   const hasAnsweredCurrent = answers[currentQuestion.id] !== undefined;
 
   return (
-    <div className="min-h-[80vh] flex flex-col items-center py-20 px-6 bg-muted/30">
+    <div className="min-h-[80vh] flex flex-col items-center section-y px-6 bg-muted/30">
       <SEOHead
         title="Cyber Readiness Assessment | YMBS"
         description="Free cybersecurity readiness assessment from YMBS. Evaluate your passwords, backups, training, device management, and vendor security posture."
@@ -502,7 +502,7 @@ export default function CyberAssessment() {
       />
       <div className="max-w-3xl w-full">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="h-section mb-4">
             Cyber Readiness Assessment
           </h1>
           <p className="text-xl text-muted-foreground">

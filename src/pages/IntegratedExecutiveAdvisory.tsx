@@ -212,7 +212,7 @@ export default function IntegratedExecutiveAdvisory() {
         </section>
 
         {/* CORE PROMISE */}
-        <section className="py-24 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <h2
               className="h-section mb-6 text-ink"
@@ -229,7 +229,7 @@ export default function IntegratedExecutiveAdvisory() {
         </section>
 
         {/* IDEAL FOR */}
-        <section className="py-24 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
@@ -260,7 +260,7 @@ export default function IntegratedExecutiveAdvisory() {
         </section>
 
         {/* ENGAGEMENT STRUCTURE */}
-        <section className="py-24 bg-dark-section text-white relative overflow-hidden">
+        <section className="section-y bg-dark-section text-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
           <div className="max-w-6xl mx-auto px-6 relative z-10">
             <div className="text-center mb-16">
@@ -307,11 +307,11 @@ export default function IntegratedExecutiveAdvisory() {
         </section>
 
         {/* PROOF — Multi-Pillar Case Studies */}
-        <section className="py-16 bg-light-section border-t border-zinc-200">
+        <section className="section-y bg-light-section border-t border-zinc-200">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-2xl md:text-3xl font-bold mb-4 text-ink"
+                className="h-sub mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 When multiple disciplines work together
@@ -372,7 +372,7 @@ export default function IntegratedExecutiveAdvisory() {
         </section>
 
         {/* SPECIALIST WORKSTREAMS */}
-        <section className="py-24 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
@@ -415,7 +415,7 @@ export default function IntegratedExecutiveAdvisory() {
         </section>
 
         {/* PARTNER NETWORK HANDOFF */}
-        <section className="py-20 bg-alt-section border-t border-zinc-200">
+        <section className="section-y bg-alt-section border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-white rounded-2xl border border-zinc-200 p-8 flex flex-col md:flex-row items-start md:items-center gap-6">
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
@@ -449,7 +449,7 @@ export default function IntegratedExecutiveAdvisory() {
         </section>
 
         {/* PRICING CLARITY */}
-        <section className="py-20 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <h2
               className="text-3xl font-bold mb-6 text-ink"
@@ -498,7 +498,7 @@ export default function IntegratedExecutiveAdvisory() {
         </section>
 
         {/* COMPARISON FAQ */}
-        <section className="py-24 bg-light-section border-t border-zinc-200">
+        <section className="section-y bg-light-section border-t border-zinc-200">
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2
@@ -554,7 +554,7 @@ export default function IntegratedExecutiveAdvisory() {
         <ServiceEngagementComparison />
 
         {/* CTA */}
-        <section className="py-32 bg-dark-section relative overflow-hidden">
+        <section className="section-y bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.18),transparent)]"></div>
           <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
             <h2

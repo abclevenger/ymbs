@@ -36,7 +36,7 @@ export default function RelatedReading({
     >
       <div className="max-w-5xl mx-auto px-6">
         <h2
-          className="text-2xl md:text-3xl font-bold mb-8 text-foreground"
+          className="h-sub mb-8 text-foreground"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
           {heading}

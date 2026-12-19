@@ -112,16 +112,16 @@ export default function AssessmentsHub() {
       </section>
 
       {/* Symptom routing */}
-      <section className="py-20 md:py-24 bg-light-section">
+      <section className="section-y md:section-y bg-light-section">
         <SymptomRouter />
       </section>
 
       {/* Assessment catalog by discipline */}
-      <section className="py-20 md:py-24 bg-white border-t border-zinc-100">
+      <section className="section-y md:section-y bg-white border-t border-zinc-100">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-ink tracking-tight"
+              className="h-section mb-4 text-ink tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Assessments by discipline
@@ -137,11 +137,11 @@ export default function AssessmentsHub() {
       </section>
 
       {/* Closing CTA */}
-      <section className="py-24 bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(252,223,2,0.15),transparent)]"></div>
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <h2
-            className="text-3xl md:text-4xl font-bold mb-6 text-white"
+            className="h-section mb-6 text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Not sure which one to take?

@@ -25,7 +25,7 @@ const items = [
 
 export default function ScaleWhoFor() {
   return (
-    <section className="py-24 bg-light-section border-t border-zinc-100">
+    <section className="section-y bg-light-section border-t border-zinc-100">
       <div className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-6 text-zinc-900 tracking-tight">

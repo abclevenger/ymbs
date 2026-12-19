@@ -146,7 +146,7 @@ export default function MissionDriven() {
 
       <div className="min-h-screen selection:bg-primary selection:text-navy">
         {/* Hero */}
-        <section className="relative py-24 md:py-32 bg-navy overflow-hidden">
+        <section className="relative section-y md:section-y bg-navy overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-20" />
           <motion.div
             initial="hidden"
@@ -165,7 +165,7 @@ export default function MissionDriven() {
             </motion.div>
             <motion.h1
               variants={fadeUp}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white tracking-tight leading-tight"
+              className="h-section mb-6 text-white tracking-tight leading-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Consulting That Strengthens the Systems Behind Your Mission
@@ -214,7 +214,7 @@ export default function MissionDriven() {
         </section>
 
         {/* Four Pillars */}
-        <section className="py-24 md:py-32 bg-paper">
+        <section className="section-y md:section-y bg-paper">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -264,7 +264,7 @@ export default function MissionDriven() {
         </section>
 
         {/* Problems */}
-        <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden">
+        <section className="section-y md:section-y bg-navy text-white relative overflow-hidden">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -308,7 +308,7 @@ export default function MissionDriven() {
         </section>
 
         {/* How we engage */}
-        <section className="py-24 md:py-32 bg-paper">
+        <section className="section-y md:section-y bg-paper">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -391,7 +391,7 @@ export default function MissionDriven() {
         </section>
 
         {/* FAQ */}
-        <section className="py-24 md:py-32 bg-white">
+        <section className="section-y md:section-y bg-white">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -435,7 +435,7 @@ export default function MissionDriven() {
         />
 
         {/* Final CTA */}
-        <section className="py-24 md:py-32 bg-navy text-white relative overflow-hidden text-center">
+        <section className="section-y md:section-y bg-navy text-white relative overflow-hidden text-center">
           <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-10" />
           <motion.div
             initial="hidden"

@@ -26,19 +26,19 @@ const stagger: Variants = {
  */
 export default function ScaleCommunicationsLayer() {
   return (
-    <section className="py-20 md:py-24 bg-background border-t border-border">
+    <section className="section-y md:section-y bg-background border-t border-border">
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-3xl mb-12">
           <div className="flex items-center gap-3 mb-5">
             <span className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
               <Megaphone className="w-5 h-5 text-primary" aria-hidden="true" />
             </span>
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="eyebrow text-muted-foreground">
               Shared layer
             </span>
           </div>
           <h2
-            className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-4"
+            className="h-section text-foreground tracking-tight mb-4"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Communications strengthens every pillar

@@ -51,7 +51,7 @@ export default function ScalePreviewModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[560px] p-0 overflow-hidden">
         <div className="bg-dark-section px-7 py-8 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-3">
+          <p className="eyebrow text-primary mb-3">
             SCALE™ Business Readiness Assessment
           </p>
           <DialogTitle

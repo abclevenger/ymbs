@@ -253,7 +253,7 @@ export default function SystemHealthAssessment() {
   }
 
   return (
-    <div className="min-h-screen bg-muted/30 py-24 px-6 flex flex-col items-center">
+    <div className="min-h-screen bg-muted/30 section-y px-6 flex flex-col items-center">
       <SEOHead
         title="System Health Quiz | YMBS"
         description="Free system health quiz from YMBS. Assess your CRM, automation, onboarding, data, and scalability to find the gaps slowing your organization down."
@@ -262,7 +262,7 @@ export default function SystemHealthAssessment() {
 
       <div className="max-w-3xl w-full">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-brand-dark">
+          <h1 className="h-section mb-4 text-brand-dark">
             System Health Assessment
           </h1>
           <p className="text-lg text-muted-foreground">
@@ -301,7 +301,7 @@ export default function SystemHealthAssessment() {
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <h2 className="text-2xl md:text-3xl font-bold mb-8 text-brand-dark leading-tight">
+                  <h2 className="h-sub mb-8 text-brand-dark leading-tight">
                     {questions[currentStep].title}
                   </h2>
                   <div className="space-y-4">

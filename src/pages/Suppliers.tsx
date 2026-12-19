@@ -383,7 +383,7 @@ export default function Suppliers() {
             )}
 
             {filteredVendors.length === 0 && (
-              <div className="text-center py-20 bg-white rounded-xl border border-zinc-200">
+              <div className="text-center section-y bg-white rounded-xl border border-zinc-200">
                 <p className="text-xl font-bold text-brand-dark mb-2">
                   No suppliers found
                 </p>
@@ -407,7 +407,7 @@ export default function Suppliers() {
       </section>
 
       {/* SEO Content Section */}
-      <section className="py-24 bg-white border-t border-zinc-200">
+      <section className="section-y bg-white border-t border-zinc-200">
         <div className="max-w-4xl mx-auto px-6 prose prose-slate prose-headings:text-brand-dark prose-a:text-primary max-w-none">
           <h2>Business Technology Solutions by Industry</h2>
           <p>

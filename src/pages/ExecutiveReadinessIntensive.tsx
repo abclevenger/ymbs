@@ -233,7 +233,7 @@ export default function ExecutiveReadinessIntensive() {
       </section>
 
       {/* WHO THIS IS FOR */}
-      <section className="py-32 bg-light-section border-b border-zinc-100">
+      <section className="section-y bg-light-section border-b border-zinc-100">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -298,7 +298,7 @@ export default function ExecutiveReadinessIntensive() {
       {/* SESSION STRUCTURE */}
       <section
         id="structure"
-        className="py-32 bg-dark-section relative overflow-hidden"
+        className="section-y bg-dark-section relative overflow-hidden"
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(252,223,2,0.05),transparent_70%)] pointer-events-none"></div>
         <motion.div
@@ -373,7 +373,7 @@ export default function ExecutiveReadinessIntensive() {
       </section>
 
       {/* PRICING */}
-      <section className="py-32 bg-alt-section">
+      <section className="section-y bg-alt-section">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -435,7 +435,7 @@ export default function ExecutiveReadinessIntensive() {
       {/* BOOKING FORM */}
       <section
         id="booking"
-        className="py-32 bg-dark-section relative overflow-hidden"
+        className="section-y bg-dark-section relative overflow-hidden"
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(252,223,2,0.1),transparent)]"></div>
         <motion.div
@@ -446,7 +446,7 @@ export default function ExecutiveReadinessIntensive() {
           className="max-w-3xl mx-auto px-6 relative z-10"
         >
           <motion.div variants={fadeUp} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white tracking-tight">
+            <h2 className="h-section mb-6 text-white tracking-tight">
               Book the Executive Readiness Intensive
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">

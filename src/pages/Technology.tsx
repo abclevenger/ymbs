@@ -234,7 +234,7 @@ export default function Technology() {
         </section>
 
         {/* 2. PROBLEMS WE SOLVE */}
-        <section className="py-24 md:py-32 bg-mist relative">
+        <section className="section-y md:section-y bg-mist relative">
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
@@ -285,7 +285,7 @@ export default function Technology() {
         </section>
 
         {/* 3. CORE SERVICES */}
-        <section className="py-24 md:py-32 bg-mist border-t border-hairline relative">
+        <section className="section-y md:section-y bg-mist border-t border-hairline relative">
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="text-center max-w-3xl mx-auto mb-20">
               <h2
@@ -367,7 +367,7 @@ export default function Technology() {
         </section>
 
         {/* 4. FEATURED: CYBERSECURITY */}
-        <section className="py-24 bg-[#0D2038] border-t border-white/10">
+        <section className="section-y bg-[#0D2038] border-t border-white/10">
           <div className="max-w-7xl mx-auto px-6">
             <div className="bg-gradient-to-br from-zinc-900 to-black border border-white/10 rounded-3xl p-8 md:p-12 lg:p-16 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
@@ -425,11 +425,11 @@ export default function Technology() {
         </section>
 
         {/* 5. PLATFORMS & ECOSYSTEMS */}
-        <section className="py-24 md:py-32 bg-cream border-t border-hairline">
+        <section className="section-y md:section-y bg-cream border-t border-hairline">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center max-w-3xl mx-auto mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Platforms We Support
@@ -468,10 +468,10 @@ export default function Technology() {
         </section>
 
         {/* 6. ENGAGEMENT PROCESS */}
-        <section className="py-24 md:py-32 bg-[#0D2038] border-t border-white/10">
+        <section className="section-y md:section-y bg-[#0D2038] border-t border-white/10">
           <div className="max-w-5xl mx-auto px-6 text-center">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-16 text-white"
+              className="h-section mb-16 text-white"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               How We Work With You
@@ -516,7 +516,7 @@ export default function Technology() {
         </section>
 
         {/* Proof — Technology Case Study */}
-        <section className="py-16 bg-white border-t border-hairline">
+        <section className="section-y bg-white border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-[#0D2038] rounded-2xl p-8 border border-white/10 shadow-lg">
               <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -592,7 +592,7 @@ export default function Technology() {
         </section>
 
         {/* Cross-link to Operations */}
-        <section className="py-16 bg-mist border-t border-hairline">
+        <section className="section-y bg-mist border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               Technology + Operations
@@ -618,7 +618,7 @@ export default function Technology() {
           </div>
         </section>
         {/* Entry Assessment — Technology */}
-        <section className="py-16 bg-mist border-t border-hairline">
+        <section className="section-y bg-mist border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-[#0D2038] rounded-2xl p-8 border-2 border-primary/30 text-center shadow-lg">
               <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
@@ -653,7 +653,7 @@ export default function Technology() {
         </section>
 
         {/* Cross-Pillar Triggers */}
-        <section className="py-16 bg-white border-t border-hairline">
+        <section className="section-y bg-white border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               The problem may not be where it appears
@@ -712,7 +712,7 @@ export default function Technology() {
         />
 
         {/* Best Next Step */}
-        <section className="py-16 bg-mist border-t border-hairline">
+        <section className="section-y bg-mist border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6">
             <h3
               className="text-2xl font-bold mb-8 text-center text-ink"
@@ -763,7 +763,7 @@ export default function Technology() {
         </section>
 
         {/* Proof Before Final CTA */}
-        <section className="py-16 bg-cream border-t border-hairline">
+        <section className="section-y bg-cream border-t border-hairline">
           <div className="max-w-4xl mx-auto px-6">
             <div className="bg-white rounded-2xl p-8 border border-hairline shadow-sm">
               <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -811,11 +811,11 @@ export default function Technology() {
         </section>
 
         {/* 8. Final CTA */}
-        <section className="py-32 bg-navy relative overflow-hidden border-t border-white/10 text-center">
+        <section className="section-y bg-navy relative overflow-hidden border-t border-white/10 text-center">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,151,24,0.08),transparent_60%)]"></div>
           <div className="max-w-3xl mx-auto px-6 relative z-10">
             <h2
-              className="text-4xl md:text-5xl font-bold mb-6 text-white leading-tight"
+              className="h-section mb-6 text-white leading-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Ready to make your tech feel calm again?
@@ -842,7 +842,7 @@ export default function Technology() {
         </section>
 
         {/* TECHNOLOGY FOCUS AREAS — links to sub-service pages */}
-        <section className="py-16 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-6xl mx-auto px-6">
             <h3
               className="text-2xl font-bold mb-3 text-center text-ink"
@@ -908,7 +908,7 @@ export default function Technology() {
         </section>
 
         {/* RELATED SERVICES */}
-        <section className="py-16 bg-light-section border-t border-zinc-200">
+        <section className="section-y bg-light-section border-t border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <h3
               className="text-2xl font-bold mb-8 text-center text-ink"

@@ -111,7 +111,7 @@ export default function Blog() {
         </section>
       )}
 
-      <section className="py-16 bg-light-section">
+      <section className="section-y bg-light-section">
         <div className="max-w-7xl mx-auto px-6">
           {filteredPosts.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -208,11 +208,11 @@ export default function Blog() {
         </div>
       </section>
 
-      <section className="py-24 bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <h2
-            className="text-3xl md:text-4xl font-bold mb-6 text-white"
+            className="h-section mb-6 text-white"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             Ready to fix what's holding your organization back?

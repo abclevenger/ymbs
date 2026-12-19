@@ -733,7 +733,7 @@ export default function Elevation() {
       </section>
 
       {/* Trust Strip (DARK) */}
-      <section className="py-20 bg-void text-white relative z-20 overflow-hidden">
+      <section className="section-y bg-void text-white relative z-20 overflow-hidden">
         <div className="absolute inset-0 dark-glow"></div>
         <div className="container-enterprise text-center relative z-10">
           <FadeUp delay={0.1}>

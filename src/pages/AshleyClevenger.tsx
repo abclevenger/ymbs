@@ -142,10 +142,10 @@ export default function AshleyClevenger() {
         </section>
 
         {/* CREDIBILITY BLOCK */}
-        <section className="py-20 bg-void border-t border-white/10">
+        <section className="section-y bg-void border-t border-white/10">
           <div className="max-w-5xl mx-auto px-6">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-8 text-white"
+              className="h-section mb-8 text-white"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Built in environments where systems cannot fail.
@@ -207,12 +207,12 @@ export default function AshleyClevenger() {
         </section>
 
         {/* EXPERTISE */}
-        <section className="py-24 bg-brand-dark border-t border-white/10 relative overflow-hidden">
+        <section className="section-y bg-brand-dark border-t border-white/10 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3"></div>
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="text-center mb-16">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-white"
+                className="h-section mb-4 text-white"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Areas of Expertise
@@ -274,7 +274,7 @@ export default function AshleyClevenger() {
         </section>
 
         {/* SERVICES */}
-        <section className="py-24 bg-void border-t border-white/10">
+        <section className="section-y bg-void border-t border-white/10">
           <div className="max-w-5xl mx-auto px-6">
             <h2
               className="text-3xl font-bold mb-8 text-white"
@@ -318,7 +318,7 @@ export default function AshleyClevenger() {
         </section>
 
         {/* WHEN TO CALL */}
-        <section className="py-20 bg-void border-t border-white/10">
+        <section className="section-y bg-void border-t border-white/10">
           <div className="max-w-3xl mx-auto px-6 text-center">
             <h2
               className="text-3xl font-bold mb-6 text-white"
@@ -348,11 +348,11 @@ export default function AshleyClevenger() {
         <PartnerAuthorityLinks slug="ashley-clevenger" />
 
         {/* CTA */}
-        <section className="py-24 bg-brand-dark border-t border-white/10 relative overflow-hidden">
+        <section className="section-y bg-brand-dark border-t border-white/10 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
           <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-white"
+              className="h-section mb-6 text-white"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Ready to make your tech feel calm again?

@@ -163,7 +163,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             ))}
           </div>
           <h1
-            className="text-4xl md:text-5xl font-bold mb-6 text-balance leading-tight"
+            className="h-page mb-6 text-balance"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             {data.client}
@@ -172,7 +172,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       </section>
 
       {/* STRUCTURED SECTIONS */}
-      <section className="py-20 bg-light-section">
+      <section className="section-y bg-light-section">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -224,7 +224,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       </section>
 
       {/* RESULTS */}
-      <section className="py-20 bg-white border-y border-zinc-200">
+      <section className="section-y bg-white border-y border-zinc-200">
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -233,7 +233,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
           className="max-w-4xl mx-auto px-6"
         >
           <h2
-            className="text-2xl md:text-3xl font-bold mb-8 text-ink text-center"
+            className="h-sub mb-8 text-ink text-center"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             {showMetrics ? "Results" : "What This Engagement Produces"}
@@ -277,10 +277,10 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
 
       {/* CROSS-PILLAR CONTRIBUTIONS — what changed by discipline */}
       {data.pillarContributions && data.pillarContributions.length > 0 && (
-        <section className="py-20 bg-white border-y border-zinc-200">
+        <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-4xl mx-auto px-6">
             <h2
-              className="text-2xl md:text-3xl font-bold mb-3 text-ink text-center"
+              className="h-sub mb-3 text-ink text-center"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               What changed by discipline
@@ -318,7 +318,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
 
       {/* CLIENT QUOTE */}
       {showQuote && (
-        <section className="py-20 bg-dark-section relative overflow-hidden">
+        <section className="section-y bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.1),transparent)]"></div>
           <motion.div
             variants={fadeUp}
@@ -352,7 +352,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       )}
 
       {/* DISCIPLINES + SCALE DIMENSIONS + RELATED SERVICES + CTA */}
-      <section className="py-20 bg-light-section">
+      <section className="section-y bg-light-section">
         <div className="max-w-4xl mx-auto px-6">
           <div className="flex items-center gap-3 mb-6 justify-center flex-wrap">
             <Building2 className="w-5 h-5 text-primary" />

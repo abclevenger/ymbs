@@ -236,7 +236,7 @@ export default function SeoAssessment() {
 
   if (isComplete && !isLeadCaptured) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center py-20 px-6 bg-muted/30">
+      <div className="min-h-[80vh] flex flex-col items-center justify-center section-y px-6 bg-muted/30">
         <SEOHead
           title="SEO & Visibility Assessment | YMBS"
           description="Free SEO and visibility assessment from YMBS. See how your organization ranks, how findable you are, and what is keeping you hidden."
@@ -307,7 +307,7 @@ export default function SeoAssessment() {
     const result = getResultContent(percentage);
 
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center py-20 px-6 bg-muted/30">
+      <div className="min-h-[80vh] flex flex-col items-center justify-center section-y px-6 bg-muted/30">
         <SEOHead
           title="SEO & Visibility Assessment | YMBS"
           description="Free SEO and visibility assessment from YMBS. See how your organization ranks, how findable you are, and what is keeping you hidden."
@@ -457,7 +457,7 @@ export default function SeoAssessment() {
   const hasAnsweredCurrent = answers[currentQuestion.id] !== undefined;
 
   return (
-    <div className="min-h-[80vh] flex flex-col items-center py-20 px-6 bg-muted/30">
+    <div className="min-h-[80vh] flex flex-col items-center section-y px-6 bg-muted/30">
       <SEOHead
         title="SEO & Visibility Assessment | YMBS"
         description="Free SEO and visibility assessment from YMBS. See how your organization ranks, how findable you are, and what is keeping you hidden."
@@ -465,7 +465,7 @@ export default function SeoAssessment() {
       />
       <div className="max-w-3xl w-full">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="h-section mb-4">
             SEO & Visibility Audit
           </h1>
           <p className="text-xl text-muted-foreground">

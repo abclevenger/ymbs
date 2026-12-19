@@ -147,7 +147,7 @@ export default function LawFirmPRSystem() {
       </section>
 
       {/* THE PROBLEM */}
-      <section className="py-32 bg-light-section border-b border-zinc-100">
+      <section className="section-y bg-light-section border-b border-zinc-100">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -156,7 +156,7 @@ export default function LawFirmPRSystem() {
           className="max-w-5xl mx-auto px-6"
         >
           <motion.div variants={fadeUp} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-zinc-900 tracking-tight">
+            <h2 className="h-section mb-6 text-zinc-900 tracking-tight">
               Why most law firm PR doesn't work
             </h2>
           </motion.div>
@@ -216,7 +216,7 @@ export default function LawFirmPRSystem() {
       {/* WHAT'S INCLUDED */}
       <section
         id="pricing"
-        className="py-32 bg-dark-section relative overflow-hidden"
+        className="section-y bg-dark-section relative overflow-hidden"
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(252,223,2,0.05),transparent_70%)] pointer-events-none"></div>
         <motion.div
@@ -307,7 +307,7 @@ export default function LawFirmPRSystem() {
       </section>
 
       {/* OUTCOMES */}
-      <section className="py-32 bg-alt-section">
+      <section className="section-y bg-alt-section">
         <motion.div
           variants={staggerContainer}
           initial="hidden"

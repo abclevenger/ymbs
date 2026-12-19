@@ -113,7 +113,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
               Case Study
             </p>
             <h1
-              className="text-4xl md:text-5xl font-bold mb-6 text-balance leading-tight"
+              className="h-page mb-6 text-balance"
               style={serif}
             >
               {data.title}
@@ -132,7 +132,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         </section>
 
         {/* SITUATION */}
-        <section className="py-16 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-3xl mx-auto px-6">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               The Situation
@@ -144,7 +144,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         </section>
 
         {/* CHALLENGE */}
-        <section className="py-16 bg-white border-y border-zinc-200">
+        <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-3xl mx-auto px-6">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               The Challenge
@@ -156,7 +156,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         </section>
 
         {/* WHAT YMBS DID */}
-        <section className="py-16 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-3xl mx-auto px-6">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               What YMBS Did
@@ -168,7 +168,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         </section>
 
         {/* DISCIPLINES + SCALE */}
-        <section className="py-16 bg-white border-y border-zinc-200">
+        <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-4xl mx-auto px-6">
             <div className="grid md:grid-cols-2 gap-8">
               <div>
@@ -206,7 +206,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         </section>
 
         {/* DELIVERABLES */}
-        <section className="py-16 bg-light-section">
+        <section className="section-y bg-light-section">
           <div className="max-w-3xl mx-auto px-6">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-6">
               Deliverables
@@ -223,7 +223,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         </section>
 
         {/* RESULT */}
-        <section className="py-16 bg-white border-y border-zinc-200">
+        <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-3xl mx-auto px-6">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               The Result
@@ -243,7 +243,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
 
         {/* CLIENT QUOTE */}
         {data.clientQuote && (
-          <section className="py-16 bg-light-section">
+          <section className="section-y bg-light-section">
             <div className="max-w-3xl mx-auto px-6">
               <figure className="rounded-2xl p-8 bg-white border border-zinc-200 shadow-sm">
                 <blockquote
@@ -266,7 +266,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         )}
 
         {/* RELATED SERVICES */}
-        <section className="py-16 bg-white border-t border-zinc-200">
+        <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-3xl mx-auto px-6">
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-6">
               Related Services
@@ -286,10 +286,10 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         </section>
 
         {/* CTA */}
-        <section className="py-24 bg-dark-section text-white text-center px-6 relative overflow-hidden">
+        <section className="section-y bg-dark-section text-white text-center px-6 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
           <div className="max-w-3xl mx-auto relative z-10">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6" style={serif}>
+            <h2 className="h-section mb-6" style={serif}>
               Facing a similar challenge?
             </h2>
             <p className="text-xl text-white/70 mb-4 text-balance">

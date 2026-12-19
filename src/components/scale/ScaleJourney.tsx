@@ -55,7 +55,7 @@ const steps = [
 
 export default function ScaleJourney() {
   return (
-    <section className="py-32 bg-dark-section relative overflow-hidden">
+    <section className="section-y bg-dark-section relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(252,223,2,0.06),transparent_60%)]"></div>
       <motion.div
         variants={staggerContainer}

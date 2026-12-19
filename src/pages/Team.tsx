@@ -144,7 +144,7 @@ export default function Team() {
       </section>
 
       {/* Team Roster */}
-      <section className="py-24 bg-light-section">
+      <section className="section-y bg-light-section">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 lg:gap-16">
             {team.map((member, i) => (
@@ -232,11 +232,11 @@ export default function Team() {
       </section>
 
       {/* WHEN TO CALL */}
-      <section className="py-20 bg-white border-t border-zinc-200">
+      <section className="section-y bg-white border-t border-zinc-200">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+              className="h-section mb-4 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               When to call them
@@ -278,13 +278,13 @@ export default function Team() {
       </section>
 
       {/* Transition Partnership: Fractional COO + CCO */}
-      <section className="py-24 bg-dark-section text-white relative overflow-hidden border-t border-white/10">
+      <section className="section-y bg-dark-section text-white relative overflow-hidden border-t border-white/10">
         <div className="max-w-6xl mx-auto px-6 relative z-10">
           <div className="text-center mb-16">
             <span className="text-primary font-bold text-sm tracking-widest uppercase mb-3 block">
               Featured Executive Partnership
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            <h2 className="h-section mb-6">
               The Transition Partnership: Fractional COO + CCO
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -371,7 +371,7 @@ export default function Team() {
       </section>
 
       {/* SCALE Framework Integration */}
-      <section className="py-20 bg-light-section border-t border-zinc-200">
+      <section className="section-y bg-light-section border-t border-zinc-200">
         <div className="max-w-4xl mx-auto px-6">
           <div className="bg-white rounded-2xl p-8 border border-zinc-200 shadow-sm">
             <div className="flex items-start gap-4 mb-6">
@@ -419,7 +419,7 @@ export default function Team() {
       {/* Integrated Team Philosophy */}
       <section className="pt-16 pb-14 bg-alt-section border-t border-zinc-200">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-zinc-900">
+          <h2 className="h-section mb-6 text-zinc-900">
             One integrated team.{" "}
             <span className="text-primary font-bold">No silos.</span>
           </h2>
@@ -454,10 +454,10 @@ export default function Team() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-32 bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(252,223,2,0.1),transparent)]"></div>
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
+          <h2 className="h-section mb-6 text-white">
             Ready to recover the profit hiding inside your operation?
           </h2>
           <p className="text-xl text-muted-foreground mb-10 text-balance">

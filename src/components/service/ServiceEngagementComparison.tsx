@@ -39,7 +39,7 @@ const MODELS = [
 
 export default function ServiceEngagementComparison() {
   return (
-    <section className="py-16 md:py-20 bg-cream-section">
+    <section className="section-y md:section-y bg-cream-section">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-10">
           <p className="text-sm font-bold uppercase tracking-wider text-primary mb-3">

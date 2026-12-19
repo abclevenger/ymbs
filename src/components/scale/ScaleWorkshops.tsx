@@ -31,7 +31,7 @@ const workshops = [
 
 export default function ScaleWorkshops() {
   return (
-    <section className="py-24 bg-alt-section border-t border-zinc-200">
+    <section className="section-y bg-alt-section border-t border-zinc-200">
       <div className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 bg-white mb-6">
