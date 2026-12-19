@@ -46,7 +46,7 @@ export default function FeaturedInsights({
           return (
             <article
               key={post.slug}
-              className="group relative flex flex-col overflow-hidden rounded-xl border border-primary/25 bg-white/[0.06] transition-colors hover:border-primary/60"
+              className="group relative flex flex-col overflow-hidden rounded-xl border border-primary/40 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/70 hover:shadow-md"
             >
               <div className="h-52 overflow-hidden">
                 <img
@@ -63,24 +63,24 @@ export default function FeaturedInsights({
                   <span className="font-bold uppercase tracking-wider text-primary">
                     {post.category}
                   </span>
-                  <span className="text-muted-foreground">{dateLabel}</span>
-                  <span className="flex items-center gap-1 text-muted-foreground">
+                  <span className="text-[#3D4757]">{dateLabel}</span>
+                  <span className="flex items-center gap-1 text-[#3D4757]">
                     <Clock aria-hidden="true" className="h-3 w-3" />
                     {/* getPostReadTime already returns "N min read" — never append the unit. */}
                     {getPostReadTime(post)}
                   </span>
                 </div>
 
-                <h3 className="mt-3 text-xl font-bold leading-snug text-white">
+                <h3 className="mt-3 text-xl font-bold leading-snug text-[#0B1D33]">
                   <Link
                     to={`/insights/${post.slug}`}
-                    className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+                    className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                   >
                     {post.title}
                   </Link>
                 </h3>
 
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#3D4757]">
                   {post.excerpt}
                 </p>
 

@@ -28,7 +28,7 @@ interface InsightsFiltersProps {
 }
 
 const selectClass =
-  "h-11 rounded-full border border-white/15 bg-white/5 px-4 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-navy";
+  "h-11 rounded-full border border-[#D9D4C7] bg-white px-4 text-sm text-[#1A2433] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F3EF]";
 
 export default function InsightsFilters({
   query,
@@ -58,7 +58,7 @@ export default function InsightsFilters({
           </label>
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]"
           />
           <Input
             id="insights-search"
@@ -66,7 +66,7 @@ export default function InsightsFilters({
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder="Search articles, topics or authors"
-            className="h-11 rounded-full border-white/15 bg-white/5 pl-11 text-white placeholder:text-muted-foreground focus-visible:ring-primary"
+            className="h-11 rounded-full border-[#D9D4C7] bg-white pl-11 text-[#1A2433] placeholder:text-[#6B7280] focus-visible:ring-primary focus-visible:ring-offset-[#F5F3EF]"
           />
         </div>
 
@@ -100,7 +100,7 @@ export default function InsightsFilters({
               type="button"
               variant="outline"
               onClick={onClear}
-              className="h-11 rounded-full border-white/15 bg-transparent px-4 text-sm text-white hover:bg-white/10 hover:text-white"
+              className="h-11 rounded-full border-[#D9D4C7] bg-white px-4 text-sm text-[#1A2433] hover:bg-[#EDE9E0] hover:text-[#1A2433]"
             >
               <X aria-hidden="true" className="mr-1.5 h-3.5 w-3.5" />
               Clear
@@ -122,7 +122,7 @@ export default function InsightsFilters({
           className={
             discipline === "all"
               ? "rounded-full bg-primary font-bold text-black"
-              : "rounded-full border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white"
+              : "rounded-full border-[#D9D4C7] bg-white text-[#1A2433] hover:bg-[#EDE9E0] hover:text-[#1A2433]"
           }
         >
           All disciplines
@@ -140,7 +140,7 @@ export default function InsightsFilters({
               className={
                 active
                   ? "rounded-full bg-primary font-bold text-black"
-                  : "rounded-full border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                  : "rounded-full border-[#D9D4C7] bg-white text-[#1A2433] hover:bg-[#EDE9E0] hover:text-[#1A2433]"
               }
             >
               {item.shortLabel}
@@ -198,7 +198,7 @@ export default function InsightsFilters({
         </div>
       </div>
 
-      <p aria-live="polite" className="text-sm text-muted-foreground">
+      <p aria-live="polite" className="text-sm text-[#3D4757]">
         {resultCount === totalCount
           ? `${totalCount} articles`
           : `${resultCount} of ${totalCount} articles`}
