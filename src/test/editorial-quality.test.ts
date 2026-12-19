@@ -25,8 +25,8 @@ const parseDate = (value?: string) => {
 };
 
 describe("editorial quality — library integrity", () => {
-  it("has 51 articles", () => {
-    expect(blogPosts).toHaveLength(51);
+  it("has 52 articles", () => {
+    expect(blogPosts).toHaveLength(52);
   });
 
   it("uses unique slugs", () => {
