@@ -144,6 +144,14 @@ export default function AssessBuildLead() {
             </motion.div>
           ))}
         </div>
+
+        {/* The distinction is stated once, after the cards — the header already
+            carries the "clear path" framing, so repeating it above the grid was
+            saying the same thing twice. */}
+        <p className="mt-10 max-w-2xl mx-auto text-center text-[15px] leading-relaxed text-zinc-600">
+          Engagement models define how you work with us. Assess → Build → Lead
+          defines how we approach the work.
+        </p>
       </motion.div>
     </section>
   );

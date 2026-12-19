@@ -72,12 +72,12 @@ describe("referral partner form wiring", () => {
 
   it("reports a real failure instead of a silent success", () => {
     // The failure branch must read the message off the discriminated union
-    // (`!result.ok` → `CrmFailure.error`), never a success-only field.
-    expect(form).toContain("if (!result.ok)");
+    // (`isCrmFailure(result)` → `CrmFailure.error`), never a success-only field.
+    expect(form).toContain("isCrmFailure(result)");
     expect(form).toContain("setSubmitError(result.error");
     expect(form).toContain('role="alert"');
     // Success may only be announced after the failure branch has been skipped.
-    expect(form.indexOf("if (!result.ok)")).toBeLessThan(
+    expect(form.indexOf("isCrmFailure(result)")).toBeLessThan(
       form.indexOf('setStatus("done")'),
     );
   });

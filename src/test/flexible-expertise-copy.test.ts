@@ -17,11 +17,18 @@ describe("YMBS flexible expertise messaging", () => {
   });
 
   it("presents the explanation on desktop and mobile", () => {
+    // One responsive row serves every breakpoint, so the detail is rendered
+    // exactly once. The earlier design shipped a desktop copy and a mobile
+    // copy, which is two sources of truth for one sentence.
     expect(
-      hero.split("proofPoints.map(({ icon: Icon, label, detail }) => (")
-        .length - 1,
-    ).toBe(2);
-    expect(hero.split("{detail &&").length - 1).toBe(2);
+      hero.split("proofPoints.map(({ icon: Icon, label }, i) => (").length - 1,
+    ).toBe(1);
+    expect(hero.split("{proofPoints[0].detail &&").length - 1).toBe(1);
+
+    // The detail must not be hidden at small widths — it is the whole point of
+    // the row, and mobile is where the copy matters most.
+    const detail = hero.slice(hero.indexOf("{proofPoints[0].detail &&"));
+    expect(detail.slice(0, 300)).not.toContain("hidden");
   });
 
   it("avoids unverified guarantees that YMBS has already fixed client problems", () => {

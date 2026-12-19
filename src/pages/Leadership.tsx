@@ -178,7 +178,7 @@ export default function Leadership() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+                className="h-section mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 When leadership alignment is the bottleneck
@@ -214,7 +214,7 @@ export default function Leadership() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-4 text-ink"
+                className="h-section mb-4 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Where leadership support makes the difference
@@ -377,7 +377,7 @@ export default function Leadership() {
               How you can work with us
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+              className="h-section mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Bring us in where you need us
@@ -456,7 +456,7 @@ export default function Leadership() {
               The problem may not be where it appears
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+              className="h-section mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Leadership within the integrated YMBS model
@@ -514,7 +514,7 @@ export default function Leadership() {
               The Leadership Methodology
             </p>
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+              className="h-section mb-6 text-ink"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Compass 16
@@ -573,7 +573,7 @@ export default function Leadership() {
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-12">
               <h2
-                className="text-3xl md:text-4xl font-bold mb-6 text-ink"
+                className="h-section mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Frequently asked questions
@@ -606,7 +606,7 @@ export default function Leadership() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
           <div className="max-w-3xl mx-auto relative z-10">
             <h2
-              className="text-3xl md:text-4xl font-bold mb-6"
+              className="h-section mb-6"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Get your team moving in the same direction.
