@@ -2,15 +2,13 @@ import SEOHead from "@/components/SEOHead";
 
 export default function Terms() {
   return (
-    <div className="py-32 px-6 max-w-4xl mx-auto">
+    <div className="section-y-lg px-6 max-w-4xl mx-auto">
       <SEOHead
         title="Terms and Conditions | YMBS"
         description="The terms and conditions governing use of YMBS's website and services, including use license, disclaimers, and limitations."
         canonical="/terms"
       />
-      <h1 className="h-section mb-8">
-        Terms and Conditions
-      </h1>
+      <h1 className="h-section mb-8">Terms and Conditions</h1>
       <div className="prose prose-slate max-w-none text-muted-foreground">
         <p className="mb-4">Last updated: April 2026</p>
 

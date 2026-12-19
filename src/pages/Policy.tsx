@@ -2,7 +2,7 @@ import SEOHead from "@/components/SEOHead";
 
 export default function Policy() {
   return (
-    <div className="py-32 px-6 max-w-4xl mx-auto">
+    <div className="section-y-lg px-6 max-w-4xl mx-auto">
       <SEOHead
         title="Privacy Policy | YMBS"
         description="How Yellow Mountain Business Solutions collects, uses, and protects your personal information when you use our website and services."

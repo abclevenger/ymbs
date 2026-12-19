@@ -167,9 +167,7 @@ export default function InsightsArticle() {
         <div className="max-w-3xl mx-auto px-6">
           {post.keyTakeaways && post.keyTakeaways.length > 0 && (
             <div className="mb-10 rounded-2xl border border-primary/25 bg-white p-6 md:p-8 shadow-sm">
-              <h2 className="eyebrow text-primary mb-4">
-                Key takeaways
-              </h2>
+              <h2 className="eyebrow text-primary mb-4">Key takeaways</h2>
               <ul className="space-y-3">
                 {post.keyTakeaways.map((item) => (
                   <li
@@ -191,9 +189,7 @@ export default function InsightsArticle() {
           {/* In-article CTA + secondary link */}
           {(post.cta || post.secondaryLink) && (
             <div className="mt-12 rounded-2xl border border-primary/25 bg-white p-8 shadow-sm">
-              <p className="eyebrow text-primary mb-3">
-                Next step
-              </p>
+              <p className="eyebrow text-primary mb-3">Next step</p>
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 {post.cta && (
                   <Link
@@ -266,10 +262,7 @@ export default function InsightsArticle() {
       {relatedPosts.length > 0 && (
         <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-7xl mx-auto px-6">
-            <h2
-              className="h-sub mb-10 text-ink text-center"
-              style={H2_STYLE}
-            >
+            <h2 className="h-sub mb-10 text-ink text-center" style={H2_STYLE}>
               Related articles
             </h2>
             <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -315,10 +308,7 @@ export default function InsightsArticle() {
       <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.15),transparent)]"></div>
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
-          <h2
-            className="h-section mb-6 text-white"
-            style={H2_STYLE}
-          >
+          <h2 className="h-section mb-6 text-white" style={H2_STYLE}>
             Want help applying this to your organization?
           </h2>
           <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">

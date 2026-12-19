@@ -239,7 +239,7 @@ export default function Technology() {
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
                 <h2
-                  className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-ink leading-tight"
+                  className="h-section-lg mb-6 text-ink"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Technology shouldn't feel like a liability.
@@ -289,7 +289,7 @@ export default function Technology() {
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="text-center max-w-3xl mx-auto mb-20">
               <h2
-                className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-ink"
+                className="h-section-lg mb-6 text-ink"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 Our Core Capabilities
@@ -378,7 +378,7 @@ export default function Technology() {
                     <Shield className="w-4 h-4" /> Specialized Service
                   </div>
                   <h2
-                    className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white leading-tight"
+                    className="h-section-lg mb-6 text-white"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     Cybersecurity & Risk Protection

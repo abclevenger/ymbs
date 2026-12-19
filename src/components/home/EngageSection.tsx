@@ -44,7 +44,7 @@ export default function EngageSection() {
   return (
     <>
       {/* Customer journey — concise 4-step progression */}
-    <section className="section-y bg-white border-t border-zinc-200">
+      <section className="section-y bg-white border-t border-zinc-200">
         <motion.div
           initial="visible"
           animate="visible"
@@ -94,7 +94,7 @@ export default function EngageSection() {
       </section>
 
       {/* Primary engagement — Integrated Fractional Leadership Support */}
-    <section className="section-y bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(212,160,23,0.12),transparent)] pointer-events-none"></div>
         <motion.div
           initial="visible"

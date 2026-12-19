@@ -502,9 +502,7 @@ export default function CyberAssessment() {
       />
       <div className="max-w-3xl w-full">
         <div className="text-center mb-12">
-          <h1 className="h-section mb-4">
-            Cyber Readiness Assessment
-          </h1>
+          <h1 className="h-section mb-4">Cyber Readiness Assessment</h1>
           <p className="text-xl text-muted-foreground">
             Find out where your organization's security posture stands.
           </p>

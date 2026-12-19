@@ -59,7 +59,7 @@ export default function ProblemsSection() {
   return (
     <>
       {/* Problems — concise, growth-oriented */}
-    <section className="section-y bg-dark-section relative overflow-hidden">
+      <section className="section-y bg-dark-section relative overflow-hidden">
         <div className="absolute top-0 left-0 w-[700px] h-[700px] bg-primary/5 rounded-full blur-[140px] -translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
         <motion.div
           initial="visible"
@@ -114,7 +114,7 @@ export default function ProblemsSection() {
       </section>
 
       {/* Proof — concise outcome cards */}
-    <section className="section-y bg-light-section">
+      <section className="section-y bg-light-section">
         <motion.div
           initial="visible"
           animate="visible"

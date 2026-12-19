@@ -506,9 +506,7 @@ export default function TechAssessment() {
       <div className="min-h-[80vh] flex flex-col items-center section-y px-6 bg-muted/30">
         <div className="max-w-3xl w-full">
           <div className="text-center mb-12">
-            <h1 className="h-section mb-4">
-              Technology Assessment
-            </h1>
+            <h1 className="h-section mb-4">Technology Assessment</h1>
             <p className="text-xl text-muted-foreground">
               Find out if your tech stack is helping or hurting your
               organization.

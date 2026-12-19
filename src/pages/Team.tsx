@@ -3,6 +3,7 @@ import { ArrowRight, Linkedin, Scale } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import SEOHead from "@/components/SEOHead";
+import TeamApplicationForm from "@/components/team/TeamApplicationForm";
 
 export default function Team() {
   const team = [
@@ -448,6 +449,84 @@ export default function Team() {
                 decoding="async"
                 className="w-full h-auto max-h-full object-contain"
               />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* JOIN THE TEAM */}
+      <section
+        id="join"
+        className="section-y bg-white border-t border-zinc-200 scroll-mt-24"
+      >
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+            <div>
+              <p className="eyebrow text-primary mb-4">Join the team</p>
+              <h2
+                className="h-section mb-6 text-ink"
+                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              >
+                We add people, not headcount.
+              </h2>
+              <p className="lede text-ink-muted mb-8">
+                YMBS doesn&rsquo;t post job openings. The team stays small on
+                purpose, and when client work calls for expertise we don&rsquo;t
+                hold in-house, we bring in a senior practitioner rather than
+                staff a project. If that describes you, introduce yourself.
+              </p>
+
+              <div className="space-y-5 mb-10">
+                {[
+                  {
+                    title: "You've run the function, not just advised on it",
+                    body: "Operators, technologists, communicators and strategists who have owned the outcome — not consultants who have only recommended one.",
+                  },
+                  {
+                    title: "You'd rather solve the whole problem",
+                    body: "The work crosses departments by design. You're comfortable in a room where operations, technology, communications and leadership are being decided together.",
+                  },
+                  {
+                    title: "You can hold a board and a workflow at once",
+                    body: "Comfortable presenting to a board and reading a process diagram in the same week. Detail matters; so does the room.",
+                  },
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4">
+                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                    <div>
+                      <p className="font-bold text-ink mb-1">{item.title}</p>
+                      <p className="text-ink-muted leading-relaxed">
+                        {item.body}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <p className="text-sm text-ink-muted">
+                Prefer a conversation first?{" "}
+                <Link
+                  to="/contact"
+                  className="text-primary font-bold hover:underline"
+                >
+                  Reach out through the contact page
+                </Link>
+                .
+              </p>
+            </div>
+
+            <div className="card-light p-8 md:p-10">
+              <h3
+                className="h-sub mb-2 text-ink"
+                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              >
+                Introduce yourself
+              </h3>
+              <p className="text-ink-muted mb-8 leading-relaxed">
+                Takes about a minute. A person reads it, and you&rsquo;ll get a
+                straight answer either way.
+              </p>
+              <TeamApplicationForm />
             </div>
           </div>
         </div>

@@ -147,9 +147,7 @@ export default function Insights() {
 
       <section className="bg-dark-section px-6 pb-12 pt-28 text-white">
         <div className="mx-auto max-w-6xl">
-          <p className="eyebrow text-primary">
-            YMBS Knowledge Center
-          </p>
+          <p className="eyebrow text-primary">YMBS Knowledge Center</p>
           <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight md:text-4xl">
             Business Insights &amp; Expert Perspectives
           </h1>

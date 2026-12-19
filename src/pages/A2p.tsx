@@ -2,15 +2,13 @@ import SEOHead from "@/components/SEOHead";
 
 export default function A2p() {
   return (
-    <div className="py-32 px-6 max-w-4xl mx-auto">
+    <div className="section-y-lg px-6 max-w-4xl mx-auto">
       <SEOHead
         title="A2P 10DLC Compliance | YMBS"
         description="How Yellow Mountain Business Solutions uses A2P (Application-to-Person) messaging, including opt-in consent, opt-out procedures, and data privacy."
         canonical="/a2p"
       />
-      <h1 className="h-section mb-8">
-        A2P 10DLC Compliance
-      </h1>
+      <h1 className="h-section mb-8">A2P 10DLC Compliance</h1>
       <div className="prose prose-slate max-w-none text-muted-foreground">
         <h2 className="text-2xl font-bold text-brand-dark mt-8 mb-4">
           Application-to-Person (A2P) Messaging

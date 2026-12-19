@@ -2,15 +2,13 @@ import SEOHead from "@/components/SEOHead";
 
 export default function Accessibility() {
   return (
-    <div className="py-32 px-6 max-w-4xl mx-auto">
+    <div className="section-y-lg px-6 max-w-4xl mx-auto">
       <SEOHead
         title="Accessibility Statement | YMBS"
         description="Yellow Mountain Business Solutions is committed to digital accessibility for people with disabilities and continually improves the user experience for everyone."
         canonical="/accessibility"
       />
-      <h1 className="h-section mb-8">
-        Accessibility Statement
-      </h1>
+      <h1 className="h-section mb-8">Accessibility Statement</h1>
       <div className="prose prose-slate max-w-none text-muted-foreground">
         <p className="mb-4">
           Yellow Mountain Business Solutions is committed to ensuring digital

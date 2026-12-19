@@ -30,7 +30,7 @@ export default function RelatedReading({
 
   return (
     <section
-      className={`py-16 md:py-20 border-t border-border ${
+      className={`section-y-sm border-t border-border ${
         tone === "light" ? "bg-light-section" : "bg-background"
       }`}
     >

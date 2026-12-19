@@ -465,9 +465,7 @@ export default function SeoAssessment() {
       />
       <div className="max-w-3xl w-full">
         <div className="text-center mb-12">
-          <h1 className="h-section mb-4">
-            SEO & Visibility Audit
-          </h1>
+          <h1 className="h-section mb-4">SEO & Visibility Audit</h1>
           <p className="text-xl text-muted-foreground">
             Find out how easy it is for people to find your organization online.
           </p>

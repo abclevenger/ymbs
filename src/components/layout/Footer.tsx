@@ -45,6 +45,14 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={mainSiteHref("/team#join")}
+                  className="hover:text-primary"
+                >
+                  Join the Team
+                </a>
+              </li>
+              <li>
+                <a
                   href={mainSiteHref("/client-results")}
                   className="hover:text-primary"
                 >

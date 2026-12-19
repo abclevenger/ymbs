@@ -186,10 +186,8 @@ export default function Blog() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-24">
-              <h3 className="text-2xl font-bold mb-2 text-ink">
-                No articles found
-              </h3>
+            <div className="text-center section-y">
+              <h3 className="h-sub mb-2 text-ink">No articles found</h3>
               <p className="text-muted-foreground">
                 Try adjusting your search or category filter.
               </p>

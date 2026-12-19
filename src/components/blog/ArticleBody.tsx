@@ -54,11 +54,7 @@ function Table({ block }: { block: Extract<ContentBlock, { type: "table" }> }) {
         <thead>
           <tr className="border-b-2 border-primary/30">
             {block.head.map((cell, i) => (
-              <th
-                key={i}
-                scope="col"
-                className="px-3 py-3 eyebrow text-ink"
-              >
+              <th key={i} scope="col" className="px-3 py-3 eyebrow text-ink">
                 <Inline text={cell} />
               </th>
             ))}
@@ -104,10 +100,7 @@ export function ArticleBody({
           aria-labelledby="article-toc-heading"
           className="rounded-xl border border-zinc-200 bg-zinc-50 px-5 py-4"
         >
-          <h2
-            id="article-toc-heading"
-            className="eyebrow text-ink"
-          >
+          <h2 id="article-toc-heading" className="eyebrow text-ink">
             In this article
           </h2>
           <ol className="mt-3 space-y-1.5">

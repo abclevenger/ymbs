@@ -86,10 +86,7 @@ export default function ClientResults() {
         <section className="section-y bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
-              <h2
-                className="h-section mb-4 text-ink"
-                style={serif}
-              >
+              <h2 className="h-section mb-4 text-ink" style={serif}>
                 Credentials
               </h2>
               <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
@@ -111,10 +108,7 @@ export default function ClientResults() {
         <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
-              <h2
-                className="h-section mb-4 text-ink"
-                style={serif}
-              >
+              <h2 className="h-section mb-4 text-ink" style={serif}>
                 Frameworks & Methodologies
               </h2>
               <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
@@ -136,10 +130,7 @@ export default function ClientResults() {
         <section className="section-y bg-light-section">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
-              <h2
-                className="h-section mb-4 text-ink"
-                style={serif}
-              >
+              <h2 className="h-section mb-4 text-ink" style={serif}>
                 Industry Experience
               </h2>
               <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
@@ -159,10 +150,7 @@ export default function ClientResults() {
         <section className="section-y bg-white border-y border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
-              <h2
-                className="h-section mb-4 text-ink"
-                style={serif}
-              >
+              <h2 className="h-section mb-4 text-ink" style={serif}>
                 What a YMBS Engagement Produces
               </h2>
               <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
@@ -262,10 +250,7 @@ export default function ClientResults() {
           <section className="section-y bg-white border-y border-zinc-200">
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
-                <h2
-                  className="h-section mb-4 text-ink"
-                  style={serif}
-                >
+                <h2 className="h-section mb-4 text-ink" style={serif}>
                   The Kind of Change We Work Toward
                 </h2>
                 <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
@@ -289,10 +274,7 @@ export default function ClientResults() {
           <section className="section-y bg-light-section">
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
-                <h2
-                  className="h-section mb-4 text-ink"
-                  style={serif}
-                >
+                <h2 className="h-section mb-4 text-ink" style={serif}>
                   Measurable Outcomes
                 </h2>
                 <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
@@ -314,10 +296,7 @@ export default function ClientResults() {
           <section className="section-y bg-white border-y border-zinc-200">
             <div className="max-w-5xl mx-auto px-6">
               <div className="text-center mb-12">
-                <h2
-                  className="h-section mb-4 text-ink"
-                  style={serif}
-                >
+                <h2 className="h-section mb-4 text-ink" style={serif}>
                   What Clients Say
                 </h2>
                 <p className="text-lg text-zinc-600 max-w-2xl mx-auto">

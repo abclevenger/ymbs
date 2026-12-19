@@ -227,7 +227,7 @@ export default function Sitemap() {
   ];
 
   return (
-    <div className="py-24 px-6 max-w-5xl mx-auto min-h-[80vh]">
+    <div className="section-y px-6 max-w-5xl mx-auto min-h-[80vh]">
       <SEOHead
         title="Sitemap | YMBS"
         description="Complete sitemap of Yellow Mountain Business Solutions—operations, technology, communications, leadership, assessments, and company pages."

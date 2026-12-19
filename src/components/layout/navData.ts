@@ -164,6 +164,7 @@ export const howWeWork = [
 
 export const aboutLinks = [
   { title: "Team", href: "/team" },
+  { title: "Join the Team", href: "/team#join" },
   { title: "Experience & Deliverables", href: "/client-results" },
   { title: "Company Profile", href: "/company-profile" },
   { title: "SCALE™ Methodology", href: "/scale" },

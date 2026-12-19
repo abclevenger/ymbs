@@ -36,9 +36,9 @@ export default function PortfolioProject({ slug }: { slug: string }) {
           canonical="/portfolio"
           noIndex
         />
-        <div className="min-h-[60vh] flex items-center justify-center px-6 py-32">
+        <div className="min-h-[60vh] flex items-center justify-center px-6 section-y-lg">
           <div className="max-w-lg text-center">
-            <h1 className="text-3xl font-bold text-zinc-900 mb-4" style={serif}>
+            <h1 className="h-section text-zinc-900 mb-4" style={serif}>
               This project isn&apos;t published.
             </h1>
             <p className="text-zinc-600 mb-8">
@@ -235,10 +235,7 @@ export default function PortfolioProject({ slug }: { slug: string }) {
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-4">
               Measurements
             </p>
-            <h2
-              className="h-sub text-ink mb-4"
-              style={serif}
-            >
+            <h2 className="h-sub text-ink mb-4" style={serif}>
               What was measured, and how
             </h2>
             <p className="text-zinc-600 mb-8 max-w-2xl">

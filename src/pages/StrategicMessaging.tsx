@@ -219,9 +219,7 @@ export default function StrategicMessaging() {
           className="max-w-7xl mx-auto px-6"
         >
           <motion.div variants={fadeUp} className="max-w-3xl mb-14">
-            <p className="eyebrow text-primary mb-4">
-              The work
-            </p>
+            <p className="eyebrow text-primary mb-4">The work</p>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-5">
               Four questions that decide whether your message holds
             </h2>
@@ -264,9 +262,7 @@ export default function StrategicMessaging() {
           className="max-w-7xl mx-auto px-6"
         >
           <motion.div variants={fadeUp} className="max-w-3xl mb-14">
-            <p className="eyebrow text-primary mb-4">
-              Two ways to engage
-            </p>
+            <p className="eyebrow text-primary mb-4">Two ways to engage</p>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-5">
               Standalone messaging work, or part of a website rebuild
             </h2>
@@ -279,9 +275,7 @@ export default function StrategicMessaging() {
 
           <div className="grid lg:grid-cols-2 gap-6">
             <motion.div variants={fadeUp} className="card-light p-8 md:p-10">
-              <p className="eyebrow text-primary mb-3">
-                Option one
-              </p>
+              <p className="eyebrow text-primary mb-3">Option one</p>
               <h3 className="text-2xl font-bold text-foreground mb-4">
                 Strategic messaging as its own engagement
               </h3>
@@ -307,9 +301,7 @@ export default function StrategicMessaging() {
             </motion.div>
 
             <motion.div variants={fadeUp} className="card-light p-8 md:p-10">
-              <p className="eyebrow text-primary mb-3">
-                Option two
-              </p>
+              <p className="eyebrow text-primary mb-3">Option two</p>
               <h3 className="text-2xl font-bold text-foreground mb-4">
                 Messaging inside a YMBS website rebuild
               </h3>
@@ -348,9 +340,7 @@ export default function StrategicMessaging() {
           className="max-w-7xl mx-auto px-6"
         >
           <motion.div variants={fadeUp} className="max-w-3xl mb-14">
-            <p className="eyebrow text-primary mb-4">
-              Working together
-            </p>
+            <p className="eyebrow text-primary mb-4">Working together</p>
             <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-5">
               How Michelle works with the YMBS website team
             </h2>
@@ -374,9 +364,7 @@ export default function StrategicMessaging() {
                   <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                     <step.icon className="w-4 h-4 text-primary" />
                   </div>
-                  <span className="eyebrow text-primary">
-                    Step {step.step}
-                  </span>
+                  <span className="eyebrow text-primary">Step {step.step}</span>
                 </div>
                 <h3 className="text-lg font-bold text-foreground mb-2">
                   {step.title}
@@ -480,9 +468,7 @@ export default function StrategicMessaging() {
         >
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
             <motion.div variants={fadeUp}>
-              <p className="eyebrow text-primary mb-4">
-                Background
-              </p>
+              <p className="eyebrow text-primary mb-4">Background</p>
               <h2 className="h-section text-foreground tracking-tight mb-5">
                 Who you would be working with
               </h2>
@@ -514,9 +500,7 @@ export default function StrategicMessaging() {
             </motion.div>
 
             <motion.div variants={fadeUp}>
-              <p className="eyebrow text-primary mb-4">
-                Related
-              </p>
+              <p className="eyebrow text-primary mb-4">Related</p>
               <h2 className="h-section text-foreground tracking-tight mb-6">
                 Where this fits in the rest of YMBS
               </h2>

@@ -275,11 +275,11 @@ export default function Support() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="py-20"
+              className="section-y"
             >
               <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center mb-12">
-                  <h2 className="text-3xl font-bold mb-4">
+                  <h2 className="h-section mb-4">
                     What do you need help with?
                   </h2>
                   <p className="text-muted-foreground">

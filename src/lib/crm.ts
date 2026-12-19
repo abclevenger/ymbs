@@ -81,6 +81,10 @@ export const CRM_FIELDS = {
   supportUsersAffected: "contact.support_users_affected", // REQUIRES_CRM_FIELD_CONFIRMATION
   supportRevenueImpact: "contact.support_revenue_impact", // REQUIRES_CRM_FIELD_CONFIRMATION
   supportAttachments: "contact.support_attachments", // REQUIRES_CRM_FIELD_CONFIRMATION
+
+  // Team application — registered custom fields (IDs from CRM location Qox9LgP4rnP1Zvis428l)
+  teamApplicationExpertise: "UzzFnkOMeaEr1G71dXNt",
+  teamApplicationPortfolio: "fPdClJ1Xw5xGsAWu6p6r",
 } as const;
 
 // ---------------------------------------------------------------------------

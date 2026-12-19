@@ -112,10 +112,7 @@ export default function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             <p className="text-primary font-bold tracking-wider uppercase text-sm mb-4">
               Case Study
             </p>
-            <h1
-              className="h-page mb-6 text-balance"
-              style={serif}
-            >
+            <h1 className="h-page mb-6 text-balance" style={serif}>
               {data.title}
             </h1>
             <div className="flex flex-wrap gap-2">

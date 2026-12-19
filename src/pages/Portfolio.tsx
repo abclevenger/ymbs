@@ -199,10 +199,7 @@ export default function Portfolio() {
         {/* WHERE TO GO NEXT */}
         <section className="section-y bg-white border-t border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
-            <h2
-              className="h-section mb-4 text-ink text-center"
-              style={serif}
-            >
+            <h2 className="h-section mb-4 text-ink text-center" style={serif}>
               Prefer the detail behind the work?
             </h2>
             <p className="text-lg text-zinc-600 text-center max-w-2xl mx-auto mb-10">
@@ -261,10 +258,7 @@ export default function Portfolio() {
         <section className="section-y bg-dark-section relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(212,160,23,0.1),transparent)]" />
           <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
-            <h2
-              className="h-section mb-6 text-white"
-              style={serif}
-            >
+            <h2 className="h-section mb-6 text-white" style={serif}>
               Ready to modernize your own site?
             </h2>
             <p className="text-lg text-white/70 mb-10 text-balance">

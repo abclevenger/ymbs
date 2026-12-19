@@ -24,9 +24,7 @@ export default function CommunicationsScorecard() {
     >
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-3xl mb-10">
-          <p className="eyebrow text-primary mb-4">
-            Measurement
-          </p>
+          <p className="eyebrow text-primary mb-4">Measurement</p>
           <h2
             id="communications-scorecard-heading"
             className="h-section text-foreground mb-5 leading-tight"
