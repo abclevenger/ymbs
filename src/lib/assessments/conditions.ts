@@ -8,10 +8,15 @@ export function isAnswered(value: AnswerValue | undefined): boolean {
   return true;
 }
 
-export function evaluateCondition(condition: Condition | undefined, answers: AnswerMap): boolean {
+export function evaluateCondition(
+  condition: Condition | undefined,
+  answers: AnswerMap,
+): boolean {
   if (!condition) return true;
-  if ("all" in condition) return condition.all.every((c) => evaluateCondition(c, answers));
-  if ("any" in condition) return condition.any.some((c) => evaluateCondition(c, answers));
+  if ("all" in condition)
+    return condition.all.every((c) => evaluateCondition(c, answers));
+  if ("any" in condition)
+    return condition.any.some((c) => evaluateCondition(c, answers));
   const value = answers[condition.question];
   if ("equals" in condition) return value === condition.equals;
   if ("includes" in condition) {
@@ -19,7 +24,8 @@ export function evaluateCondition(condition: Condition | undefined, answers: Ans
     return value === condition.includes;
   }
   if ("oneOf" in condition) {
-    if (Array.isArray(value)) return value.some((v) => condition.oneOf.includes(v));
+    if (Array.isArray(value))
+      return value.some((v) => condition.oneOf.includes(v));
     return typeof value === "string" && condition.oneOf.includes(value);
   }
   return true;

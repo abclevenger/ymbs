@@ -49,7 +49,10 @@ function read(assessmentId: string): AssessmentDraft | null {
   }
 }
 
-export function loadDraft(assessmentId: string, version: string): AssessmentDraft | null {
+export function loadDraft(
+  assessmentId: string,
+  version: string,
+): AssessmentDraft | null {
   const draft = read(assessmentId);
   if (!draft) return null;
   // A template version change invalidates the draft rather than silently
@@ -62,10 +65,16 @@ export function loadDraft(assessmentId: string, version: string): AssessmentDraf
 }
 
 export function saveDraft(draft: AssessmentDraft): void {
-  const payload: AssessmentDraft = { ...draft, updatedAt: new Date().toISOString() };
+  const payload: AssessmentDraft = {
+    ...draft,
+    updatedAt: new Date().toISOString(),
+  };
   memory.set(draft.assessmentId, payload);
   try {
-    window.sessionStorage.setItem(keyFor(draft.assessmentId), JSON.stringify(payload));
+    window.sessionStorage.setItem(
+      keyFor(draft.assessmentId),
+      JSON.stringify(payload),
+    );
   } catch {
     /* storage unavailable — memory draft still works for this tab */
   }

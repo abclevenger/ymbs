@@ -79,6 +79,10 @@ export interface Section {
   summary: string;
 }
 
+/** Aliases used by the domain content modules. */
+export type AssessmentQuestion = Question;
+export type AssessmentSection = Section;
+
 export type RuleCondition =
   | { kind: "flags"; flags: string[] }
   | { kind: "answer"; question: string; oneOf: string[] }

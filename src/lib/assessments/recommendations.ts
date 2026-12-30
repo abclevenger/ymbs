@@ -48,29 +48,47 @@ function ruleMatches(
       break;
     }
     case "answer": {
-      const question = definition.questions.find((q) => q.id === condition.question);
+      const question = definition.questions.find(
+        (q) => q.id === condition.question,
+      );
       if (!question || !isAnswered(answers[question.id])) break;
-      if (evaluateCondition({ question: condition.question, oneOf: condition.oneOf }, answers)) {
+      if (
+        evaluateCondition(
+          { question: condition.question, oneOf: condition.oneOf },
+          answers,
+        )
+      ) {
         because.push(question.prompt);
       }
       break;
     }
     case "sectionBelow": {
-      const domain = result.domainScores.find((d) => d.sectionId === condition.section);
-      if (domain?.percent !== null && domain?.percent !== undefined && domain.percent < condition.percent) {
+      const domain = result.domainScores.find(
+        (d) => d.sectionId === condition.section,
+      );
+      if (
+        domain?.percent !== null &&
+        domain?.percent !== undefined &&
+        domain.percent < condition.percent
+      ) {
         because.push(`${domain.title} scored ${domain.percent} of 100`);
       }
       break;
     }
     case "overallBelow": {
-      if (result.overallPercent !== null && result.overallPercent < condition.percent) {
+      if (
+        result.overallPercent !== null &&
+        result.overallPercent < condition.percent
+      ) {
         because.push(`Overall maturity scored ${result.overallPercent} of 100`);
       }
       break;
     }
     case "confidenceBelow": {
       if (result.confidencePercent < condition.percent) {
-        because.push(`${result.confidencePercent}% of applicable questions had a definite answer`);
+        because.push(
+          `${result.confidencePercent}% of applicable questions had a definite answer`,
+        );
       }
       break;
     }
@@ -113,7 +131,9 @@ export function resolveRecommendations(
     });
   }
 
-  return recommendations.sort((a, b) => priorityRank[a.priority] - priorityRank[b.priority]);
+  return recommendations.sort(
+    (a, b) => priorityRank[a.priority] - priorityRank[b.priority],
+  );
 }
 
 /** Rules whose questions never appeared in the report (for coverage auditing). */
@@ -139,7 +159,11 @@ export function summarizeConcerns(result: AssessmentResult): ConcernSummary[] {
     const key = `${hit.flag}|${hit.questionId}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ severity: hit.severity, flag: hit.flag, prompt: hit.questionPrompt });
+    out.push({
+      severity: hit.severity,
+      flag: hit.flag,
+      prompt: hit.questionPrompt,
+    });
   }
   return out;
 }

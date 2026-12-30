@@ -53,7 +53,10 @@ export function visibleQuestions(
   });
 }
 
-function selectedOptions(question: Question, value: AnswerMap[string]): QuestionOption[] {
+function selectedOptions(
+  question: Question,
+  value: AnswerMap[string],
+): QuestionOption[] {
   if (!question.options) return [];
   if (Array.isArray(value)) {
     return question.options.filter((o) => value.includes(o.value));
@@ -72,7 +75,10 @@ function isUnknown(selected: QuestionOption[]): boolean {
   return selected.length > 0 && selected.every((o) => o.unknown);
 }
 
-function questionScore(question: Question, value: AnswerMap[string]): number | null {
+function questionScore(
+  question: Question,
+  value: AnswerMap[string],
+): number | null {
   if (question.kind === "number") {
     if (typeof value !== "number" || Number.isNaN(value)) return null;
     // Budget-banded or quantity questions carry no maturity score.
@@ -162,7 +168,10 @@ export function scoreAssessment(
     const weight = question.weight ?? 1;
 
     if (score !== null) {
-      const entry = domainWorth.get(question.section) ?? { total: 0, scored: 0 };
+      const entry = domainWorth.get(question.section) ?? {
+        total: 0,
+        scored: 0,
+      };
       entry.total += MAX_SCORE * weight;
       entry.scored += score * weight;
       domainWorth.set(question.section, entry);
@@ -174,13 +183,19 @@ export function scoreAssessment(
 
   for (const domain of domainScores) {
     const entry = domainWorth.get(domain.sectionId);
-    domain.percent = entry && entry.total > 0 ? Math.round((entry.scored / entry.total) * 100) : null;
+    domain.percent =
+      entry && entry.total > 0
+        ? Math.round((entry.scored / entry.total) * 100)
+        : null;
   }
 
-  const overallPercent = worthTotal > 0 ? Math.round((worthScored / worthTotal) * 100) : null;
+  const overallPercent =
+    worthTotal > 0 ? Math.round((worthScored / worthTotal) * 100) : null;
   const knownAnswered = applicableCount - unknownCount;
   const confidencePercent =
-    applicableCount > 0 ? Math.round((knownAnswered / applicableCount) * 100) : 0;
+    applicableCount > 0
+      ? Math.round((knownAnswered / applicableCount) * 100)
+      : 0;
 
   const complete = questions.every((q) => isAnswered(answers[q.id]));
 
@@ -213,5 +228,7 @@ export const severityRank: Record<Severity, number> = {
 };
 
 export function sortFlags(flags: FlagHit[]): FlagHit[] {
-  return [...flags].sort((a, b) => severityRank[a.severity] - severityRank[b.severity]);
+  return [...flags].sort(
+    (a, b) => severityRank[a.severity] - severityRank[b.severity],
+  );
 }
