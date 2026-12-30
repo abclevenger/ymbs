@@ -1,32 +1,30 @@
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, ClipboardList } from "lucide-react";
 import { Link } from "react-router-dom";
-import { motion, Variants } from "framer-motion";
+import { ArrowRight, ClipboardList } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { track, initScrollDepthTracking } from "@/lib/analytics";
 import SEOHead from "@/components/SEOHead";
-import SymptomRouter from "@/components/assessments/SymptomRouter";
-import AssessmentCatalog from "@/components/assessments/AssessmentCatalog";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { DiagnosticRouter } from "@/components/assessments/DiagnosticRouter";
+import { ScaleFlagship } from "@/components/assessments/ScaleFlagship";
+import { DisciplineGrid } from "@/components/assessments/DisciplineGrid";
 
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
-const staggerContainer: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
+const TITLE = "Assessments — Find What's Holding Your Business Back | YMBS";
+const DESCRIPTION =
+  "Guided business assessments across operations, technology, communications and leadership. Find the real constraint, see a preliminary score, and get a practical next step.";
 
 /**
- * Central Assessments Hub — /assessments
- * Positioned around: "You know something isn't working. You may not know where
- * the real problem is." Routes visitors from a symptom to the right assessment
- * or consultation across the four YMBS disciplines.
+ * Assessments Hub — /assessments
+ *
+ * Structure, top to bottom:
+ *   1. Compact hero — one promise, two CTAs (Get Clarity, then SCALE™).
+ *   2. Diagnostic router — multi-select symptoms → deterministic recommendation.
+ *   3. SCALE™ flagship — full width, because it reads the whole organization.
+ *   4. Four disciplines in a 2×2 grid — live assessments, consultations, and
+ *      what is genuinely not built yet, labelled as such.
+ *
+ * The page is a router, not a directory: every path leads to a real tool or a
+ * real conversation, and nothing unfinished is presented as available.
  */
 export default function AssessmentsHub() {
   useEffect(() => {
@@ -36,138 +34,103 @@ export default function AssessmentsHub() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <SEOHead
-        title="Assessments — Find the Real Problem | YMBS"
-        description="Start with a diagnostic. YMBS assessments help you find what's actually holding your organization back across operations, technology, communications, and leadership."
+        title={TITLE}
+        description={DESCRIPTION}
         canonical="/assessments"
         schemaJson={{
           "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: "YMBS Assessments — Find the Real Problem",
-          description:
-            "Start with a diagnostic. YMBS assessments help you find what's actually holding your organization back across operations, technology, communications, and leadership.",
+          "@type": "CollectionPage",
+          name: "YMBS Business Assessments",
+          description: DESCRIPTION,
           url: "https://ymbs.pro/assessments",
         }}
       />
-      {/* Hero */}
-      <section className="relative pt-36 pb-28 md:pt-44 md:pb-32 flex items-center justify-center text-center px-6 overflow-hidden bg-dark-section">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(252,223,2,0.12),transparent)]"></div>
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="relative z-10 max-w-3xl mx-auto text-white"
-        >
-          <motion.div
-            variants={fadeUp}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8"
-          >
-            <ClipboardList className="w-4 h-4 text-primary" />
-            <span className="text-xs font-bold tracking-widest uppercase text-zinc-300">
-              Start with a diagnostic
-            </span>
-          </motion.div>
-          <motion.h1
-            variants={fadeUp}
-            className="text-4xl md:text-6xl font-bold mb-6 leading-[1.05] tracking-tight"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-          >
-            You know something isn&rsquo;t working.
-            <br />
-            You may not know where the real problem is.
-          </motion.h1>
-          <motion.p
-            variants={fadeUp}
-            className="text-lg md:text-xl text-zinc-300 mb-10 max-w-2xl mx-auto leading-relaxed"
-          >
-            Organizational issues rarely live in one department. Technology
-            affects operations. Operations affect communications. Communications
-            affect leadership. Start with a diagnostic that looks across all
-            four&mdash;then take the right next step.
-          </motion.p>
-          <motion.div
-            variants={fadeUp}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <Link to="/scale/assessment">
-              <Button
-                className="btn-glow bg-primary text-black hover:bg-primary/90 font-bold text-base px-10 h-14 rounded-full transition-all duration-300 hover:-translate-y-1"
-                onClick={() => track.assessmentStarted("Organizational")}
-              >
-                Take the SCALE&trade; Assessment{" "}
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
-            <Link to="/contact">
-              <Button
-                variant="outline"
-                className="bg-white/5 border-white/15 text-white hover:bg-white/10 font-semibold text-base px-10 h-14 rounded-full transition-all duration-300 backdrop-blur-md"
-              >
-                Get Clarity
-              </Button>
-            </Link>
-          </motion.div>
-        </motion.div>
-      </section>
 
-      {/* Symptom routing */}
-      <section className="section-y md:section-y bg-light-section">
-        <SymptomRouter />
-      </section>
+      {/* Compact hero — deliberately short so the diagnostic is above the fold. */}
+      <section className="relative overflow-hidden bg-dark-section px-6 pb-12 pt-28 text-white md:pb-14 md:pt-32">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(252,223,2,0.12),transparent)]"
+        />
+        <div className="relative z-10 mx-auto max-w-4xl">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Assessments", href: "/assessments" },
+            ]}
+            className="mb-5"
+          />
 
-      {/* Assessment catalog by discipline */}
-      <section className="section-y md:section-y bg-white border-t border-zinc-100">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-14">
-            <h2
-              className="h-section mb-4 text-ink tracking-tight"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            >
-              Assessments by discipline
-            </h2>
-            <p className="text-lg text-zinc-600 max-w-2xl mx-auto leading-relaxed">
-              Live, self-serve assessments where they exist. A guided
-              consultation where a tool doesn&rsquo;t yet&mdash;never a fake
-              quiz.
-            </p>
-          </div>
-          <AssessmentCatalog />
-        </div>
-      </section>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-white/80">
+            <ClipboardList aria-hidden="true" className="h-4 w-4 text-primary" />
+            Business assessments
+          </span>
 
-      {/* Closing CTA */}
-      <section className="section-y bg-dark-section relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(252,223,2,0.15),transparent)]"></div>
-        <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
-          <h2
-            className="h-section mb-6 text-white"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-          >
-            Not sure which one to take?
-          </h2>
-          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-            The SCALE&trade; Assessment is the place to start. It looks across
-            all four disciplines and tells you where to focus first.
+          <h1 className="mt-4 max-w-3xl font-display text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl">
+            Find What&rsquo;s Holding Your Business Back.
+          </h1>
+
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80">
+            Guided assessments across operations, technology, communications and
+            leadership. Each one names the constraint, gives you a preliminary
+            score, and points at the next practical step — without a sales call
+            first.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/scale/assessment">
-              <Button className="btn-glow bg-primary text-black hover:bg-primary/90 font-bold px-10 h-14 text-base rounded-full transition-all hover:-translate-y-1">
-                Take the SCALE&trade; Assessment{" "}
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
-            <Link to="/contact">
-              <Button
-                variant="outline"
-                className="bg-white/5 border-white/15 text-white hover:bg-white/10 font-bold px-10 h-14 text-base rounded-full transition-all backdrop-blur-md"
-              >
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg">
+              <Link to="/contact">
                 Get Clarity
-              </Button>
-            </Link>
+                <ArrowRight aria-hidden="true" className="ml-1.5 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline-light">
+              <Link to="/scale/assessment">Take the SCALE™ Assessment</Link>
+            </Button>
           </div>
         </div>
       </section>
+
+      <main className="flex-1 bg-background px-6 pb-20 pt-10">
+        <div className="mx-auto max-w-6xl space-y-12">
+          <DiagnosticRouter />
+          <ScaleFlagship />
+          <DisciplineGrid />
+
+          <section
+            aria-labelledby="assessments-next-heading"
+            className="rounded-2xl border border-border bg-muted/40 p-6 sm:p-8"
+          >
+            <h2
+              id="assessments-next-heading"
+              className="font-display text-xl font-semibold text-foreground"
+            >
+              Not sure which one applies?
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              That is the normal case. Start with the diagnostic above, or take
+              the SCALE™ assessment — it reads all five pillars at once and is
+              the right first step when the symptoms cross disciplines.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <Button asChild>
+                <Link to="/contact">
+                  Get Clarity
+                  <ArrowRight aria-hidden="true" className="ml-1.5 h-4 w-4" />
+                </Link>
+              </Button>
+              <Link
+                to="/scale"
+                className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+              >
+                How the SCALE™ framework works
+              </Link>
+            </div>
+          </section>
+        </div>
+      </main>
     </div>
   );
 }
