@@ -17,7 +17,12 @@ import { captureAttribution } from "@/lib/attribution";
 import { submitLead, CRM_FIELDS } from "@/lib/crm";
 import { TrustSignals } from "@/components/TrustSignals";
 import SEOHead from "@/components/SEOHead";
-import { NEEDS_OPTIONS, NEEDS_IDS } from "@/components/contact/needsOptions";
+import {
+  NEEDS_IDS,
+  PRIMARY_NEEDS,
+  SECONDARY_NEEDS,
+} from "@/components/contact/needsOptions";
+import NeedCard from "@/components/contact/NeedCard";
 import { resolvePreselectedNeed } from "@/lib/contactPreselect";
 import WhatHappensSection from "@/components/contact/WhatHappensSection";
 import ContactTrustBar from "@/components/contact/ContactTrustBar";
@@ -45,9 +50,6 @@ export default function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
-  // Shared with /contact?service=<slug> preselection so the visible options and
-  // the accepted slugs can never drift apart.
-  const needsOptions = NEEDS_OPTIONS;
   const [searchParams] = useSearchParams();
 
   // /contact?service=strategic-messaging preselects that area of help. Missing or
@@ -350,47 +352,42 @@ export default function Contact() {
                           )}
                         </div>
 
-                        <div className="grid sm:grid-cols-2 gap-4">
-                          {needsOptions.map((need) => {
-                            const isSelected = selectedNeeds.includes(need.id);
-                            return (
-                              <div
+                        <fieldset>
+                          <legend className="mb-3 text-sm font-bold uppercase tracking-widest text-brand-dark">
+                            Primary area
+                          </legend>
+                          <div className="grid gap-3 sm:grid-cols-2">
+                            {PRIMARY_NEEDS.map((need) => (
+                              <NeedCard
                                 key={need.id}
-                                onClick={() => toggleNeed(need.id)}
-                                role="checkbox"
-                                aria-checked={isSelected}
-                                tabIndex={0}
-                                onKeyDown={(e) => {
-                                  if (e.key === "Enter" || e.key === " ") {
-                                    e.preventDefault();
-                                    toggleNeed(need.id);
-                                  }
-                                }}
-                                className={`cursor-pointer p-6 rounded-xl border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
-                                  isSelected
-                                    ? "border-primary bg-primary/5 shadow-sm"
-                                    : "border-border hover:border-primary/50 hover:bg-muted/50"
-                                }`}
-                              >
-                                <div className="flex justify-between items-start mb-2">
-                                  <h4 className="font-bold text-lg text-brand-dark">
-                                    {need.label}
-                                  </h4>
-                                  <div
-                                    className={`w-5 h-5 rounded-full border flex items-center justify-center mt-0.5 ${isSelected ? "border-primary bg-primary" : "border-muted-foreground"}`}
-                                  >
-                                    {isSelected && (
-                                      <CheckCircle2 className="w-3 h-3 text-brand-dark" />
-                                    )}
-                                  </div>
-                                </div>
-                                <p className="text-sm text-muted-foreground">
-                                  {need.desc}
-                                </p>
-                              </div>
-                            );
-                          })}
-                        </div>
+                                need={need}
+                                isSelected={selectedNeeds.includes(need.id)}
+                                onToggle={toggleNeed}
+                              />
+                            ))}
+                          </div>
+                        </fieldset>
+
+                        <fieldset>
+                          <legend className="mb-1 text-sm font-bold uppercase tracking-widest text-brand-dark">
+                            Specific interests
+                          </legend>
+                          <p className="mb-3 text-sm text-muted-foreground">
+                            Optional — pick anything that applies. These sit
+                            under the primary area rather than replacing it.
+                          </p>
+                          <div className="grid gap-3 sm:grid-cols-2">
+                            {SECONDARY_NEEDS.map((need) => (
+                              <NeedCard
+                                key={need.id}
+                                need={need}
+                                compact
+                                isSelected={selectedNeeds.includes(need.id)}
+                                onToggle={toggleNeed}
+                              />
+                            ))}
+                          </div>
+                        </fieldset>
 
                         <div className="pt-6 flex justify-end">
                           <Button
