@@ -80,7 +80,7 @@ export default function AssessmentCatalog() {
                         }
                       >
                         {item.cta}{" "}
-                        <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-[250ms] ease-out group-hover/card:translate-x-1 group-focus-within/card:translate-x-1" />
+                        <ArrowRight className="ml-2 w-4 h-4 transition-transform [transition-duration:250ms] ease-out group-hover/card:translate-x-1 group-focus-within/card:translate-x-1" />
                       </Button>
                     </Link>
                   ) : (
@@ -90,7 +90,7 @@ export default function AssessmentCatalog() {
                         className="w-full font-bold rounded-full border-zinc-300 text-ink hover:border-primary/40 hover:text-primary transition-all"
                       >
                         {item.cta}{" "}
-                        <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-[250ms] ease-out group-hover/card:translate-x-1 group-focus-within/card:translate-x-1" />
+                        <ArrowRight className="ml-2 w-4 h-4 transition-transform [transition-duration:250ms] ease-out group-hover/card:translate-x-1 group-focus-within/card:translate-x-1" />
                       </Button>
                     </Link>
                   )}

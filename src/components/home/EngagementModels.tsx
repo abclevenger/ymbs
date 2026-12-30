@@ -174,7 +174,7 @@ export default function EngagementModels() {
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-primary underline-offset-4 decoration-2 group-hover/card:underline group-focus-within/card:underline"
                   >
                     {m.cta.label}
-                    <ArrowRight className="w-4 h-4 transition-transform duration-[250ms] ease-out group-hover/card:translate-x-1 group-focus-within/card:translate-x-1" />
+                    <ArrowRight className="w-4 h-4 transition-transform [transition-duration:250ms] ease-out group-hover/card:translate-x-1 group-focus-within/card:translate-x-1" />
                   </Link>
                 </div>
               </div>

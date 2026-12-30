@@ -26,11 +26,23 @@ const hero = readFileSync(
 );
 const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
 
+/**
+ * Every match of `re` in `source`, as plain strings.
+ *
+ * `source.match(re) ?? []` types as `RegExpMatchArray | never[]`, and calling
+ * `.filter()` on that union resolves to the `never[]` signature — so the
+ * callback parameter is `never` and `.endsWith()` / `.includes()` stop
+ * type-checking. `Array.from(matchAll(...))` is unambiguously `string[]`.
+ */
+const matches = (source: string, re: RegExp): string[] =>
+  Array.from(source.matchAll(re), (m) => m[0]);
+
 /** Every hero asset URL in a source file, in order. */
-const heroUrls = (source: string) =>
-  source.match(
+const heroUrls = (source: string): string[] =>
+  matches(
+    source,
     /https:\/\/files\.leadconnectorhq\.com\/file\/[a-f0-9]+\/[a-z0-9-]+\.(?:jpg|webp)/g,
-  ) ?? [];
+  );
 
 const webpUrls = heroUrls(hero).filter((url) => url.endsWith(".webp"));
 const jpgUrls = heroUrls(hero).filter((url) => url.endsWith(".jpg"));
@@ -78,7 +90,7 @@ describe("hero critical CSS", () => {
   });
 
   it("offers WebP first and a JPEG fallback at every breakpoint", () => {
-    const sources = hero.match(/<source[\s\S]*?\/>/g) ?? [];
+    const sources = matches(hero, /<source[\s\S]*?\/>/g);
     // Mobile and tablet each declare a WebP and a JPEG source. Desktop needs
     // only the WebP source: the <img src> below is the desktop JPEG fallback
     // and the default for any browser that matches no media query.
@@ -144,7 +156,7 @@ describe("hero critical CSS", () => {
   });
 
   it("preloads exactly the file each breakpoint selects", () => {
-    const preloads = html.match(/<link[^>]*rel="preload"[^>]*>/g) ?? [];
+    const preloads = matches(html, /<link[^>]*rel="preload"[^>]*>/g);
     const imagePreloads = preloads.filter((tag) => tag.includes('as="image"'));
     expect(imagePreloads.length).toBe(3);
 

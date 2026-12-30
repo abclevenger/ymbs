@@ -117,7 +117,10 @@ export function DiagnosticRouter() {
                   <Button asChild size="sm">
                     <Link to={diagnosis.primary.href}>
                       {diagnosis.primary.cta}
-                      <ArrowRight aria-hidden="true" className="ml-1.5 h-4 w-4" />
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="ml-1.5 h-4 w-4"
+                      />
                     </Link>
                   </Button>
                   <button
@@ -146,7 +149,10 @@ export function DiagnosticRouter() {
                     >
                       {rec.name}
                     </Link>
-                    <span className="text-muted-foreground"> — {rec.reason}</span>
+                    <span className="text-muted-foreground">
+                      {" "}
+                      — {rec.reason}
+                    </span>
                   </li>
                 ))}
               </ul>

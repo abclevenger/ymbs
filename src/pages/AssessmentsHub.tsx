@@ -4,12 +4,11 @@ import { ArrowRight, ClipboardList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { track, initScrollDepthTracking } from "@/lib/analytics";
 import SEOHead from "@/components/SEOHead";
-import Breadcrumbs from "@/components/Breadcrumbs";
 import { DiagnosticRouter } from "@/components/assessments/DiagnosticRouter";
 import { ScaleFlagship } from "@/components/assessments/ScaleFlagship";
 import { DisciplineGrid } from "@/components/assessments/DisciplineGrid";
 
-const TITLE = "Assessments — Find What's Holding Your Business Back | YMBS";
+const TITLE = "Business Assessments | Find What's Holding You Back — YMBS";
 const DESCRIPTION =
   "Guided business assessments across operations, technology, communications and leadership. Find the real constraint, see a preliminary score, and get a practical next step.";
 
@@ -25,6 +24,11 @@ const DESCRIPTION =
  *
  * The page is a router, not a directory: every path leads to a real tool or a
  * real conversation, and nothing unfinished is presented as available.
+ *
+ * Two import rules that have broken this file before:
+ *   - `Breadcrumbs` is a NAMED export (`{ Breadcrumbs }`), not a default.
+ *   - Dark-section CTAs use `variant="onDark"`; there is no `outline-light`
+ *     variant, and `outline` resolves to a cream surface that hides white text.
  */
 export default function AssessmentsHub() {
   useEffect(() => {
@@ -55,16 +59,11 @@ export default function AssessmentsHub() {
           className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(252,223,2,0.12),transparent)]"
         />
         <div className="relative z-10 mx-auto max-w-4xl">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Assessments", href: "/assessments" },
-            ]}
-            className="mb-5"
-          />
-
           <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-white/80">
-            <ClipboardList aria-hidden="true" className="h-4 w-4 text-primary" />
+            <ClipboardList
+              aria-hidden="true"
+              className="h-4 w-4 text-primary"
+            />
             Business assessments
           </span>
 
@@ -86,7 +85,7 @@ export default function AssessmentsHub() {
                 <ArrowRight aria-hidden="true" className="ml-1.5 h-4 w-4" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline-light">
+            <Button asChild size="lg" variant="dark-outline">
               <Link to="/scale/assessment">Take the SCALE™ Assessment</Link>
             </Button>
           </div>

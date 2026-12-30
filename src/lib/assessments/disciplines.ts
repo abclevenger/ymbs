@@ -22,10 +22,7 @@ import { APPROVED_SERVICES } from "@/lib/commercialServices";
 import { getPractice } from "./registry";
 
 export type DisciplineId =
-  | "operations"
-  | "technology"
-  | "communications"
-  | "leadership";
+  "operations" | "technology" | "communications" | "leadership";
 
 export type OfferingKind = "live" | "consultation" | "in-development";
 
@@ -108,7 +105,10 @@ export const DISCIPLINES: Discipline[] = [
         href: "/assessments/technology",
         cta: "Take the Assessment",
         practiceIds: ["business-technology", "technology-expense"],
-        serviceIds: ["technology-stack-assessment", "technology-optimization-review"],
+        serviceIds: [
+          "technology-stack-assessment",
+          "technology-optimization-review",
+        ],
         minutes: 8,
       },
       {
@@ -140,7 +140,8 @@ export const DISCIPLINES: Discipline[] = [
   {
     id: "communications",
     name: "Communications",
-    question: "Can a stranger find you, understand you, and take the next step?",
+    question:
+      "Can a stranger find you, understand you, and take the next step?",
     blurb:
       "Messaging, visibility and reputation — strategic communications readiness rather than marketing tactics.",
     icon: "Megaphone",
@@ -199,7 +200,10 @@ export const DISCIPLINES: Discipline[] = [
         href: "/contact",
         cta: "Align Your Leadership",
         practiceIds: [],
-        serviceIds: ["fractional-executive-readiness-review", "business-clarity-review"],
+        serviceIds: [
+          "fractional-executive-readiness-review",
+          "business-clarity-review",
+        ],
       },
       {
         id: "leadership-alignment-assessment",
