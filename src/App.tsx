@@ -228,7 +228,9 @@ function BlogSlugRedirect() {
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+    {/* Light-first: the public site must not inherit an OS dark theme. See
+        ThemeProvider.resolveTheme for the reasoning. */}
+    <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
       <TooltipProvider>
         <Toaster />
         <Sonner />

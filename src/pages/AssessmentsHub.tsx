@@ -96,7 +96,9 @@ export default function AssessmentsHub() {
         </div>
       </section>
 
-      <main className="flex-1 bg-background px-6 pb-20 pt-10">
+      {/* Layout already renders the single <main id="main-content"> landmark;
+          a second <main> here would create a duplicate landmark. */}
+      <div className="flex-1 bg-background px-6 pb-20 pt-10">
         <div className="mx-auto max-w-6xl space-y-12">
           <DiagnosticRouter />
           <ScaleFlagship />
@@ -104,7 +106,7 @@ export default function AssessmentsHub() {
 
           <section
             aria-labelledby="assessments-next-heading"
-            className="rounded-2xl border border-border bg-muted/40 p-6 sm:p-8"
+            className="rounded-2xl border border-border bg-card p-6 sm:p-8"
           >
             <h2
               id="assessments-next-heading"
@@ -133,7 +135,7 @@ export default function AssessmentsHub() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

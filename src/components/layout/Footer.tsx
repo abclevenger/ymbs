@@ -25,6 +25,29 @@ export function Footer() {
                 className="w-full h-auto object-contain"
               />
             </div>
+
+            {/* Contact lives under the brand block. As its own column it made
+                seven spans in a six-column grid, so it wrapped to a second row
+                pinned to the far left. */}
+            <ul className="space-y-1.5 pt-1 text-xs text-white/60">
+              <li>
+                <a href="tel:+14077837496" className="hover:text-primary">
+                  407-783-7496
+                </a>
+              </li>
+              <li>
+                <a href="mailto:info@ymbs.pro" className="hover:text-primary">
+                  info@ymbs.pro
+                </a>
+              </li>
+              <li className="leading-relaxed">
+                3632 Land O Lakes Blvd
+                <br />
+                Suite 105-20
+                <br />
+                Land O Lakes, FL 34639
+              </li>
+            </ul>
           </div>
 
           {/* Company */}
@@ -216,30 +239,6 @@ export function Footer() {
                 >
                   Help Center
                 </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h2 className="font-bold mb-3 text-white text-sm">Contact</h2>
-            <ul className="space-y-1.5 text-xs text-white/60">
-              <li>
-                <a href="tel:+14077837496" className="hover:text-primary">
-                  407-783-7496
-                </a>
-              </li>
-              <li>
-                <a href="mailto:info@ymbs.pro" className="hover:text-primary">
-                  info@ymbs.pro
-                </a>
-              </li>
-              <li className="leading-relaxed">
-                3632 Land O Lakes Blvd
-                <br />
-                Suite 105-20
-                <br />
-                Land O Lakes, FL 34639
               </li>
             </ul>
           </div>

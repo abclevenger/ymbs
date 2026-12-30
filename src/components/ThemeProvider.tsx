@@ -14,38 +14,44 @@ type ThemeProviderState = {
 };
 
 const initialState: ThemeProviderState = {
-  theme: "system",
+  theme: "light",
   setTheme: () => null,
 };
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
+/**
+ * Resolve a stored preference to a concrete theme.
+ *
+ * The public site is light-first: the marketing pages are built on the cream /
+ * white / navy palette, and several sections hard-code light surfaces. When the
+ * provider followed `prefers-color-scheme`, a visitor whose operating system was
+ * in dark mode got the whole site inverted — cream sections turned near-black
+ * and headings that resolve against `--brand-navy` went dark-on-dark.
+ *
+ * So "system" (and any unrecognised or missing value) resolves to light. Only an
+ * explicit stored choice of "dark" is honoured.
+ */
+const resolveTheme = (stored: string | null, fallback: Theme): Theme => {
+  if (stored === "dark" || stored === "light") return stored;
+  return fallback === "dark" ? "dark" : "light";
+};
+
 export function ThemeProvider({
   children,
-  defaultTheme = "system",
+  defaultTheme = "light",
   storageKey = "vite-ui-theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
+  const [theme, setTheme] = useState<Theme>(() =>
+    resolveTheme(localStorage.getItem(storageKey), defaultTheme),
   );
 
   useEffect(() => {
     const root = window.document.documentElement;
 
     root.classList.remove("light", "dark");
-
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light";
-
-      root.classList.add(systemTheme);
-      return;
-    }
-
-    root.classList.add(theme);
+    root.classList.add(theme === "dark" ? "dark" : "light");
   }, [theme]);
 
   const value = {

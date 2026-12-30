@@ -116,7 +116,7 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
     .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
 
   return (
-    <article className="card-interactive flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <article className="card-interactive flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
       <div className="flex items-start gap-3">
         <span
           aria-hidden="true"
@@ -138,9 +138,6 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
         {discipline.blurb}
       </p>
 
-      {/* `mb-5` guarantees a minimum gap; `mt-auto` on the footer absorbs any
-          extra height so the advisor line sits on the card floor and aligns
-          across a row even when one discipline has fewer offerings. */}
       <ul className="mb-5 mt-5 space-y-4">
         {offerings.map((offering) => (
           <OfferingRow key={offering.id} offering={offering} />
@@ -174,7 +171,10 @@ export function DisciplineGrid() {
         </p>
       </div>
 
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
+      {/* `items-start` lets each card hug its own content. Stretching them to a
+          shared row height left the Operations card (one offering) with ~300px
+          of dead space under its CTA. */}
+      <div className="mt-6 grid items-start gap-5 md:grid-cols-2">
         {DISCIPLINES.map((discipline) => (
           <DisciplineCard key={discipline.id} discipline={discipline} />
         ))}
