@@ -69,9 +69,10 @@ describe("diagnostic problem inventory", () => {
     }
   });
 
-  it("maps every problem to at least one real practice", () => {
+  it("resolves every declared practice reference", () => {
+    // Leadership has no registered practice yet — its offering is a guided
+    // consultation — so an empty list is valid. A *dangling* id is not.
     for (const problem of DIAGNOSTIC_PROBLEMS) {
-      expect(problem.practiceIds.length).toBeGreaterThan(0);
       for (const practiceId of problem.practiceIds) {
         expect(getPractice(practiceId), `${problem.id} → ${practiceId}`).toBeTruthy();
       }
@@ -172,21 +173,22 @@ describe("recommendation engine", () => {
 });
 
 describe("catalog integration", () => {
+  /** Both resolvers take *problem* ids and resolve the practices behind them. */
+  const problemIds = DIAGNOSTIC_PROBLEMS.map((p) => p.id);
+
   it("resolves only approved catalog services", () => {
-    const ids = DIAGNOSTIC_PROBLEMS.flatMap((p) => p.practiceIds);
-    const resolved = servicesForProblems(ids);
+    const resolved = servicesForProblems(problemIds);
     expect(resolved.length).toBeGreaterThan(0);
-    for (const id of resolved) {
-      expect(serviceIds.has(id), id).toBe(true);
+    for (const service of resolved) {
+      expect(serviceIds.has(service.id), service.id).toBe(true);
     }
   });
 
   it("resolves only registered practices", () => {
-    const ids = DIAGNOSTIC_PROBLEMS.flatMap((p) => p.practiceIds);
-    const resolved = practicesForProblems(ids);
+    const resolved = practicesForProblems(problemIds);
     expect(resolved.length).toBeGreaterThan(0);
-    for (const id of resolved) {
-      expect(getPractice(id), id).toBeTruthy();
+    for (const practice of resolved) {
+      expect(getPractice(practice.id), practice.id).toBeTruthy();
     }
   });
 

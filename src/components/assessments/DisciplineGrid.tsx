@@ -53,6 +53,16 @@ const KIND_ORDER: Record<DisciplineOffering["kind"], number> = {
   "in-development": 2,
 };
 
+/** "Thania Clevenger" → "TC". Decorative only; the full name is always rendered. */
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
 function OfferingRow({ offering }: { offering: DisciplineOffering }) {
   const status = STATUS[offering.kind];
   const StatusIcon = status.icon;

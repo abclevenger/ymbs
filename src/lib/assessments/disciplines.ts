@@ -73,7 +73,7 @@ export const DISCIPLINES: Discipline[] = [
         href: "/contact",
         cta: "Talk About Operations",
         practiceIds: ["ai-automation", "crm"],
-        serviceIds: ["operations-consulting", "business-clarity-review"],
+        serviceIds: ["operations-consulting", "executive-readiness-review"],
       },
       {
         id: "operations-readiness-assessment",
@@ -105,10 +105,7 @@ export const DISCIPLINES: Discipline[] = [
         href: "/assessments/technology",
         cta: "Take the Assessment",
         practiceIds: ["business-technology", "technology-expense"],
-        serviceIds: [
-          "technology-stack-assessment",
-          "technology-optimization-review",
-        ],
+        serviceIds: ["technology-stack-assessment", "technology-advisory"],
         minutes: 8,
       },
       {
@@ -120,7 +117,7 @@ export const DISCIPLINES: Discipline[] = [
         href: "/assessments/cyber-readiness",
         cta: "Take the Assessment",
         practiceIds: ["cybersecurity", "business-continuity"],
-        serviceIds: ["cyber-readiness-assessment", "governance"],
+        serviceIds: ["cyber-readiness-assessment", "technology-advisory"],
         minutes: 10,
       },
       {
@@ -199,11 +196,11 @@ export const DISCIPLINES: Discipline[] = [
         kind: "consultation",
         href: "/contact",
         cta: "Align Your Leadership",
+        // No `leadership` practice is registered yet — the Leadership
+        // Alignment Assessment is still in development — so this routes to
+        // the advisor rather than to a diagnostic.
         practiceIds: [],
-        serviceIds: [
-          "fractional-executive-readiness-review",
-          "business-clarity-review",
-        ],
+        serviceIds: ["leadership-advisory", "executive-readiness-review"],
       },
       {
         id: "leadership-alignment-assessment",
@@ -316,6 +313,8 @@ export const DIAGNOSTIC_PROBLEMS: DiagnosticProblem[] = [
     id: "decisions",
     label: "Leadership can't make decisions stick",
     disciplines: ["leadership"],
+    // Leadership has no registered practice yet; this escalates to SCALE™,
+    // which reads decision rights across all five pillars.
     practiceIds: [],
   },
   {
