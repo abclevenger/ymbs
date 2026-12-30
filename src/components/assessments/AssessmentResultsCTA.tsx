@@ -18,6 +18,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { track } from "@/lib/analytics";
 import type { CommercialService } from "@/lib/commercialServices";
+import { SchedulingPanel } from "@/components/contact/SchedulingPanel";
+import type { CalendarKey } from "@/lib/discovery/calendars";
 
 export interface RecommendedServiceLink {
   id: string;
@@ -36,6 +38,11 @@ interface AssessmentResultsCTAProps {
   retakeLabel?: string;
   /** Compact theme for inline use inside an existing card. */
   theme?: "light" | "dark";
+  /**
+   * Optional advisor-specific calendar offered after results. Resolved through
+   * the centralized calendar registry, never hard-coded per assessment.
+   */
+  calendarKey?: CalendarKey;
 }
 
 export default function AssessmentResultsCTA({
@@ -44,6 +51,7 @@ export default function AssessmentResultsCTA({
   onRetake,
   retakeLabel = "Retake Assessment",
   theme = "light",
+  calendarKey = "get-clarity",
 }: AssessmentResultsCTAProps) {
   const isDark = theme === "dark";
   const hasRecs = recommendedServices.length > 0;
@@ -133,6 +141,15 @@ export default function AssessmentResultsCTA({
       <p className="text-sm text-muted-foreground text-center">
         30 minutes · No obligation · Leave with clearer priorities
       </p>
+
+      {/* Optional scheduling. Renders nothing unless the routed calendar is
+          configured, so an unconfigured advisor never shows a dead calendar. */}
+      <SchedulingPanel
+        calendarKey={calendarKey}
+        heading="Or pick a time now"
+        reason="Same conversation, booked directly. The calendar confirms the time — you'll get a confirmation once it's reserved."
+        className="mt-6"
+      />
     </div>
   );
 }

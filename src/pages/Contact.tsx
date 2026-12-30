@@ -27,6 +27,16 @@ import {
 import { ContactReviewSummary } from "@/components/contact/ContactReviewSummary";
 import { takeDiscoveryNeeds } from "@/lib/discovery/handoff";
 import { routeFromNeeds } from "@/lib/discovery/routing";
+import { calendarForNeeds } from "@/lib/discovery/calendars";
+import { SchedulingPanel } from "@/components/contact/SchedulingPanel";
+import {
+  ORG_TYPES,
+  ORG_SIZES,
+  URGENCY_OPTIONS,
+  DESIRED_OUTCOMES,
+  labelFor,
+  labelsFor,
+} from "@/lib/discovery/organization";
 import { resolvePreselectedNeed } from "@/lib/contactPreselect";
 import WhatHappensSection from "@/components/contact/WhatHappensSection";
 import ContactTrustBar from "@/components/contact/ContactTrustBar";
@@ -192,7 +202,28 @@ export default function Contact() {
     const email = formData.get("email") as string;
     const phone = formData.get("phone") as string;
     const company = formData.get("company") as string;
-    const message = challenge.trim();
+    // Fold the discovery answers into the inquiry message so the advisor receives
+    // the same context the visitor reviewed. No new CRM fields are created here.
+    const routing = routeFromNeeds(selectedNeeds);
+    const contextRows = [
+      organization.orgType &&
+        `Organization type: ${labelFor(ORG_TYPES, organization.orgType)}`,
+      organization.orgSize &&
+        `Organization size: ${labelFor(ORG_SIZES, organization.orgSize)}`,
+      organization.urgency &&
+        `Timing: ${labelFor(URGENCY_OPTIONS, organization.urgency)}`,
+      organization.outcomes.length > 0 &&
+        `Desired outcomes: ${labelsFor(DESIRED_OUTCOMES, organization.outcomes).join(", ")}`,
+      routing.primary &&
+        `Likely first conversation: ${routing.primary.name} (${routing.primary.role})`,
+    ].filter((row): row is string => Boolean(row));
+
+    const message = [
+      challenge.trim(),
+      contextRows.length > 0 ? `Discovery: ${contextRows.join(" · ")}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
 
     const result = await submitLead({
       formId: "Multi-Step Contact Form",
@@ -225,6 +256,9 @@ export default function Contact() {
     track.contactFormSubmitted(selectedNeeds.join(", "), undefined);
     setIsSubmitted(true);
   };
+
+  // Deterministic: the same selections always resolve to the same calendar.
+  const scheduling = calendarForNeeds(selectedNeeds);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -322,6 +356,13 @@ export default function Contact() {
                     </Button>
                   </Link>
                 </div>
+                <div className="mt-10 w-full max-w-xl">
+                  <SchedulingPanel
+                    calendarKey={scheduling.calendar.key}
+                    reason={scheduling.reason}
+                  />
+                </div>
+
                 <p className="text-sm text-muted-foreground mt-6">
                   We will contact you using the details you provided.
                 </p>

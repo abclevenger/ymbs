@@ -365,6 +365,7 @@ export default function SeoAssessment() {
               <div className="flex flex-col sm:flex-row gap-4 w-full justify-center mb-12">
                 <AssessmentResultsCTA
                   sourcePage="seo_assessment"
+                  calendarKey="seo"
                   recommendedServices={assessmentRecommendations("seo")}
                   onRetake={() => {
                     setIsComplete(false);

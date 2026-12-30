@@ -450,6 +450,7 @@ export default function SystemHealthAssessment() {
                   <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
                     <AssessmentResultsCTA
                       sourcePage="system_health_assessment"
+                      calendarKey="system-health"
                       recommendedServices={assessmentRecommendations(
                         "system_health",
                       )}

@@ -442,6 +442,7 @@ export default function TechAssessment() {
               <div className="flex flex-col sm:flex-row gap-4 w-full justify-center mb-8">
                 <AssessmentResultsCTA
                   sourcePage="technology_assessment"
+                  calendarKey="technology-assessment"
                   recommendedServices={assessmentRecommendations("technology")}
                   onRetake={() => {
                     setIsComplete(false);
