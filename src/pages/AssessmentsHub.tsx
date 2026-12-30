@@ -78,15 +78,19 @@ export default function AssessmentsHub() {
             first.
           </p>
 
+          {/* SCALE™ is the primary action on this page: it is the only
+              assessment that reads all five pillars at once, so it is the
+              right first step for a visitor who cannot yet name the problem.
+              Get Clarity stays available as the secondary path. */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
-              <Link to="/contact">
-                Get Clarity
+              <Link to="/scale/assessment">
+                Take the SCALE™ Assessment
                 <ArrowRight aria-hidden="true" className="ml-1.5 h-4 w-4" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="dark-outline">
-              <Link to="/scale/assessment">Take the SCALE™ Assessment</Link>
+              <Link to="/contact">Get Clarity</Link>
             </Button>
           </div>
         </div>

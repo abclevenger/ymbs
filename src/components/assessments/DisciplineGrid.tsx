@@ -105,8 +105,18 @@ function OfferingRow({ offering }: { offering: DisciplineOffering }) {
 function DisciplineCard({ discipline }: { discipline: Discipline }) {
   const Icon = ICONS[discipline.icon];
 
+  /**
+   * Only offerings a visitor can act on today. Anything still being built is
+   * filtered out rather than shown with an "in development" badge: a public
+   * page should not advertise work in progress, and an empty status row also
+   * left a large gap between the last offering and the advisor line.
+   */
+  const offerings = discipline.offerings
+    .filter((offering) => offering.kind !== "in-development")
+    .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
+
   return (
-    <article className="card-interactive flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <article className="card-interactive flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
       <div className="flex items-start gap-3">
         <span
           aria-hidden="true"
@@ -129,14 +139,12 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
       </p>
 
       <ul className="mt-5 space-y-4">
-        {[...discipline.offerings]
-          .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind])
-          .map((offering) => (
-            <OfferingRow key={offering.id} offering={offering} />
-          ))}
+        {offerings.map((offering) => (
+          <OfferingRow key={offering.id} offering={offering} />
+        ))}
       </ul>
 
-      <p className="mt-auto pt-5 text-xs text-muted-foreground">
+      <p className="mt-5 border-t border-border pt-3 text-xs text-muted-foreground">
         Led by {discipline.lead}
       </p>
     </article>

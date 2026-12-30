@@ -48,7 +48,11 @@ describe("YMBS homepage conversion guardrails", () => {
     expect(contact).toContain('const [challenge, setChallenge] = useState("")');
     expect(contact).toContain("value={challenge}");
     expect(contact).toContain("onChange={(e) => setChallenge(e.target.value)}");
-    expect(contact).toContain("const message = challenge.trim()");
+    // The inquiry message is now assembled from the discovery answers, with the
+    // free-text challenge first. Assert the intent (challenge reaches the CRM
+    // message) rather than the exact one-line formatting it used to have.
+    expect(contact).toContain("const message = [");
+    expect(contact).toContain("challenge.trim(),");
     expect(contact).toContain("const [contactDetails, setContactDetails]");
     for (const key of ["firstName", "lastName", "email", "phone", "company"]) {
       expect(contact).toContain("value={contactDetails." + key + "}");
