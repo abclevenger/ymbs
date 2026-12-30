@@ -104,17 +104,20 @@ export default function AssessmentsHub() {
           <ScaleFlagship />
           <DisciplineGrid />
 
+          {/* Closing CTA is navy: it is the last thing on the page and the
+              page's two other bookends (hero, SCALE™ card) are navy, so an
+              ivory box here read as a third, weaker section. */}
           <section
             aria-labelledby="assessments-next-heading"
-            className="rounded-2xl border border-border bg-card p-6 sm:p-8"
+            className="rounded-2xl border border-primary/25 bg-dark-section p-6 text-white sm:p-8"
           >
             <h2
               id="assessments-next-heading"
-              className="font-display text-xl font-semibold text-foreground"
+              className="font-display text-xl font-semibold text-white"
             >
               Not sure which one applies?
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">
               That is the normal case. Start with the diagnostic above, or take
               the SCALE™ assessment — it reads all five pillars at once and is
               the right first step when the symptoms cross disciplines.

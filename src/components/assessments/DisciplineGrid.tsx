@@ -144,9 +144,21 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
         ))}
       </ul>
 
-      <p className="mt-auto border-t border-border pt-3 text-xs text-muted-foreground">
-        Led by {discipline.lead}
-      </p>
+      {/* Advisor sits in a footer row with an initials badge. As a bare muted
+          line it read as a caption for the last offering rather than as the
+          person who owns the discipline. */}
+      <div className="mt-5 flex items-center gap-2.5 border-t border-border pt-3">
+        <span
+          aria-hidden="true"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary"
+        >
+          {initials(discipline.lead)}
+        </span>
+        <p className="text-xs text-muted-foreground">
+          Led by{" "}
+          <span className="font-medium text-foreground">{discipline.lead}</span>
+        </p>
+      </div>
     </article>
   );
 }
