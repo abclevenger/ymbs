@@ -142,8 +142,9 @@ export default function AssessmentResultsCTA({
         30 minutes · No obligation · Leave with clearer priorities
       </p>
 
-      {/* Optional scheduling. Renders nothing unless the routed calendar is
-          configured, so an unconfigured advisor never shows a dead calendar. */}
+      {/* Optional scheduling, resolved through the calendar registry. A
+          configured calendar shows the booking embed; an unconfigured one shows
+          the conversation-request fallback rather than a dead calendar. */}
       <SchedulingPanel
         calendarKey={calendarKey}
         heading="Or pick a time now"

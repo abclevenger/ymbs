@@ -23,7 +23,8 @@ type Props = {
  * - no calendar id yet → offer the conversation-request fallback.
  *
  * Neither state ever renders a confirmed appointment. The calendar confirms the
- * time, not this component.
+ * time, not this component. `calendarId` is the only signal used here: it is
+ * present only when the registry has an approved id for this calendar.
  */
 export function SchedulingPanel({
   calendarKey,
@@ -78,7 +79,7 @@ export function SchedulingPanel({
         </div>
       </dl>
 
-      {calendar.bookable && calendar.calendarId ? (
+      {calendar.calendarId ? (
         <div className="mt-5 overflow-hidden rounded-xl border border-border">
           <iframe
             src={buildEmbedUrl(calendar.calendarId)}
