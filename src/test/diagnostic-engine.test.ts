@@ -74,7 +74,10 @@ describe("diagnostic problem inventory", () => {
     // consultation — so an empty list is valid. A *dangling* id is not.
     for (const problem of DIAGNOSTIC_PROBLEMS) {
       for (const practiceId of problem.practiceIds) {
-        expect(getPractice(practiceId), `${problem.id} → ${practiceId}`).toBeTruthy();
+        expect(
+          getPractice(practiceId),
+          `${problem.id} → ${practiceId}`,
+        ).toBeTruthy();
       }
     }
   });

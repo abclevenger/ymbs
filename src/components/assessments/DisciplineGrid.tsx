@@ -16,6 +16,7 @@ import {
   type Discipline,
   type DisciplineOffering,
 } from "@/lib/assessments/disciplines";
+import { APPROVED_SERVICES } from "@/lib/commercialServices";
 
 const ICONS = {
   Settings,
@@ -23,6 +24,13 @@ const ICONS = {
   Megaphone,
   Users,
 } as const;
+
+/**
+ * Service ids are foreign keys into the approved catalog, so names are resolved
+ * here rather than copied into the discipline data. Only approved services are
+ * in `APPROVED_SERVICES`, so an unapproved offering can never leak onto the page.
+ */
+const SERVICE_NAMES = new Map(APPROVED_SERVICES.map((s) => [s.id, s.name]));
 
 const STATUS = {
   live: {
@@ -52,6 +60,16 @@ const KIND_ORDER: Record<DisciplineOffering["kind"], number> = {
   consultation: 1,
   "in-development": 2,
 };
+
+/**
+ * Column pairing for the desktop layout: Operations above Communications on the
+ * left, Technology above Leadership on the right. Each column is laid out
+ * independently so cards size to their own content.
+ */
+const DISCIPLINE_COLUMNS: Discipline[][] = [
+  DISCIPLINES.filter((d) => d.id === "operations" || d.id === "communications"),
+  DISCIPLINES.filter((d) => d.id === "technology" || d.id === "leadership"),
+];
 
 /** "Thania Clevenger" → "TC". Decorative only; the full name is always rendered. */
 function initials(name: string): string {
@@ -125,6 +143,14 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
     .filter((offering) => offering.kind !== "in-development")
     .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
 
+  /** Deduped, approved service names behind this discipline's offerings. */
+  const relatedServices = Array.from(
+    new Set(offerings.flatMap((offering) => offering.serviceIds)),
+  )
+    .map((id) => SERVICE_NAMES.get(id))
+    .filter((name): name is string => Boolean(name))
+    .slice(0, 2);
+
   return (
     <article className="card-interactive flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
       <div className="flex items-start gap-3">
@@ -148,26 +174,46 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
         {discipline.blurb}
       </p>
 
-      <ul className="mb-5 mt-5 space-y-4">
+      {/* Offerings sit directly under the blurb. The old `flex-1
+          justify-center` list split the leftover height above *and* below the
+          offerings, which opened a visible hole through the middle of the
+          shorter cards. Space now collects once, just above the advisor row. */}
+      <ul className="mt-5 space-y-4">
         {offerings.map((offering) => (
           <OfferingRow key={offering.id} offering={offering} />
         ))}
       </ul>
 
-      {/* Advisor sits in a footer row with an initials badge. As a bare muted
-          line it read as a caption for the last offering rather than as the
-          person who owns the discipline. */}
-      <div className="mt-5 flex items-center gap-2.5 border-t border-border pt-3">
-        <span
-          aria-hidden="true"
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary"
-        >
-          {initials(discipline.lead)}
-        </span>
-        <p className="text-xs text-muted-foreground">
-          Led by{" "}
-          <span className="font-medium text-foreground">{discipline.lead}</span>
-        </p>
+      {/* Related services give the shorter cards real content instead of
+          padding, so all four cards read as equally full. */}
+      {relatedServices.length > 0 && (
+        <div className="mt-5 border-t border-border pt-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            Related services
+          </p>
+          <p className="mt-1.5 text-sm leading-relaxed text-foreground">
+            {relatedServices.join(" · ")}
+          </p>
+        </div>
+      )}
+
+      {/* Advisor row closes the card. Cards hug their own content (see the
+          grid below), so there is no leftover height to pin against. */}
+      <div className="mt-5">
+        <div className="flex items-center gap-2.5 border-t border-border pt-4">
+          <span
+            aria-hidden="true"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary"
+          >
+            {initials(discipline.lead)}
+          </span>
+          <p className="text-xs text-muted-foreground">
+            Led by{" "}
+            <span className="font-medium text-foreground">
+              {discipline.lead}
+            </span>
+          </p>
+        </div>
       </div>
     </article>
   );
@@ -193,12 +239,19 @@ export function DisciplineGrid() {
         </p>
       </div>
 
-      {/* `items-start` lets each card hug its own content. Stretching them to a
-          shared row height left the Operations card (one offering) with ~300px
-          of dead space under its CTA. */}
+      {/* Two independent columns rather than a shared 2×2 grid.
+          A grid forces both cards in a row to the same height, and the offering
+          counts are lopsided (Technology has three, Operations one), so ~230px
+          of empty space had to land somewhere — inside the shorter card, or as
+          a hole beneath it. Stacking each column on its own lets every card end
+          where its content ends, with no gap anywhere. */}
       <div className="mt-6 grid items-start gap-5 md:grid-cols-2">
-        {DISCIPLINES.map((discipline) => (
-          <DisciplineCard key={discipline.id} discipline={discipline} />
+        {DISCIPLINE_COLUMNS.map((column) => (
+          <div key={column[0].id} className="flex flex-col gap-5">
+            {column.map((discipline) => (
+              <DisciplineCard key={discipline.id} discipline={discipline} />
+            ))}
+          </div>
         ))}
       </div>
     </section>
