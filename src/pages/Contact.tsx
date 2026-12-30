@@ -17,12 +17,16 @@ import { captureAttribution } from "@/lib/attribution";
 import { submitLead, CRM_FIELDS } from "@/lib/crm";
 import { TrustSignals } from "@/components/TrustSignals";
 import SEOHead from "@/components/SEOHead";
+import { NEEDS_IDS } from "@/components/contact/needsOptions";
+import { ContactDiscoveryStep } from "@/components/contact/ContactDiscoveryStep";
 import {
-  NEEDS_IDS,
-  PRIMARY_NEEDS,
-  SECONDARY_NEEDS,
-} from "@/components/contact/needsOptions";
-import NeedCard from "@/components/contact/NeedCard";
+  ContactOrganizationStep,
+  EMPTY_ORGANIZATION,
+  type OrganizationAnswers,
+} from "@/components/contact/ContactOrganizationStep";
+import { ContactReviewSummary } from "@/components/contact/ContactReviewSummary";
+import { takeDiscoveryNeeds } from "@/lib/discovery/handoff";
+import { routeFromNeeds } from "@/lib/discovery/routing";
 import { resolvePreselectedNeed } from "@/lib/contactPreselect";
 import WhatHappensSection from "@/components/contact/WhatHappensSection";
 import ContactTrustBar from "@/components/contact/ContactTrustBar";
@@ -40,6 +44,8 @@ export default function Contact() {
   const [selectedNeeds, setSelectedNeeds] = useState<string[]>([]);
   // The step-2 field unmounts on step 3; preserve the challenge in state.
   const [challenge, setChallenge] = useState("");
+  const [organization, setOrganization] =
+    useState<OrganizationAnswers>(EMPTY_ORGANIZATION);
   const [contactDetails, setContactDetails] = useState({
     firstName: "",
     lastName: "",
@@ -60,10 +66,19 @@ export default function Contact() {
       searchParams.get("service") ?? searchParams.get("need"),
       NEEDS_IDS,
     );
-    if (!preselected) return;
-    setSelectedNeeds((prev) =>
-      prev.includes(preselected) ? prev : [preselected],
-    );
+    if (preselected) {
+      setSelectedNeeds((prev) =>
+        prev.includes(preselected) ? prev : [preselected],
+      );
+      return;
+    }
+
+    // No URL selection: carry over anything picked on /assessments so the
+    // visitor is not asked the same question twice. The handoff is consumed
+    // once, so a later direct visit starts clean.
+    const handedOff = takeDiscoveryNeeds().filter((id) => NEEDS_IDS.includes(id));
+    if (handedOff.length === 0) return;
+    setSelectedNeeds((prev) => Array.from(new Set([...prev, ...handedOff])));
   }, [searchParams]);
 
   const toggleNeed = (id: string) => {
@@ -338,56 +353,11 @@ export default function Contact() {
                         transition={{ duration: 0.3 }}
                         className="space-y-6"
                       >
-                        <div>
-                          <h3 className="text-2xl font-bold mb-2">
-                            What do you need help with?
-                          </h3>
-                          <p className="text-muted-foreground mb-6">
-                            Select all that apply to your organization.
-                          </p>
-                          {errors.needs && (
-                            <p className="text-sm text-red-500 mb-4 flex items-center gap-1.5">
-                              <AlertCircle className="w-4 h-4" /> {errors.needs}
-                            </p>
-                          )}
-                        </div>
-
-                        <fieldset>
-                          <legend className="mb-3 text-sm font-bold uppercase tracking-widest text-brand-dark">
-                            Primary area
-                          </legend>
-                          <div className="grid gap-3 sm:grid-cols-2">
-                            {PRIMARY_NEEDS.map((need) => (
-                              <NeedCard
-                                key={need.id}
-                                need={need}
-                                isSelected={selectedNeeds.includes(need.id)}
-                                onToggle={toggleNeed}
-                              />
-                            ))}
-                          </div>
-                        </fieldset>
-
-                        <fieldset>
-                          <legend className="mb-1 text-sm font-bold uppercase tracking-widest text-brand-dark">
-                            Specific interests
-                          </legend>
-                          <p className="mb-3 text-sm text-muted-foreground">
-                            Optional — pick anything that applies. These sit
-                            under the primary area rather than replacing it.
-                          </p>
-                          <div className="grid gap-3 sm:grid-cols-2">
-                            {SECONDARY_NEEDS.map((need) => (
-                              <NeedCard
-                                key={need.id}
-                                need={need}
-                                compact
-                                isSelected={selectedNeeds.includes(need.id)}
-                                onToggle={toggleNeed}
-                              />
-                            ))}
-                          </div>
-                        </fieldset>
+                        <ContactDiscoveryStep
+                          selected={selectedNeeds}
+                          onToggle={toggleNeed}
+                          error={errors.needs}
+                        />
 
                         <div className="pt-6 flex justify-end">
                           <Button
