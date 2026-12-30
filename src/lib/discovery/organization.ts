@@ -12,7 +12,10 @@ export interface DiscoveryOption {
 
 export const ORG_TYPES: DiscoveryOption[] = [
   { value: "small-business", label: "Small business" },
-  { value: "professional-services", label: "Professional services or law firm" },
+  {
+    value: "professional-services",
+    label: "Professional services or law firm",
+  },
   { value: "nonprofit", label: "Nonprofit or mission-driven organization" },
   { value: "government", label: "Local government or public agency" },
   { value: "other", label: "Something else" },
@@ -46,7 +49,10 @@ export function labelFor(options: DiscoveryOption[], value: string): string {
   return options.find((o) => o.value === value)?.label ?? "";
 }
 
-export function labelsFor(options: DiscoveryOption[], values: string[]): string[] {
+export function labelsFor(
+  options: DiscoveryOption[],
+  values: string[],
+): string[] {
   return values
     .map((value) => labelFor(options, value))
     .filter((label): label is string => label.length > 0);

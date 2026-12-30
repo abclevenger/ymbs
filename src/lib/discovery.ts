@@ -16,10 +16,7 @@ export const DISCOVERY_VERSION = 1;
 export const DISCOVERY_STORAGE_KEY = "ymbs.discovery.v1";
 
 export type DiscoverySource =
-  | "assessments"
-  | "assessment-results"
-  | "scale"
-  | "contact";
+  "assessments" | "assessment-results" | "scale" | "contact";
 
 export type DiscoveryState = {
   version: typeof DISCOVERY_VERSION;
@@ -48,7 +45,8 @@ const emptyState = (): DiscoveryState => ({
 });
 
 /** Remove duplicates while preserving first-seen order. */
-const unique = (values: readonly string[]): string[] => Array.from(new Set(values));
+const unique = (values: readonly string[]): string[] =>
+  Array.from(new Set(values));
 
 const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string");

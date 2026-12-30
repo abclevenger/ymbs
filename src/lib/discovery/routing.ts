@@ -9,11 +9,19 @@
  * unapproved offering can never surface as a recommendation.
  */
 
-import { executives, type Executive, type ExecutiveId } from "@/lib/scaleRouting";
-import { COMMERCIAL_SERVICES, type CommercialService } from "@/lib/commercialServices";
+import {
+  executives,
+  type Executive,
+  type ExecutiveId,
+} from "@/lib/scaleRouting";
+import {
+  COMMERCIAL_SERVICES,
+  type CommercialService,
+} from "@/lib/commercialServices";
 import { UNSURE_NEED_ID } from "@/components/contact/needsOptions";
 
-export type DisciplineId = "operations" | "technology" | "communications" | "leadership";
+export type DisciplineId =
+  "operations" | "technology" | "communications" | "leadership";
 
 /** Discipline → the executive who owns that discipline. */
 const disciplineOwner: Record<DisciplineId, ExecutiveId> = {
@@ -44,7 +52,10 @@ const needDiscipline: Record<string, DisciplineId> = {
 const needServices: Record<string, string[]> = {
   operations: ["fractional-coo", "operations-consulting"],
   technology: ["technology-advisory", "technology-stack-assessment"],
-  communications: ["communications-advisory", "communications-advisory-retainer"],
+  communications: [
+    "communications-advisory",
+    "communications-advisory-retainer",
+  ],
   leadership: ["integrated-executive-advisory", "leadership-advisory"],
   "strategic-messaging": ["communications-advisory"],
   website: ["website-seo"],
@@ -55,7 +66,9 @@ const needServices: Record<string, string[]> = {
 };
 
 const approvedById = new Map<string, CommercialService>(
-  COMMERCIAL_SERVICES.filter((s) => s.approvalStatus === "approved").map((s) => [s.id, s]),
+  COMMERCIAL_SERVICES.filter((s) => s.approvalStatus === "approved").map(
+    (s) => [s.id, s],
+  ),
 );
 
 export interface AdvisorRouting {
@@ -82,7 +95,8 @@ export function routeFromNeeds(selected: string[]): AdvisorRouting {
   const disciplines: DisciplineId[] = [];
   for (const id of selected) {
     const discipline = needDiscipline[id];
-    if (discipline && !disciplines.includes(discipline)) disciplines.push(discipline);
+    if (discipline && !disciplines.includes(discipline))
+      disciplines.push(discipline);
   }
 
   const serviceIds: string[] = [];

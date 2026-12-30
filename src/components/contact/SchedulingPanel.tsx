@@ -46,7 +46,10 @@ export function SchedulingPanel({
     >
       <div className="flex items-start gap-3">
         <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15">
-          <CalendarCheck aria-hidden="true" className="h-5 w-5 text-primary-ink" />
+          <CalendarCheck
+            aria-hidden="true"
+            className="h-5 w-5 text-primary-ink"
+          />
         </span>
         <div>
           <h3
@@ -91,10 +94,13 @@ export function SchedulingPanel({
       ) : (
         <div className="mt-5 rounded-xl border border-border bg-muted/40 p-4">
           <p className="flex items-start gap-2 text-sm text-foreground">
-            <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" />
+            <Info
+              aria-hidden="true"
+              className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink"
+            />
             <span>
-              Online scheduling for this conversation is not open yet. Your request
-              is already with us — we'll reply with times that work.
+              Online scheduling for this conversation is not open yet. Your
+              request is already with us — we'll reply with times that work.
             </span>
           </p>
           <a

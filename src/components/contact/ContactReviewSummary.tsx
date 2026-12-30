@@ -34,8 +34,14 @@ export function ContactReviewSummary({
   const routing = routeFromNeeds(selectedNeeds);
 
   const orgRows = [
-    { label: "Organization type", value: labelFor(ORG_TYPES, organization.orgType) },
-    { label: "Organization size", value: labelFor(ORG_SIZES, organization.orgSize) },
+    {
+      label: "Organization type",
+      value: labelFor(ORG_TYPES, organization.orgType),
+    },
+    {
+      label: "Organization size",
+      value: labelFor(ORG_SIZES, organization.orgSize),
+    },
     { label: "Timing", value: labelFor(URGENCY_OPTIONS, organization.urgency) },
     {
       label: "Desired outcomes",
@@ -67,7 +73,10 @@ export function ContactReviewSummary({
                 key={id}
                 className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground"
               >
-                <CheckCircle2 aria-hidden="true" className="h-3 w-3 text-primary-ink" />
+                <CheckCircle2
+                  aria-hidden="true"
+                  className="h-3 w-3 text-primary-ink"
+                />
                 {needLabel(id)}
               </span>
             ))}
@@ -85,7 +94,9 @@ export function ContactReviewSummary({
 
         {challenge.trim().length > 0 && (
           <div>
-            <dt className="font-semibold text-foreground">What you described</dt>
+            <dt className="font-semibold text-foreground">
+              What you described
+            </dt>
             <dd className="mt-1 whitespace-pre-line text-muted-foreground">
               {challenge.trim()}
             </dd>
@@ -94,9 +105,14 @@ export function ContactReviewSummary({
 
         {routing.primary && (
           <div>
-            <dt className="font-semibold text-foreground">Likely first conversation</dt>
+            <dt className="font-semibold text-foreground">
+              Likely first conversation
+            </dt>
             <dd className="mt-1 flex items-start gap-2 text-muted-foreground">
-              <UserRound aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" />
+              <UserRound
+                aria-hidden="true"
+                className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink"
+              />
               <span>
                 <span className="font-medium text-foreground">
                   {routing.primary.name}
@@ -109,8 +125,8 @@ export function ContactReviewSummary({
       </dl>
 
       <p className="mt-4 text-xs text-muted-foreground">
-        This is a conversation request, not a confirmed appointment. We'll follow
-        up to arrange a time.
+        This is a conversation request, not a confirmed appointment. We'll
+        follow up to arrange a time.
       </p>
     </div>
   );

@@ -15,7 +15,11 @@
  *    time.
  */
 
-import { executives, type Executive, type ExecutiveId } from "@/lib/scaleRouting";
+import {
+  executives,
+  type Executive,
+  type ExecutiveId,
+} from "@/lib/scaleRouting";
 import { routeFromNeeds } from "@/lib/discovery/routing";
 
 export type CalendarKey =
@@ -31,9 +35,7 @@ export type CalendarKey =
   | "system-health";
 
 export type CalendarStatus =
-  | "configured"
-  | "requires-configuration"
-  | "requires-creation";
+  "configured" | "requires-configuration" | "requires-creation";
 
 /**
  * Approved calendar ids for this CRM location.
@@ -84,7 +86,8 @@ const SEEDS: CalendarSeed[] = [
   {
     key: "operations",
     label: "Operations conversation",
-    purpose: "Operational readiness, process, governance, and fractional COO work.",
+    purpose:
+      "Operational readiness, process, governance, and fractional COO work.",
     ownerId: "thania",
     durationMinutes: 30,
     usedBy: ["/contact (operations)", "operational readiness assessment"],
@@ -105,13 +108,17 @@ const SEEDS: CalendarSeed[] = [
     purpose: "Messaging, executive communications, and reputation work.",
     ownerId: "michelle",
     durationMinutes: 30,
-    usedBy: ["/contact (communications)", "communications readiness assessment"],
+    usedBy: [
+      "/contact (communications)",
+      "communications readiness assessment",
+    ],
     pending: "requires-configuration",
   },
   {
     key: "leadership",
     label: "Leadership conversation",
-    purpose: "Leadership alignment, strategic planning, and executive advisory.",
+    purpose:
+      "Leadership alignment, strategic planning, and executive advisory.",
     ownerId: "nestor",
     durationMinutes: 30,
     usedBy: ["/contact (leadership)", "leadership alignment assessment"],
@@ -120,7 +127,8 @@ const SEEDS: CalendarSeed[] = [
   {
     key: "scale",
     label: "SCALE™ results review",
-    purpose: "Walk through SCALE™ pillar scores and agree on the first priority.",
+    purpose:
+      "Walk through SCALE™ pillar scores and agree on the first priority.",
     ownerId: null,
     durationMinutes: 45,
     usedBy: ["/scale/assessment results"],

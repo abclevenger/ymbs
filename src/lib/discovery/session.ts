@@ -137,13 +137,19 @@ function sanitizeOrg(value: unknown): OrgProfile {
 function sanitizeAssessment(value: unknown): DiscoveryAssessmentContext | null {
   if (!value || typeof value !== "object") return null;
   const raw = value as Record<string, unknown>;
-  if (typeof raw.assessmentId !== "string" || typeof raw.assessmentName !== "string") {
+  if (
+    typeof raw.assessmentId !== "string" ||
+    typeof raw.assessmentName !== "string"
+  ) {
     return null;
   }
   return {
     assessmentId: raw.assessmentId,
     assessmentName: raw.assessmentName,
-    score: typeof raw.score === "number" && Number.isFinite(raw.score) ? raw.score : null,
+    score:
+      typeof raw.score === "number" && Number.isFinite(raw.score)
+        ? raw.score
+        : null,
     href: typeof raw.href === "string" ? raw.href : null,
     completedAt: typeof raw.completedAt === "string" ? raw.completedAt : "",
   };
@@ -234,5 +240,7 @@ export function clearDiscovery(): void {
 export function discoveryContactHref(needs?: string[]): string {
   const list = needs ?? readDiscovery().needs;
   const primary = list.find((id) => PRIMARY_NEED_IDS.has(id));
-  return primary ? `/contact?service=${encodeURIComponent(primary)}` : "/contact";
+  return primary
+    ? `/contact?service=${encodeURIComponent(primary)}`
+    : "/contact";
 }

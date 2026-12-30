@@ -86,7 +86,9 @@ export default function Contact() {
     // No URL selection: carry over anything picked on /assessments so the
     // visitor is not asked the same question twice. The handoff is consumed
     // once, so a later direct visit starts clean.
-    const handedOff = takeDiscoveryNeeds().filter((id) => NEEDS_IDS.includes(id));
+    const handedOff = takeDiscoveryNeeds().filter((id) =>
+      NEEDS_IDS.includes(id),
+    );
     if (handedOff.length === 0) return;
     setSelectedNeeds((prev) => Array.from(new Set([...prev, ...handedOff])));
   }, [searchParams]);

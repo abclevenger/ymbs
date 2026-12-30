@@ -116,7 +116,7 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
     .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
 
   return (
-    <article className="card-interactive flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <article className="card-interactive flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
       <div className="flex items-start gap-3">
         <span
           aria-hidden="true"
@@ -138,13 +138,16 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
         {discipline.blurb}
       </p>
 
-      <ul className="mt-5 space-y-4">
+      {/* `mb-5` guarantees a minimum gap; `mt-auto` on the footer absorbs any
+          extra height so the advisor line sits on the card floor and aligns
+          across a row even when one discipline has fewer offerings. */}
+      <ul className="mb-5 mt-5 space-y-4">
         {offerings.map((offering) => (
           <OfferingRow key={offering.id} offering={offering} />
         ))}
       </ul>
 
-      <p className="mt-5 border-t border-border pt-3 text-xs text-muted-foreground">
+      <p className="mt-auto border-t border-border pt-3 text-xs text-muted-foreground">
         Led by {discipline.lead}
       </p>
     </article>

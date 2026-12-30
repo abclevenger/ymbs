@@ -116,7 +116,9 @@ export function ContactDiscoveryStep({ selected, onToggle, error }: Props) {
                     : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-muted",
                 )}
               >
-                {isSelected && <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5" />}
+                {isSelected && (
+                  <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5" />
+                )}
                 {need.label}
               </button>
             );

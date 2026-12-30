@@ -424,6 +424,33 @@
       --card-heading-fg: hsl(var(--brand-navy));
     }
   }
+  /* Dark surfaces.
+     The ink accents above are tuned for cream cards. On a dark card they
+     collapse to roughly 1.1:1 (dark slate heading on deep navy), and because
+     `.card-interactive .card-heading` is two classes deep it outranks the
+     `text-foreground` utility, so the heading cannot fall back on its own.
+     These overrides resolve the same hooks against the dark theme tokens:
+     the heading becomes the theme foreground, and the hover/focus "darken"
+     becomes a gold "brighten" so the affordance survives the inversion. */
+  .dark .card-interactive {
+    --card-icon-bg: hsl(var(--primary) / 0.16);
+    --card-icon-border: hsl(var(--primary) / 0.3);
+    --card-icon-fg: hsl(var(--primary-bright));
+    --card-step-fg: hsl(var(--primary-bright) / 0.45);
+    --card-heading-fg: hsl(var(--foreground));
+  }
+  .dark .card-interactive:focus-within {
+    --card-icon-fg: hsl(var(--brand-navy));
+    --card-step-fg: hsl(var(--brand-navy) / 0.7);
+    --card-heading-fg: hsl(var(--primary-bright));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .dark .card-interactive:hover {
+      --card-icon-fg: hsl(var(--brand-navy));
+      --card-step-fg: hsl(var(--brand-navy) / 0.7);
+      --card-heading-fg: hsl(var(--primary-bright));
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .card-interactive,
     .card-interactive:hover,

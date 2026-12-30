@@ -56,7 +56,10 @@ export function ContactOrganizationStep({ value, onChange }: Props) {
     hint?: string,
   ) => (
     <div className="space-y-2">
-      <Label htmlFor={`org-${id}`} className="text-sm font-semibold text-foreground">
+      <Label
+        htmlFor={`org-${id}`}
+        className="text-sm font-semibold text-foreground"
+      >
         {label}
       </Label>
       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
