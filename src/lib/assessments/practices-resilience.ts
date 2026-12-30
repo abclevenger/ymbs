@@ -24,7 +24,12 @@ export const businessContinuityAssessment = definePractice({
     "Recovery objectives, backup coverage and testing, outage exposure and communication plans reviewed against business impact.",
   sections: [
     section("impact", "A", "Impact", "What an outage would actually cost."),
-    section("recovery", "B", "Recovery", "Whether recovery has been designed and tested."),
+    section(
+      "recovery",
+      "B",
+      "Recovery",
+      "Whether recovery has been designed and tested.",
+    ),
     section("response", "C", "Response", "Who decides and who is told."),
   ],
   questions: [
@@ -177,9 +182,24 @@ export const mobilityIotAssessment = definePractice({
   description:
     "Device management, field connectivity, signage and connected equipment reviewed for supportability and security.",
   sections: [
-    section("devices", "A", "Devices", "What is out in the field and who manages it."),
-    section("connectivity", "B", "Connectivity", "How field devices reach the business."),
-    section("connected", "C", "Connected equipment", "Signage, sensors and equipment on the network."),
+    section(
+      "devices",
+      "A",
+      "Devices",
+      "What is out in the field and who manages it.",
+    ),
+    section(
+      "connectivity",
+      "B",
+      "Connectivity",
+      "How field devices reach the business.",
+    ),
+    section(
+      "connected",
+      "C",
+      "Connected equipment",
+      "Signage, sensors and equipment on the network.",
+    ),
   ],
   questions: [
     q(
@@ -187,7 +207,11 @@ export const mobilityIotAssessment = definePractice({
       "devices",
       "Are company laptops and phones centrally managed?",
       [
-        { value: "managed", label: "Yes, enrolled and policy-controlled", score: 4 },
+        {
+          value: "managed",
+          label: "Yes, enrolled and policy-controlled",
+          score: 4,
+        },
         { value: "partial", label: "Some are", score: 2 },
         {
           value: "none",
@@ -234,7 +258,11 @@ export const mobilityIotAssessment = definePractice({
       "Are digital signs, kiosks or menu boards in use?",
       [
         { value: "no", label: "No", score: 4 },
-        { value: "managed", label: "Yes, and they are managed remotely", score: 4 },
+        {
+          value: "managed",
+          label: "Yes, and they are managed remotely",
+          score: 4,
+        },
         {
           value: "unmanaged",
           label: "Yes, but someone updates them by hand",
@@ -331,8 +359,18 @@ export const physicalSecurityAssessment = definePractice({
     "Camera coverage, retention, remote viewing, access control and network isolation reviewed as one system.",
   sections: [
     section("coverage", "A", "Coverage", "What is watched and what is missed."),
-    section("retention", "B", "Retention", "How long footage survives and who can see it."),
-    section("access", "C", "Access", "Doors, credentials and network isolation."),
+    section(
+      "retention",
+      "B",
+      "Retention",
+      "How long footage survives and who can see it.",
+    ),
+    section(
+      "access",
+      "C",
+      "Access",
+      "Doors, credentials and network isolation.",
+    ),
   ],
   questions: [
     q(
@@ -347,29 +385,28 @@ export const physicalSecurityAssessment = definePractice({
       "Are the cameras and recorders working reliably?",
       SATISFACTION,
     ),
-    q(
-      "ps-retention",
-      "retention",
-      "How long is footage kept?",
-      [
-        { value: "long", label: "30 days or more", score: 4 },
-        { value: "short", label: "One to four weeks", score: 2 },
-        {
-          value: "minimal",
-          label: "A few days, or it is not kept",
-          score: 0,
-          flags: ["short-retention"],
-          severity: "medium",
-        },
-        UNSURE,
-      ],
-    ),
+    q("ps-retention", "retention", "How long is footage kept?", [
+      { value: "long", label: "30 days or more", score: 4 },
+      { value: "short", label: "One to four weeks", score: 2 },
+      {
+        value: "minimal",
+        label: "A few days, or it is not kept",
+        score: 0,
+        flags: ["short-retention"],
+        severity: "medium",
+      },
+      UNSURE,
+    ]),
     q(
       "ps-remote",
       "retention",
       "Can footage be viewed remotely, and is that access controlled?",
       [
-        { value: "controlled", label: "Yes, with individual accounts", score: 4 },
+        {
+          value: "controlled",
+          label: "Yes, with individual accounts",
+          score: 4,
+        },
         { value: "shared", label: "Yes, but with a shared login", score: 1 },
         {
           value: "none",
@@ -403,12 +440,7 @@ export const physicalSecurityAssessment = definePractice({
       "Are cameras and access controllers isolated from the business network?",
       coverage("camera-flat-network", "high"),
     ),
-    q(
-      "ps-owner",
-      "access",
-      "Who owns physical security decisions?",
-      OWNERSHIP,
-    ),
+    q("ps-owner", "access", "Who owns physical security decisions?", OWNERSHIP),
   ],
   rules: [
     {

@@ -20,11 +20,7 @@ export type PracticeStatus = "published" | "in-development";
 
 /** Delivery channel grouping used by the catalog and the directory UI. */
 export type PracticeCategory =
-  | "security"
-  | "infrastructure"
-  | "communications"
-  | "automation"
-  | "growth";
+  "security" | "infrastructure" | "communications" | "automation" | "growth";
 
 /** A business need a visitor can self-identify in the directory. */
 export interface PracticeNeed {
@@ -95,31 +91,36 @@ export const PRACTICE_NEEDS: PracticeNeed[] = [
   {
     id: "cloud-and-cost",
     label: "Cloud and software costs",
-    prompt: "Software renewals keep climbing and nobody can explain what each subscription does.",
+    prompt:
+      "Software renewals keep climbing and nobody can explain what each subscription does.",
     practices: ["technology-expense", "cloud"],
   },
   {
     id: "follow-up",
     label: "Leads not followed up",
-    prompt: "Inquiries arrive but they sit in an inbox, and follow-up depends on who remembers.",
+    prompt:
+      "Inquiries arrive but they sit in an inbox, and follow-up depends on who remembers.",
     practices: ["crm", "ai-automation"],
   },
   {
     id: "visibility",
     label: "Website isn't generating work",
-    prompt: "Traffic exists but it doesn't turn into inquiries, or the site is hard to find at all.",
+    prompt:
+      "Traffic exists but it doesn't turn into inquiries, or the site is hard to find at all.",
     practices: ["digital-marketing", "business-technology"],
   },
   {
     id: "downtime",
     label: "Downtime and data risk",
-    prompt: "A single outage or lost file would stop operations, and recovery has never been tested.",
+    prompt:
+      "A single outage or lost file would stop operations, and recovery has never been tested.",
     practices: ["business-continuity", "managed-it"],
   },
   {
     id: "growth",
     label: "Growth and scale",
-    prompt: "The next stage of growth requires systems and support that don't exist yet.",
+    prompt:
+      "The next stage of growth requires systems and support that don't exist yet.",
     practices: ["business-technology", "networking"],
   },
 ];
@@ -131,7 +132,8 @@ export const PRACTICES: Practice[] = [
     name: "Business Technology Health Check",
     shortName: "Business Technology",
     category: "infrastructure",
-    question: "Is our technology helping the business or quietly holding it back?",
+    question:
+      "Is our technology helping the business or quietly holding it back?",
     summary:
       "A whole-environment review: what you run, what it costs, who supports it, and where the gaps sit against your growth plans.",
     minutes: { quick: 8, comprehensive: 30 },
@@ -285,7 +287,8 @@ export const PRACTICES: Practice[] = [
     name: "CRM & Sales Operations Assessment",
     shortName: "CRM",
     category: "automation",
-    question: "Does the pipeline reflect reality, and does follow-up always happen?",
+    question:
+      "Does the pipeline reflect reality, and does follow-up always happen?",
     summary:
       "Lead capture, assignment, pipeline stages, follow-up cadence and reporting reviewed against how the team actually sells.",
     minutes: { quick: 7, comprehensive: 22 },
@@ -345,7 +348,8 @@ export const PRACTICES: Practice[] = [
     name: "Physical Security & Surveillance Assessment",
     shortName: "Physical Security",
     category: "security",
-    question: "Do the cameras and access controls work together, and who can watch them?",
+    question:
+      "Do the cameras and access controls work together, and who can watch them?",
     summary:
       "Camera coverage, retention, remote viewing, access control and network isolation reviewed as one system.",
     minutes: { quick: 6, comprehensive: 20 },
@@ -396,7 +400,9 @@ export const ASSESSMENT_DEFINITIONS: Record<string, AssessmentDefinition> = {
 };
 
 const practiceById = new Map<string, Practice>(PRACTICES.map((p) => [p.id, p]));
-const practiceBySlug = new Map<string, Practice>(PRACTICES.map((p) => [p.slug, p]));
+const practiceBySlug = new Map<string, Practice>(
+  PRACTICES.map((p) => [p.slug, p]),
+);
 const serviceIds = new Set<string>(APPROVED_SERVICES.map((s) => s.id));
 
 export function getPractice(idOrSlug: string): Practice | undefined {
@@ -454,7 +460,10 @@ export function crossPracticeFollowUps(
 }
 
 /** Priority → the three customer-facing recommendation tiers. */
-export const RECOMMENDATION_TIER: Record<Priority, "critical" | "recommended" | "optional"> = {
+export const RECOMMENDATION_TIER: Record<
+  Priority,
+  "critical" | "recommended" | "optional"
+> = {
   immediate: "critical",
   "near-term": "recommended",
   planned: "optional",
@@ -473,7 +482,8 @@ export function validateRegistry(): string[] {
   const seenSlugs = new Set<string>();
 
   for (const practice of PRACTICES) {
-    if (seenIds.has(practice.id)) problems.push(`duplicate practice id: ${practice.id}`);
+    if (seenIds.has(practice.id))
+      problems.push(`duplicate practice id: ${practice.id}`);
     if (seenSlugs.has(practice.slug))
       problems.push(`duplicate practice slug: ${practice.slug}`);
     seenIds.add(practice.id);
@@ -491,23 +501,30 @@ export function validateRegistry(): string[] {
     }
     for (const followOn of practice.followOnPracticeIds) {
       if (!practiceById.has(followOn)) {
-        problems.push(`${practice.id} references unknown follow-on practice: ${followOn}`);
+        problems.push(
+          `${practice.id} references unknown follow-on practice: ${followOn}`,
+        );
       }
     }
     if (practice.status === "published" && !practiceDefinition(practice)) {
-      problems.push(`${practice.id} is published without a questionnaire definition`);
+      problems.push(
+        `${practice.id} is published without a questionnaire definition`,
+      );
     }
   }
 
   for (const need of PRACTICE_NEEDS) {
     for (const id of need.practices) {
-      if (!practiceById.has(id)) problems.push(`need ${need.id} references unknown practice: ${id}`);
+      if (!practiceById.has(id))
+        problems.push(`need ${need.id} references unknown practice: ${id}`);
     }
   }
 
   for (const rule of CROSS_PRACTICE_RULES) {
-    if (!practiceById.has(rule.from)) problems.push(`rule ${rule.id} has unknown source practice`);
-    if (!practiceById.has(rule.to)) problems.push(`rule ${rule.id} has unknown target practice`);
+    if (!practiceById.has(rule.from))
+      problems.push(`rule ${rule.id} has unknown source practice`);
+    if (!practiceById.has(rule.to))
+      problems.push(`rule ${rule.id} has unknown target practice`);
   }
 
   for (const definition of Object.values(ASSESSMENT_DEFINITIONS)) {

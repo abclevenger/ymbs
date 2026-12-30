@@ -23,8 +23,7 @@ const buttonVariants = cva(
         // on hover, so a dark-section CTA that only overrode `hover:bg-*` went
         // invisible the moment the pointer touched it. Text colour is now the
         // caller's (ink on light sections, white on navy).
-        outline:
-          "border border-input bg-transparent hover:bg-accent",
+        outline: "border border-input bg-transparent hover:bg-accent",
         // For outline buttons placed on the fixed navy sections. Uses explicit
         // translucent-white surfaces so it can never inherit the light
         // `bg-background` token, and a transparent ring offset so the focus ring

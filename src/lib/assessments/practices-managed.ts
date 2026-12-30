@@ -23,21 +23,33 @@ export const managedItAssessment = definePractice({
   sections: [
     section("support", "A", "Support", "Who responds when something breaks."),
     section("coverage", "B", "Coverage", "What is supported and what is not."),
-    section("management", "C", "Management", "Prevention, patching and reporting."),
+    section(
+      "management",
+      "C",
+      "Management",
+      "Prevention, patching and reporting.",
+    ),
   ],
   questions: [
-    q(
-      "mi-who",
-      "support",
-      "Who handles technology problems today?",
-      [
-        { value: "provider", label: "A managed IT provider", score: 4 },
-        { value: "internal", label: "An internal IT person", score: 3 },
-        { value: "informal", label: "Whoever is willing to help", score: 1, flags: ["informal-support"], severity: "high" },
-        { value: "nobody", label: "Nobody in particular", score: 0, flags: ["no-support-owner"], severity: "critical" },
-        UNSURE,
-      ],
-    ),
+    q("mi-who", "support", "Who handles technology problems today?", [
+      { value: "provider", label: "A managed IT provider", score: 4 },
+      { value: "internal", label: "An internal IT person", score: 3 },
+      {
+        value: "informal",
+        label: "Whoever is willing to help",
+        score: 1,
+        flags: ["informal-support"],
+        severity: "high",
+      },
+      {
+        value: "nobody",
+        label: "Nobody in particular",
+        score: 0,
+        flags: ["no-support-owner"],
+        severity: "critical",
+      },
+      UNSURE,
+    ]),
     q(
       "mi-response",
       "support",
@@ -45,7 +57,13 @@ export const managedItAssessment = definePractice({
       [
         { value: "hour", label: "Within an hour", score: 4 },
         { value: "day", label: "Same day", score: 2 },
-        { value: "days", label: "A day or more", score: 0, flags: ["slow-response"], severity: "high" },
+        {
+          value: "days",
+          label: "A day or more",
+          score: 0,
+          flags: ["slow-response"],
+          severity: "high",
+        },
         UNSURE,
       ],
     ),
@@ -92,7 +110,13 @@ export const managedItAssessment = definePractice({
       [
         { value: "predictable", label: "Predictable monthly cost", score: 4 },
         { value: "mixed", label: "A mix of contract and hourly", score: 2 },
-        { value: "unpredictable", label: "Unpredictable", score: 0, flags: ["unpredictable-it-cost"], severity: "medium" },
+        {
+          value: "unpredictable",
+          label: "Unpredictable",
+          score: 0,
+          flags: ["unpredictable-it-cost"],
+          severity: "medium",
+        },
         UNSURE,
       ],
     ),
@@ -164,9 +188,24 @@ export const aiAutomationAssessment = definePractice({
   description:
     "Which repetitive work is worth automating, and whether the business is ready for AI to touch it.",
   sections: [
-    section("work", "A", "Repetitive work", "Where time is being spent by hand."),
-    section("data", "B", "Data readiness", "Whether the information is good enough to automate."),
-    section("governance", "C", "Governance", "Who reviews output and what is off-limits."),
+    section(
+      "work",
+      "A",
+      "Repetitive work",
+      "Where time is being spent by hand.",
+    ),
+    section(
+      "data",
+      "B",
+      "Data readiness",
+      "Whether the information is good enough to automate.",
+    ),
+    section(
+      "governance",
+      "C",
+      "Governance",
+      "Who reviews output and what is off-limits.",
+    ),
   ],
   questions: [
     q(
@@ -176,7 +215,13 @@ export const aiAutomationAssessment = definePractice({
       [
         { value: "little", label: "Very little", score: 4 },
         { value: "some", label: "A few hours", score: 2 },
-        { value: "lots", label: "Most of someone's week", score: 0, flags: ["manual-workload"], severity: "high" },
+        {
+          value: "lots",
+          label: "Most of someone's week",
+          score: 0,
+          flags: ["manual-workload"],
+          severity: "high",
+        },
         UNSURE,
       ],
     ),
@@ -199,10 +244,18 @@ export const aiAutomationAssessment = definePractice({
       [
         { value: "yes", label: "Yes, largely", score: 4 },
         { value: "partly", label: "Partly", score: 2 },
-        { value: "no", label: "No, it is scattered", score: 0, flags: ["scattered-data"], severity: "critical" },
+        {
+          value: "no",
+          label: "No, it is scattered",
+          score: 0,
+          flags: ["scattered-data"],
+          severity: "critical",
+        },
         UNSURE,
       ],
-      { help: "Automation amplifies whatever quality the underlying data already has." },
+      {
+        help: "Automation amplifies whatever quality the underlying data already has.",
+      },
     ),
     q(
       "ai-systems",
@@ -223,7 +276,13 @@ export const aiAutomationAssessment = definePractice({
       [
         { value: "yes", label: "Yes, always", score: 4 },
         { value: "sometimes", label: "Sometimes", score: 2 },
-        { value: "no", label: "No review step", score: 0, flags: ["no-ai-review"], severity: "high" },
+        {
+          value: "no",
+          label: "No review step",
+          score: 0,
+          flags: ["no-ai-review"],
+          severity: "high",
+        },
         UNSURE,
       ],
     ),
@@ -246,7 +305,10 @@ export const aiAutomationAssessment = definePractice({
     {
       id: "ai-manual",
       serviceId: "crm-workflow",
-      when: { kind: "flags", flags: ["manual-workload", "double-entry", "manual-followup"] },
+      when: {
+        kind: "flags",
+        flags: ["manual-workload", "double-entry", "manual-followup"],
+      },
       priority: "near-term",
       reason:
         "Repetitive entry and inconsistent follow-up are the highest-return automation targets, and they rarely need AI at all — just a connected workflow.",
@@ -293,22 +355,38 @@ export const crmAssessment = definePractice({
   description:
     "Whether customer information and sales activity live in a system the team actually uses.",
   sections: [
-    section("record", "A", "Customer record", "Where customer information lives."),
-    section("pipeline", "B", "Pipeline", "Whether opportunities are tracked and followed up."),
-    section("adoption", "C", "Adoption", "Whether the team uses it consistently."),
+    section(
+      "record",
+      "A",
+      "Customer record",
+      "Where customer information lives.",
+    ),
+    section(
+      "pipeline",
+      "B",
+      "Pipeline",
+      "Whether opportunities are tracked and followed up.",
+    ),
+    section(
+      "adoption",
+      "C",
+      "Adoption",
+      "Whether the team uses it consistently.",
+    ),
   ],
   questions: [
-    q(
-      "crm-system",
-      "record",
-      "Where does customer information live today?",
-      [
-        { value: "crm", label: "A CRM the team uses", score: 4 },
-        { value: "mixed", label: "A mix of CRM and spreadsheets", score: 2 },
-        { value: "scattered", label: "Inboxes, notes and spreadsheets", score: 0, flags: ["no-crm"], severity: "critical" },
-        UNSURE,
-      ],
-    ),
+    q("crm-system", "record", "Where does customer information live today?", [
+      { value: "crm", label: "A CRM the team uses", score: 4 },
+      { value: "mixed", label: "A mix of CRM and spreadsheets", score: 2 },
+      {
+        value: "scattered",
+        label: "Inboxes, notes and spreadsheets",
+        score: 0,
+        flags: ["no-crm"],
+        severity: "critical",
+      },
+      UNSURE,
+    ]),
     q(
       "crm-duplicates",
       "record",
@@ -334,7 +412,13 @@ export const crmAssessment = definePractice({
       [
         { value: "yes", label: "Yes", score: 4 },
         { value: "most", label: "Most do", score: 2 },
-        { value: "no", label: "No", score: 0, flags: ["no-next-action"], severity: "high" },
+        {
+          value: "no",
+          label: "No",
+          score: 0,
+          flags: ["no-next-action"],
+          severity: "high",
+        },
         UNSURE,
       ],
     ),
@@ -345,7 +429,13 @@ export const crmAssessment = definePractice({
       [
         { value: "hour", label: "Within an hour", score: 4 },
         { value: "day", label: "Same day", score: 2 },
-        { value: "slow", label: "Often a day or more", score: 0, flags: ["slow-lead-response"], severity: "high" },
+        {
+          value: "slow",
+          label: "Often a day or more",
+          score: 0,
+          flags: ["slow-lead-response"],
+          severity: "high",
+        },
         UNSURE,
       ],
     ),
@@ -443,8 +533,18 @@ export const mobilityIotAssessment = definePractice({
   description:
     "How mobile devices and connected equipment are secured, managed and supported.",
   sections: [
-    section("devices", "A", "Devices", "Phones, tablets and laptops in the field."),
-    section("iot", "B", "Connected equipment", "Devices on the network that are not computers."),
+    section(
+      "devices",
+      "A",
+      "Devices",
+      "Phones, tablets and laptops in the field.",
+    ),
+    section(
+      "iot",
+      "B",
+      "Connected equipment",
+      "Devices on the network that are not computers.",
+    ),
     section("control", "C", "Control", "Management, access and support."),
   ],
   questions: [
@@ -455,7 +555,13 @@ export const mobilityIotAssessment = definePractice({
       [
         { value: "company", label: "Company-issued and managed", score: 4 },
         { value: "mixed", label: "A mix", score: 2 },
-        { value: "personal", label: "Mostly personal devices", score: 0, flags: ["byod-unmanaged"], severity: "high" },
+        {
+          value: "personal",
+          label: "Mostly personal devices",
+          score: 0,
+          flags: ["byod-unmanaged"],
+          severity: "high",
+        },
         UNSURE,
       ],
     ),
@@ -478,7 +584,13 @@ export const mobilityIotAssessment = definePractice({
       [
         { value: "yes", label: "Yes, inventoried", score: 4 },
         { value: "roughly", label: "Roughly", score: 2 },
-        { value: "no", label: "No", score: 0, flags: ["unknown-iot"], severity: "high" },
+        {
+          value: "no",
+          label: "No",
+          score: 0,
+          flags: ["unknown-iot"],
+          severity: "high",
+        },
         UNSURE,
       ],
     ),
@@ -527,7 +639,10 @@ export const mobilityIotAssessment = definePractice({
     {
       id: "mo-segmentation",
       serviceId: "cyber-readiness-assessment",
-      when: { kind: "flags", flags: ["iot-not-segmented", "guest-not-isolated"] },
+      when: {
+        kind: "flags",
+        flags: ["iot-not-segmented", "guest-not-isolated"],
+      },
       priority: "near-term",
       reason:
         "Cameras, printers and guest devices on the same network as business systems give an attacker a foothold. Segmentation limits how far they get.",
@@ -535,7 +650,10 @@ export const mobilityIotAssessment = definePractice({
     {
       id: "mo-wipe",
       serviceId: "cyber-readiness-assessment",
-      when: { kind: "flags", flags: ["no-remote-wipe", "no-device-encryption"] },
+      when: {
+        kind: "flags",
+        flags: ["no-remote-wipe", "no-device-encryption"],
+      },
       priority: "near-term",
       reason:
         "A lost device that cannot be wiped or is unencrypted is a reportable data exposure. Device management closes that gap.",
@@ -567,8 +685,18 @@ export const physicalSecurityAssessment = definePractice({
     "Cameras, access control and alarm systems — and whether they are secure themselves.",
   sections: [
     section("coverage", "A", "Coverage", "What is monitored and recorded."),
-    section("access", "B", "Access control", "Who can get in and who can see footage."),
-    section("security", "C", "System security", "Whether the security system is itself protected."),
+    section(
+      "access",
+      "B",
+      "Access control",
+      "Who can get in and who can see footage.",
+    ),
+    section(
+      "security",
+      "C",
+      "System security",
+      "Whether the security system is itself protected.",
+    ),
   ],
   questions: [
     q(
@@ -578,22 +706,29 @@ export const physicalSecurityAssessment = definePractice({
       [
         { value: "yes", label: "Yes, reviewed recently", score: 4 },
         { value: "partial", label: "Partially", score: 2 },
-        { value: "no", label: "No meaningful coverage", score: 0, flags: ["no-camera-coverage"], severity: "medium" },
+        {
+          value: "no",
+          label: "No meaningful coverage",
+          score: 0,
+          flags: ["no-camera-coverage"],
+          severity: "medium",
+        },
         NOT_APPLICABLE,
         UNSURE,
       ],
     ),
-    q(
-      "ps-retention",
-      "coverage",
-      "How long is footage retained?",
-      [
-        { value: "month", label: "A month or more", score: 4 },
-        { value: "week", label: "About a week", score: 2 },
-        { value: "short", label: "A few days or less", score: 0, flags: ["short-retention"], severity: "medium" },
-        UNSURE,
-      ],
-    ),
+    q("ps-retention", "coverage", "How long is footage retained?", [
+      { value: "month", label: "A month or more", score: 4 },
+      { value: "week", label: "About a week", score: 2 },
+      {
+        value: "short",
+        label: "A few days or less",
+        score: 0,
+        flags: ["short-retention"],
+        severity: "medium",
+      },
+      UNSURE,
+    ]),
     q(
       "ps-access",
       "access",
@@ -601,7 +736,13 @@ export const physicalSecurityAssessment = definePractice({
       [
         { value: "electronic", label: "Electronic with audit trail", score: 4 },
         { value: "keys", label: "Physical keys", score: 2 },
-        { value: "open", label: "Largely uncontrolled", score: 0, flags: ["uncontrolled-access"], severity: "high" },
+        {
+          value: "open",
+          label: "Largely uncontrolled",
+          score: 0,
+          flags: ["uncontrolled-access"],
+          severity: "high",
+        },
         UNSURE,
       ],
     ),

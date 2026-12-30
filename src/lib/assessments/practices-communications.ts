@@ -21,8 +21,18 @@ export const ucaasAssessment = definePractice({
   description:
     "How calls are carried, whether the system fits how the team works, and what a move would actually require.",
   sections: [
-    section("platform", "A", "Platform", "What the phone system is and how it is delivered."),
-    section("fit", "B", "Fit", "Whether it supports how the team actually works."),
+    section(
+      "platform",
+      "A",
+      "Platform",
+      "What the phone system is and how it is delivered.",
+    ),
+    section(
+      "fit",
+      "B",
+      "Fit",
+      "Whether it supports how the team actually works.",
+    ),
     section("readiness", "C", "Readiness", "What a change would require."),
   ],
   questions: [
@@ -32,7 +42,11 @@ export const ucaasAssessment = definePractice({
       "What kind of phone system is in place today?",
       [
         { value: "cloud", label: "A cloud phone system", score: 4 },
-        { value: "hybrid", label: "A mix of on-site equipment and cloud", score: 2 },
+        {
+          value: "hybrid",
+          label: "A mix of on-site equipment and cloud",
+          score: 2,
+        },
         {
           value: "premise",
           label: "An on-site phone system",
@@ -40,7 +54,13 @@ export const ucaasAssessment = definePractice({
           flags: ["premise-phone-system"],
           severity: "medium",
         },
-        { value: "mobile", label: "Mostly mobile phones", score: 1, flags: ["no-business-phone"], severity: "medium" },
+        {
+          value: "mobile",
+          label: "Mostly mobile phones",
+          score: 1,
+          flags: ["no-business-phone"],
+          severity: "medium",
+        },
         UNSURE,
       ],
     ),
@@ -61,7 +81,11 @@ export const ucaasAssessment = definePractice({
       "fit",
       "Do you send business text messages to customers?",
       [
-        { value: "yes-registered", label: "Yes, and registration is handled", score: 4 },
+        {
+          value: "yes-registered",
+          label: "Yes, and registration is handled",
+          score: 4,
+        },
         {
           value: "yes-unregistered",
           label: "Yes, but registration has not been addressed",
@@ -170,9 +194,19 @@ export const ccaasAssessment = definePractice({
   description:
     "How inquiries arrive, how quickly they are answered, and where customers fall out of the queue.",
   sections: [
-    section("volume", "A", "Demand", "What comes in and through which channels."),
+    section(
+      "volume",
+      "A",
+      "Demand",
+      "What comes in and through which channels.",
+    ),
     section("handling", "B", "Handling", "Routing, coverage and response."),
-    section("measurement", "C", "Measurement", "Whether any of it is measured."),
+    section(
+      "measurement",
+      "C",
+      "Measurement",
+      "Whether any of it is measured.",
+    ),
   ],
   questions: [
     q(
@@ -182,21 +216,20 @@ export const ccaasAssessment = definePractice({
       [
         { value: "phone", label: "Phone only", score: 2 },
         { value: "multi", label: "Phone plus email or text", score: 3 },
-        { value: "omni", label: "Phone, email, text and chat in one place", score: 4 },
+        {
+          value: "omni",
+          label: "Phone, email, text and chat in one place",
+          score: 4,
+        },
         UNSURE,
       ],
     ),
-    q(
-      "cc-volume",
-      "volume",
-      "Roughly how many inquiries arrive in a week?",
-      [
-        { value: "low", label: "Under 25", score: 4 },
-        { value: "mid", label: "25 to 100", score: 3 },
-        { value: "high", label: "Over 100", score: 2 },
-        UNSURE,
-      ],
-    ),
+    q("cc-volume", "volume", "Roughly how many inquiries arrive in a week?", [
+      { value: "low", label: "Under 25", score: 4 },
+      { value: "mid", label: "25 to 100", score: 3 },
+      { value: "high", label: "Over 100", score: 2 },
+      UNSURE,
+    ]),
     q(
       "cc-missed",
       "handling",
@@ -277,7 +310,12 @@ export const ccaasAssessment = definePractice({
         UNSURE,
       ],
     ),
-    q("cc-review", "measurement", "Is contact handling reviewed on a schedule?", REVIEW_RHYTHM),
+    q(
+      "cc-review",
+      "measurement",
+      "Is contact handling reviewed on a schedule?",
+      REVIEW_RHYTHM,
+    ),
   ],
   rules: [
     {
@@ -346,9 +384,19 @@ export const communicationsAssessment = definePractice({
   description:
     "Whether the organization can say what it does consistently, and whether it is prepared for the moments that matter.",
   sections: [
-    section("message", "A", "Message", "Consistency and clarity of what you say."),
+    section(
+      "message",
+      "A",
+      "Message",
+      "Consistency and clarity of what you say.",
+    ),
     section("channels", "B", "Channels", "Where it is said and who owns it."),
-    section("readiness", "C", "Readiness", "Preparation for difficult moments."),
+    section(
+      "readiness",
+      "C",
+      "Readiness",
+      "Preparation for difficult moments.",
+    ),
   ],
   questions: [
     q(
@@ -380,12 +428,7 @@ export const communicationsAssessment = definePractice({
       "Are the primary audiences and what each needs to hear documented?",
       coverage("no-audience-map", "medium"),
     ),
-    q(
-      "cm-owner",
-      "channels",
-      "Who owns external communications?",
-      OWNERSHIP,
-    ),
+    q("cm-owner", "channels", "Who owns external communications?", OWNERSHIP),
     q(
       "cm-channels",
       "channels",
@@ -485,7 +528,12 @@ export const digitalMarketingAssessment = definePractice({
     "Whether the website earns visibility, converts the visitors it gets, and is measured at all.",
   sections: [
     section("visibility", "A", "Visibility", "Whether people find you."),
-    section("conversion", "B", "Conversion", "Whether visitors become inquiries."),
+    section(
+      "conversion",
+      "B",
+      "Conversion",
+      "Whether visitors become inquiries.",
+    ),
     section("measurement", "C", "Measurement", "Whether any of it is tracked."),
   ],
   questions: [

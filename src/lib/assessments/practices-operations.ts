@@ -22,9 +22,19 @@ export const operationsAssessment = definePractice({
   description:
     "Whether the business runs on documented process and clear ownership, or on individual memory.",
   sections: [
-    section("process", "A", "Process", "How work gets done and whether it is written down."),
+    section(
+      "process",
+      "A",
+      "Process",
+      "How work gets done and whether it is written down.",
+    ),
     section("ownership", "B", "Ownership", "Who is accountable for what."),
-    section("rhythm", "C", "Operating rhythm", "How performance is reviewed and improved."),
+    section(
+      "rhythm",
+      "C",
+      "Operating rhythm",
+      "How performance is reviewed and improved.",
+    ),
   ],
   questions: [
     q(
@@ -91,7 +101,12 @@ export const operationsAssessment = definePractice({
       "Are there a few numbers the team reviews regularly to know if operations are healthy?",
       coverage("no-operating-metrics"),
     ),
-    q("op-review", "rhythm", "Is there a regular leadership or operations review?", REVIEW_RHYTHM),
+    q(
+      "op-review",
+      "rhythm",
+      "Is there a regular leadership or operations review?",
+      REVIEW_RHYTHM,
+    ),
     q(
       "op-growth",
       "rhythm",
@@ -185,9 +200,24 @@ export const leadershipAssessment = definePractice({
   description:
     "Whether leadership shares priorities, makes decisions, and holds the organization accountable to them.",
   sections: [
-    section("clarity", "A", "Clarity", "Shared priorities and a plan people can repeat."),
-    section("accountability", "B", "Accountability", "Decisions, ownership and follow-through."),
-    section("execution", "C", "Execution", "Whether the plan survives contact with the week."),
+    section(
+      "clarity",
+      "A",
+      "Clarity",
+      "Shared priorities and a plan people can repeat.",
+    ),
+    section(
+      "accountability",
+      "B",
+      "Accountability",
+      "Decisions, ownership and follow-through.",
+    ),
+    section(
+      "execution",
+      "C",
+      "Execution",
+      "Whether the plan survives contact with the week.",
+    ),
   ],
   questions: [
     q(
@@ -196,7 +226,11 @@ export const leadershipAssessment = definePractice({
       "Could each leader name the same top three priorities for the next year?",
       [
         { value: "yes", label: "Yes, they are agreed and written", score: 4 },
-        { value: "mostly", label: "Broadly, with different emphasis", score: 2 },
+        {
+          value: "mostly",
+          label: "Broadly, with different emphasis",
+          score: 2,
+        },
         {
           value: "no",
           label: "No, priorities differ by leader",
@@ -224,7 +258,11 @@ export const leadershipAssessment = definePractice({
       "accountability",
       "How are significant decisions made and recorded?",
       [
-        { value: "documented", label: "Documented with an owner and date", score: 4 },
+        {
+          value: "documented",
+          label: "Documented with an owner and date",
+          score: 4,
+        },
         { value: "verbal", label: "Discussed and agreed verbally", score: 2 },
         {
           value: "stall",
@@ -247,7 +285,11 @@ export const leadershipAssessment = definePractice({
       "accountability",
       "Does the board or ownership group receive useful reporting?",
       [
-        { value: "regular", label: "Regular reporting against objectives", score: 4 },
+        {
+          value: "regular",
+          label: "Regular reporting against objectives",
+          score: 4,
+        },
         { value: "financial", label: "Financials only", score: 2 },
         {
           value: "none",
@@ -347,7 +389,12 @@ export const businessContinuityAssessment = definePractice({
     "What the business would actually do if a key system, site or person became unavailable.",
   sections: [
     section("backup", "A", "Backup", "Whether data could be recovered at all."),
-    section("recovery", "B", "Recovery", "How long the business could operate without it."),
+    section(
+      "recovery",
+      "B",
+      "Recovery",
+      "How long the business could operate without it.",
+    ),
     section("plan", "C", "Plan", "Whether anyone has written down what to do."),
   ],
   questions: [
@@ -510,9 +557,24 @@ export const technologyExpenseAssessment = definePractice({
   description:
     "Where technology money goes, what is duplicated, and what is committed without anyone tracking it.",
   sections: [
-    section("visibility", "A", "Visibility", "Whether spend can be totalled at all."),
-    section("efficiency", "B", "Efficiency", "Duplication and unused capacity."),
-    section("commitments", "C", "Commitments", "Contracts, renewals and approval."),
+    section(
+      "visibility",
+      "A",
+      "Visibility",
+      "Whether spend can be totalled at all.",
+    ),
+    section(
+      "efficiency",
+      "B",
+      "Efficiency",
+      "Duplication and unused capacity.",
+    ),
+    section(
+      "commitments",
+      "C",
+      "Commitments",
+      "Contracts, renewals and approval.",
+    ),
   ],
   questions: [
     q(

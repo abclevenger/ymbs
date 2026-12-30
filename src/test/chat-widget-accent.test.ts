@@ -15,15 +15,12 @@ const accent = readFileSync(
   resolve(process.cwd(), "src/components/ChatWidgetAccent.tsx"),
   "utf8",
 );
-const layout = readFileSync(
-  resolve(process.cwd(), "src/components/layout/Layout.tsx"),
-  "utf8",
-);
+const app = readFileSync(resolve(process.cwd(), "src/App.tsx"), "utf8");
 
 describe("chat widget accent", () => {
-  it("is mounted once in the global layout", () => {
-    expect(layout).toContain("ChatWidgetAccent");
-    expect(layout.match(/<ChatWidgetAccent \/>/g)?.length).toBe(1);
+  it("is mounted exactly once in the app shell", () => {
+    expect(app).toContain("ChatWidgetAccent");
+    expect(app.match(/<ChatWidgetAccent \/>/g)?.length).toBe(1);
   });
 
   it("targets the launcher bubble inside the widget shadow root", () => {
@@ -33,11 +30,15 @@ describe("chat widget accent", () => {
   });
 
   it("draws the ring with brand gold and box-shadow, not a border", () => {
-    // hsl(41, 80%, 46%) is --primary, the brand gold used on navy.
-    expect(accent).toContain("hsl(41, 80%, 46%)");
+    // hsl(41 80% 46%) is --primary, the brand gold used on navy. Accept either
+    // the comma or space separated form so the assertion tracks the colour,
+    // not the CSS syntax of the day.
+    expect(accent).toMatch(/hsl\(\s*41[,\s]+80%[,\s]+46%\s*\)/);
     expect(accent).toContain("box-shadow");
-    // A border would shrink the icon inside the fixed 58px circle.
-    expect(accent).not.toContain("border:");
+    // A border would shrink the icon inside the fixed 58px circle. Check the
+    // injected stylesheet itself — the doc comment above it mentions "border:".
+    const css = accent.slice(accent.indexOf("function accentCss"));
+    expect(css).not.toContain("border:");
   });
 
   it("keeps a visible focus indicator for keyboard users", () => {

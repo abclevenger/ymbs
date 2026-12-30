@@ -25,8 +25,18 @@ export const aiAutomationAssessment = definePractice({
     "Manual tasks, data movement, document handling and customer responses prioritized into a realistic automation sequence.",
   sections: [
     section("manual", "A", "Manual work", "Where time is being spent by hand."),
-    section("data", "B", "Data", "Whether the information automation would rely on is usable."),
-    section("readiness", "C", "Readiness", "Rules, ownership and expectations."),
+    section(
+      "data",
+      "B",
+      "Data",
+      "Whether the information automation would rely on is usable.",
+    ),
+    section(
+      "readiness",
+      "C",
+      "Readiness",
+      "Rules, ownership and expectations.",
+    ),
   ],
   questions: [
     q(
@@ -95,23 +105,18 @@ export const aiAutomationAssessment = definePractice({
         UNSURE,
       ],
     ),
-    q(
-      "ai-usage",
-      "readiness",
-      "Do staff already use AI tools on their own?",
-      [
-        { value: "no", label: "No", score: 3 },
-        { value: "some", label: "A few people do", score: 2 },
-        {
-          value: "widespread",
-          label: "Yes, widely and without oversight",
-          score: 0,
-          flags: ["shadow-ai"],
-          severity: "high",
-        },
-        UNSURE,
-      ],
-    ),
+    q("ai-usage", "readiness", "Do staff already use AI tools on their own?", [
+      { value: "no", label: "No", score: 3 },
+      { value: "some", label: "A few people do", score: 2 },
+      {
+        value: "widespread",
+        label: "Yes, widely and without oversight",
+        score: 0,
+        flags: ["shadow-ai"],
+        severity: "high",
+      },
+      UNSURE,
+    ]),
     q(
       "ai-owner",
       "readiness",
@@ -192,9 +197,24 @@ export const crmAssessment = definePractice({
   description:
     "Lead capture, assignment, pipeline stages, follow-up cadence and reporting reviewed against how the team actually sells.",
   sections: [
-    section("capture", "A", "Capture", "How inquiries arrive and where they land."),
-    section("pipeline", "B", "Pipeline", "Whether the stages match how work is actually won."),
-    section("accountability", "C", "Accountability", "Who follows up and whether it is measured."),
+    section(
+      "capture",
+      "A",
+      "Capture",
+      "How inquiries arrive and where they land.",
+    ),
+    section(
+      "pipeline",
+      "B",
+      "Pipeline",
+      "Whether the stages match how work is actually won.",
+    ),
+    section(
+      "accountability",
+      "C",
+      "Accountability",
+      "Who follows up and whether it is measured.",
+    ),
   ],
   questions: [
     q(
@@ -231,8 +251,16 @@ export const crmAssessment = definePractice({
       "pipeline",
       "Do the pipeline stages match the way customers actually move through your process?",
       [
-        { value: "yes", label: "Yes, and the team uses them consistently", score: 4 },
-        { value: "partial", label: "Roughly, but people interpret them differently", score: 2 },
+        {
+          value: "yes",
+          label: "Yes, and the team uses them consistently",
+          score: 4,
+        },
+        {
+          value: "partial",
+          label: "Roughly, but people interpret them differently",
+          score: 2,
+        },
         {
           value: "no",
           label: "No, the pipeline is generic or unused",
@@ -254,7 +282,11 @@ export const crmAssessment = definePractice({
       "accountability",
       "Is follow-up a defined cadence, or does it depend on memory?",
       [
-        { value: "defined", label: "A defined cadence with reminders", score: 4 },
+        {
+          value: "defined",
+          label: "A defined cadence with reminders",
+          score: 4,
+        },
         { value: "habit", label: "A habit, but not enforced", score: 2 },
         {
           value: "memory",
@@ -346,9 +378,19 @@ export const technologyExpenseAssessment = definePractice({
   description:
     "Subscriptions, circuits, licenses and support contracts inventoried and grouped by owner, renewal date and business purpose.",
   sections: [
-    section("inventory", "A", "Inventory", "Whether the spend is even visible."),
+    section(
+      "inventory",
+      "A",
+      "Inventory",
+      "Whether the spend is even visible.",
+    ),
     section("overlap", "B", "Overlap", "Where money is being spent twice."),
-    section("control", "C", "Control", "Who approves and how renewals are handled."),
+    section(
+      "control",
+      "C",
+      "Control",
+      "Who approves and how renewals are handled.",
+    ),
   ],
   questions: [
     q(
@@ -380,23 +422,18 @@ export const technologyExpenseAssessment = definePractice({
         UNSURE,
       ],
     ),
-    q(
-      "te-overlap",
-      "overlap",
-      "Do any tools do substantially the same job?",
-      [
-        { value: "no", label: "No, each has a distinct purpose", score: 4 },
-        { value: "maybe", label: "Possibly a couple", score: 2 },
-        {
-          value: "yes",
-          label: "Yes, several overlap",
-          score: 0,
-          flags: ["tool-overlap"],
-          severity: "medium",
-        },
-        UNSURE,
-      ],
-    ),
+    q("te-overlap", "overlap", "Do any tools do substantially the same job?", [
+      { value: "no", label: "No, each has a distinct purpose", score: 4 },
+      { value: "maybe", label: "Possibly a couple", score: 2 },
+      {
+        value: "yes",
+        label: "Yes, several overlap",
+        score: 0,
+        flags: ["tool-overlap"],
+        severity: "medium",
+      },
+      UNSURE,
+    ]),
     q(
       "te-utilization",
       "overlap",
@@ -409,7 +446,11 @@ export const technologyExpenseAssessment = definePractice({
       "Does anyone approve new software purchases before they are bought?",
       [
         { value: "yes", label: "Yes, a defined approval step", score: 4 },
-        { value: "informal", label: "Informally, someone usually notices", score: 2 },
+        {
+          value: "informal",
+          label: "Informally, someone usually notices",
+          score: 2,
+        },
         {
           value: "no",
           label: "Anyone can buy what they need",

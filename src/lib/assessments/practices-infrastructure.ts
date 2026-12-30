@@ -26,7 +26,12 @@ export const businessTechnologyAssessment = definePractice({
   sections: [
     section("landscape", "A", "Landscape", "What the environment is made of."),
     section("support", "B", "Support", "Who keeps it running and how."),
-    section("direction", "C", "Direction", "Whether technology is planned or inherited."),
+    section(
+      "direction",
+      "C",
+      "Direction",
+      "Whether technology is planned or inherited.",
+    ),
   ],
   questions: [
     q(
@@ -70,23 +75,26 @@ export const businessTechnologyAssessment = definePractice({
         UNSURE,
       ],
     ),
-    q(
-      "bt-support",
-      "support",
-      "Who handles day-to-day technology problems?",
-      [
-        { value: "internal", label: "An internal person with defined responsibility", score: 4 },
-        { value: "provider", label: "An outside provider under agreement", score: 3 },
-        {
-          value: "informal",
-          label: "Whoever is willing to try",
-          score: 0,
-          flags: ["no-support-owner"],
-          severity: "high",
-        },
-        UNSURE,
-      ],
-    ),
+    q("bt-support", "support", "Who handles day-to-day technology problems?", [
+      {
+        value: "internal",
+        label: "An internal person with defined responsibility",
+        score: 4,
+      },
+      {
+        value: "provider",
+        label: "An outside provider under agreement",
+        score: 3,
+      },
+      {
+        value: "informal",
+        label: "Whoever is willing to try",
+        score: 0,
+        flags: ["no-support-owner"],
+        severity: "high",
+      },
+      UNSURE,
+    ]),
     q(
       "bt-response",
       "support",
@@ -177,9 +185,24 @@ export const connectivityAssessment = definePractice({
   description:
     "Circuit capacity, redundancy, failover and provider contracts assessed against staff count, applications and remote work.",
   sections: [
-    section("capacity", "A", "Capacity", "Whether the connection fits the workload."),
-    section("resilience", "B", "Resilience", "What happens when the circuit fails."),
-    section("contract", "C", "Contract", "What you are committed to and when it ends."),
+    section(
+      "capacity",
+      "A",
+      "Capacity",
+      "Whether the connection fits the workload.",
+    ),
+    section(
+      "resilience",
+      "B",
+      "Resilience",
+      "What happens when the circuit fails.",
+    ),
+    section(
+      "contract",
+      "C",
+      "Contract",
+      "What you are committed to and when it ends.",
+    ),
   ],
   questions: [
     q(
@@ -205,8 +228,16 @@ export const connectivityAssessment = definePractice({
       "resilience",
       "Is there a second connection that takes over automatically?",
       [
-        { value: "auto", label: "Yes, and it fails over automatically", score: 4 },
-        { value: "manual", label: "Yes, but someone has to switch it", score: 2 },
+        {
+          value: "auto",
+          label: "Yes, and it fails over automatically",
+          score: 4,
+        },
+        {
+          value: "manual",
+          label: "Yes, but someone has to switch it",
+          score: 2,
+        },
         {
           value: "none",
           label: "No second connection",
@@ -297,7 +328,12 @@ export const networkingAssessment = definePractice({
   sections: [
     section("edge", "A", "Edge", "Firewall and perimeter."),
     section("inside", "B", "Inside", "Wireless, switching and separation."),
-    section("management", "C", "Management", "Who changes it and how it is documented."),
+    section(
+      "management",
+      "C",
+      "Management",
+      "Who changes it and how it is documented.",
+    ),
   ],
   questions: [
     q(
@@ -306,23 +342,22 @@ export const networkingAssessment = definePractice({
       "Is there a business-grade firewall with a current support agreement?",
       coverage("firewall-gap", "critical"),
     ),
-    q(
-      "nw-remote",
-      "edge",
-      "How do remote staff get into internal systems?",
-      [
-        { value: "vpn-mfa", label: "VPN or zero-trust access with multi-factor", score: 4 },
-        { value: "vpn", label: "VPN with a password only", score: 2 },
-        {
-          value: "direct",
-          label: "Directly exposed or shared remote desktop",
-          score: 0,
-          flags: ["exposed-remote-access"],
-          severity: "critical",
-        },
-        UNSURE,
-      ],
-    ),
+    q("nw-remote", "edge", "How do remote staff get into internal systems?", [
+      {
+        value: "vpn-mfa",
+        label: "VPN or zero-trust access with multi-factor",
+        score: 4,
+      },
+      { value: "vpn", label: "VPN with a password only", score: 2 },
+      {
+        value: "direct",
+        label: "Directly exposed or shared remote desktop",
+        score: 0,
+        flags: ["exposed-remote-access"],
+        severity: "critical",
+      },
+      UNSURE,
+    ]),
     q(
       "nw-wifi",
       "inside",
@@ -545,8 +580,18 @@ export const managedItAssessment = definePractice({
     "Support coverage, response expectations, patching ownership, documentation and vendor handoffs reviewed for accountability gaps.",
   sections: [
     section("coverage", "A", "Coverage", "Who supports what, and when."),
-    section("discipline", "B", "Discipline", "Patching, backup and documentation."),
-    section("agreement", "C", "Agreement", "What the current arrangement actually promises."),
+    section(
+      "discipline",
+      "B",
+      "Discipline",
+      "Patching, backup and documentation.",
+    ),
+    section(
+      "agreement",
+      "C",
+      "Agreement",
+      "What the current arrangement actually promises.",
+    ),
   ],
   questions: [
     q(
@@ -578,7 +623,11 @@ export const managedItAssessment = definePractice({
       "Who is responsible for keeping operating systems and software patched?",
       [
         { value: "managed", label: "A provider, on a schedule", score: 4 },
-        { value: "internal", label: "Someone internally, when they can", score: 2 },
+        {
+          value: "internal",
+          label: "Someone internally, when they can",
+          score: 2,
+        },
         {
           value: "nobody",
           label: "Nobody is sure",

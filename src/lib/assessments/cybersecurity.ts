@@ -129,7 +129,7 @@ const cyberRules: RecommendationRule[] = [
     when: { kind: "confidenceBelow", percent: 60 },
     priority: "near-term",
     reason:
-      "Many answers were \"not sure\". That is itself a finding: the organization cannot currently see its own environment. A system health assessment builds that visibility.",
+      'Many answers were "not sure". That is itself a finding: the organization cannot currently see its own environment. A system health assessment builds that visibility.',
   },
 ];
 

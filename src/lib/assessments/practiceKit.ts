@@ -65,7 +65,8 @@ export interface PracticeSpec {
   description: string;
   sections: Section[];
   questions: Question[];
-  rules: RecommendationRule[];
+  /** Authored rules — normalized to `RecommendationRule` by `definePractice`. */
+  rules: RuleSpec[];
   disclaimer?: string;
 }
 
@@ -100,8 +101,16 @@ export function coverage(flag?: string, severity: Severity = "high"): Option[] {
 }
 
 export const OWNERSHIP: Option[] = [
-  { value: "named", label: "A named person with clear responsibility", score: 4 },
-  { value: "shared", label: "Shared informally between a few people", score: 2 },
+  {
+    value: "named",
+    label: "A named person with clear responsibility",
+    score: 4,
+  },
+  {
+    value: "shared",
+    label: "Shared informally between a few people",
+    score: 2,
+  },
   {
     value: "nobody",
     label: "Nobody in particular",
@@ -141,7 +150,13 @@ export const REVIEW_RHYTHM: Option[] = [
 export const BUDGET: Option[] = [
   { value: "planned", label: "Yes, a planned annual budget", score: 4 },
   { value: "reactive", label: "Only when something breaks", score: 1 },
-  { value: "none", label: "No budget", score: 0, flags: ["no-budget"], severity: "medium" },
+  {
+    value: "none",
+    label: "No budget",
+    score: 0,
+    flags: ["no-budget"],
+    severity: "medium",
+  },
   UNSURE,
 ];
 
@@ -211,7 +226,11 @@ function toRule(rule: RuleSpec): RecommendationRule {
       serviceId: rule.serviceId,
       priority: rule.priority,
       reason: rule.reason,
-      when: { kind: "sectionBelow", section: when.sectionId, percent: when.percent },
+      when: {
+        kind: "sectionBelow",
+        section: when.sectionId,
+        percent: when.percent,
+      },
     };
   }
   return {
