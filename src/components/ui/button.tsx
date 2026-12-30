@@ -12,8 +12,19 @@ const buttonVariants = cva(
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        // `outline` must NOT declare a background. It used to set
+        // `bg-background` (cream), which is emitted after the `bg-*` utility a
+        // caller passes via className, so it silently won the cascade. Every
+        // `variant="outline"` CTA on a navy section that passed `bg-white/5
+        // text-white` therefore rendered white text on cream — invisible.
+        // Leaving the surface transparent lets the caller's bg-* apply, and on
+        // light sections transparent reads as the surrounding cream/white.
+        // `hover:text-accent-foreground` is also gone: it forced dark navy text
+        // on hover, so a dark-section CTA that only overrode `hover:bg-*` went
+        // invisible the moment the pointer touched it. Text colour is now the
+        // caller's (ink on light sections, white on navy).
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "border border-input bg-transparent hover:bg-accent",
         // For outline buttons placed on the fixed navy sections. Uses explicit
         // translucent-white surfaces so it can never inherit the light
         // `bg-background` token, and a transparent ring offset so the focus ring

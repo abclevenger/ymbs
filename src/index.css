@@ -561,6 +561,8 @@
 
   .bg-dark-section .text-primary,
   .bg-brand-dark .text-primary,
+  .bg-ink .text-primary,
+  .bg-navy .text-primary,
   .dark .text-primary,
   footer .text-primary,
   [class~="bg-[#0B1D33]"] .text-primary,
