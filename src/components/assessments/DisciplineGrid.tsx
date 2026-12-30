@@ -42,6 +42,17 @@ const STATUS = {
   },
 } as const;
 
+/**
+ * Available work first. Anything still in development always sorts to the
+ * bottom of its discipline card, so a visitor scanning the grid never has to
+ * read a status badge to know what they can actually start today.
+ */
+const KIND_ORDER: Record<DisciplineOffering["kind"], number> = {
+  live: 0,
+  consultation: 1,
+  "in-development": 2,
+};
+
 function OfferingRow({ offering }: { offering: DisciplineOffering }) {
   const status = STATUS[offering.kind];
   const StatusIcon = status.icon;
@@ -118,9 +129,11 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
       </p>
 
       <ul className="mt-5 space-y-4">
-        {discipline.offerings.map((offering) => (
-          <OfferingRow key={offering.id} offering={offering} />
-        ))}
+        {[...discipline.offerings]
+          .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind])
+          .map((offering) => (
+            <OfferingRow key={offering.id} offering={offering} />
+          ))}
       </ul>
 
       <p className="mt-auto pt-5 text-xs text-muted-foreground">

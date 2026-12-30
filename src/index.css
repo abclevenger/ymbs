@@ -519,18 +519,6 @@
     animation-play-state: paused;
   }
 
-  /* Gold text needs two inks, not one.
-
-     Brand gold (#D4A017) is legible on navy but only ~2:1 on the cream and
-     white sections, which is where most `text-primary` labels live. Rather
-     than darkening the brand colour everywhere, light sections get a darker
-     gold ink that clears 4.5:1 while staying recognisably the same hue. */
-  .bg-light-section .text-primary,
-  .bg-alt-section .text-primary,
-  .card-light .text-primary {
-    color: hsl(41 80% 28%);
-  }
-
   /* WCAG 2.2 target size (minimum) — footer link rows are text-xs inside a
      space-y list, so their hit area was ~16px tall. */
   footer li > a {
@@ -575,14 +563,25 @@
     color: hsl(var(--primary-bright));
   }
 
-  /* Light cards sitting inside dark sections go back to ink gold. */
-  .bg-background .text-primary,
-  .bg-card .text-primary,
-  .bg-white .text-primary,
-  .bg-light-section .text-primary,
-  .bg-alt-section .text-primary,
-  [class~="bg-[#F5F3EF]"] .text-primary,
-  [class~="bg-[#F8F8F6]"] .text-primary {
+  /* Light cards sitting inside dark sections go back to ink gold.
+
+     These must out-specify the dark-surface rules above (0,3,0 vs 0,2,0).
+     A plain `.bg-light-section .text-primary` reset here would tie at 0,2,0
+     and — being later in the sheet — would win for *every* dark card nested
+     inside a light page. That is exactly how the SCALE flagship card ended
+     up rendering 3.07:1 gold-on-navy. */
+  .bg-dark-section .bg-background .text-primary,
+  .bg-dark-section .bg-card .text-primary,
+  .bg-dark-section .bg-white .text-primary,
+  .bg-dark-section .card-light .text-primary,
+  .bg-brand-dark .bg-background .text-primary,
+  .bg-brand-dark .bg-card .text-primary,
+  .bg-brand-dark .bg-white .text-primary,
+  .bg-brand-dark .card-light .text-primary,
+  .bg-ink .bg-white .text-primary,
+  .bg-ink .bg-card .text-primary,
+  .bg-navy .bg-white .text-primary,
+  .bg-navy .bg-card .text-primary {
     color: hsl(var(--primary-ink));
   }
 }

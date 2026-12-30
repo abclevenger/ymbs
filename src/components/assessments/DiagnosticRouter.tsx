@@ -57,7 +57,7 @@ export function DiagnosticRouter() {
       <div
         role="group"
         aria-label="Business problems"
-        className="mt-6 flex flex-wrap gap-2"
+        className="mt-6 grid gap-3 sm:grid-cols-2"
       >
         {DIAGNOSTIC_PROBLEMS.map((problem) => {
           const isOn = selected.includes(problem.id);
@@ -68,25 +68,27 @@ export function DiagnosticRouter() {
               aria-pressed={isOn}
               onClick={() => toggle(problem.id)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-left text-sm transition-colors",
+                "group flex min-h-[44px] w-full items-start gap-3 rounded-xl border p-4 text-left transition-colors",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 isOn
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background text-foreground hover:border-primary/50 hover:bg-muted",
+                  ? "border-primary bg-primary/10"
+                  : "border-border bg-background hover:border-primary/50 hover:bg-muted",
               )}
             >
               <span
                 aria-hidden="true"
                 className={cn(
-                  "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
+                  "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border",
                   isOn
-                    ? "border-primary-foreground/60 bg-primary-foreground/20"
-                    : "border-muted-foreground/40",
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-muted-foreground/40 bg-card",
                 )}
               >
-                {isOn && <Check className="h-3 w-3" />}
+                {isOn && <Check className="h-3.5 w-3.5" />}
               </span>
-              {problem.label}
+              <span className="text-sm font-medium leading-snug text-foreground">
+                {problem.label}
+              </span>
             </button>
           );
         })}
